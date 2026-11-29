@@ -24,7 +24,7 @@ export default {
     edges: [edge('verified', 'ojt'), edge('ojt', 'nest'), edge('mentor', 'nest'), edge('target', 'nest'), edge('nest', 'grad'), edge('grad', 'team')],
   },
   steps: [
-    step(tx('스킬 검증을 통과한 지민이 처음으로 실제 고객의 문의를 받습니다. 이 적응기는 컨택센터에서 퇴사율이 가장 높은 시기입니다. 그래서 집중 관리가 필요합니다.', 'Jimin has passed skills verification and handles real customer contacts for the first time. This adjustment period has the highest attrition in a contact center. That is why it needs close attention.'),
+    step(tx('스킬 검증을 통과한 지민이 처음으로 실제 고객의 문의를 받습니다. 이 적응기는 고객센터에서 퇴사율이 가장 높은 시기입니다. 그래서 집중 관리가 필요합니다.', 'Jimin has passed skills verification and handles real customer contacts for the first time. This adjustment period has the highest attrition in a contact center. That is why it needs close attention.'),
       ['verified'], ['verified'], 'verified'),
     step(tx('첫 단계는 실무 교육입니다. 트레이너와 직무전문가가 참관하는 가운데 실제 문의를 채널별로 경험해 봅니다.', 'The first step is OJT (on-the-job training). With a trainer and an SME observing, she handles real contacts in each channel.'),
       ojt, ['ojt', 'verified-ojt'], 'ojt'),

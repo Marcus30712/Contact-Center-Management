@@ -28,7 +28,7 @@ export const HOME_COPY = {
   // The AM SOP card reads the course's own words too (2026-11-28).
   amSop: { title: AMS_UI.courseTitle, text: AMS_UI.homeCard },
   excelSme: { ko: '직무전문가가 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다.', en: 'The 11 Excel skills SMEs use most, learned by tapping.' },
-  excelShared: { ko: '컨택센터에서 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다.', en: 'The 11 Excel skills used most in a contact center, learned by tapping.' },
+  excelShared: { ko: '고객센터에서 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다.', en: 'The 11 Excel skills used most in a contact center, learned by tapping.' },
   startExcel: { ko: '처음이라면 미소의 엑셀 연습 레슨 1부터 시작해 보세요.', en: "New here? Start with lesson 1 of Miso's Excel Practice." },
 };
 
