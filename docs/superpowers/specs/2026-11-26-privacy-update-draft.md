@@ -6,7 +6,7 @@
 
 | | 한국어 | English |
 |---|---|---|
-| 지금 | CX 2회차는 컨택센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for contact center team leads and is not directed at children. |
+| 지금 | CX 2회차는 고객센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for contact center team leads and is not directed at children. |
 | 초안 | CX 2회차는 고객센터 직원들을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for customer service center staff and is not directed at children. |
 
 ## 2. 기기에만 저장하는 정보 (s2) — 오답노트를 넣을 때 바꿀 문구

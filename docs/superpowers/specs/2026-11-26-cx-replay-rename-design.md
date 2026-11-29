@@ -12,7 +12,7 @@
 | 곳 | 한국어 | English |
 |---|---|---|
 | 홈 큰 제목, 탭 제목 | CX 2회차 | CX Replay |
-| 홈 부제 (새 문구) | 그때 알았더라면 좋았을 컨택센터 이야기를, 상담사부터 매니저까지 자리별로 모았습니다. | The contact center lessons I wish I'd known back then, gathered role by role from agent to manager. |
+| 홈 부제 (새 문구) | 그때 알았더라면 좋았을 고객센터 이야기를, 상담사부터 매니저까지 자리별로 모았습니다. | The contact center lessons I wish I'd known back then, gathered role by role from agent to manager. |
 | 시작 화면 로고 | CX 2회차 | CX Replay |
 | 시작 화면 부제 (새 문구) | 상담사부터 매니저까지, 그때 알았더라면 좋았을 것들 | From agent to manager: what I wish I'd known back then |
 | 홈 화면 앱 이름 (manifest) | name "CX 2회차 · CX Replay", short_name "CX 2회차" | (한 언어만 쓸 수 있어 한국어 우선) |
@@ -27,7 +27,7 @@
 - 문안 문서는 테스트가 읽는 행만 새 이름으로 고칩니다. 예전 기록 문서와 LOG의 지난 항목은 그대로 둡니다.
 
 ## 범위 밖
-- 개인정보처리방침의 "컨택센터 팀장을 위한 학습 자료"(지금은 모든 직급 대상)는 이번에 고치지 않고, 따로 제안합니다.
+- 개인정보처리방침의 "고객센터 팀장을 위한 학습 자료"(지금은 모든 직급 대상)는 이번에 고치지 않고, 따로 제안합니다.
 
 ## 확인
 - 테스트

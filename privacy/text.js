@@ -25,7 +25,7 @@ export const PRIVACY_TEXT = {
   "s5.heading": { ko: "5. 다른 사이트로 가는 링크", en: "5. Links to other sites" },
   "s5.body": { ko: "참고 자료의 링크처럼 다른 사이트로 가는 링크를 누르면, 그 사이트의 방침을 따릅니다.", en: "When you follow a link to another site, such as the links in References, that site's policy applies." },
   "s6.heading": { ko: "6. 이용 대상", en: "6. Who it is for" },
-  "s6.body": { ko: "CX 2회차는 컨택센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다.", en: "CX Replay is learning material for contact center team leads and is not directed at children." },
+  "s6.body": { ko: "CX 2회차는 고객센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다.", en: "CX Replay is learning material for contact center team leads and is not directed at children." },
   "s7.heading": { ko: "7. 방침이 바뀔 때", en: "7. Changes to this policy" },
   "s7.body": { ko: "이 방침이 바뀌면 이 페이지에 바뀐 날짜와 함께 알립니다.", en: "If this policy changes, this page will show the change along with its date." },
   "s8.heading": { ko: "8. 문의", en: "8. Contact" },

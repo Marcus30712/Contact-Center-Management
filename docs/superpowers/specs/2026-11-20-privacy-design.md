@@ -43,7 +43,7 @@
 | s5.heading | 5. 다른 사이트로 가는 링크 | 5. Links to other sites |
 | s5.body | 참고 자료의 링크처럼 다른 사이트로 가는 링크를 누르면, 그 사이트의 방침을 따릅니다. | When you follow a link to another site, such as the links in References, that site's policy applies. |
 | s6.heading | 6. 이용 대상 | 6. Who it is for |
-| s6.body | CX 2회차는 컨택센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for contact center team leads and is not directed at children. |
+| s6.body | CX 2회차는 고객센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for contact center team leads and is not directed at children. |
 | s7.heading | 7. 방침이 바뀔 때 | 7. Changes to this policy |
 | s7.body | 이 방침이 바뀌면 이 페이지에 바뀐 날짜와 함께 알립니다. | If this policy changes, this page will show the change along with its date. |
 | s8.heading | 8. 문의 | 8. Contact |

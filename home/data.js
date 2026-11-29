@@ -5,7 +5,7 @@ export const HOME_UI = {
   brand: BRAND,
   title: BRAND,
   tagline: {
-    ko: '그때 알았더라면 좋았을 컨택센터 이야기를, 상담사부터 매니저까지 자리별로 모았습니다.',
+    ko: '그때 알았더라면 좋았을 고객센터 이야기를, 상담사부터 매니저까지 자리별로 모았습니다.',
     en: "The contact center lessons I wish I'd known back then, gathered role by role from agent to manager.",
   },
   greeting: { ko: '안녕하세요, 김미소예요. 오늘도 조금씩 같이 가 봐요.', en: "Hi, I'm Miso Kim. Let's take another small step together today." },

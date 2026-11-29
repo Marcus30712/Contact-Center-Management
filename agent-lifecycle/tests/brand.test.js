@@ -76,7 +76,7 @@ test('licences: code MIT, content CC BY-NC-ND 4.0', () => {
 // The concept: what I wish I'd known back then (2026-11-26).
 test('the home and start screen taglines carry the replay idea', () => {
   assert.deepEqual(HOME_UI.tagline, {
-    ko: '그때 알았더라면 좋았을 컨택센터 이야기를, 상담사부터 매니저까지 자리별로 모았습니다.',
+    ko: '그때 알았더라면 좋았을 고객센터 이야기를, 상담사부터 매니저까지 자리별로 모았습니다.',
     en: "The contact center lessons I wish I'd known back then, gathered role by role from agent to manager.",
   });
   assert.deepEqual(START_UI.tagline, { ko: '상담사부터 매니저까지, 그때 알았더라면 좋았을 것들', en: "From agent to manager: what I wish I'd known back then" });

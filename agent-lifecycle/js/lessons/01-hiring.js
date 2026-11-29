@@ -22,7 +22,7 @@ export default {
     ],
   },
   steps: [
-    step(tx('채용은 인원을 채우는 일이 아닙니다. 컨택센터 환경에 맞는 성향을 가진 사람을 찾는 일입니다. 지원자 한지민을 따라가 봅니다.', 'Hiring is not about filling headcount. It is about finding people whose temperament fits a contact center. Follow one applicant, Jimin Han.'),
+    step(tx('채용은 인원을 채우는 일이 아닙니다. 고객센터 환경에 맞는 성향을 가진 사람을 찾는 일입니다. 지원자 한지민을 따라가 봅니다.', 'Hiring is not about filling headcount. It is about finding people whose temperament fits a contact center. Follow one applicant, Jimin Han.'),
       ['applicant'], ['applicant'], 'applicant'),
     step(tx('첫 순서는 현실적 직무 안내(RJP)입니다. 업무 강도, 교대 근무 여부, 감정노동의 수준을 지원 단계에서 솔직하게 알려 줍니다.', 'First comes the realistic job preview (RJP). At the application stage you tell candidates honestly about the workload, shift work, and the level of emotional labor.'),
       ['applicant', 'applicant-rjp', 'rjp'], ['rjp', 'applicant-rjp'], 'rjp'),
