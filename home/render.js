@@ -16,6 +16,8 @@ import { AMS_UI } from '../am-sop/ui.js';
 import { AM_UI } from '../am/ui.js';
 import { OM_UI } from '../om/ui.js';
 import { OMS_UI } from '../om-sop/ui.js';
+import { AML_UI } from '../am-lifecycle/ui.js';
+import { OML_UI } from '../om-lifecycle/ui.js';
 import { HOME_UI as UI } from './data.js';
 import { HOME_COPY, homeFor, withRole } from './role-home.js';
 import { PRACTICE_UI as P } from '../practice/data.js';
@@ -41,8 +43,10 @@ const COURSES = [
   course('agent-career', AC_UI.courseTitle),
   course('agent-sop', AS_UI.courseTitle),
   course('am', AM_UI.courseTitle),
+  course('am-lifecycle', AML_UI.courseTitle),
   course('am-sop', AMS_UI.courseTitle),
   course('om', OM_UI.courseTitle),
+  course('om-lifecycle', OML_UI.courseTitle),
   course('om-sop', OMS_UI.courseTitle),
   course('tl', TL_UI.courseTitle),
   course('lifecycle', UI.lifecycle),

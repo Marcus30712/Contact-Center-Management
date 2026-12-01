@@ -21,6 +21,12 @@ import { AM_LESSONS } from '../../am/lessons/index.js';
 import { OM_LESSONS } from '../../om/lessons/index.js';
 import { OM_UI, OM_PROGRESS_KEY, OM_FIGURE } from '../../om/ui.js';
 import { renderOmHome } from '../../om/home.js';
+import { AML_LESSONS } from '../../am-lifecycle/lessons/index.js';
+import { AML_UI, AML_PROGRESS_KEY, AML_FIGURE } from '../../am-lifecycle/ui.js';
+import { renderAmlHome } from '../../am-lifecycle/home.js';
+import { OML_LESSONS } from '../../om-lifecycle/lessons/index.js';
+import { OML_UI, OML_PROGRESS_KEY, OML_FIGURE } from '../../om-lifecycle/ui.js';
+import { renderOmlHome } from '../../om-lifecycle/home.js';
 import { AM_UI, AM_PROGRESS_KEY, AM_FIGURE } from '../../am/ui.js';
 import { renderAmHome } from '../../am/home.js';
 import { renderHome } from '../js/render/home.js';
@@ -98,6 +104,21 @@ const COURSES = [
     ko: doc('2026-12-01-om-course-copy-ko.md'), en: doc('2026-12-01-om-course-copy.en.md'),
     ids: ['firstweek', 'pnl', 'staffing', 'contract', 'review', 'crisis', 'departments', 'succession'],
     people: Object.fromEntries(['firstweek', 'pnl', 'staffing', 'contract', 'review', 'crisis', 'departments', 'succession'].map((id) => [id, ['민석', 'Minseok']])),
+    checkpointLabel: '매니저 체크포인트',
+  },
+  // 팀장 라이프사이클 · 프로젝트 라이프사이클 (2026-12-02): six-stage list courses for the AM and OM roles.
+  {
+    id: 'am-lifecycle', dir: 'am-lifecycle/', key: 'am-lifecycle:v1', lessons: AML_LESSONS, ui: AML_UI, progressKey: AML_PROGRESS_KEY, figure: AML_FIGURE,
+    ko: doc('2026-12-02-am-lifecycle-copy-ko.md'), en: doc('2026-12-02-am-lifecycle-copy.en.md'),
+    ids: ['select', 'ninety', 'solo', 'performance', 'growth', 'next'],
+    people: Object.fromEntries(['select', 'ninety', 'solo', 'performance', 'growth', 'next'].map((id) => [id, ['민석', 'Minseok']])),
+    checkpointLabel: '부매니저 체크포인트',
+  },
+  {
+    id: 'om-lifecycle', dir: 'om-lifecycle/', key: 'om-lifecycle:v1', lessons: OML_LESSONS, ui: OML_UI, progressKey: OML_PROGRESS_KEY, figure: OML_FIGURE,
+    ko: doc('2026-12-02-om-lifecycle-copy-ko.md'), en: doc('2026-12-02-om-lifecycle-copy.en.md'),
+    ids: ['kickoff', 'prepare', 'launch', 'steady', 'expand', 'renew'],
+    people: Object.fromEntries(['kickoff', 'prepare', 'launch', 'steady', 'expand', 'renew'].map((id) => [id, ['민석', 'Minseok']])),
     checkpointLabel: '매니저 체크포인트',
   },
 ];
@@ -271,7 +292,7 @@ test('Agent First Steps: the list shows eight lessons with done marks, in both l
 });
 
 test('the TL and agent course pages settle the guide and save their own progress', () => {
-  for (const [dir, key] of [['tl', 'TL_PROGRESS_KEY'], ['tl-support', 'TS_PROGRESS_KEY'], ['agent', 'AGENT_PROGRESS_KEY'], ['am', 'AM_PROGRESS_KEY'], ['om', 'OM_PROGRESS_KEY'], ['om-sop', 'OMS_PROGRESS_KEY'], ['agent-sop', 'AS_PROGRESS_KEY'], ['am-sop', 'AMS_PROGRESS_KEY']]) {
+  for (const [dir, key] of [['tl', 'TL_PROGRESS_KEY'], ['tl-support', 'TS_PROGRESS_KEY'], ['agent', 'AGENT_PROGRESS_KEY'], ['am', 'AM_PROGRESS_KEY'], ['om', 'OM_PROGRESS_KEY'], ['om-sop', 'OMS_PROGRESS_KEY'], ['am-lifecycle', 'AML_PROGRESS_KEY'], ['om-lifecycle', 'OML_PROGRESS_KEY'], ['agent-sop', 'AS_PROGRESS_KEY'], ['am-sop', 'AMS_PROGRESS_KEY']]) {
     const src = readFileSync(new URL(`../../${dir}/app.js`, import.meta.url), 'utf8');
     assert.ok(src.includes(`settleGuide(location, history, '${dir}',`), dir);
     assert.ok(src.includes(`markComplete(storage, id, ${key})`), dir);
@@ -286,7 +307,7 @@ test('the course rename never doubles a prefix in the docs or the app', async ()
   const root = new URL('../../', import.meta.url);
   const bad = /(AM|OM|상담사|Agent) TL SOP|SME의 SME|\bTL TL\b|\bSME SME\b/;
   const files = readdirSync(new URL('docs/superpowers/specs/', root)).map((f) => `docs/superpowers/specs/${f}`);
-  for (const dir of ['home', 'tl', 'tl-support', 'agent', 'am', 'am-sop', 'om', 'om-sop', 'agent-career', 'agent-sop', 'agent-guide', 'am-guide', 'om-guide', 'sme', 'sme-lifecycle', 'sme-sop', 'sop-library', 'guide', 'sme-guide', 'review', 'privacy', 'codex/data', 'glossary']) {
+  for (const dir of ['home', 'tl', 'tl-support', 'agent', 'am', 'am-sop', 'om', 'om-sop', 'am-lifecycle', 'om-lifecycle', 'agent-career', 'agent-sop', 'agent-guide', 'am-guide', 'om-guide', 'sme', 'sme-lifecycle', 'sme-sop', 'sop-library', 'guide', 'sme-guide', 'review', 'privacy', 'codex/data', 'glossary']) {
     for (const f of readdirSync(new URL(`${dir}/`, root), { recursive: true })) {
       if (String(f).endsWith('.js') || String(f).endsWith('.html')) files.push(`${dir}/${f}`);
     }
@@ -306,7 +327,7 @@ test('the SOP badge rule names the TL SOP lessons', async () => {
 // Every course's lesson text is content under CC BY-NC-ND, as the README says.
 test('the content licence lists every course lesson folder', () => {
   const lic = readFileSync(new URL('../../LICENSE-CONTENT', import.meta.url), 'utf8').replace(/\s+/g, ' ');
-  for (const d of ['sme/lessons/', 'sme-lifecycle/lessons/', 'sme-sop/lessons/', 'tl/lessons/', 'tl-support/lessons/', 'agent/lessons/', 'agent-career/lessons/', 'agent-sop/lessons/', 'am/lessons/', 'am-sop/lessons/', 'om/lessons/', 'om-sop/lessons/', 'sme-guide/data.js', 'agent-guide/data.js']) {
+  for (const d of ['sme/lessons/', 'sme-lifecycle/lessons/', 'sme-sop/lessons/', 'tl/lessons/', 'tl-support/lessons/', 'agent/lessons/', 'agent-career/lessons/', 'agent-sop/lessons/', 'am/lessons/', 'am-sop/lessons/', 'om/lessons/', 'om-sop/lessons/', 'am-lifecycle/lessons/', 'om-lifecycle/lessons/', 'sme-guide/data.js', 'agent-guide/data.js']) {
     assert.ok(lic.includes(d), d);
   }
 });
@@ -361,5 +382,31 @@ test('OM First Steps: the list shows eight lessons with done marks, in both lang
   assert.deepEqual(links.map((a) => a.classList.contains('is-done')), OM_LESSONS.map((l) => l.id === 'review'));
   const en = setupDom();
   renderOmHome(en.root, OM_LESSONS, { completed: [] }, 'en');
+  assert.ok(!/[가-힣]/.test(en.root.textContent));
+});
+
+test('프로젝트 라이프사이클: the list shows six stages with done marks, in both languages', () => {
+  const { root } = setupDom();
+  renderOmlHome(root, OML_LESSONS, { completed: ['launch'] }, 'ko');
+  assert.equal(root.querySelector('h1').textContent, '프로젝트 라이프사이클');
+  assert.equal(root.querySelector('[data-list-note]').textContent, OML_UI.listNote.ko);
+  const links = [...root.querySelectorAll('ol[data-oml-list] a[data-oml]')];
+  assert.deepEqual(links.map((a) => a.getAttribute('href')), OML_LESSONS.map((l) => `#${l.id}-0`));
+  assert.deepEqual(links.map((a) => a.classList.contains('is-done')), OML_LESSONS.map((l) => l.id === 'launch'));
+  const en = setupDom();
+  renderOmlHome(en.root, OML_LESSONS, { completed: [] }, 'en');
+  assert.ok(!/[가-힣]/.test(en.root.textContent));
+});
+
+test('팀장 라이프사이클: the list shows six stages with done marks, in both languages', () => {
+  const { root } = setupDom();
+  renderAmlHome(root, AML_LESSONS, { completed: ['solo'] }, 'ko');
+  assert.equal(root.querySelector('h1').textContent, '팀장 라이프사이클');
+  assert.equal(root.querySelector('[data-list-note]').textContent, AML_UI.listNote.ko);
+  const links = [...root.querySelectorAll('ol[data-aml-list] a[data-aml]')];
+  assert.deepEqual(links.map((a) => a.getAttribute('href')), AML_LESSONS.map((l) => `#${l.id}-0`));
+  assert.deepEqual(links.map((a) => a.classList.contains('is-done')), AML_LESSONS.map((l) => l.id === 'solo'));
+  const en = setupDom();
+  renderAmlHome(en.root, AML_LESSONS, { completed: [] }, 'en');
   assert.ok(!/[가-힣]/.test(en.root.textContent));
 });

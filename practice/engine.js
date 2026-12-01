@@ -29,6 +29,10 @@ import { OM_LESSONS } from '../om/lessons/index.js';
 import { OM_PROGRESS_KEY as OM_KEY } from '../om/ui.js';
 import { OMS_LESSONS } from '../om-sop/lessons/index.js';
 import { OMS_PROGRESS_KEY as OMS_KEY } from '../om-sop/ui.js';
+import { AML_LESSONS } from '../am-lifecycle/lessons/index.js';
+import { AML_PROGRESS_KEY as AML_KEY } from '../am-lifecycle/ui.js';
+import { OML_LESSONS } from '../om-lifecycle/lessons/index.js';
+import { OML_PROGRESS_KEY as OML_KEY } from '../om-lifecycle/ui.js';
 import { loadReview } from '../review/engine.js';
 import { loadRole, showsAdvancedExcel } from '../shared/role.js';
 import { TERMS } from '../glossary/terms.js';
@@ -117,6 +121,8 @@ export function pool(storage, { allTracks = false } = {}) {
     ...from('am-sop', AMS_LESSONS, finished(storage, AMS_KEY), (l) => l.checkpoint),
     ...from('om', OM_LESSONS, finished(storage, OM_KEY), (l) => l.checkpoint),
     ...from('om-sop', OMS_LESSONS, finished(storage, OMS_KEY), (l) => l.checkpoint),
+    ...from('am-lifecycle', AML_LESSONS, finished(storage, AML_KEY), (l) => l.checkpoint),
+    ...from('om-lifecycle', OML_LESSONS, finished(storage, OML_KEY), (l) => l.checkpoint),
     ...excelQuestions(storage),
   ];
 }
@@ -248,7 +254,7 @@ export function streak(days, today) {
 export function openTerms(storage) {
   const lifeDone = finished(storage, LIFE_KEY);
   const anyDone = lifeDone.length > 0 || finished(storage, SOP_KEY).length > 0 || finished(storage, SME_KEY).length > 0 || finished(storage, SL_KEY).length > 0 || finished(storage, SS_KEY).length > 0
-    || finished(storage, TL_KEY).length > 0 || finished(storage, TS_KEY).length > 0 || finished(storage, AGENT_KEY).length > 0 || finished(storage, AC_KEY).length > 0 || finished(storage, AS_KEY).length > 0 || finished(storage, AM_KEY).length > 0 || finished(storage, AMS_KEY).length > 0 || finished(storage, OM_KEY).length > 0 || finished(storage, OMS_KEY).length > 0
+    || finished(storage, TL_KEY).length > 0 || finished(storage, TS_KEY).length > 0 || finished(storage, AGENT_KEY).length > 0 || finished(storage, AC_KEY).length > 0 || finished(storage, AS_KEY).length > 0 || finished(storage, AM_KEY).length > 0 || finished(storage, AMS_KEY).length > 0 || finished(storage, OM_KEY).length > 0 || finished(storage, OMS_KEY).length > 0 || finished(storage, AML_KEY).length > 0 || finished(storage, OML_KEY).length > 0
     || (storage ? loadExcelProgress(storage).completed.length > 0 : false);
   if (!anyDone) return [];
   return TERMS.filter((t) => (t.seen.length ? t.seen.some((id) => lifeDone.includes(id)) : true));

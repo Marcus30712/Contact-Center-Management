@@ -312,7 +312,7 @@ def main():
         for width in (320, 390, 1280):
             page.set_viewport_size({"width": width, "height": 780})
             for lang in ("ko", "en"):
-                for path in ("", "glossary/", "references/", "staffing-calculator/", "sop-library/", "sop-library/#coaching-6", "sme/", "sme/#peer-3", "sme-lifecycle/", "sme-lifecycle/#senior-3", "sme-sop/", "sme-sop/#voc-3", "sme-guide/", "tl/", "tl/#listen-3", "tl-support/", "tl-support/#qa-3", "agent/", "agent/#golive-3", "agent-career/", "agent-career/#tl-3", "agent-sop/", "agent-sop/#outage-3", "agent-guide/", "am/", "am/#cover-4", "am-sop/", "om/", "om-sop/", "am-sop/#cover-3", "review/", "browse/", "codex/", "codex/#principles", "codex/#teams", "codex/#career", "codex/#daily", "guide/", "privacy/", "settings/"):
+                for path in ("", "glossary/", "references/", "staffing-calculator/", "sop-library/", "sop-library/#coaching-6", "sme/", "sme/#peer-3", "sme-lifecycle/", "sme-lifecycle/#senior-3", "sme-sop/", "sme-sop/#voc-3", "sme-guide/", "tl/", "tl/#listen-3", "tl-support/", "tl-support/#qa-3", "agent/", "agent/#golive-3", "agent-career/", "agent-career/#tl-3", "agent-sop/", "agent-sop/#outage-3", "agent-guide/", "am/", "am/#cover-4", "am-sop/", "om/", "om-sop/", "am-lifecycle/", "om-lifecycle/", "am-sop/#cover-3", "review/", "browse/", "codex/", "codex/#principles", "codex/#teams", "codex/#career", "codex/#daily", "guide/", "privacy/", "settings/"):
                     page.goto(HUB + path)
                     if path:
                         page.wait_for_selector("#app > *")
@@ -688,7 +688,7 @@ def main():
         page.reload()
         page.wait_for_selector("[data-course='lifecycle']")
         check("(a1) progress shows after a lesson", "1/6" in page.inner_text("[data-course='lifecycle']") and page.get_attribute("a[data-next='lifecycle']", "href") == "./agent-lifecycle/#onboarding-0")
-        PAGES = {"": "home", "guide/": "guide", "sme-guide/": "guide", "agent-guide/": "guide", "am-guide/": "guide", "om-guide/": "guide", "agent-lifecycle/": "learn", "sop-library/": "learn", "sme-lifecycle/": "learn", "sme-sop/": "learn", "tl/": "learn", "tl-support/": "learn", "agent-career/": "learn", "agent-sop/": "learn", "am-sop/": "learn", "om/": "learn", "om-sop/": "learn", "codex/#daily": "browse", "browse/": "browse",
+        PAGES = {"": "home", "guide/": "guide", "sme-guide/": "guide", "agent-guide/": "guide", "am-guide/": "guide", "om-guide/": "guide", "agent-lifecycle/": "learn", "sop-library/": "learn", "sme-lifecycle/": "learn", "sme-sop/": "learn", "tl/": "learn", "tl-support/": "learn", "agent-career/": "learn", "agent-sop/": "learn", "am-sop/": "learn", "om/": "learn", "om-sop/": "learn", "am-lifecycle/": "learn", "om-lifecycle/": "learn", "codex/#daily": "browse", "browse/": "browse",
                  "staffing-calculator/": "browse", "glossary/": "browse", "references/": "browse", "privacy/": "browse", "settings/": "settings"}
         for path, item in PAGES.items():
             page.goto(HUB + path)
@@ -1393,14 +1393,19 @@ def main():
         page.click("[data-set-role='om']")
         page.wait_for_url(HUB)  # a new role in Settings opens that role's home (2026-11-26)
         page.wait_for_selector("#learn a.card[href='./om/']")
-        check("(r6) an OM sees OM First Steps, the OM SOP Library and Excel (2026-12-01)", page.get_attribute("#learn li:nth-child(1) a.card", "href") == "./om/" and page.get_attribute("#learn li:nth-child(2) a.card", "href") == "./om-sop/" and page.locator("#learn a.card[href='./excel/']").count() == 1)
+        check("(r6) an OM sees OM First Steps, the OM SOP Library and Excel (2026-12-01)", page.get_attribute("#learn li:nth-child(1) a.card", "href") == "./om/" and page.get_attribute("#learn li:nth-child(2) a.card", "href") == "./om-lifecycle/" and page.get_attribute("#learn li:nth-child(3) a.card", "href") == "./om-sop/" and page.locator("#learn a.card[href='./excel/']").count() == 1)
         page.click("#learn a.card[href='./om/']")
         page.wait_for_selector("[data-om-list] a")
         check("(r7) OM First Steps opens with 8 lessons", page.locator("[data-om-list] a").count() == 8)
+        for course, sel in (("am-lifecycle", "[data-aml-list] a"), ("om-lifecycle", "[data-oml-list] a")):
+            page.goto(HUB + course + "/")
+            page.wait_for_selector(sel)
+            check(f"(r7) {course} opens with six stages", page.locator(sel).count() == 6)
         page.goto(HUB + "om-sop/")
         page.wait_for_selector("[data-om-sop-list] a")
         check("(r7) the OM SOP Library opens with 8 procedures", page.locator("[data-om-sop-list] a").count() == 8)
-        for course, ids in (("om", ("firstweek", "pnl", "staffing", "contract", "review", "crisis", "departments", "succession")), ("om-sop", ("pnl", "staffing", "sla", "review", "change", "crisis", "departments", "succession"))):
+        for course, ids in (("om", ("firstweek", "pnl", "staffing", "contract", "review", "crisis", "departments", "succession")), ("om-sop", ("pnl", "staffing", "sla", "review", "change", "crisis", "departments", "succession")),
+                            ("am-lifecycle", ("select", "ninety", "solo", "performance", "growth", "next")), ("om-lifecycle", ("kickoff", "prepare", "launch", "steady", "expand", "renew"))):
             for lid in ids:
                 page.goto(HUB + f"{course}/#{lid}-1")
                 page.wait_for_selector("[data-counter]")
@@ -1620,8 +1625,8 @@ def main():
         page.goto(HUB)
         page.wait_for_selector("#learn a.card[href='./am/']")
         check("(am1) an AM's Learn shows AM First Steps, the AM SOP Library, then Excel",
-              page.get_attribute("#learn li:nth-child(1) a.card", "href") == "./am/" and page.get_attribute("#learn li:nth-child(2) a.card", "href") == "./am-sop/" and page.locator("#learn [data-soon]").count() == 0
-              and page.get_attribute("#learn li:nth-child(3) a.card", "href") == "./excel/" and page.get_attribute("[data-start] a", "href") == "./am/#firstweek-0")
+              page.get_attribute("#learn li:nth-child(1) a.card", "href") == "./am/" and page.get_attribute("#learn li:nth-child(2) a.card", "href") == "./am-lifecycle/" and page.get_attribute("#learn li:nth-child(3) a.card", "href") == "./am-sop/" and page.locator("#learn [data-soon]").count() == 0
+              and page.get_attribute("#learn li:nth-child(4) a.card", "href") == "./excel/" and page.get_attribute("[data-start] a", "href") == "./am/#firstweek-0")
         page.click("#learn a.card[href='./am/']")
         page.wait_for_selector("[data-am-list] a")
         check("(am2) AM First Steps opens with 8 lessons", page.locator("[data-am-list] a").count() == 8)

@@ -33,7 +33,7 @@ test('home wording is the approved wording', () => {
 });
 
 test('cards keep every topic and are split into learn and browse', () => {
-  assert.deepEqual(LEARN.map((c) => c.href), ['./agent/', './agent-career/', './agent-sop/', './am/', './am-sop/', './om/', './om-sop/', './tl/', './agent-lifecycle/', './tl-support/', './sop-library/', './excel/', './sme/', './sme-lifecycle/', './sme-sop/']);
+  assert.deepEqual(LEARN.map((c) => c.href), ['./agent/', './agent-career/', './agent-sop/', './am/', './am-lifecycle/', './am-sop/', './om/', './om-lifecycle/', './om-sop/', './tl/', './agent-lifecycle/', './tl-support/', './sop-library/', './excel/', './sme/', './sme-lifecycle/', './sme-sop/']);
   assert.deepEqual(BROWSE.map((c) => c.href), ['./codex/', './staffing-calculator/', './glossary/', './references/']);
   assert.equal(GUIDE_CARD.href, './guide/');
   for (const c of [GUIDE_CARD, ...LEARN, ...BROWSE]) {
@@ -295,8 +295,8 @@ test('team leads do not see support lifecycle but its progress counts', () => {
 });
 
 test('roles without a course see Excel only', () => {
-  assert.deepEqual(myLearning(fakeStorage(ALL), 'am').map((r) => r.id), ['am', 'am-sop', 'excel']);
-  assert.deepEqual(myLearning(fakeStorage(ALL), 'om').map((r) => r.id), ['om', 'om-sop', 'excel']);
+  assert.deepEqual(myLearning(fakeStorage(ALL), 'am').map((r) => r.id), ['am', 'am-lifecycle', 'am-sop', 'excel']);
+  assert.deepEqual(myLearning(fakeStorage(ALL), 'om').map((r) => r.id), ['om', 'om-lifecycle', 'om-sop', 'excel']);
 });
 
 // 상담사 첫걸음 (2026-11-26): the agent's first course replaces its "coming soon" card.
@@ -325,11 +325,11 @@ test('an AM learns AM First Steps, the AM SOP Library and Excel', async () => {
   const s = fakeStorage();
   const { root } = setupDom();
   renderHome(root, 'ko', s, '2026-11-28', 'am');
-  assert.deepEqual([...root.querySelectorAll('#learn a.card')].map((a) => a.getAttribute('href')), ['./am/', './am-sop/', './excel/']);
+  assert.deepEqual([...root.querySelectorAll('#learn a.card')].map((a) => a.getAttribute('href')), ['./am/', './am-lifecycle/', './am-sop/', './excel/']);
   assert.equal(root.querySelector('a.card[href="./am-sop/"] strong').textContent, AMS_UI.courseTitle.ko);
   assert.equal(root.querySelector('a.card[href="./am-sop/"] span').textContent, AMS_UI.homeCard.ko);
   assert.equal(root.querySelector('#learn [data-soon="sop"]'), null);
-  assert.deepEqual(myLearning(s, 'am').map((r) => [r.id, r.total, r.next.href]), [['am', 8, './am/#firstweek-0'], ['am-sop', 8, './am-sop/#weekly-0'], ['excel', 11, './excel/#lesson-1']]);
+  assert.deepEqual(myLearning(s, 'am').map((r) => [r.id, r.total, r.next.href]), [['am', 8, './am/#firstweek-0'], ['am-lifecycle', 6, './am-lifecycle/#select-0'], ['am-sop', 8, './am-sop/#weekly-0'], ['excel', 11, './excel/#lesson-1']]);
   // Other roles never see it, though its progress counts as started.
   const started = fakeStorage({ 'am-sop:v1': JSON.stringify({ completed: ['risk'] }) });
   for (const role of ['agent', 'sme', 'tl', 'om']) {
@@ -456,13 +456,13 @@ test('Learn shows only the role\'s cards', () => {
   assert.deepEqual(learnTitles(homeOf('agent')), ['상담사 첫걸음', '상담사 커리어 라이프사이클', '상담사 SOP 라이브러리', '미소의 엑셀 연습']);
   assert.deepEqual(learnTitles(homeOf('agent', 'en')), ['Agent First Steps', 'Agent Career Lifecycle', 'Agent SOP Library', "Miso's Excel Practice"]);
   // AMs have AM First Steps and the AM SOP Library since 2026-11-28.
-  assert.deepEqual(hrefs(homeOf('am')), ['./am/', './am-sop/', './excel/']);
-  assert.deepEqual(learnTitles(homeOf('am')), ['부매니저 첫걸음', '부매니저 SOP 라이브러리', '미소의 엑셀 연습']);
-  assert.deepEqual(learnTitles(homeOf('am', 'en')), ['AM First Steps', 'AM SOP Library', "Miso's Excel Practice"]);
+  assert.deepEqual(hrefs(homeOf('am')), ['./am/', './am-lifecycle/', './am-sop/', './excel/']);
+  assert.deepEqual(learnTitles(homeOf('am')), ['부매니저 첫걸음', '팀장 라이프사이클', '부매니저 SOP 라이브러리', '미소의 엑셀 연습']);
+  assert.deepEqual(learnTitles(homeOf('am', 'en')), ['AM First Steps', 'Team Leader Lifecycle', 'AM SOP Library', "Miso's Excel Practice"]);
   // OMs have OM First Steps and the OM SOP Library since 2026-12-01.
-  assert.deepEqual(hrefs(homeOf('om')), ['./om/', './om-sop/', './excel/']);
-  assert.deepEqual(learnTitles(homeOf('om')), ['매니저 첫걸음', '매니저 SOP 라이브러리', '미소의 엑셀 연습']);
-  assert.deepEqual(learnTitles(homeOf('om', 'en')), ['OM First Steps', 'OM SOP Library', "Miso's Excel Practice"]);
+  assert.deepEqual(hrefs(homeOf('om')), ['./om/', './om-lifecycle/', './om-sop/', './excel/']);
+  assert.deepEqual(learnTitles(homeOf('om')), ['매니저 첫걸음', '프로젝트 라이프사이클', '매니저 SOP 라이브러리', '미소의 엑셀 연습']);
+  assert.deepEqual(learnTitles(homeOf('om', 'en')), ['OM First Steps', 'Project Lifecycle', 'OM SOP Library', "Miso's Excel Practice"]);
 });
 
 test('the Excel card line depends on the role', () => {

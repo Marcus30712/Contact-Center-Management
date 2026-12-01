@@ -83,14 +83,14 @@ export function homeFor(role) {
     // AM First Steps and the AM SOP Library (2026-11-28) and the AM guide (2026-12-01) are built.
     return {
       guide: { id: 'guide', href: './am-guide/', title: withRole(HOME_COPY.guideTitle, role), text: GUIDE_CARD.text },
-      learn: [{ id: 'am', ...byHref('./am/') }, { id: 'am-sop', ...byHref('./am-sop/') }, excel(HOME_COPY.excelShared)],
+      learn: [{ id: 'am', ...byHref('./am/') }, { id: 'am-lifecycle', ...byHref('./am-lifecycle/') }, { id: 'am-sop', ...byHref('./am-sop/') }, excel(HOME_COPY.excelShared)],
     };
   }
   if (role === 'om') {
     // OM First Steps, the OM SOP Library and the OM guide are built (2026-12-01).
     return {
       guide: { id: 'guide', href: './om-guide/', title: withRole(HOME_COPY.guideTitle, role), text: GUIDE_CARD.text },
-      learn: [{ id: 'om', ...byHref('./om/') }, { id: 'om-sop', ...byHref('./om-sop/') }, excel(HOME_COPY.excelShared)],
+      learn: [{ id: 'om', ...byHref('./om/') }, { id: 'om-lifecycle', ...byHref('./om-lifecycle/') }, { id: 'om-sop', ...byHref('./om-sop/') }, excel(HOME_COPY.excelShared)],
     };
   }
   return {
