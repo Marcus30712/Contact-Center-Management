@@ -406,7 +406,8 @@ test("an agent's quiz card appears once Agent First Steps and the Agent SOP Libr
   assert.equal(open.getAttribute('href'), './review/#agent');
 });
 
-test('roles without a review quiz get no quiz card', () => {
+// Every role has a review quiz since 2026-12-01 (AM and OM: am-om-review.test.js).
+test('the AM and OM quiz cards stay hidden until their own courses are done', () => {
   for (const role of ['am', 'om']) {
     const { root } = setupDom();
     renderHome(root, 'ko', fakeStorage(ALL), '2026-11-25', role);

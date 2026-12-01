@@ -113,7 +113,8 @@ test('a quiz unlocks when the role\'s courses are finished', () => {
   assert.deepEqual(unlocked(done, 'tl'), { open: true, left: 0, next: null });
   assert.equal(unlocked(fakeStorage(), 'sme').left, 7);
   assert.equal(unlocked(fakeStorage({ 'sme-course:v1': JSON.stringify({ completed: sme }) }), 'sme').open, true);
-  assert.deepEqual(unlocked(fakeStorage(), 'am'), { open: false, left: 0, next: null });
+  assert.deepEqual(unlocked(fakeStorage(), 'am'), { open: false, left: 16, next: { href: '../am/#firstweek-0' } });
+  assert.deepEqual(unlocked(fakeStorage(), 'boss'), { open: false, left: 0, next: null });
 });
 
 test('the SME quiz still opens with SME First Steps alone', async () => {
@@ -122,7 +123,9 @@ test('the SME quiz still opens with SME First Steps alone', async () => {
   assert.ok(coursesFor('sme').includes('sme-lifecycle') && coursesFor('sme').includes('sme-sop'));
   assert.deepEqual(reviewCoursesFor('sme'), ['sme']);
   assert.deepEqual(reviewCoursesFor('tl'), ['lifecycle', 'sop']);
-  assert.deepEqual(reviewCoursesFor('am'), []);
+  assert.deepEqual(reviewCoursesFor('am'), ['am', 'am-sop']);
+  assert.deepEqual(reviewCoursesFor('om'), ['om', 'om-sop']);
+  assert.deepEqual(reviewCoursesFor('boss'), []);
   const sme = ['firstday', 'newcomer', 'escalation', 'peer', 'lead', 'priority', 'knowledge'];
   const s = fakeStorage({ 'sme-course:v1': JSON.stringify({ completed: sme }) });
   assert.deepEqual(unlocked(s, 'sme'), { open: true, left: 0, next: null });
@@ -168,12 +171,12 @@ function play(root, quiz, right) {
 test('the list shows my role\'s quiz first, with lock, best and pass', () => {
   const locked = page(fakeStorage(), 'sme').root;
   const cards = [...locked.querySelectorAll('[data-quiz]')];
-  assert.deepEqual(cards.map((c) => c.getAttribute('data-quiz')), ['sme', 'tl', 'agent']);
+  assert.deepEqual(cards.map((c) => c.getAttribute('data-quiz')), ['sme', 'tl', 'agent', 'am', 'om']);
   assert.equal(cards[0].querySelector('[data-locked]').textContent, REVIEW_UI.locked.ko.replace('{n}', '7'));
   assert.equal(cards[1].querySelector('[data-locked]').textContent, REVIEW_UI.locked.ko.replace('{n}', '16'));
   assert.equal(cards[0].querySelector('a[data-locked-link]').getAttribute('href'), '../sme/#firstday-0');
   assert.equal(cards[0].querySelector('[data-start-quiz]'), null);
-  assert.deepEqual([...page(fakeStorage(), 'tl').root.querySelectorAll('[data-quiz]')].map((c) => c.getAttribute('data-quiz')), ['tl', 'sme', 'agent']);
+  assert.deepEqual([...page(fakeStorage(), 'tl').root.querySelectorAll('[data-quiz]')].map((c) => c.getAttribute('data-quiz')), ['tl', 'sme', 'agent', 'am', 'om']);
 
   const s = fakeStorage({ ...SME_DONE, [REVIEW_KEY]: JSON.stringify({ sme: { best: 5, total: 6, passed: true } }) });
   const open = page(s, 'sme').root.querySelector('[data-quiz="sme"]');

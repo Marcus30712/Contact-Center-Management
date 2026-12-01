@@ -110,7 +110,7 @@ test('streak counts weekdays only', () => {
 });
 
 test('badges: each one, never twice', () => {
-  assert.deepEqual(BADGE_IDS, ['first', 'streak3', 'week', 'month', 'perfect', 'comeback', 'terms', 'lifecycle', 'sop', 'excel', 'review-tl', 'review-sme', 'review-agent']);
+  assert.deepEqual(BADGE_IDS, ['first', 'streak3', 'week', 'month', 'perfect', 'comeback', 'terms', 'lifecycle', 'sop', 'excel', 'review-tl', 'review-sme', 'review-agent', 'review-am', 'review-om']);
   const p = pool(store({ life: ALL_LIFE }));
   const r1 = answerAll(empty(), p, '2026-11-16');
   assert.deepEqual(r1.badges.sort(), ['first', 'perfect']);

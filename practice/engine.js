@@ -38,7 +38,7 @@ import { loadProgress as loadExcelProgress, displayOrder } from '../excel/engine
 import { EXCEL_FEEDBACK } from '../excel/feedback.js';
 
 export const PRACTICE_KEY = 'kb-practice:v1';
-export const BADGE_IDS = ['first', 'streak3', 'week', 'month', 'perfect', 'comeback', 'terms', 'lifecycle', 'sop', 'excel', 'review-tl', 'review-sme', 'review-agent'];
+export const BADGE_IDS = ['first', 'streak3', 'week', 'month', 'perfect', 'comeback', 'terms', 'lifecycle', 'sop', 'excel', 'review-tl', 'review-sme', 'review-agent', 'review-am', 'review-om'];
 const LIFE_KEY = 'agent-lifecycle-course:v1';
 const SOP_KEY = 'sop-library:v1';
 const PER_DAY = 3;
@@ -306,6 +306,8 @@ export function checkBadges(state, ctx = {}) {
   add('review-tl', ctx.reviewTl);
   add('review-sme', ctx.reviewSme);
   add('review-agent', ctx.reviewAgent);
+  add('review-am', ctx.reviewAm);
+  add('review-om', ctx.reviewOm);
   return earned;
 }
 
@@ -324,6 +326,8 @@ export function courseFacts(storage, state, terms) {
     reviewTl: Boolean(storage && loadReview(storage).tl?.passed),
     reviewSme: Boolean(storage && loadReview(storage).sme?.passed),
     reviewAgent: Boolean(storage && loadReview(storage).agent?.passed),
+    reviewAm: Boolean(storage && loadReview(storage).am?.passed),
+    reviewOm: Boolean(storage && loadReview(storage).om?.passed),
     openTermCount: terms.length,
     allTermsKnown: terms.length > 0 && terms.every((t) => state.cards[t.id]?.known),
   };

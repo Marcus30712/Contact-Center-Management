@@ -12,6 +12,11 @@ export const REVIEW_UI = {
   // The agent quiz (2026-11-27): docs/superpowers/specs/2026-11-27-agent-review-quiz-copy-ko.md (and .en.md).
   nameAgent: tx("상담사 복습 퀴즈", "Agent review quiz"),
   scopeAgent: tx("상담사 첫걸음 8개 + 상담사 SOP 라이브러리 8개", "Agent First Steps (8) + Agent SOP Library (8)"),
+  // The AM and OM quizzes (2026-12-01): docs/superpowers/specs/2026-12-01-am-om-review-quiz-copy-ko.md (and .en.md).
+  nameAm: tx("부매니저 복습 퀴즈", "AM review quiz"),
+  scopeAm: tx("부매니저 첫걸음 8개 + 부매니저 SOP 라이브러리 8개", "AM First Steps (8) + AM SOP Library (8)"),
+  nameOm: tx("매니저 복습 퀴즈", "OM review quiz"),
+  scopeOm: tx("매니저 첫걸음 8개 + 매니저 SOP 라이브러리 8개", "OM First Steps (8) + OM SOP Library (8)"),
   locked: tx("레슨을 모두 마치면 열려요. 남은 레슨 {n}개.", "Opens when you finish all the lessons. {n} lessons left."),
   lockedLink: tx("이어서 볼 레슨 →", "Next lesson to take →"),
   start: tx("퀴즈 시작하기", "Start the quiz"),
@@ -317,6 +322,201 @@ export const QUIZZES = {
         lessons: [
           { title: tx("상담사 첫걸음 레슨 4 · 실전 배치와 첫 콜", "Agent First Steps lesson 4 · Go Live and the First Call"), href: "../agent/#golive-0" },
           { title: tx("상담사 SOP · 시스템 장애 때 대응", "Agent SOP · Responding to a System Outage"), href: "../agent-sop/#outage-0" },
+        ],
+      },
+    ],
+  },
+  am: {
+    name: REVIEW_UI.nameAm,
+    scope: REVIEW_UI.scopeAm,
+    questions: [
+      {
+        id: "am-q1",
+        prompt: tx("주간 미팅에서 일본 마켓의 품질 점수가 2주(예시) 연속 내려갔습니다. 유키 팀장은 \"신경 쓰고 있습니다\"라고만 말합니다. 민석은 어떻게 할까요?", "At the weekly meeting the Japanese market's quality score has fallen two weeks in a row (Example). Yuki only says, \"I'm keeping an eye on it.\" What does Minseok do?"),
+        options: [
+          option("a", tx("연차가 쌓인 팀장이므로 맡겨 두고 다음 달 숫자를 본다.", "Leave it to an experienced TL and look at next month's numbers."), tx("연차와 상관없이 목표에서 벗어난 숫자는 원인과 조치를 확인해야 합니다.", "Whatever the tenure, a number off target needs its cause and action checked.")),
+          option("b", tx("목표 대비 숫자로 원인을 묻고, 할 일과 기한을 적는다.", "Ask for the cause against target, and write down the task and date.")),
+          option("c", tx("일본 마켓의 코칭 계획을 민석이 직접 짜서 보내 준다.", "Draw up the Japanese market's coaching plan himself and send it over."), tx("대신 짜 주면 팀장의 일이 민석의 일이 됩니다. 함께 정하고 팀장이 하게 합니다.", "Planning it for her turns the TL's work into his. Agree it together and let the TL do it.")),
+        ],
+        answer: "b",
+        explanation: tx("마켓의 숫자는 목표 대비로 보고, 조치는 할 일·담당·기한이 있어야 다음 주에 확인할 수 있습니다.", "Read a market's numbers against its target, and give each action a task, an owner and a date so it can be checked next week."),
+        lessons: [
+          { title: tx("부매니저 첫걸음 레슨 2 · 여러 마켓 팀장 관리", "AM First Steps lesson 2 · Managing Team Leaders Across Markets"), href: "../am/#leaders-0" },
+          { title: tx("부매니저 SOP · 팀장 주간 성과 미팅", "AM SOP · Weekly Team Leader Performance Meeting"), href: "../am-sop/#weekly-0" },
+        ],
+      },
+      {
+        id: "am-q2",
+        prompt: tx("고객사의 환불 정책이 이틀 뒤(예시)부터 바뀝니다. 민석이 정리본을 보냈고, 태오 팀장은 \"공지 완료\"라고만 답했습니다. 어떻게 할까요?", "The client's refund policy changes in two days (Example). Minseok sent the summary, and Taeo replied only, \"Announced.\" What does he do?"),
+        options: [
+          option("a", tx("확인 명단을 받고, 빠진 인원의 전달 계획을 정한다.", "Get the confirmation list, and plan for the people it misses.")),
+          option("b", tx("공지했다는 답을 믿고 매니저에게 전달 완료로 보고한다.", "Trust the reply and report to the manager that it has been passed on."), tx("공지와 전달은 다릅니다. 누가 확인했는지 모르면 시행 첫날 다른 안내가 나갑니다.", "Announcing is not the same as reaching people. Without knowing who confirmed, the wrong answer goes out on day one.")),
+          option("c", tx("민석이 미국 마켓 상담사 전원에게 직접 다시 보낸다.", "Send it again himself to every agent in the US market."), tx("팀장을 건너뛰면 팀장이 자기 팀의 전달을 책임지지 않게 됩니다.", "Going around the TL means the TL stops owning what reaches the team.")),
+        ],
+        answer: "a",
+        explanation: tx("지침은 상담사까지 닿았는지 명단으로 확인하고, 휴무자의 전달 계획까지 받아 매니저에게 보고합니다.", "Confirm with a list that an instruction reached the agents, get the plan for those off shift, and report to the manager."),
+        lessons: [
+          { title: tx("부매니저 첫걸음 레슨 3 · 지침 전달과 확인", "AM First Steps lesson 3 · Passing On and Confirming Instructions"), href: "../am/#instructions-0" },
+          { title: tx("부매니저 SOP · 지침 전달과 확인 보고", "AM SOP · Passing On Instructions and Reporting Back"), href: "../am-sop/#instructions-0" },
+        ],
+      },
+      {
+        id: "am-q3",
+        prompt: tx("수진 팀장의 에스컬레이션 보고를 점검하다 보니, 같은 결제 오류가 3주(예시)째 올라와 있습니다. 민석은 어떻게 할까요?", "Checking Sujin's escalation report, Minseok sees the same payment error has come up for three weeks (Example). What does he do?"),
+        options: [
+          option("a", tx("이번 건도 지난주처럼 고객사에 보내고 마무리한다.", "Send this one to the client like last week's and close it."), tx("건마다 보내기만 하면 반복되는 원인은 아무도 풀지 않습니다.", "If each case is only sent on, nobody solves the cause that keeps repeating.")),
+          option("b", tx("반복이 멈출 때까지 한국 마켓 보고를 직접 쓴다.", "Write the Korean market's report himself until it stops repeating."), tx("보고를 대신 써도 원인은 그대로입니다. 점검은 하되 보고는 팀장의 일입니다.", "Writing the report for her leaves the cause in place. He checks it, but reporting stays the TL's job.")),
+          option("c", tx("보고를 점검해 보내고, 반복되는 문제를 대장에 올린다.", "Check and send the report, and log the repeat in the risk register.")),
+        ],
+        answer: "c",
+        explanation: tx("에스컬레이션 보고는 점검해 보내고, 되풀이되는 문제는 리스크 관리 대장에 올려 담당과 기한을 정합니다.", "Check and send the escalation report, and put a recurring problem in the risk register with an owner and a date."),
+        lessons: [
+          { title: tx("부매니저 첫걸음 레슨 4 · 에스컬레이션 보고 점검", "AM First Steps lesson 4 · Checking Escalation Reports"), href: "../am/#escalation-0" },
+          { title: tx("부매니저 SOP · 리스크 관리 대장", "AM SOP · The Risk Register"), href: "../am-sop/#risk-0" },
+        ],
+      },
+      {
+        id: "am-q4",
+        prompt: tx("비즈니스 리뷰 이틀 전(예시), 일본 마켓의 응대율이 고객사 대시보드의 숫자와 다릅니다. 민석은 자료를 어떻게 넘길까요?", "Two days before the business review (Example), the Japanese market's answer rate differs from the client's dashboard. How does Minseok hand over the material?"),
+        options: [
+          option("a", tx("시간이 부족해 우리 쪽 숫자 그대로 자료를 넘긴다.", "Short of time, hand over the material with our own number as it is."), tx("매니저가 미팅에서 다른 숫자를 마주하면 자료 전체의 신뢰가 떨어집니다.", "If the manager meets a different number in the meeting, trust in the whole deck falls.")),
+          option("b", tx("기간과 기준을 맞춰 다시 뽑고, 차이의 이유를 적는다.", "Pull it again on the same period and basis, and note the reason for the gap.")),
+          option("c", tx("차이가 나는 일본 마켓의 숫자만 자료에서 빼고 넘긴다.", "Leave only the Japanese market's number out of the material."), tx("빠진 숫자는 고객사가 먼저 묻습니다. 빼지 말고 차이의 이유를 밝혀야 합니다.", "The client will ask about a missing number first. Explain the gap, don't remove it.")),
+        ],
+        answer: "b",
+        explanation: tx("리뷰 숫자는 고객사와 같은 기간·기준으로 맞추고, 차이가 남으면 이유를 적어 매니저에게 넘깁니다.", "Match review numbers to the client's period and basis, and if a gap remains, hand it to the manager with the reason."),
+        lessons: [
+          { title: tx("부매니저 첫걸음 레슨 5 · 비즈니스 리뷰 자료와 숫자 준비", "AM First Steps lesson 5 · Preparing Business Review Materials and Numbers"), href: "../am/#review-0" },
+          { title: tx("부매니저 SOP · 비즈니스 리뷰 자료 준비", "AM SOP · Preparing Business Review Materials"), href: "../am-sop/#review-0" },
+        ],
+      },
+      {
+        id: "am-q5",
+        prompt: tx("정은 매니저가 휴가 중이라 민석이 대행합니다. 고객사가 통화에서 다음 달 상담사 5명(예시) 증원을 오늘 확정해 달라고 합니다. 어떻게 할까요?", "Jeongeun is on leave and Minseok is covering. On a call the client asks him to confirm five more agents (Example) for next month today. What does he do?"),
+        options: [
+          option("a", tx("요청을 정리해 매니저에게 알리고, 답할 날을 말한다.", "Write up the request for the manager, and give the client a date for the answer.")),
+          option("b", tx("대행 중이므로 그 자리에서 요청한 증원을 바로 약속한다.", "He is covering, so promise the extra agents on the call."), tx("증원 약속은 계약과 비용이 걸린 일이라 미리 정한 대행 범위를 넘습니다.", "Promising headcount touches the contract and cost, which is beyond the agreed cover.")),
+          option("c", tx("매니저가 돌아올 때까지 고객사에 답하지 않는다.", "Don't answer the client until the manager is back."), tx("답이 없으면 고객사는 기다릴 수 없습니다. 받은 것과 답할 날은 바로 알립니다.", "The client can't wait on silence. Say right away what was received and when the answer will come.")),
+        ],
+        answer: "a",
+        explanation: tx("대행은 미리 정한 범위 안에서 합니다. 계약과 비용이 걸린 요청은 정리해 매니저에게 넘기고, 고객사에는 답할 날을 알립니다.", "Cover stays within the agreed scope. A request touching the contract and cost goes to the manager, and the client gets a date for the answer."),
+        lessons: [
+          { title: tx("부매니저 첫걸음 레슨 7 · 매니저 부재 시 대행", "AM First Steps lesson 7 · Covering for the Manager"), href: "../am/#cover-0" },
+          { title: tx("부매니저 SOP · 매니저 대행 인수인계", "AM SOP · Covering for the Manager and Handing Back"), href: "../am-sop/#cover-0" },
+        ],
+      },
+      {
+        id: "am-q6",
+        prompt: tx("신임 팀장 태오가 첫 휴가를 갑니다. 백업은 정하지 않았고, \"휴가 중에도 메신저는 보겠습니다\"라고 합니다. 민석은 어떻게 할까요?", "Taeo, a new TL, is taking his first leave. He hasn't set a backup and says, \"I'll keep an eye on chat while I'm away.\" What does Minseok do?"),
+        options: [
+          option("a", tx("책임감을 칭찬하고 휴가 중에도 연락이 닿게 준비해 둔다.", "Praise his sense of duty and make sure he can be reached on leave."), tx("쉬지 못하는 휴가는 오래가지 못하고, 팀은 팀장 없이 움직이는 법을 배우지 못합니다.", "Leave without rest doesn't last, and the team never learns to run without its TL.")),
+          option("b", tx("태오가 없는 동안 미국 마켓을 민석이 직접 맡는다.", "Run the US market himself while Taeo is away."), tx("부매니저가 대신 맡으면 백업을 세우는 법을 태오가 배우지 못합니다.", "If the AM steps in, Taeo doesn't learn how to set up a backup.")),
+          option("c", tx("백업과 맡길 일을 정하게 하고, 인수인계를 같이 본다.", "Have him set a backup and the work to hand over, and go through it together.")),
+        ],
+        answer: "c",
+        explanation: tx("팀장 휴가에는 백업과 맡길 일을 미리 정합니다. 신임 팀장에게는 방법을 보여 주고 직접 해 보게 합니다.", "A TL's leave needs a backup and handed-over work set in advance. Show a new TL how, and let him do it."),
+        lessons: [
+          { title: tx("부매니저 첫걸음 레슨 8 · 신임 팀장 멘토링과 다음 자리 준비", "AM First Steps lesson 8 · Mentoring New Team Leaders and Getting Ready for What's Next"), href: "../am/#mentoring-0" },
+          { title: tx("부매니저 SOP · 팀장 휴가와 백업 지정", "AM SOP · Team Leader Leave and Naming a Backup"), href: "../am-sop/#backup-0" },
+        ],
+      },
+    ],
+  },
+  om: {
+    name: REVIEW_UI.nameOm,
+    scope: REVIEW_UI.scopeOm,
+    questions: [
+      {
+        id: "om-q1",
+        prompt: tx("이익이 두 달(예시) 연속 계획에 못 미쳤고, 그사이 퇴사가 늘었습니다. 회사는 비용을 줄이려면 신입 교육 기간을 줄이자고 합니다. 민석은 어떻게 할까요?", "Profit has missed plan two months running (Example), and attrition has risen meanwhile. To cut cost, the company suggests shortening new-hire training. What does Minseok do?"),
+        options: [
+          option("a", tx("회사의 제안대로 교육 기간을 줄여 비용을 맞춘다.", "Shorten training as the company suggests to bring cost into line."), tx("교육을 줄이면 품질과 SLA가 흔들려 페널티와 더 많은 퇴사로 돌아옵니다.", "Shorter training shakes quality and the SLA, and comes back as penalties and more attrition.")),
+          option("b", tx("퇴사가 만든 비용과 교육 단축의 영향을 함께 보인다.", "Show the cost attrition created, and the impact of shorter training.")),
+          option("c", tx("다음 분기 채용을 모두 멈춰 인건비부터 줄인다.", "Stop all hiring next quarter to cut people cost first."), tx("빈자리를 채우지 않으면 초과 근무가 늘고 서비스 레벨이 내려갑니다.", "Leaving seats empty raises overtime and lowers the service level.")),
+        ],
+        answer: "b",
+        explanation: tx("손익의 차이는 운영 숫자와 함께 읽습니다. 줄였을 때의 서비스 레벨과 페널티를 보여 주고 숫자를 본 뒤 결정하게 합니다.", "Read a P&L gap next to the operating numbers. Show the service level and penalty after a cut, and let the decision follow the numbers."),
+        lessons: [
+          { title: tx("매니저 첫걸음 레슨 2 · 손익(P&L) 읽기", "OM First Steps lesson 2 · Reading the P&L"), href: "../om/#pnl-0" },
+          { title: tx("매니저 SOP · 월간 손익 점검", "OM SOP · Monthly P&L Check"), href: "../om-sop/#pnl-0" },
+          { title: tx("매니저 SOP · 분기 인력·예산 계획", "OM SOP · Quarterly Staffing and Budget Plan"), href: "../om-sop/#staffing-0" },
+        ],
+      },
+      {
+        id: "om-q2",
+        prompt: tx("둘째 주에 고객사 시스템 장애로 반나절(예시) 응대가 밀렸고, 이대로면 월말 SLA를 놓칠 것으로 보입니다. 민석은 어떻게 할까요?", "In week two a client system outage held up contacts for half a day (Example), and at this rate the month-end SLA looks likely to be missed. What does Minseok do?"),
+        options: [
+          option("a", tx("그날의 숫자를 남기고, 위험과 근거를 먼저 알린다.", "Record that day's numbers, and report the risk and evidence first.")),
+          option("b", tx("예외에 해당한다고 판단해 그날을 빼고 계산해 둔다.", "Call it an exclusion himself and calculate the month without that day."), tx("예외는 혼자 정하지 않습니다. 근거를 내고 고객사와 합의해야 합니다.", "An exclusion isn't decided alone. Give the evidence and agree it with the client.")),
+          option("c", tx("월말 결과가 나온 뒤에 장애 이야기를 함께 꺼낸다.", "Bring up the outage together with the month-end result."), tx("월말에 처음 꺼내면 숫자를 되찾기 어렵고, 고객사는 핑계로 듣습니다.", "Raised first at month end, the numbers are hard to recover and it sounds like an excuse.")),
+        ],
+        answer: "a",
+        explanation: tx("예외 조건에 해당하는 일은 생긴 날 기록하고, SLA 위험은 원인·조치·예상과 함께 고객사에 먼저 알립니다.", "Record anything under an exclusion the day it happens, and tell the client about an SLA risk first, with cause, action and projection."),
+        lessons: [
+          { title: tx("매니저 첫걸음 레슨 4 · 계약·SLA·페널티", "OM First Steps lesson 4 · Contract, SLA and Penalties"), href: "../om/#contract-0" },
+          { title: tx("매니저 SOP · SLA 주간 점검과 위험 보고", "OM SOP · Weekly SLA Check and Risk Report"), href: "../om-sop/#sla-0" },
+        ],
+      },
+      {
+        id: "om-q3",
+        prompt: tx("분기 리뷰에서 고객사 임원이 다음 달부터 주말 운영을 추가하자며 그 자리에서 확정하자고 합니다. 민석은 어떻게 할까요?", "At the quarterly review a client executive proposes adding weekend hours from next month and wants it confirmed in the room. What does Minseok do?"),
+        options: [
+          option("a", tx("임원의 요청이므로 그 자리에서 확정하고 준비를 시작한다.", "It is an executive's request, so confirm it in the room and start preparing."), tx("인원·비용·계약이 걸린 변경을 계산 없이 확정하면 지키지 못하거나 청구하지 못합니다.", "Confirming a change that touches people, cost and the contract without working it out risks a broken promise or unbilled work.")),
+          option("b", tx("오늘 의제가 아니라고 말하고 다음 분기 리뷰로 넘긴다.", "Say it is not on today's agenda and move it to the next quarterly review."), tx("석 달을 미루면 고객사의 필요를 놓칩니다. 과제로 받아 정한 날에 답합니다.", "Putting it off three months misses the client's need. Take it as an action and answer on a set date.")),
+          option("c", tx("과제로 적고, 계산해 변경 요청으로 답할 날을 말한다.", "Note it as an action, and give a date to answer with a change request.")),
+        ],
+        answer: "c",
+        explanation: tx("리뷰에서 나온 변경은 과제로 적고, 인원과 비용을 계산해 변경 요청 문서로 합의한 뒤 시작합니다.", "A change raised in a review is noted as an action, worked out for people and cost, and started after a written change request is agreed."),
+        lessons: [
+          { title: tx("매니저 첫걸음 레슨 5 · 비즈니스 리뷰 발표", "OM First Steps lesson 5 · Presenting the Business Review"), href: "../om/#review-0" },
+          { title: tx("매니저 SOP · 계약 변경 요청", "OM SOP · Contract Change Request"), href: "../om-sop/#change-0" },
+          { title: tx("매니저 SOP · 비즈니스 리뷰 운영", "OM SOP · Running the Business Review"), href: "../om-sop/#review-0" },
+        ],
+      },
+      {
+        id: "om-q4",
+        prompt: tx("결제 오류로 문의가 몰린 지 한 시간(예시), 약속한 보고 시각인데 원인은 아직 모릅니다. 태오 팀장은 미국 마켓만 다른 안내를 쓰고 있습니다. 민석은 어떻게 할까요?", "An hour (Example) into a surge from a payment error, the promised report time has come and the cause is still unknown. Taeo is using different wording in the US market alone. What does Minseok do?"),
+        options: [
+          option("a", tx("원인이 확인될 때까지 보고를 미루고 대응에 집중한다.", "Hold the report until the cause is confirmed and focus on the response."), tx("약속한 시각에 소식이 없으면 고객사는 대응이 멈춘 줄 압니다.", "With no word at the promised time, the client assumes the response has stopped.")),
+          option("b", tx("변화 없음을 알리고, 안내 문구를 하나로 맞추게 한다.", "Report no change, and have the wording brought into line.")),
+          option("c", tx("추정한 원인을 알리고 마켓별 안내는 그대로 둔다.", "Report the likely cause and leave each market's wording as it is."), tx("추측이 틀리면 고객사가 잘못 움직이고, 안내가 다르면 재문의가 늘어납니다.", "A wrong guess sends the client the wrong way, and different wording raises repeat contacts.")),
+        ],
+        answer: "b",
+        explanation: tx("새 소식이 없어도 약속한 시각에 보고하고, 임시 안내는 하나로 정해 모든 마켓에 같은 내용으로 내립니다.", "Report at the promised time even with nothing new, and send one temporary script to every market."),
+        lessons: [
+          { title: tx("매니저 첫걸음 레슨 6 · 위기 관리와 고객사 보고", "OM First Steps lesson 6 · Crisis Management and Client Reporting"), href: "../om/#crisis-0" },
+          { title: tx("매니저 SOP · 위기 대응 지휘와 고객사 보고", "OM SOP · Leading a Crisis Response and Client Reporting"), href: "../om-sop/#crisis-0" },
+        ],
+      },
+      {
+        id: "om-q5",
+        prompt: tx("신제품 출시에 맞춰 20명(예시)을 뽑기로 했는데, 교육팀이 강의실 사정으로 절반은 2주(예시) 늦게 시작할 수 있다고 합니다. 민석은 어떻게 할까요?", "Twenty people (Example) are to be hired for a product release, but Training says half can only start two weeks late (Example) because of room space. What does Minseok do?"),
+        options: [
+          option("a", tx("차수를 나눠 일정을 맞추고, 영향을 고객사에 알린다.", "Split the intake to fit the dates, and tell the client the impact.")),
+          option("b", tx("교육 기간을 절반으로 줄여 원래 날짜에 맞추게 한다.", "Have training cut to half its length to keep the original date."), tx("준비되지 않은 신입을 배치하면 품질과 SLA가 흔들리고 퇴사가 늘어납니다.", "Putting unready new hires on the floor shakes quality and the SLA, and raises attrition.")),
+          option("c", tx("교육팀 일정에 맞춰 2주 늦게 배치하고 지켜본다.", "Go with Training's dates, deploy two weeks late and watch."), tx("늦어지는 것을 알리지 않으면 고객사는 출시 날 준비되지 않은 운영을 만납니다.", "If the delay isn't shared, the client meets an unready operation on release day.")),
+        ],
+        answer: "a",
+        explanation: tx("부서의 일정을 나란히 놓고 함께 답을 찾고, 계획과 달라지는 것은 고객사와 회사에 바로 알립니다.", "Lay the departments' dates side by side and find an answer together, and tell the client and the company right away what differs from the plan."),
+        lessons: [
+          { title: tx("매니저 첫걸음 레슨 7 · 유관부서장과 협업", "OM First Steps lesson 7 · Working with Other Department Heads"), href: "../om/#departments-0" },
+          { title: tx("매니저 첫걸음 레슨 3 · 인력 계획과 예산", "OM First Steps lesson 3 · Staffing Plan and Budget"), href: "../om/#staffing-0" },
+          { title: tx("매니저 SOP · 유관부서 정기 미팅", "OM SOP · Regular Department Meeting"), href: "../om-sop/#departments-0" },
+        ],
+      },
+      {
+        id: "om-q6",
+        prompt: tx("수진 부매니저가 다른 프로젝트의 매니저 자리를 제안받았습니다. 승계표의 부매니저 칸은 비어 있습니다. 민석은 어떻게 할까요?", "Sujin has been offered a manager seat on another project. The assistant manager box in the succession chart is empty. What does Minseok do?"),
+        options: [
+          option("a", tx("프로젝트가 흔들리지 않게 이동을 조금 미뤄 달라고 한다.", "Ask her to put the move off so the project stays steady."), tx("성장을 막으면 결국 회사를 떠납니다. 빈칸은 민석이 미리 채웠어야 할 숙제입니다.", "Blocking growth ends in a resignation. The empty box was Minseok's homework to do earlier.")),
+          option("b", tx("연차가 가장 높은 팀장을 바로 부매니저로 올린다.", "Promote the longest-serving TL to assistant manager straight away."), tx("연차만으로 올리면 준비되지 않은 사람이 자리에 앉습니다. 맡겨 보고 판단합니다.", "Promoting on tenure alone seats someone who isn't ready. Hand over work first, then judge.")),
+          option("c", tx("이동을 돕고, 후보를 기를 계획을 회사와 나눈다.", "Support the move, and share a plan to develop a successor.")),
+        ],
+        answer: "c",
+        explanation: tx("사람의 성장을 돕는 것이 매니저의 일입니다. 빈칸에는 누구를 어떻게 기를지 계획을 적고, 후보에게 일을 맡겨 봅니다.", "Helping people grow is the manager's job. For an empty box, write whom to develop and how, and hand the candidate real work."),
+        lessons: [
+          { title: tx("매니저 첫걸음 레슨 8 · 부매니저·팀장 육성과 승계", "OM First Steps lesson 8 · Developing Your AM and Team Leaders"), href: "../om/#succession-0" },
+          { title: tx("매니저 SOP · 리더 1:1과 승계 점검", "OM SOP · Leader 1:1s and Succession Check"), href: "../om-sop/#succession-0" },
         ],
       },
     ],

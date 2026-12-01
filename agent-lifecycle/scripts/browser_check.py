@@ -1473,6 +1473,35 @@ def main():
         page.screenshot(path=str(OUT / "agent-review-390.png"), full_page=True)
         page.context.close()
 
+        # (qm) AM and OM review quizzes (2026-12-01): finishing both of the role's courses opens the quiz; a full run earns the badge
+        for role, badge in (("am", "부매니저 과정 완주"), ("om", "매니저 과정 완주")):
+            page = new_page(browser, errors, init=f"try {{ localStorage.setItem('queuecraft:role', '{role}'); }} catch (e) {{}}")
+            page.goto(HUB)
+            page.wait_for_selector("#learn a.card")
+            page.evaluate("""async (role) => {
+              const first = await import(new URL(`./${role}/lessons/index.js`, location.href).href);
+              const sop = await import(new URL(`./${role}-sop/lessons/index.js`, location.href).href);
+              localStorage.setItem(`${role}-course:v1`, JSON.stringify({ completed: Object.values(first)[0].map((l) => l.id) }));
+              localStorage.setItem(`${role}-sop:v1`, JSON.stringify({ completed: Object.values(sop)[0].map((l) => l.id) }));
+            }""", role)
+            page.goto(HUB)
+            page.wait_for_selector("a[data-review-quiz]")
+            check(f"(qm1) the {role} home quiz card leads to the {role} quiz", page.get_attribute("a[data-review-quiz]", "href") == f"./review/#{role}")
+            page.click("a[data-review-quiz]")
+            page.wait_for_selector(f"[data-question='{role}-q1']")
+            answers = page.evaluate(f"async () => (await import(new URL('./data.js', location.href).href)).QUIZZES.{role}.questions.map((q) => q.answer)")
+            for a in answers:
+                page.click(f"[data-option='{a}']")
+                page.click("[data-next]")
+            page.wait_for_selector("[data-score]")
+            check(f"(qm2) a full {role} run scores 6 of 6 and shows the badge", "6" in page.inner_text("[data-score]") and badge in page.inner_text("[data-new-badge]"))
+            page.goto(HUB + "review/")
+            page.wait_for_selector("[data-quiz]")
+            check(f"(qm3) the {role} sees the {role} quiz first, and the page does not scroll sideways",
+                  page.get_attribute("[data-quiz]", "data-quiz") == role and page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+            page.screenshot(path=str(OUT / f"{role}-review-390.png"), full_page=True)
+            page.context.close()
+
         # (h) every role's home has the same layout; Browse has its own page (2026-11-25)
         shapes = {}
         for role in ("tl", "sme", "agent", "am", "om"):

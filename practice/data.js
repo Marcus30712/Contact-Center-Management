@@ -46,4 +46,6 @@ export const BADGES = [
   { id: 'review-tl', name: { ko: '팀장 과정 완주', en: 'TL course complete' }, rule: { ko: '팀장 복습 퀴즈 통과 (6문제 중 5개 이상)', en: 'Pass the TL review quiz (5 or more of 6)' } },
   { id: 'review-sme', name: { ko: '직무전문가 과정 완주', en: 'SME course complete' }, rule: { ko: '직무전문가 복습 퀴즈 통과 (6문제 중 5개 이상)', en: 'Pass the SME review quiz (5 or more of 6)' } },
   { id: 'review-agent', name: { ko: '상담사 과정 완주', en: 'Agent course complete' }, rule: { ko: '상담사 복습 퀴즈 통과 (6문제 중 5개 이상)', en: 'Pass the agent review quiz (5 or more of 6)' } },
+  { id: 'review-am', name: { ko: '부매니저 과정 완주', en: 'AM course complete' }, rule: { ko: '부매니저 복습 퀴즈 통과 (6문제 중 5개 이상)', en: 'Pass the AM review quiz (5 or more of 6)' } },
+  { id: 'review-om', name: { ko: '매니저 과정 완주', en: 'OM course complete' }, rule: { ko: '매니저 복습 퀴즈 통과 (6문제 중 5개 이상)', en: 'Pass the OM review quiz (5 or more of 6)' } },
 ];

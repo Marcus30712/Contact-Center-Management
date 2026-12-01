@@ -28,7 +28,7 @@ test('badges are the confirmed ones, in engine order', () => {
   assert.deepEqual(BADGES.map((b) => b.id), BADGE_IDS);
   // The review-quiz badges (2026-11-25, agent 2026-11-27) are checked against their own copy in review.test.js and agent-review.test.js.
   assert.deepEqual(BADGES.slice(0, table.length).map((b) => [b.id, b.name.ko, b.name.en, b.rule.ko, b.rule.en]), table);
-  assert.deepEqual(BADGES.slice(table.length).map((b) => b.id), ['review-tl', 'review-sme', 'review-agent']);
+  assert.deepEqual(BADGES.slice(table.length).map((b) => b.id), ['review-tl', 'review-sme', 'review-agent', 'review-am', 'review-om']);
 });
 
 test('no Hangul in English and no banned words', () => {
