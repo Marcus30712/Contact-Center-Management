@@ -56,11 +56,21 @@ function mentions(text, person) {
 // A person can hold another role in one lesson: Jimin has moved to QA in the
 // later SOPs and is still an applicant while being hired. Keyed by lesson title.
 const QA_ROLE = { role: { ko: '품질전문가', en: 'QA' }, roleKey: 'qa' };
+const OM_ROLE = { role: { ko: '매니저', en: 'Manager' }, roleKey: 'mgr' };
+const AM_ROLE = { role: { ko: '부매니저', en: 'AM' }, roleKey: 'am' };
+const OM_TITLES = [
+  '첫 주: 프로젝트 전체를 책임지는 자리', '손익(P&L) 읽기', '인력 계획과 예산', '계약·SLA·페널티',
+  '비즈니스 리뷰 발표', '위기 관리와 고객사 보고', '유관부서장과 협업', '부매니저·팀장 육성과 승계',
+  '월간 손익 점검', '분기 인력·예산 계획', 'SLA 주간 점검과 위험 보고', '비즈니스 리뷰 운영',
+  '계약 변경 요청', '위기 대응 지휘와 고객사 보고', '유관부서 정기 미팅', '리더 1:1과 승계 점검',
+];
 export const ROLE_OVERRIDES = {
   캘리브레이션: { 지민: QA_ROLE },
   '대규모 이슈 대응': { 지민: QA_ROLE },
   '신규 프로젝트 론칭': { 지민: QA_ROLE },
   '채용 및 선발': { 지민: { role: { ko: '지원자', en: 'Applicant' }, roleKey: 'agent' } },
+  // 매니저 첫걸음 · 매니저 SOP (2026-12-01): Minseok has become the manager and Sujin the assistant manager.
+  ...Object.fromEntries(OM_TITLES.map((t) => [t, { 민석: OM_ROLE, 수진: AM_ROLE }])),
 };
 
 // The people a lesson mentions (Korean text decides), in CAST order.
@@ -192,6 +202,7 @@ export const KEEP_NAMES = [
   '준호는 팀의 선임 상담사입니다', "Junho is the team's senior agent",
   '지민은 이제 정식 상담사입니다', 'Jimin is now a regular agent',
   '지민은 2년째 일하는 상담사입니다', 'Jimin has been an agent for two years',
+  '수진 팀장이 부매니저로 승진해', 'has been promoted to assistant manager in his place', '매니저가 된 지 석 달', "Three months into Minseok's time as manager",
 ];
 
 // "QA" naming the people who score quality (no name given) is a pill too:

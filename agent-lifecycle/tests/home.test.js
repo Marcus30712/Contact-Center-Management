@@ -33,7 +33,7 @@ test('home wording is the approved wording', () => {
 });
 
 test('cards keep every topic and are split into learn and browse', () => {
-  assert.deepEqual(LEARN.map((c) => c.href), ['./agent/', './agent-career/', './agent-sop/', './am/', './am-sop/', './tl/', './agent-lifecycle/', './tl-support/', './sop-library/', './excel/', './sme/', './sme-lifecycle/', './sme-sop/']);
+  assert.deepEqual(LEARN.map((c) => c.href), ['./agent/', './agent-career/', './agent-sop/', './am/', './am-sop/', './om/', './om-sop/', './tl/', './agent-lifecycle/', './tl-support/', './sop-library/', './excel/', './sme/', './sme-lifecycle/', './sme-sop/']);
   assert.deepEqual(BROWSE.map((c) => c.href), ['./codex/', './staffing-calculator/', './glossary/', './references/']);
   assert.equal(GUIDE_CARD.href, './guide/');
   for (const c of [GUIDE_CARD, ...LEARN, ...BROWSE]) {
@@ -296,7 +296,7 @@ test('team leads do not see support lifecycle but its progress counts', () => {
 
 test('roles without a course see Excel only', () => {
   assert.deepEqual(myLearning(fakeStorage(ALL), 'am').map((r) => r.id), ['am', 'am-sop', 'excel']);
-  for (const role of ['om']) assert.deepEqual(myLearning(fakeStorage(ALL), role).map((r) => r.id), ['excel'], role);
+  assert.deepEqual(myLearning(fakeStorage(ALL), 'om').map((r) => r.id), ['om', 'om-sop', 'excel']);
 });
 
 // 상담사 첫걸음 (2026-11-26): the agent's first course replaces its "coming soon" card.
@@ -334,6 +334,7 @@ test('an AM learns AM First Steps, the AM SOP Library and Excel', async () => {
   const started = fakeStorage({ 'am-sop:v1': JSON.stringify({ completed: ['risk'] }) });
   for (const role of ['agent', 'sme', 'tl', 'om']) {
     assert.ok(!myLearning(started, role).some((r) => r.id === 'am-sop'), role);
+    assert.ok(!myLearning(fakeStorage({ 'om-sop:v1': JSON.stringify({ completed: ['sla'] }) }), role === 'om' ? 'am' : role).some((r) => r.id === 'om-sop'), role);
     assert.equal(myLearning(started, role).started, true, role);
   }
 });
@@ -457,11 +458,10 @@ test('Learn shows only the role\'s cards', () => {
   assert.deepEqual(hrefs(homeOf('am')), ['./am/', './am-sop/', './excel/']);
   assert.deepEqual(learnTitles(homeOf('am')), ['부매니저 첫걸음', '부매니저 SOP 라이브러리', '미소의 엑셀 연습']);
   assert.deepEqual(learnTitles(homeOf('am', 'en')), ['AM First Steps', 'AM SOP Library', "Miso's Excel Practice"]);
-  for (const role of ['om']) {
-    assert.deepEqual(hrefs(homeOf(role)), ['soon', 'soon', './excel/'], role);
-    assert.deepEqual(learnTitles(homeOf(role)), [`${SHORT[role][0]} 첫걸음`, `${SHORT[role][0]} SOP 라이브러리`, '미소의 엑셀 연습'], role);
-    assert.deepEqual(learnTitles(homeOf(role, 'en')), [`${SHORT[role][1]} First Steps`, `${SHORT[role][1]} SOP Library`, "Miso's Excel Practice"], role);
-  }
+  // OMs have OM First Steps and the OM SOP Library since 2026-12-01.
+  assert.deepEqual(hrefs(homeOf('om')), ['./om/', './om-sop/', './excel/']);
+  assert.deepEqual(learnTitles(homeOf('om')), ['매니저 첫걸음', '매니저 SOP 라이브러리', '미소의 엑셀 연습']);
+  assert.deepEqual(learnTitles(homeOf('om', 'en')), ['OM First Steps', 'OM SOP Library', "Miso's Excel Practice"]);
 });
 
 test('the Excel card line depends on the role', () => {
@@ -507,8 +507,9 @@ test('the guide card is TL\'s guide or coming soon', () => {
 test('coming-soon cards are not links and say so', () => {
   const mark = rhRow(1, '준비 중 표시');
   const text = rhRow(1, '준비 중 카드 설명');
-  for (const [role, lang] of [['om', 'ko'], ['om', 'en']]) {
-    const card = homeOf(role, lang).querySelector('[data-soon="first-steps"]');
+  // Every role has its courses since 2026-12-01; the AM and OM guides are the cards still coming.
+  for (const [role, lang] of [['om', 'ko'], ['am', 'en']]) {
+    const card = homeOf(role, lang).querySelector('[data-soon="guide"]');
     assert.notEqual(card.tagName, 'A');
     assert.equal(card.querySelector('[data-soon-mark]').textContent, lang === 'ko' ? mark[1] : mark[2]);
     assert.equal(card.querySelector('[data-soon-text]').textContent, fillRole(lang === 'ko' ? text[1] : text[2], role, lang));
@@ -536,12 +537,11 @@ test('roles without a course start at Excel lesson 1', () => {
   const am = homeOf('am').querySelector('[data-start] a');
   assert.equal(am.getAttribute('href'), './am/#firstweek-0');
   assert.equal(am.textContent, '처음이라면 부매니저 첫걸음 레슨 1부터 시작해 보세요.');
-  for (const role of ['om']) {
-    const start = homeOf(role).querySelector('[data-start] a');
-    assert.equal(start.getAttribute('href'), './excel/#lesson-1', role);
-    assert.equal(start.textContent, row[1], role);
-  }
-  assert.equal(homeOf('om', 'en').querySelector('[data-start] a').textContent, row[2]);
+  const om = homeOf('om').querySelector('[data-start] a');
+  assert.equal(om.getAttribute('href'), './om/#firstweek-0');
+  assert.equal(om.textContent, '처음이라면 매니저 첫걸음 레슨 1부터 시작해 보세요.');
+  assert.equal(homeOf('om', 'en').querySelector('[data-start] a').textContent, 'New here? Start with OM First Steps lesson 1.');
+  assert.ok(row);
 });
 
 test('on a weekend with no weekday run, the home practice card says Monday instead of day 0', async () => {
