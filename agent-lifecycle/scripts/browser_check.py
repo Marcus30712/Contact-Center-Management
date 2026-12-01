@@ -312,7 +312,7 @@ def main():
         for width in (320, 390, 1280):
             page.set_viewport_size({"width": width, "height": 780})
             for lang in ("ko", "en"):
-                for path in ("", "glossary/", "references/", "staffing-calculator/", "sop-library/", "sop-library/#coaching-6", "sme/", "sme/#peer-3", "sme-lifecycle/", "sme-lifecycle/#senior-3", "sme-sop/", "sme-sop/#voc-3", "sme-guide/", "tl/", "tl/#listen-3", "tl-support/", "tl-support/#qa-3", "agent/", "agent/#golive-3", "agent-career/", "agent-career/#tl-3", "agent-sop/", "agent-sop/#outage-3", "agent-guide/", "am/", "am/#cover-4", "am-sop/", "am-sop/#cover-3", "review/", "browse/", "codex/", "codex/#principles", "codex/#teams", "codex/#career", "codex/#daily", "guide/", "privacy/", "settings/"):
+                for path in ("", "glossary/", "references/", "staffing-calculator/", "sop-library/", "sop-library/#coaching-6", "sme/", "sme/#peer-3", "sme-lifecycle/", "sme-lifecycle/#senior-3", "sme-sop/", "sme-sop/#voc-3", "sme-guide/", "tl/", "tl/#listen-3", "tl-support/", "tl-support/#qa-3", "agent/", "agent/#golive-3", "agent-career/", "agent-career/#tl-3", "agent-sop/", "agent-sop/#outage-3", "agent-guide/", "am/", "am/#cover-4", "am-sop/", "om/", "om-sop/", "am-sop/#cover-3", "review/", "browse/", "codex/", "codex/#principles", "codex/#teams", "codex/#career", "codex/#daily", "guide/", "privacy/", "settings/"):
                     page.goto(HUB + path)
                     if path:
                         page.wait_for_selector("#app > *")
@@ -688,7 +688,7 @@ def main():
         page.reload()
         page.wait_for_selector("[data-course='lifecycle']")
         check("(a1) progress shows after a lesson", "1/6" in page.inner_text("[data-course='lifecycle']") and page.get_attribute("a[data-next='lifecycle']", "href") == "./agent-lifecycle/#onboarding-0")
-        PAGES = {"": "home", "guide/": "guide", "sme-guide/": "guide", "agent-guide/": "guide", "agent-lifecycle/": "learn", "sop-library/": "learn", "sme-lifecycle/": "learn", "sme-sop/": "learn", "tl/": "learn", "tl-support/": "learn", "agent-career/": "learn", "agent-sop/": "learn", "am-sop/": "learn", "codex/#daily": "browse", "browse/": "browse",
+        PAGES = {"": "home", "guide/": "guide", "sme-guide/": "guide", "agent-guide/": "guide", "agent-lifecycle/": "learn", "sop-library/": "learn", "sme-lifecycle/": "learn", "sme-sop/": "learn", "tl/": "learn", "tl-support/": "learn", "agent-career/": "learn", "agent-sop/": "learn", "am-sop/": "learn", "om/": "learn", "om-sop/": "learn", "codex/#daily": "browse", "browse/": "browse",
                  "staffing-calculator/": "browse", "glossary/": "browse", "references/": "browse", "privacy/": "browse", "settings/": "settings"}
         for path, item in PAGES.items():
             page.goto(HUB + path)
@@ -1392,15 +1392,32 @@ def main():
         page.wait_for_timeout(1500)  # let the page's own late redraws (offline status) finish first
         page.click("[data-set-role='om']")
         page.wait_for_url(HUB)  # a new role in Settings opens that role's home (2026-11-26)
-        page.wait_for_selector("[data-soon='first-steps']")
-        check("(r6) a role without a course sees coming-soon cards", page.locator("[data-soon] a").count() >= 2 and page.locator("#learn a.card[href='./excel/']").count() == 1)
-        box = page.evaluate("""() => {
-          const st = (el) => { const c = getComputedStyle(el); return { pad: c.paddingTop + ' ' + c.paddingLeft, bg: c.backgroundColor, radius: c.borderTopLeftRadius, bw: c.borderTopWidth }; };
-          const soon = document.querySelector('#learn [data-soon]');
-          const ready = document.querySelector('#learn a.card');
-          return { soon: st(soon), ready: st(ready), title: getComputedStyle(soon.querySelector('strong')).display, text: getComputedStyle(soon.querySelector('[data-soon-text]')).display };
-        }""")
-        check("(r7) a coming-soon card is boxed like a ready card", box["soon"] == box["ready"] and box["title"] == "block" and box["text"] == "block")
+        page.wait_for_selector("#learn a.card[href='./om/']")
+        check("(r6) an OM sees OM First Steps, the OM SOP Library and Excel (2026-12-01)", page.get_attribute("#learn li:nth-child(1) a.card", "href") == "./om/" and page.get_attribute("#learn li:nth-child(2) a.card", "href") == "./om-sop/" and page.locator("#learn a.card[href='./excel/']").count() == 1)
+        page.click("#learn a.card[href='./om/']")
+        page.wait_for_selector("[data-om-list] a")
+        check("(r7) OM First Steps opens with 8 lessons", page.locator("[data-om-list] a").count() == 8)
+        page.goto(HUB + "om-sop/")
+        page.wait_for_selector("[data-om-sop-list] a")
+        check("(r7) the OM SOP Library opens with 8 procedures", page.locator("[data-om-sop-list] a").count() == 8)
+        for course, ids in (("om", ("firstweek", "pnl", "staffing", "contract", "review", "crisis", "departments", "succession")), ("om-sop", ("pnl", "staffing", "sla", "review", "change", "crisis", "departments", "succession"))):
+            for lid in ids:
+                page.goto(HUB + f"{course}/#{lid}-1")
+                page.wait_for_selector("[data-counter]")
+                page.click("[data-lang='en']")
+                page.wait_for_timeout(150)
+                fits = page.evaluate("""() => [...document.querySelectorAll('svg text')].every((t) => {
+                  const box = t.getBBox(); const rect = t.closest('g')?.querySelector('rect');
+                  if (!rect) return true; const r = rect.getBBox(); return r.width < 100 || box.width <= r.width - 8; })""")
+                check(f"(r8) {course} {lid} in English: no Korean, labels fit their boxes",
+                      fits and not any("\uac00" <= ch <= "\ud7a3" for ch in page.inner_text("#app")))
+                page.click("[data-lang='ko']")
+                page.wait_for_timeout(100)
+                fits_ko = page.evaluate("""() => [...document.querySelectorAll('svg text')].every((t) => {
+                  const box = t.getBBox(); const rect = t.closest('g')?.querySelector('rect');
+                  if (!rect) return true; const r = rect.getBBox(); return r.width < 100 || box.width <= r.width - 8; })""")
+                check(f"(r8) {course} {lid} in Korean: labels fit their boxes", fits_ko)
+        page.screenshot(path=str(OUT / "om-390.png"), full_page=True)
         page.context.close()
 
         # (q) review quiz (2026-11-25): an SME who finished the course takes the quiz and gets the badge

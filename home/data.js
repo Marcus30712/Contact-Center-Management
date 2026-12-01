@@ -39,6 +39,8 @@ import { AC_UI } from '../agent-career/ui.js';
 import { AS_UI } from '../agent-sop/ui.js';
 import { AM_UI } from '../am/ui.js';
 import { AMS_UI } from '../am-sop/ui.js';
+import { OM_UI } from '../om/ui.js';
+import { OMS_UI } from '../om-sop/ui.js';
 import { roleOf } from '../shared/role.js';
 import { BRAND } from '../shared/brand.js';
 
@@ -55,6 +57,8 @@ export const LEARN = [
   forRole(roleOf('agent-sop'), { href: './agent-sop/', title: AS_UI.courseTitle, text: AS_UI.homeCard }),
   forRole(roleOf('am'), { href: './am/', title: AM_UI.courseTitle, text: AM_UI.homeCard }),
   forRole(roleOf('am-sop'), { href: './am-sop/', title: AMS_UI.courseTitle, text: AMS_UI.homeCard }),
+  forRole(roleOf('om'), { href: './om/', title: OM_UI.courseTitle, text: OM_UI.homeCard }),
+  forRole(roleOf('om-sop'), { href: './om-sop/', title: OMS_UI.courseTitle, text: OMS_UI.homeCard }),
   forRole(roleOf('tl'), { href: './tl/', title: TL_UI.courseTitle, text: TL_UI.homeCard }),
   forRole(roleOf('lifecycle'), card('./agent-lifecycle/', '상담사 라이프사이클', 'The Agent Lifecycle',
     '신입 팀장을 위한 6단계 강의: 채용부터 경력 개발까지.', 'A six-stage course for new Team Leaders, from hiring to career growth.')),

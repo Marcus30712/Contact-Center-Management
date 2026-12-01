@@ -23,6 +23,8 @@ test('the menu marks where you are', () => {
   assert.equal(current('https://x.test/kb/agent-sop/#request-2'), 'learn');
   assert.equal(current('https://x.test/kb/am/#cover-1'), 'learn');
   assert.equal(current('https://x.test/kb/am-sop/#cover-1'), 'learn');
+  assert.equal(current('https://x.test/kb/om/#pnl-1'), 'learn');
+  assert.equal(current('https://x.test/kb/om-sop/#sla-1'), 'learn');
   assert.equal(current('https://x.test/kb/review/#sme'), 'learn');
   for (const p of ['codex/#teams', 'staffing-calculator/', 'glossary/#aht', 'references/', 'privacy/']) assert.equal(current(`https://x.test/kb/${p}`), 'browse', p);
   assert.equal(current('https://x.test/kb/settings/'), 'settings');

@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = 'a1a484144030';
+const VERSION = '8fd74580e5d4';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -184,6 +184,34 @@ const PRECACHE = [
   "icons/icon-maskable-512.png",
   "index.html",
   "manifest.webmanifest",
+  "om-sop/",
+  "om-sop/app.js",
+  "om-sop/home.js",
+  "om-sop/index.html",
+  "om-sop/lessons/01-pnl.js",
+  "om-sop/lessons/02-staffing.js",
+  "om-sop/lessons/03-sla.js",
+  "om-sop/lessons/04-review.js",
+  "om-sop/lessons/05-change.js",
+  "om-sop/lessons/06-crisis.js",
+  "om-sop/lessons/07-departments.js",
+  "om-sop/lessons/08-succession.js",
+  "om-sop/lessons/index.js",
+  "om-sop/ui.js",
+  "om/",
+  "om/app.js",
+  "om/home.js",
+  "om/index.html",
+  "om/lessons/01-firstweek.js",
+  "om/lessons/02-pnl.js",
+  "om/lessons/03-staffing.js",
+  "om/lessons/04-contract.js",
+  "om/lessons/05-review.js",
+  "om/lessons/06-crisis.js",
+  "om/lessons/07-departments.js",
+  "om/lessons/08-succession.js",
+  "om/lessons/index.js",
+  "om/ui.js",
   "practice/",
   "practice/app.js",
   "practice/data.js",
