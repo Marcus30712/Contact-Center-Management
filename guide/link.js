@@ -3,9 +3,11 @@
 import { GROUPS } from './data.js';
 import { SME_GROUPS } from '../sme-guide/data.js';
 import { AGENT_GROUPS } from '../agent-guide/data.js';
+import { AM_GROUPS } from '../am-guide/data.js';
+import { OM_GROUPS } from '../om-guide/data.js';
 
-// Every guide's situations; their ids differ (s… for TL, m… for SME, a… for agents).
-const SITUATIONS = [...GROUPS, ...SME_GROUPS, ...AGENT_GROUPS].flatMap((g) => g.situations);
+// Every guide's situations; their ids differ (s… for TL, m… for SME, a… for agents, b… for AMs, o… for OMs).
+const SITUATIONS = [...GROUPS, ...SME_GROUPS, ...AGENT_GROUPS, ...AM_GROUPS, ...OM_GROUPS].flatMap((g) => g.situations);
 
 // '../sop-library/#coaching-0' -> '../sop-library/?guide=s1#coaching-0'
 export function withGuide(href, id) {
