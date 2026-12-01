@@ -105,9 +105,9 @@ function page(storage, role, lang = 'ko') {
 
 test('an agent sees the agent quiz first; others keep theirs first', () => {
   const order = (role) => [...page(fakeStorage(), role).querySelectorAll('[data-quiz]')].map((c) => c.getAttribute('data-quiz'));
-  assert.deepEqual(order('agent'), ['agent', 'tl', 'sme']);
-  assert.deepEqual(order('tl'), ['tl', 'sme', 'agent']);
-  assert.deepEqual(order('sme'), ['sme', 'tl', 'agent']);
+  assert.deepEqual(order('agent'), ['agent', 'tl', 'sme', 'am', 'om']);
+  assert.deepEqual(order('tl'), ['tl', 'sme', 'agent', 'am', 'om']);
+  assert.deepEqual(order('sme'), ['sme', 'tl', 'agent', 'am', 'om']);
   const card = page(fakeStorage({ 'agent-course:v1': FIRST }), 'agent').querySelector('[data-quiz="agent"]');
   assert.equal(card.querySelector('[data-locked]').textContent, REVIEW_UI.locked.ko.replace('{n}', '8'));
   assert.equal(card.querySelector('a[data-locked-link]').getAttribute('href'), '../agent-sop/#request-0');
