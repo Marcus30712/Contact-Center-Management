@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = '8fd74580e5d4';
+const VERSION = 'e707501634c2';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -79,6 +79,10 @@ const PRECACHE = [
   "agent/lessons/08-growth.js",
   "agent/lessons/index.js",
   "agent/ui.js",
+  "am-guide/",
+  "am-guide/app.js",
+  "am-guide/data.js",
+  "am-guide/index.html",
   "am-sop/",
   "am-sop/app.js",
   "am-sop/home.js",
@@ -184,6 +188,10 @@ const PRECACHE = [
   "icons/icon-maskable-512.png",
   "index.html",
   "manifest.webmanifest",
+  "om-guide/",
+  "om-guide/app.js",
+  "om-guide/data.js",
+  "om-guide/index.html",
   "om-sop/",
   "om-sop/app.js",
   "om-sop/home.js",

@@ -482,7 +482,12 @@ test('the SME home links to the SME guide', () => {
   assert.equal(card.querySelector('span').textContent, GUIDE_CARD.text.ko);
   assert.equal(homeOf('sme', 'en').querySelector('a.card[href="./sme-guide/"] strong').textContent, rhRow(2, 'SME')[2]);
   assert.equal(sme.querySelector('[data-soon="guide"]'), null);
-  for (const role of ['am', 'om']) assert.ok(homeOf(role).querySelector('[data-soon="guide"]'), role);
+  // The AM and OM guides are built (2026-12-01): no role has a coming-soon card left.
+  for (const role of ['am', 'om']) {
+    assert.equal(homeOf(role).querySelector('[data-soon]'), null, role);
+    assert.ok(homeOf(role).querySelector(`a.card[href="./${role}-guide/"]`), role);
+  }
+  assert.equal(homeOf('om', 'en').querySelector('a.card[href="./om-guide/"] strong').textContent, 'Where to start? · OM Situation Guide');
   assert.ok(homeOf('tl').querySelector('a.card[href="./guide/"]'));
 });
 
@@ -501,20 +506,14 @@ test('the guide card is TL\'s guide or coming soon', () => {
   assert.equal(tl.querySelector('strong').textContent, rhRow(2, 'TL')[1]);
   const sme = homeOf('sme');
   assert.equal(sme.querySelector('a.card[href="./guide/"]'), null);
-  assert.equal(homeOf('am', 'en').querySelector('[data-soon="guide"] strong').textContent, rhRow(2, 'AM')[2]);
+  assert.equal(homeOf('am', 'en').querySelector('a.card[href="./am-guide/"] strong').textContent, rhRow(2, 'AM')[2]);
 });
 
 test('coming-soon cards are not links and say so', () => {
   const mark = rhRow(1, '준비 중 표시');
   const text = rhRow(1, '준비 중 카드 설명');
-  // Every role has its courses since 2026-12-01; the AM and OM guides are the cards still coming.
-  for (const [role, lang] of [['om', 'ko'], ['am', 'en']]) {
-    const card = homeOf(role, lang).querySelector('[data-soon="guide"]');
-    assert.notEqual(card.tagName, 'A');
-    assert.equal(card.querySelector('[data-soon-mark]').textContent, lang === 'ko' ? mark[1] : mark[2]);
-    assert.equal(card.querySelector('[data-soon-text]').textContent, fillRole(lang === 'ko' ? text[1] : text[2], role, lang));
-    assert.deepEqual([...card.querySelectorAll('a')].map((a) => a.getAttribute('href')), ['./codex/#career', `./codex/#daily-${role}`]);
-  }
+  // Every role has its courses and guide since 2026-12-01, so no card is coming soon; the wording stays in the copy doc.
+  assert.ok(mark[1] && text[1] && typeof fillRole === 'function');
   // Support Lifecycle is built (2026-11-25): a link with the approved line; SME SOP is still coming.
   const sme = homeOf('sme');
   assert.equal(sme.querySelector('[data-soon="sme-lifecycle"]'), null);

@@ -688,7 +688,7 @@ def main():
         page.reload()
         page.wait_for_selector("[data-course='lifecycle']")
         check("(a1) progress shows after a lesson", "1/6" in page.inner_text("[data-course='lifecycle']") and page.get_attribute("a[data-next='lifecycle']", "href") == "./agent-lifecycle/#onboarding-0")
-        PAGES = {"": "home", "guide/": "guide", "sme-guide/": "guide", "agent-guide/": "guide", "agent-lifecycle/": "learn", "sop-library/": "learn", "sme-lifecycle/": "learn", "sme-sop/": "learn", "tl/": "learn", "tl-support/": "learn", "agent-career/": "learn", "agent-sop/": "learn", "am-sop/": "learn", "om/": "learn", "om-sop/": "learn", "codex/#daily": "browse", "browse/": "browse",
+        PAGES = {"": "home", "guide/": "guide", "sme-guide/": "guide", "agent-guide/": "guide", "am-guide/": "guide", "om-guide/": "guide", "agent-lifecycle/": "learn", "sop-library/": "learn", "sme-lifecycle/": "learn", "sme-sop/": "learn", "tl/": "learn", "tl-support/": "learn", "agent-career/": "learn", "agent-sop/": "learn", "am-sop/": "learn", "om/": "learn", "om-sop/": "learn", "codex/#daily": "browse", "browse/": "browse",
                  "staffing-calculator/": "browse", "glossary/": "browse", "references/": "browse", "privacy/": "browse", "settings/": "settings"}
         for path, item in PAGES.items():
             page.goto(HUB + path)
@@ -1803,6 +1803,27 @@ def main():
         check("(g2) the lesson ends with the guide's next place", page.get_attribute("[data-connection] a[data-guide-then]", "href") == "../agent-lifecycle/#nesting-0")
         page.screenshot(path=str(OUT / "sme-guide-then-390.png"), full_page=False)
         page.context.close()
+
+        # (gm) AM and OM Situation Guides (2026-12-01): home card and menu lead there; the first card opens to two links
+        for role, first in (("am", "../am/?guide=b1#firstweek-0"), ("om", "../om/?guide=o1#firstweek-0")):
+            page = new_page(browser, errors, init=f"try {{ localStorage.setItem('queuecraft:role', '{role}'); }} catch (e) {{}}")
+            page.goto(HUB)
+            page.wait_for_selector(f"a.card[href='./{role}-guide/']")
+            check(f"(gm1) the {role} home has no coming-soon card and its menu Guide opens the {role} guide",
+                  page.locator("[data-soon]").count() == 0 and page.get_attribute("nav.appbar a[data-item='guide']", "href").endswith(f"/{role}-guide/"))
+            page.click(f"a.card[href='./{role}-guide/']")
+            page.wait_for_selector("[data-card]")
+            check(f"(gm2) the {role} guide shows sixteen situations with Guide current",
+                  page.locator("[data-card]").count() == 16 and page.get_attribute("nav.appbar a[aria-current='page']", "data-item") == "guide")
+            page.click("[data-card] button >> nth=0")
+            page.wait_for_selector("a[data-go='first']")
+            check(f"(gm3) the first {role} situation leads to its lesson", page.get_attribute("a[data-go='first']", "href") == first, page.get_attribute("a[data-go='first']", "href"))
+            page.click("[data-lang='en']")
+            page.wait_for_timeout(200)
+            check(f"(gm4) the {role} guide in English has no Korean and does not scroll sideways",
+                  not any("\uac00" <= ch <= "\ud7a3" for ch in page.inner_text("#app")) and page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+            page.screenshot(path=str(OUT / f"{role}-guide-390.png"), full_page=True)
+            page.context.close()
 
         # (ga) Agent Situation Guide (2026-11-27): home card and menu lead an agent there; a3 leads on to its "then"
         page = new_page(browser, errors, init="try { localStorage.setItem('queuecraft:role', 'agent'); } catch (e) {}")

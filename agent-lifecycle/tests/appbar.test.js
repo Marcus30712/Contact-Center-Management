@@ -101,7 +101,10 @@ test('the menu\'s Guide follows the role', () => {
   assert.equal(guide('sme').href, 'https://x.test/kb/sme-guide/');
   assert.equal(guide('agent').href, 'https://x.test/kb/agent-guide/');
   assert.equal(current('https://x.test/kb/agent-guide/#a3'), 'guide');
-  for (const role of ['tl', 'am', 'om', undefined]) assert.equal(guide(role).href, 'https://x.test/kb/guide/', String(role));
+  for (const role of ['tl', undefined]) assert.equal(guide(role).href, 'https://x.test/kb/guide/', String(role));
+  assert.equal(guide('am').href, 'https://x.test/kb/am-guide/');
+  assert.equal(guide('om').href, 'https://x.test/kb/om-guide/');
+  assert.equal(current('https://x.test/kb/om-guide/#o3'), 'guide');
   assert.equal(current('https://x.test/kb/sme-guide/'), 'guide');
   assert.equal(current('https://x.test/kb/guide/'), 'guide');
   assert.equal(guide('sme', 'https://x.test/kb/sme-guide/').current, true);
