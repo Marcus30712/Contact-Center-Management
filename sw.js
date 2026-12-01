@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = '2eb5d3a9e8f5';
+const VERSION = '8fb06e70aeea';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -83,6 +83,18 @@ const PRECACHE = [
   "am-guide/app.js",
   "am-guide/data.js",
   "am-guide/index.html",
+  "am-lifecycle/",
+  "am-lifecycle/app.js",
+  "am-lifecycle/home.js",
+  "am-lifecycle/index.html",
+  "am-lifecycle/lessons/01-select.js",
+  "am-lifecycle/lessons/02-ninety.js",
+  "am-lifecycle/lessons/03-solo.js",
+  "am-lifecycle/lessons/04-performance.js",
+  "am-lifecycle/lessons/05-growth.js",
+  "am-lifecycle/lessons/06-next.js",
+  "am-lifecycle/lessons/index.js",
+  "am-lifecycle/ui.js",
   "am-sop/",
   "am-sop/app.js",
   "am-sop/home.js",
@@ -192,6 +204,18 @@ const PRECACHE = [
   "om-guide/app.js",
   "om-guide/data.js",
   "om-guide/index.html",
+  "om-lifecycle/",
+  "om-lifecycle/app.js",
+  "om-lifecycle/home.js",
+  "om-lifecycle/index.html",
+  "om-lifecycle/lessons/01-kickoff.js",
+  "om-lifecycle/lessons/02-prepare.js",
+  "om-lifecycle/lessons/03-launch.js",
+  "om-lifecycle/lessons/04-steady.js",
+  "om-lifecycle/lessons/05-expand.js",
+  "om-lifecycle/lessons/06-renew.js",
+  "om-lifecycle/lessons/index.js",
+  "om-lifecycle/ui.js",
   "om-sop/",
   "om-sop/app.js",
   "om-sop/home.js",

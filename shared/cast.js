@@ -63,6 +63,8 @@ const OM_TITLES = [
   '비즈니스 리뷰 발표', '위기 관리와 고객사 보고', '유관부서장과 협업', '부매니저·팀장 육성과 승계',
   '월간 손익 점검', '분기 인력·예산 계획', 'SLA 주간 점검과 위험 보고', '비즈니스 리뷰 운영',
   '계약 변경 요청', '위기 대응 지휘와 고객사 보고', '유관부서 정기 미팅', '리더 1:1과 승계 점검',
+  // 프로젝트 라이프사이클 (2026-12-02)
+  '인수와 킥오프', '론칭 준비', '론칭과 초기 집중 관리', '안정화와 정상 운영', '확장과 변경', '재계약 또는 종료',
 ];
 export const ROLE_OVERRIDES = {
   캘리브레이션: { 지민: QA_ROLE },
@@ -70,6 +72,8 @@ export const ROLE_OVERRIDES = {
   '신규 프로젝트 론칭': { 지민: QA_ROLE },
   '채용 및 선발': { 지민: { role: { ko: '지원자', en: 'Applicant' }, roleKey: 'agent' } },
   // 매니저 첫걸음 · 매니저 SOP (2026-12-01): Minseok has become the manager and Sujin the assistant manager.
+  // 팀장 라이프사이클 레슨 1 (2026-12-02): Taeo is still an SME while he is a candidate.
+  선발: { 태오: { role: { ko: '직무전문가', en: 'SME' }, roleKey: 'sme' } },
   ...Object.fromEntries(OM_TITLES.map((t) => [t, { 민석: OM_ROLE, 수진: AM_ROLE }])),
 };
 
@@ -202,6 +206,7 @@ export const KEEP_NAMES = [
   '준호는 팀의 선임 상담사입니다', "Junho is the team's senior agent",
   '지민은 이제 정식 상담사입니다', 'Jimin is now a regular agent',
   '지민은 2년째 일하는 상담사입니다', 'Jimin has been an agent for two years',
+  '그중 한 명이 태오입니다', 'one of them is Taeo', '태오는 이번 주부터 미국 마켓 팀장입니다', "Taeo is the US market's TL from this week", '태오가 팀장이 되었습니다', 'Taeo is now a TL', '태오가 팀장이 된 지', 'Taeo has been a TL for over a year',
   '수진 팀장이 부매니저로 승진해', 'has been promoted to assistant manager in his place', '매니저가 된 지 석 달', "Three months into Minseok's time as manager",
 ];
 

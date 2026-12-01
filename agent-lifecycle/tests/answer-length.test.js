@@ -13,6 +13,8 @@ import { AM_LESSONS } from '../../am/lessons/index.js';
 import { AMS_LESSONS } from '../../am-sop/lessons/index.js';
 import { OM_LESSONS } from '../../om/lessons/index.js';
 import { OMS_LESSONS } from '../../om-sop/lessons/index.js';
+import { AML_LESSONS } from '../../am-lifecycle/lessons/index.js';
+import { OML_LESSONS } from '../../om-lifecycle/lessons/index.js';
 import { TL_LESSONS } from '../../tl/lessons/index.js';
 import { TS_LESSONS } from '../../tl-support/lessons/index.js';
 import { LESSONS } from '../js/lessons/index.js';
@@ -26,7 +28,7 @@ const soloLongest = (q) => {
 };
 
 const COURSES = {
-  agent: AGENT_LESSONS, 'agent-career': AC_LESSONS, 'agent-sop': AS_LESSONS, am: AM_LESSONS, 'am-sop': AMS_LESSONS, om: OM_LESSONS, 'om-sop': OMS_LESSONS, sme: SME_LESSONS, 'sme-lifecycle': SL_LESSONS, 'sme-sop': SS_LESSONS,
+  agent: AGENT_LESSONS, 'agent-career': AC_LESSONS, 'agent-sop': AS_LESSONS, am: AM_LESSONS, 'am-sop': AMS_LESSONS, om: OM_LESSONS, 'om-sop': OMS_LESSONS, 'am-lifecycle': AML_LESSONS, 'om-lifecycle': OML_LESSONS, sme: SME_LESSONS, 'sme-lifecycle': SL_LESSONS, 'sme-sop': SS_LESSONS,
   tl: TL_LESSONS, 'tl-support': TS_LESSONS, lifecycle: LESSONS, sop: SOP_LESSONS,
 };
 

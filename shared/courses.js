@@ -29,14 +29,20 @@ import { OM_LESSONS } from '../om/lessons/index.js';
 import { OM_PROGRESS_KEY } from '../om/ui.js';
 import { OMS_LESSONS } from '../om-sop/lessons/index.js';
 import { OMS_PROGRESS_KEY } from '../om-sop/ui.js';
+import { AML_LESSONS } from '../am-lifecycle/lessons/index.js';
+import { AML_PROGRESS_KEY } from '../am-lifecycle/ui.js';
+import { OML_LESSONS } from '../om-lifecycle/lessons/index.js';
+import { OML_PROGRESS_KEY } from '../om-lifecycle/ui.js';
 
 export const COURSE_INFO = {
   agent: { key: AGENT_PROGRESS_KEY, lessons: AGENT_LESSONS, dir: 'agent/' },
   'agent-career': { key: AC_PROGRESS_KEY, lessons: AC_LESSONS, dir: 'agent-career/' },
   'agent-sop': { key: AS_PROGRESS_KEY, lessons: AS_LESSONS, dir: 'agent-sop/' },
   am: { key: AM_PROGRESS_KEY, lessons: AM_LESSONS, dir: 'am/' },
+  'am-lifecycle': { key: AML_PROGRESS_KEY, lessons: AML_LESSONS, dir: 'am-lifecycle/' },
   'am-sop': { key: AMS_PROGRESS_KEY, lessons: AMS_LESSONS, dir: 'am-sop/' },
   om: { key: OM_PROGRESS_KEY, lessons: OM_LESSONS, dir: 'om/' },
+  'om-lifecycle': { key: OML_PROGRESS_KEY, lessons: OML_LESSONS, dir: 'om-lifecycle/' },
   'om-sop': { key: OMS_PROGRESS_KEY, lessons: OMS_LESSONS, dir: 'om-sop/' },
   tl: { key: TL_PROGRESS_KEY, lessons: TL_LESSONS, dir: 'tl/' },
   lifecycle: { key: PROGRESS_KEY, lessons: LESSONS, dir: 'agent-lifecycle/' },

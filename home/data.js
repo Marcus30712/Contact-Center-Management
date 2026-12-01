@@ -41,6 +41,8 @@ import { AM_UI } from '../am/ui.js';
 import { AMS_UI } from '../am-sop/ui.js';
 import { OM_UI } from '../om/ui.js';
 import { OMS_UI } from '../om-sop/ui.js';
+import { AML_UI } from '../am-lifecycle/ui.js';
+import { OML_UI } from '../om-lifecycle/ui.js';
 import { roleOf } from '../shared/role.js';
 import { BRAND } from '../shared/brand.js';
 
@@ -56,8 +58,10 @@ export const LEARN = [
   forRole(roleOf('agent-career'), { href: './agent-career/', title: AC_UI.courseTitle, text: AC_UI.homeCard }),
   forRole(roleOf('agent-sop'), { href: './agent-sop/', title: AS_UI.courseTitle, text: AS_UI.homeCard }),
   forRole(roleOf('am'), { href: './am/', title: AM_UI.courseTitle, text: AM_UI.homeCard }),
+  forRole(roleOf('am-lifecycle'), { href: './am-lifecycle/', title: AML_UI.courseTitle, text: AML_UI.homeCard }),
   forRole(roleOf('am-sop'), { href: './am-sop/', title: AMS_UI.courseTitle, text: AMS_UI.homeCard }),
   forRole(roleOf('om'), { href: './om/', title: OM_UI.courseTitle, text: OM_UI.homeCard }),
+  forRole(roleOf('om-lifecycle'), { href: './om-lifecycle/', title: OML_UI.courseTitle, text: OML_UI.homeCard }),
   forRole(roleOf('om-sop'), { href: './om-sop/', title: OMS_UI.courseTitle, text: OMS_UI.homeCard }),
   forRole(roleOf('tl'), { href: './tl/', title: TL_UI.courseTitle, text: TL_UI.homeCard }),
   forRole(roleOf('lifecycle'), card('./agent-lifecycle/', '상담사 라이프사이클', 'The Agent Lifecycle',
