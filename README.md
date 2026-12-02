@@ -5,7 +5,7 @@
 **👉 [서비스 바로가기 / Open the app](https://marcus30712.github.io/Contact-Center-Management/)**
 
 <p align="center"><img src="docs/img/card-ko-01.png" alt="카드 1: 그때 알았더라면 좋았을 고객센터 이야기 — 홈 화면과 김미소" width="100%"></p>
-<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 준비하는 직급 고르기 — 상담사부터 매니저까지, 강의와 SOP 레슨 100 · 상황별 길잡이 82 · 운영 용어 49" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 직접 해 보기 — 인력 산정 실험실과 미소의 엑셀 연습" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 지금 상황에서 시작 — 상황별 길잡이, SOP 라이브러리, 오늘의 연습" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘 시작 — 주소와 홈 화면에 추가" width="49%"></p>
+<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 준비하는 직급 고르기 — 상담사부터 매니저까지, 강의와 SOP 레슨 112 · 상황별 길잡이 90 · 운영 용어 49" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 직접 해 보기 — 인력 산정 실험실과 미소의 엑셀 연습" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 지금 상황에서 시작 — 상황별 길잡이, SOP 라이브러리, 오늘의 연습" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘 시작 — 주소와 홈 화면에 추가" width="49%"></p>
 
 상담사부터 매니저까지, 고객센터의 새 자리를 미리 배우는 학습 앱입니다. 처음 열 때 준비하는 직급(상담사·SME·팀장·부매니저·매니저)을 고르면 그 직급의 강의가 먼저 보이고, 설정에서 언제든 바꿀 수 있습니다. 고객센터 운영 관리를 주제별로 다루는 인터랙티브 학습 자료 모음입니다. 휴대폰 홈 화면에 추가하면 앱처럼 쓰고, 한 번 연 뒤에는 오프라인에서도 볼 수 있습니다. 선배 매니저 김미소가 첫 화면에서 내 학습을 이어 가도록 안내합니다.
 
@@ -26,8 +26,8 @@
 | 매니저 SOP 라이브러리 / OM SOP Library | [`om-sop/`](om-sop/) | 매니저가 매주·매달·분기마다 되풀이하는 표준 절차 8개: 월간 손익 점검, 분기 인력·예산 계획, SLA 주간 점검과 위험 보고, 비즈니스 리뷰 운영, 계약 변경 요청, 위기 대응 지휘와 고객사 보고, 유관부서 정기 미팅, 리더 1:1과 승계 점검 (한국어/영어) |
 | 팀장 라이프사이클 / Team Leader Lifecycle | [`am-lifecycle/`](am-lifecycle/) | 부매니저를 위한 6단계 강의: 팀장 선발, 첫 석 달, 홀로 서기, 성과 관리, 성장, 다음 자리 (한국어/영어) |
 | 프로젝트 라이프사이클 / Project Lifecycle | [`om-lifecycle/`](om-lifecycle/) | 매니저를 위한 6단계 강의: 인수와 킥오프, 론칭 준비, 론칭과 초기 집중 관리, 안정화와 정상 운영, 확장과 변경, 재계약 또는 종료 (한국어/영어) |
-| 부매니저 상황별 길잡이 / AM Situation Guide | [`am-guide/`](am-guide/) | 막 부매니저가 된 사람이 겪는 상황 16가지와 먼저 볼 레슨·SOP (한국어/영어) |
-| 매니저 상황별 길잡이 / OM Situation Guide | [`om-guide/`](om-guide/) | 막 매니저가 된 사람이 겪는 상황 16가지와 먼저 볼 레슨·SOP (한국어/영어) |
+| 부매니저 상황별 길잡이 / AM Situation Guide | [`am-guide/`](am-guide/) | 막 부매니저가 된 사람이 겪는 상황 20가지와 먼저 볼 레슨·SOP (한국어/영어) |
+| 매니저 상황별 길잡이 / OM Situation Guide | [`om-guide/`](om-guide/) | 막 매니저가 된 사람이 겪는 상황 20가지와 먼저 볼 레슨·SOP (한국어/영어) |
 | 상담사 라이프사이클 / The Agent Lifecycle | [`agent-lifecycle/`](agent-lifecycle/) | 신입 팀장을 위한 6단계 강의 (한국어/영어) |
 | TL 서포트 라이프사이클 / TL Support Lifecycle | [`tl-support/`](tl-support/) | 팀장이 상담사, SME, QA, 트레이너, 팀 전체를 각각 지원하는 절차, 5개 레슨 (한국어/영어) |
 | SME 첫걸음 / SME First Steps | [`sme/`](sme/) | 상담사에서 막 SME가 된 사람을 위한 7개 레슨: 첫날, 신입·기존 상담사·동료였던 선임·팀장 서포트, 요청이 몰릴 때, 팀에 지식 돌려주기 (한국어/영어) |
