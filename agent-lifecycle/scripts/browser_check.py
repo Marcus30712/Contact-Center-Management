@@ -1847,8 +1847,8 @@ def main():
                   page.locator("[data-soon]").count() == 0 and page.get_attribute("nav.appbar a[data-item='guide']", "href").endswith(f"/{role}-guide/"))
             page.click(f"a.card[href='./{role}-guide/']")
             page.wait_for_selector("[data-card]")
-            check(f"(gm2) the {role} guide shows sixteen situations with Guide current",
-                  page.locator("[data-card]").count() == 16 and page.get_attribute("nav.appbar a[aria-current='page']", "data-item") == "guide")
+            check(f"(gm2) the {role} guide shows twenty situations with Guide current",
+                  page.locator("[data-card]").count() == 20 and page.get_attribute("nav.appbar a[aria-current='page']", "data-item") == "guide")
             page.click("[data-card] button >> nth=0")
             page.wait_for_selector("a[data-go='first']")
             check(f"(gm3) the first {role} situation leads to its lesson", page.get_attribute("a[data-go='first']", "href") == first, page.get_attribute("a[data-go='first']", "href"))

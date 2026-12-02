@@ -2,7 +2,7 @@
 
 작성일: 2026-12-01 · 상태: 사용자 지시로 진행 (2026-12-01, 완성 후 검토) · 바탕: 상담사 상황별 길잡이(`2026-11-27-agent-guide-design.md`)
 
-상담사·직무전문가 길잡이와 같은 화면을 그대로 쓰고 상황 표만 새로 만듭니다. 직급마다 상황 16개, 묶음 5개입니다. 링크 이름은 도착하는 레슨의 실제 제목을 그대로 씁니다. 이 문서의 표는 `/home/claude/cx-tools/gen_guides.py`가 데이터 파일과 함께 만들었고, 테스트(`am-om-guide.test.js`)가 둘이 같은지 봅니다.
+상담사·직무전문가 길잡이와 같은 화면을 그대로 쓰고 상황 표만 새로 만듭니다. 직급마다 상황 20개, 묶음 6개입니다(2026-12-02: 라이프사이클 강의로 가는 묶음 하나, 상황 4개를 더함). 링크 이름은 도착하는 레슨의 실제 제목을 그대로 씁니다. 이 문서의 표는 `/home/claude/cx-tools/gen_guides.py`가 데이터 파일과 함께 만들었고, 테스트(`am-om-guide.test.js`)가 둘이 같은지 봅니다.
 
 ## 부매니저 상황별 길잡이 (AM Situation Guide)
 
@@ -24,6 +24,10 @@
 | b14 |  | 고객사가 급하게 자료를 요청했다 | 부매니저 SOP · 고객사 요청 정보 취합 | 부매니저 첫걸음 레슨 6 · 고객사 요청 정보 취합 |
 | b15 | 대행·다음 자리 / 매니저 대행과 다음 자리 | 매니저가 자리를 비워 내가 대행한다 | 부매니저 SOP · 매니저 대행 인수인계 | 부매니저 첫걸음 레슨 7 · 매니저 부재 시 대행 |
 | b16 |  | 언젠가 매니저가 되고 싶다 | 부매니저 첫걸음 레슨 8 · 신임 팀장 멘토링과 다음 자리 준비 | 매니저 첫걸음 레슨 1 · 첫 주: 프로젝트 전체를 책임지는 자리 |
+| b17 | 팀장의 단계 / 팀장 한 사람의 단계 | 팀장 자리가 비어 후보를 골라야 한다 | 팀장 라이프사이클 레슨 1 · 선발 | 팀장 라이프사이클 레슨 2 · 첫 석 달 |
+| b18 |  | 맡긴 뒤에도 팀장의 보고를 계속 고치게 된다 | 팀장 라이프사이클 레슨 3 · 홀로 서기 | 부매니저 첫걸음 레슨 2 · 여러 마켓 팀장 관리 |
+| b19 |  | 한 팀장의 팀에서 지표와 퇴사가 함께 나빠진다 | 팀장 라이프사이클 레슨 4 · 성과 관리 | 부매니저 SOP · 팀장 주간 성과 미팅 |
+| b20 |  | 잘하던 팀장이 요즘 매주가 비슷하다고 한다 | 팀장 라이프사이클 레슨 5 · 성장 | 팀장 라이프사이클 레슨 6 · 다음 자리 |
 
 영어:
 
@@ -56,6 +60,12 @@
 | 매니저 대행과 다음 자리 | Covering for the manager and your next role |
 | 매니저가 자리를 비워 내가 대행한다 | The manager is away and you are covering |
 | 언젠가 매니저가 되고 싶다 | You want to become a manager one day |
+| 팀장의 단계 | Stages of a Team Leader |
+| 팀장 한 사람의 단계 | One Team Leader, stage by stage |
+| 팀장 자리가 비어 후보를 골라야 한다 | A Team Leader seat is open and you have to pick a candidate |
+| 맡긴 뒤에도 팀장의 보고를 계속 고치게 된다 | You handed it over, but you keep editing the Team Leader's reports |
+| 한 팀장의 팀에서 지표와 퇴사가 함께 나빠진다 | On one Team Leader's team, metrics and resignations are getting worse together |
+| 잘하던 팀장이 요즘 매주가 비슷하다고 한다 | A strong Team Leader says every week feels the same |
 
 ## 매니저 상황별 길잡이 (OM Situation Guide)
 
@@ -77,6 +87,10 @@
 | o14 |  | 위기가 끝나 고객사에 결과를 보고해야 한다 | 매니저 SOP · 위기 대응 지휘와 고객사 보고 | 매니저 첫걸음 레슨 6 · 위기 관리와 고객사 보고 |
 | o15 | 부서·사람 / 다른 부서와 사람 기르기 | 채용과 교육 일정이 운영과 맞지 않는다 | 매니저 첫걸음 레슨 7 · 유관부서장과 협업 | 매니저 SOP · 유관부서 정기 미팅 |
 | o16 |  | 결정이 모두 나에게 몰린다 | 매니저 첫걸음 레슨 8 · 부매니저·팀장 육성과 승계 | 매니저 SOP · 리더 1:1과 승계 점검 |
+| o17 | 프로젝트 단계 / 프로젝트의 단계 | 새 프로젝트를 계약부터 맡게 됐다 | 프로젝트 라이프사이클 레슨 1 · 인수와 킥오프 | 프로젝트 라이프사이클 레슨 2 · 론칭 준비 |
+| o18 |  | 론칭 날까지 준비가 끝나지 않을 것 같다 | 프로젝트 라이프사이클 레슨 2 · 론칭 준비 | 프로젝트 라이프사이클 레슨 3 · 론칭과 초기 집중 관리 |
+| o19 |  | 론칭이 끝났는데도 매일 현장에 붙어 있다 | 프로젝트 라이프사이클 레슨 4 · 안정화와 정상 운영 | 매니저 SOP · 월간 손익 점검 |
+| o20 |  | 계약 만료가 몇 달 앞으로 다가왔다 | 프로젝트 라이프사이클 레슨 6 · 재계약 또는 종료 | 매니저 SOP · 비즈니스 리뷰 운영 |
 
 영어:
 
@@ -109,3 +123,9 @@
 | 다른 부서와 사람 기르기 | Other departments and developing people |
 | 채용과 교육 일정이 운영과 맞지 않는다 | Hiring and training dates don't fit what operations needs |
 | 결정이 모두 나에게 몰린다 | Every decision lands on you |
+| 프로젝트 단계 | Stages of a project |
+| 프로젝트의 단계 | A project, stage by stage |
+| 새 프로젝트를 계약부터 맡게 됐다 | You are taking on a new project from the contract onward |
+| 론칭 날까지 준비가 끝나지 않을 것 같다 | It looks like you won't be ready by launch day |
+| 론칭이 끝났는데도 매일 현장에 붙어 있다 | Launch is over, but you are still on the floor every day |
+| 계약 만료가 몇 달 앞으로 다가왔다 | The contract expires in a few months |

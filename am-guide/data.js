@@ -416,5 +416,102 @@ export const AM_GROUPS = [
         }
       }
     ]
+  },
+  {
+    "id": "stages",
+    "chip": {
+      "ko": "팀장의 단계",
+      "en": "Stages of a Team Leader"
+    },
+    "heading": {
+      "ko": "팀장 한 사람의 단계",
+      "en": "One Team Leader, stage by stage"
+    },
+    "situations": [
+      {
+        "id": "b17",
+        "text": {
+          "ko": "팀장 자리가 비어 후보를 골라야 한다",
+          "en": "A Team Leader seat is open and you have to pick a candidate"
+        },
+        "first": {
+          "title": {
+            "ko": "팀장 라이프사이클 레슨 1 · 선발",
+            "en": "Team Leader Lifecycle lesson 1 · Selection"
+          },
+          "href": "../am-lifecycle/#select-0"
+        },
+        "then": {
+          "title": {
+            "ko": "팀장 라이프사이클 레슨 2 · 첫 석 달",
+            "en": "Team Leader Lifecycle lesson 2 · The First Three Months"
+          },
+          "href": "../am-lifecycle/#ninety-0"
+        }
+      },
+      {
+        "id": "b18",
+        "text": {
+          "ko": "맡긴 뒤에도 팀장의 보고를 계속 고치게 된다",
+          "en": "You handed it over, but you keep editing the Team Leader's reports"
+        },
+        "first": {
+          "title": {
+            "ko": "팀장 라이프사이클 레슨 3 · 홀로 서기",
+            "en": "Team Leader Lifecycle lesson 3 · Standing Alone"
+          },
+          "href": "../am-lifecycle/#solo-0"
+        },
+        "then": {
+          "title": {
+            "ko": "부매니저 첫걸음 레슨 2 · 여러 마켓 팀장 관리",
+            "en": "AM First Steps lesson 2 · Managing Team Leaders Across Markets"
+          },
+          "href": "../am/#leaders-0"
+        }
+      },
+      {
+        "id": "b19",
+        "text": {
+          "ko": "한 팀장의 팀에서 지표와 퇴사가 함께 나빠진다",
+          "en": "On one Team Leader's team, metrics and resignations are getting worse together"
+        },
+        "first": {
+          "title": {
+            "ko": "팀장 라이프사이클 레슨 4 · 성과 관리",
+            "en": "Team Leader Lifecycle lesson 4 · Performance Management"
+          },
+          "href": "../am-lifecycle/#performance-0"
+        },
+        "then": {
+          "title": {
+            "ko": "부매니저 SOP · 팀장 주간 성과 미팅",
+            "en": "AM SOP · Weekly Team Leader Performance Meeting"
+          },
+          "href": "../am-sop/#weekly-0"
+        }
+      },
+      {
+        "id": "b20",
+        "text": {
+          "ko": "잘하던 팀장이 요즘 매주가 비슷하다고 한다",
+          "en": "A strong Team Leader says every week feels the same"
+        },
+        "first": {
+          "title": {
+            "ko": "팀장 라이프사이클 레슨 5 · 성장",
+            "en": "Team Leader Lifecycle lesson 5 · Growth"
+          },
+          "href": "../am-lifecycle/#growth-0"
+        },
+        "then": {
+          "title": {
+            "ko": "팀장 라이프사이클 레슨 6 · 다음 자리",
+            "en": "Team Leader Lifecycle lesson 6 · The Next Role"
+          },
+          "href": "../am-lifecycle/#next-0"
+        }
+      }
+    ]
   }
 ];

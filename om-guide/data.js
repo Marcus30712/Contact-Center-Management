@@ -416,5 +416,102 @@ export const OM_GROUPS = [
         }
       }
     ]
+  },
+  {
+    "id": "stages",
+    "chip": {
+      "ko": "프로젝트 단계",
+      "en": "Stages of a project"
+    },
+    "heading": {
+      "ko": "프로젝트의 단계",
+      "en": "A project, stage by stage"
+    },
+    "situations": [
+      {
+        "id": "o17",
+        "text": {
+          "ko": "새 프로젝트를 계약부터 맡게 됐다",
+          "en": "You are taking on a new project from the contract onward"
+        },
+        "first": {
+          "title": {
+            "ko": "프로젝트 라이프사이클 레슨 1 · 인수와 킥오프",
+            "en": "Project Lifecycle lesson 1 · Takeover and Kickoff"
+          },
+          "href": "../om-lifecycle/#kickoff-0"
+        },
+        "then": {
+          "title": {
+            "ko": "프로젝트 라이프사이클 레슨 2 · 론칭 준비",
+            "en": "Project Lifecycle lesson 2 · Launch Preparation"
+          },
+          "href": "../om-lifecycle/#prepare-0"
+        }
+      },
+      {
+        "id": "o18",
+        "text": {
+          "ko": "론칭 날까지 준비가 끝나지 않을 것 같다",
+          "en": "It looks like you won't be ready by launch day"
+        },
+        "first": {
+          "title": {
+            "ko": "프로젝트 라이프사이클 레슨 2 · 론칭 준비",
+            "en": "Project Lifecycle lesson 2 · Launch Preparation"
+          },
+          "href": "../om-lifecycle/#prepare-0"
+        },
+        "then": {
+          "title": {
+            "ko": "프로젝트 라이프사이클 레슨 3 · 론칭과 초기 집중 관리",
+            "en": "Project Lifecycle lesson 3 · Launch and Hypercare"
+          },
+          "href": "../om-lifecycle/#launch-0"
+        }
+      },
+      {
+        "id": "o19",
+        "text": {
+          "ko": "론칭이 끝났는데도 매일 현장에 붙어 있다",
+          "en": "Launch is over, but you are still on the floor every day"
+        },
+        "first": {
+          "title": {
+            "ko": "프로젝트 라이프사이클 레슨 4 · 안정화와 정상 운영",
+            "en": "Project Lifecycle lesson 4 · Stabilization and Steady State"
+          },
+          "href": "../om-lifecycle/#steady-0"
+        },
+        "then": {
+          "title": {
+            "ko": "매니저 SOP · 월간 손익 점검",
+            "en": "OM SOP · Monthly P&L Check"
+          },
+          "href": "../om-sop/#pnl-0"
+        }
+      },
+      {
+        "id": "o20",
+        "text": {
+          "ko": "계약 만료가 몇 달 앞으로 다가왔다",
+          "en": "The contract expires in a few months"
+        },
+        "first": {
+          "title": {
+            "ko": "프로젝트 라이프사이클 레슨 6 · 재계약 또는 종료",
+            "en": "Project Lifecycle lesson 6 · Renewal or Close"
+          },
+          "href": "../om-lifecycle/#renew-0"
+        },
+        "then": {
+          "title": {
+            "ko": "매니저 SOP · 비즈니스 리뷰 운영",
+            "en": "OM SOP · Running the Business Review"
+          },
+          "href": "../om-sop/#review-0"
+        }
+      }
+    ]
   }
 ];

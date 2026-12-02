@@ -10,6 +10,8 @@ import { AMS_LESSONS } from '../../am-sop/lessons/index.js';
 import { OM_LESSONS } from '../../om/lessons/index.js';
 import { OMS_LESSONS } from '../../om-sop/lessons/index.js';
 import { OM_UI } from '../../om/ui.js';
+import { AML_LESSONS } from '../../am-lifecycle/lessons/index.js';
+import { OML_LESSONS } from '../../om-lifecycle/lessons/index.js';
 import { DAILY } from '../../codex/data/daily.js';
 import { guideFor } from '../../guide/link.js';
 import { renderGuide, newGuideState } from '../../guide/render.js';
@@ -26,6 +28,8 @@ const COURSES = {
   'am-sop/': { lessons: AMS_LESSONS, name: (l) => ({ ko: `부매니저 SOP · ${l.title.ko}`, en: `AM SOP · ${l.title.en}` }) },
   'om/': { lessons: OM_LESSONS, name: (l) => ({ ko: `매니저 첫걸음 레슨 ${l.order} · ${l.title.ko}`, en: `OM First Steps lesson ${l.order} · ${l.title.en}` }) },
   'om-sop/': { lessons: OMS_LESSONS, name: (l) => ({ ko: `매니저 SOP · ${l.title.ko}`, en: `OM SOP · ${l.title.en}` }) },
+  'am-lifecycle/': { lessons: AML_LESSONS, name: (l) => ({ ko: `팀장 라이프사이클 레슨 ${l.order} · ${l.title.ko}`, en: `Team Leader Lifecycle lesson ${l.order} · ${l.title.en}` }) },
+  'om-lifecycle/': { lessons: OML_LESSONS, name: (l) => ({ ko: `프로젝트 라이프사이클 레슨 ${l.order} · ${l.title.ko}`, en: `Project Lifecycle lesson ${l.order} · ${l.title.en}` }) },
 };
 const lessonOf = (href) => {
   const [, path, hash = ''] = href.match(/^\.\.\/([^#]+)(?:#(.*))?$/);
@@ -43,11 +47,11 @@ const rowsOf = (prefix) => {
 const EN = Object.fromEntries([...DOC.matchAll(/^\| ([^|]+?) \| ([^|]+?) \|$/gm)].map((m) => [m[1].trim(), m[2].trim()]));
 
 for (const [role, g] of Object.entries(GUIDES)) {
-  test(`${role} guide: sixteen situations in five groups, the same as the table`, () => {
+  test(`${role} guide: twenty situations in six groups, the same as the table`, () => {
     const rows = rowsOf(g.prefix);
-    assert.equal(rows.length, 16);
-    assert.equal(g.groups.length, 5);
-    assert.deepEqual(flat(g).map(({ s }) => s.id), Array.from({ length: 16 }, (_, i) => `${g.prefix}${i + 1}`));
+    assert.equal(rows.length, 20);
+    assert.equal(g.groups.length, 6);
+    assert.deepEqual(flat(g).map(({ s }) => s.id), Array.from({ length: 20 }, (_, i) => `${g.prefix}${i + 1}`));
     assert.deepEqual(flat(g).map(({ group, s }) => ({ id: s.id, group: `${group.chip.ko} / ${group.heading.ko}`, text: s.text.ko, first: s.first.title.ko, then: s.then.title.ko })), rows);
     assert.deepEqual([g.ui.title.ko, g.ui.title.en], g.title);
   });
@@ -79,13 +83,13 @@ for (const [role, g] of Object.entries(GUIDES)) {
     }
   });
 
-  test(`${role} guide: the page shows six chips and sixteen closed situations, and a card opens to two links`, () => {
+  test(`${role} guide: the page shows seven chips and twenty closed situations, and a card opens to two links`, () => {
     for (const lang of ['ko', 'en']) {
       const { root } = setupDom();
       renderGuide(root, lang, newGuideState(), { ui: g.ui, groups: g.groups });
       assert.equal(root.querySelector('h1').textContent, g.ui.title[lang]);
-      assert.equal(root.querySelectorAll('[data-tab]').length, 6);
-      assert.equal(root.querySelectorAll('[data-card]').length, 16);
+      assert.equal(root.querySelectorAll('[data-tab]').length, 7);
+      assert.equal(root.querySelectorAll('[data-card]').length, 20);
       if (lang === 'en') assert.ok(!/[가-힣]/.test(root.textContent));
     }
     const { root } = setupDom();
@@ -105,6 +109,8 @@ test('guideFor finds AM and OM situations only on their own lesson', () => {
   assert.equal(guideFor('?guide=o8', 'om', 'contract').id, 'o8');
   assert.equal(guideFor('?guide=o7', 'om-sop', 'staffing').then.href, '../staffing-calculator/');
   assert.equal(guideFor('?guide=o8', 'am', 'leaders'), null);
+  assert.equal(guideFor('?guide=b17', 'am-lifecycle', 'select').then.href, '../am-lifecycle/#ninety-0');
+  assert.equal(guideFor('?guide=o19', 'om-lifecycle', 'steady').then.href, '../om-sop/#pnl-0');
 });
 
 test('a lesson opened from the OM guide ends with its "then" link', () => {
@@ -118,7 +124,7 @@ test('a lesson opened from the OM guide ends with its "then" link', () => {
 });
 
 test('the AM and OM course apps settle the guide', () => {
-  for (const dir of ['am', 'am-sop', 'om', 'om-sop']) {
+  for (const dir of ['am', 'am-sop', 'om', 'om-sop', 'am-lifecycle', 'om-lifecycle']) {
     const src = readFileSync(new URL(`../../${dir}/app.js`, import.meta.url), 'utf8');
     assert.ok(src.includes(`settleGuide(location, history, '${dir}',`), dir);
     assert.ok(/\n\s+guide,\n/.test(src), `${dir} passes the guide to the lesson`);
