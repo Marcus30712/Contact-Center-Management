@@ -38,16 +38,12 @@ test('example values give the documented comparison', () => {
 
 test('no hard calls → all three columns equal the plain staffing result', () => {
   const s = scenarios(v({ hardShare: 0 }));
-  for (const k of ['recovery', 'short', 'long']) {
-    assert.equal(s[k].slPercent, k === 'long' ? s.long.slPercent : '88.8', k);
-  }
-  assert.equal(s.recovery.slPercent, '88.8');
-  assert.equal(s.short.slPercent, '88.8');
-  assert.ok(!Number.isNaN(Number(s.long.slPercent)));
+  assert.deepEqual([s.recovery.slPercent, s.short.slPercent, s.long.slPercent], ['88.8', '88.8', '88.8']);
 });
 
-test('recovery 0 minutes → the recovery column equals the plain result', () => {
-  assert.equal(scenarios(v({ recoveryMin: 0 })).recovery.slPercent, '88.8');
+test('recovery 0 minutes → the recovery column equals not giving it', () => {
+  const s = scenarios(v({ recoveryMin: 0 }));
+  assert.equal(s.recovery.slPercent, s.long.slPercent);
 });
 
 test('when not giving recovery is better, the verdict says so', () => {

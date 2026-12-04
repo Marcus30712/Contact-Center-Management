@@ -56,21 +56,30 @@ export function scenarios(values) {
     unplanned,
   };
   const short = column(base, shortTerm);
-  const long = column(base, { ...shortTerm, unplanned: unplanned + values.absenceUp });
+  // Long-term effects come from hard calls without recovery: with no hard
+  // calls there is nothing to recover from, so they do not apply.
+  const noHard = share === 0;
+  const absenceUp = noHard ? 0 : values.absenceUp;
+  const leavers = noHard ? 0 : values.extraLeavers;
+  const long = column(base, { ...shortTerm, unplanned: unplanned + absenceUp });
+  // Recovery of 0 minutes is the same as not giving it.
+  const giving = values.recoveryMin === 0 ? long : recovery;
 
   let verdict;
-  if (recovery.overloaded) verdict = { kind: 'overload', diff: null };
+  if (giving.overloaded && long.overloaded) verdict = { kind: 'overload', diff: null };
+  else if (giving.overloaded) verdict = { kind: 'noneOverload', diff: null };
   else if (long.overloaded) verdict = { kind: 'recovery', diff: null };
   else {
-    const diff = Number(recovery.slPercent) - Number(long.slPercent);
-    verdict = diff > 0 ? { kind: 'recovery', diff: diff.toFixed(1) } : { kind: 'none', diff: (-diff).toFixed(1) };
+    const diff = Number(giving.slPercent) - Number(long.slPercent);
+    if (Math.abs(diff) < 0.05) verdict = { kind: 'tie', diff: '0.0' };
+    else verdict = diff > 0 ? { kind: 'recovery', diff: diff.toFixed(1) } : { kind: 'none', diff: (-diff).toFixed(1) };
   }
 
   return {
-    recovery,
+    recovery: giving,
     short,
     long,
-    retrain: { leavers: values.extraLeavers, weeksEach: values.retrainWeeks, total: values.extraLeavers * values.retrainWeeks },
+    retrain: { leavers, weeksEach: values.retrainWeeks, total: leavers * values.retrainWeeks },
     verdict,
   };
 }

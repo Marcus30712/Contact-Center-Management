@@ -12,7 +12,7 @@ const COLUMNS = ['recovery', 'short', 'long'];
 const METRICS = ['sl', 'aht', 'volume', 'unplanned', 'seated'];
 const GLOSSARY = { aht: 'aht', planned: 'shrinkage', unplanned: 'shrinkage' };
 
-export function renderDashboard(root, values, lang, { onInput }) {
+export function renderDashboard(root, values, lang, { onInput, statusDelay = 600 }) {
   const tr = (text) => t(text, lang).text;
   const withUnit = (value, unit) => `${value}${tr(T.unit[unit])}`;
 
@@ -63,7 +63,11 @@ export function renderDashboard(root, values, lang, { onInput }) {
       })),
     ]);
   });
-  const verdict = h('p', { class: 'rl-verdict', 'data-verdict': true, role: 'status' });
+  const verdict = h('p', { class: 'rl-verdict', 'data-verdict': true });
+  // Screen readers hear the verdict once a slider settles, not on every step.
+  const status = h('p', { class: 'visually-hidden', 'data-status': true, role: 'status' });
+  let statusTimer = null;
+  let announce = false; // nothing is announced for the first draw
   const retrain = h('p', { class: 'rl-retrain', 'data-retrain': true });
 
   function update(v) {
@@ -85,6 +89,11 @@ export function renderDashboard(root, values, lang, { onInput }) {
     const key = s.verdict.kind === 'recovery' && s.verdict.diff === null ? 'recoveryOverload' : s.verdict.kind;
     verdict.setAttribute('data-verdict-kind', key);
     verdict.textContent = fill(tr(T.verdict[key]), { diff: s.verdict.diff ?? '' });
+    if (announce) {
+      clearTimeout(statusTimer);
+      const text = verdict.textContent;
+      statusTimer = setTimeout(() => { status.textContent = text; }, statusDelay);
+    }
     retrain.textContent = fill(tr(T.retrainLine), s.retrain);
   }
 
@@ -92,6 +101,7 @@ export function renderDashboard(root, values, lang, { onInput }) {
   root.replaceChildren(
     h('p', { class: 'example-note', 'data-example-note': true, text: tr(T.exampleNote) }),
     verdict,
+    status,
     section('rl-results', T.resultsHeading, [
       h('div', { class: 'rl-columns' }, columns),
       h('div', { class: 'rl-long-cost' }, [h('h3', { text: tr(T.retrainHeading) }), retrain]),
@@ -100,5 +110,6 @@ export function renderDashboard(root, values, lang, { onInput }) {
     h('p', { class: 'rl-assumptions', text: tr(T.assumptions) }),
   );
   update(values);
+  announce = true;
   return { update };
 }

@@ -45,3 +45,5 @@
 .rl-fast { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
 .rl-fast input { width: 20px; height: 20px; accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .rl-ring-progress { transition: none; } }
+.rl-timer-text { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rl-remaining-label { margin: 0; font-size: 0.78rem; color: var(--muted); }

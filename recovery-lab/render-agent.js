@@ -29,6 +29,12 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
 
   const set = (next) => { state = { ...state, ...next }; onChange(state); };
 
+  // One live region outside the redrawn area, so screen readers hear each
+  // change once (a region inserted already filled is often not read).
+  const live = h('p', { class: 'visually-hidden', 'data-agent-live': true, role: 'status' });
+  root.after(live);
+  const say = (text) => { live.textContent = text; };
+
   function stopTimer() {
     if (recovery) clock.stop(recovery.handle);
     recovery = null;
@@ -36,7 +42,8 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
 
   function finishRecovery() {
     stopTimer();
-    draw();
+    draw('hard');
+    say(tr(T.onCall));
   }
 
   function startRecovery() {
@@ -44,10 +51,12 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
     // The length is fixed when the timer starts; a later slider change applies to the next one.
     const length = state.fast ? FAST_SECONDS * 1000 : state.recoveryMin * 60 * 1000;
     set({ hardToday: state.hardToday + 1 });
-    if (length <= 0) { draw(); return; }
+    const alertText = state.hardToday >= ALERT_AT ? ` ${fill(tr(T.alert), { n: state.hardToday })}` : '';
+    if (length <= 0) { draw('hard'); say(`${tr(T.onCall)}${alertText}`); return; }
     recovery = { endsAt: clock.now() + length, length, handle: null };
     recovery.handle = clock.every(tick, TICK_MS);
-    draw();
+    draw('ready');
+    say(`${tr(T.recovering)}, ${mmss(length)}.${alertText}`);
   }
 
   let remainingEl = null;
@@ -63,10 +72,10 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
   const button = (action, label, cls = 'btn') => h('button', {
     type: 'button', class: cls, 'data-action': action, text: tr(label),
     onclick: () => {
-      if (action === 'end') draw();
+      if (action === 'end') draw('end');
       if (action === 'hard') startRecovery();
       if (action === 'ready') finishRecovery();
-      if (action === 'reset') { stopTimer(); set({ hardToday: 0 }); draw(); }
+      if (action === 'reset') { stopTimer(); set({ hardToday: 0 }); draw('reset'); say(fill(tr(T.todayHard), { n: 0 })); }
     },
   });
 
@@ -79,7 +88,7 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
       ]);
     }
     const left = recovery.endsAt - clock.now();
-    remainingEl = h('p', { class: 'rl-remaining', 'data-remaining': true, 'aria-label': tr(T.remaining), text: mmss(left) });
+    remainingEl = h('p', { class: 'rl-remaining', 'data-remaining': true, text: mmss(left) });
     ringEl = reducedMotion ? null : s('circle', {
       class: 'rl-ring-progress', cx: 60, cy: 60, r: RING_R, 'stroke-dasharray': RING_LEN,
       'stroke-dashoffset': RING_LEN * (1 - left / recovery.length),
@@ -90,14 +99,14 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
         reducedMotion ? null : s('svg', { class: 'rl-ring', 'data-ring': true, viewBox: '0 0 120 120', 'aria-hidden': 'true' }, [
           s('circle', { class: 'rl-ring-track', cx: 60, cy: 60, r: RING_R }), ringEl,
         ]),
-        remainingEl,
+        h('div', { class: 'rl-timer-text' }, [h('p', { class: 'rl-remaining-label', text: tr(T.remaining) }), remainingEl]),
       ]),
       h('p', { class: 'rl-breathe', text: tr(T.breathe) }),
       h('div', { class: 'rl-actions' }, [button('ready', T.ready, 'btn primary')]),
     ]);
   }
 
-  function draw() {
+  function draw(focusAction = null) {
     remainingEl = null;
     ringEl = null;
     const fast = h('input', {
@@ -105,7 +114,7 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
       onchange: (event) => set({ fast: event.target.checked }),
     });
     const alert = h('p', {
-      class: 'rl-alert', 'data-alert': true, role: 'status', hidden: state.hardToday < ALERT_AT,
+      class: 'rl-alert', 'data-alert': true, hidden: state.hardToday < ALERT_AT,
       text: fill(tr(T.alert), { n: state.hardToday }),
     });
     root.replaceChildren(
@@ -118,8 +127,9 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
         button('reset', T.reset, 'btn ghost'),
       ]),
     );
+    if (focusAction) root.querySelector(`[data-action="${focusAction}"]`)?.focus();
   }
 
   draw();
-  return { destroy: stopTimer };
+  return { destroy() { stopTimer(); live.remove(); } };
 }

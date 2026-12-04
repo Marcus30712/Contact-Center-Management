@@ -46,7 +46,7 @@ test('overload shows a message, not numbers, and the verdict still reads', () =>
   assert.match(root.querySelector('[data-column="long"]').textContent, /과부하/);
   assert.match(root.querySelector('[data-verdict]').textContent, /과부하가 됩니다/);
   view.update({ ...recoveryInitial(), volume: 300 });
-  assert.match(root.querySelector('[data-verdict]').textContent, /회복 시간을 줘도 과부하/);
+  assert.match(root.querySelector('[data-verdict]').textContent, /줘도, 안 줘도 과부하/);
   view.update({ ...recoveryInitial(), affectedCalls: 0, absenceUp: 0 });
   assert.match(root.querySelector('[data-verdict]').textContent, /주지 않는 쪽이/);
 });
