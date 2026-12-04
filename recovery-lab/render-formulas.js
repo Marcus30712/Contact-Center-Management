@@ -42,7 +42,24 @@ export function renderFormulas(root, v, s, lang) {
     ];
   }
 
-  const parts = [h('p', { class: 'f-note', text: tr(F.erlangNote) })];
+  // ⓪ what Erlang C is, with its general formulas
+  const gen = (label, body) => h('p', { class: 'f-line' }, [h('span', { class: 'f-label', text: `${tr(label)}` }), h('br'), ...body]);
+  const erlang = h('section', { class: 'f-erlang', 'data-formula-erlang': true }, [
+    head(F.erlangHead),
+    h('p', { class: 'f-line', text: tr(F.erlangWhat) }),
+    gen(F.erlangTraffic, [sym('A'), ' = λ ÷ 30 × ', sym('T')]),
+    gen(F.erlangPw, [
+      sym('P', 'w'), ' = ', h('span', { class: 'f-frac' }, [
+        h('span', {}, ['A', h('sup', { text: 'S' }), ' ÷ S! × S ÷ (S − A)']),
+        h('span', {}, ['Σ', h('sub', { text: 'i=0…S−1' }), ' A', h('sup', { text: 'i' }), ' ÷ i! + A', h('sup', { text: 'S' }), ' ÷ S! × S ÷ (S − A)']),
+      ]),
+    ]),
+    gen(F.erlangSl, ['SL = 1 − ', sym('P', 'w'), ' × e', h('sup', { text: '−(S − A) × t ÷ T' })]),
+    h('p', { class: 'f-note' }, [tr(F.erlangLimits), ' ', h('a', {
+      class: 'glossary-link', 'data-glossary': 'erlang-c', href: '../glossary/#erlang-c', text: tr(F.erlangLink),
+    })]),
+  ]);
+  const parts = [erlang, h('p', { class: 'f-note', text: tr(F.erlangNote) })];
 
   // ① seated
   parts.push(head(F.seated),

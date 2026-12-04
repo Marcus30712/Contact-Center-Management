@@ -204,12 +204,12 @@ const ORDER = ['aht', 'fcr', 'csat', 'dsat', 'backlog', 'quality-score', 'sla', 
   'occupancy', 'schedule-adherence', 'forecast-accuracy', 'attrition',
   'agent', 'sme', 'team-lead', 'assistant-manager', 'operation-manager', 'qa', 'trainer', 'wfm', 'rta', 'fte', 'buddy',
   'rjp', 'ojt', 'nesting', 'floor-walking', 'calibration', 'escalation', 'scrubbing', 'rca', 'one-on-one-coaching', 'grow', 'pip', 'sop', 'voc', 'eap',
-  'crm', 'cti', 'ticket', 'knowledge-base', 'call-recording', 'chat-log', 'email-log'];
+  'crm', 'cti', 'ticket', 'knowledge-base', 'call-recording', 'chat-log', 'email-log', 'erlang-c'];
 
-test('the glossary has the 49 agreed terms in order', () => {
+test('the glossary has the 50 agreed terms in order', () => {
   assert.deepEqual(TERMS.map((x) => x.id), ORDER);
   const count = (c) => TERMS.filter((x) => x.category === c).length;
-  assert.deepEqual([count('metric'), count('role'), count('process'), count('tool')], [17, 11, 14, 7]);
+  assert.deepEqual([count('metric'), count('role'), count('process'), count('tool')], [17, 11, 14, 8]);
 });
 
 test('the terms are valid', () => {
@@ -391,4 +391,12 @@ test('role cards carry the short name, and TL finds the team lead', async () => 
   }
   assert.ok(filterTerms(TERMS, { query: 'TL' }).some((t) => t.id === 'team-lead'));
   assert.ok(filterTerms(TERMS, { query: 'AM', lang: 'en' }).some((t) => t.id === 'assistant-manager'));
+});
+
+test('Erlang C explains what it answers, its formulas and its limits, in both languages', () => {
+  const e = term('erlang-c');
+  assert.equal(e.term, 'Erlang C');
+  assert.deepEqual(e.name, { ko: '얼랑 C', en: 'Erlang C' });
+  for (const w of ['기다리게 될 확률', 'P_w', 'SL = 1 − P_w', '무작위', '끊지 않는다', '인력 산정 실험실', '회복 시간 실험실']) assert.ok(e.definition.ko.includes(w), w);
+  for (const w of ['probability', 'P_w', 'SL = 1 − P_w', 'random', 'hang up', 'Staffing Lab', 'Recovery Lab']) assert.ok(e.definition.en.includes(w), w);
 });

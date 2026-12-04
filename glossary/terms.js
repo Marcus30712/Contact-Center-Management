@@ -197,6 +197,13 @@ export const TERMS = [
     ['이메일 응대에서 주고받은 내용을 남긴 기록입니다. 전화의 녹취처럼 품질 평가와 코칭의 근거로 씁니다.',
      'The record of what was exchanged in an email contact. Like a call recording for phone, it is used as evidence for quality evaluation and coaching.'],
     ['coaching']),
+  term('erlang-c', 'tool', 'Erlang C', ['얼랑 C', 'Erlang C'],
+    ['문의가 무작위로 들어올 때 상담사 S명이 트래픽 A(= 문의량 ÷ 구간(분) × 평균 처리 시간)를 받으면 고객이 기다리게 될 확률 P_w를 구하는 공식으로, 인력 산정 실험실과 회복 시간 실험실이 이 공식으로 필요한 인원과 서비스 레벨을 계산합니다. '
+      + '서비스 레벨은 SL = 1 − P_w × e^(−(S − A) × 목표 응답 시간 ÷ 평균 처리 시간)이고, S가 A보다 커야 계산됩니다. '
+      + '기다리던 고객이 중간에 끊지 않는다고 가정하므로 실제보다 대기를 길게 볼 수 있습니다.',
+     'A formula for the probability P_w that a customer has to wait when contacts arrive at random and S agents take traffic A (= contacts ÷ interval in minutes × average handle time); the Staffing Lab and the Recovery Lab use it to work out the staff you need and the service level. '
+      + 'Service level is SL = 1 − P_w × e^(−(S − A) × target answer time ÷ average handle time), and it only works when S is greater than A. '
+      + 'It assumes waiting customers never hang up, so it can show longer waits than real life.']),
 ];
 
 // Terms that have a step-by-step lesson in the SOP Library (sop-library/):
