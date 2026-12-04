@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = '11f0c96b4881';
+const VERSION = '4221080cd7b9';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -256,6 +256,15 @@ const PRECACHE = [
   "privacy/index.html",
   "privacy/render.js",
   "privacy/text.js",
+  "recovery-lab/",
+  "recovery-lab/index.html",
+  "recovery-lab/lab.js",
+  "recovery-lab/model.js",
+  "recovery-lab/recovery.css",
+  "recovery-lab/recovery.js",
+  "recovery-lab/render-agent.js",
+  "recovery-lab/render-dashboard.js",
+  "recovery-lab/text.js",
   "references/",
   "references/index.html",
   "references/references.js",

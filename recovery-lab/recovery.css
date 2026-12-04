@@ -1,0 +1,49 @@
+/* Recovery Lab. Builds on the Staffing Lab's sliders, tabs and example note. */
+.rl-body { display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.rl-body h2 { font-size: 1.05rem; color: var(--accent); margin: 0 0 8px; }
+
+/* dashboard */
+.rl-verdict {
+  margin: 0; padding: 12px 14px; border-radius: 14px; font-weight: 700; line-height: 1.5;
+  background: var(--accent-soft); color: var(--ink); border-left: 4px solid var(--accent);
+}
+.rl-verdict[data-verdict-kind="none"], .rl-verdict[data-verdict-kind="overload"] { background: var(--bad-soft); border-left-color: var(--bad); }
+.rl-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .rl-columns { grid-template-columns: 1fr; } }
+.rl-column { padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); min-width: 0; }
+.rl-column h3 { margin: 0 0 2px; font-size: 0.98rem; }
+.rl-column-recovery { border-color: var(--accent); }
+.rl-column-note { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
+.rl-metrics { display: grid; grid-template-columns: auto auto; gap: 4px 10px; margin: 0; font-size: 0.88rem; }
+.rl-metrics dt { color: var(--muted); }
+.rl-metrics dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rl-metrics dd[data-metric="sl"] { font-size: 1.15rem; color: var(--accent); }
+.rl-column .overload { margin: 0 0 8px; color: var(--bad); font-weight: 700; font-size: 0.86rem; }
+.rl-long-cost { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bad-soft); }
+.rl-long-cost h3 { margin: 0 0 2px; font-size: 0.92rem; }
+.rl-retrain { margin: 0; font-weight: 700; }
+.rl-group { margin: 0 0 14px; padding: 10px 12px 4px; border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 12px; }
+.rl-group legend { padding: 0 6px; font-weight: 700; }
+.rl-example { margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+.rl-assumptions { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+/* agent demo */
+.rl-today { margin: 0; font-weight: 700; }
+.rl-alert { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--bad-soft); color: var(--ink); font-weight: 700; border-left: 4px solid var(--bad); }
+.rl-phase { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); text-align: center; }
+.rl-phase-name { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.rl-phase-recovering .rl-phase-name { color: var(--accent); }
+.rl-phase-line, .rl-breathe { margin: 0; color: var(--muted); }
+.rl-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rl-timer { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+.rl-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.rl-ring circle { fill: none; stroke-width: 8; }
+.rl-ring-track { stroke: var(--line); }
+.rl-ring-progress { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 0.25s linear; }
+.rl-remaining { position: relative; margin: 0; font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rl-demo-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.rl-fast { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.rl-fast input { width: 20px; height: 20px; accent-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .rl-ring-progress { transition: none; } }
+.rl-timer-text { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rl-remaining-label { margin: 0; font-size: 0.78rem; color: var(--muted); }
