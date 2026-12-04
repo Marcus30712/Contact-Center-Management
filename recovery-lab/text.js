@@ -172,3 +172,35 @@ export const RECOVERY_TEXT = {
   ),
   reset: tx('처음부터', 'Start over'),
 };
+
+// Wording for the formula box (added 2026-12-05). Korean first; English is
+// filled in after the Korean review, so `en` is empty for now.
+const k = (ko) => ({ ko, en: '' });
+export const FORMULA_TEXT = {
+  summary: k('계산식 보기'),
+  intro: k('지금 슬라이더 값을 넣은 식입니다. 강조된 숫자는 바꿀 수 있는 값과 계산 결과입니다. 슬라이더를 움직이면 함께 바뀝니다.'),
+  seated: k('① 착석 인원'),
+  seatedLong: k('(안 줄 때 장기)'),
+  recovery: k('② 회복 시간을 줄 때'),
+  short: k('③ 안 줄 때 (단기)'),
+  long: k('④ 안 줄 때 (단기 + 장기)'),
+  breakeven: k('⑤ 손익분기'),
+  retrain: k('⑥ 장기 비용'),
+  aht: k('처리 시간'),
+  volume: k('문의량'),
+  intensity: k('트래픽'),
+  pw: k('대기 확률'),
+  sl: k('서비스 레벨'),
+  unplanned: k('계획되지 않은 Shrinkage'),
+  erlang: k('얼랑'),
+  sameAsShort: k('처리 시간과 문의량은 단기와 같습니다.'),
+  zeroRecovery: k('회복 시간이 0분이면 안 줄 때 (단기 + 장기)와 같습니다.'),
+  overload: k('과부하 (S ≤ A): 대기열이 계속 늘어납니다'),
+  erlangNote: k('P_w는 얼랑 C로 구한 대기 확률이고, t는 목표 응답 시간(분)입니다. 식은 인력 산정 실험실과 같습니다.'),
+  beWin: k('지금 회복 {r}분 → 단기만으로도 이득'),
+  beLose: k('지금 회복 {r}분 → 단기로는 손해, 장기 영향(조퇴·결근, 퇴사)이 있어야 이득'),
+  beEqual: k('지금 회복 {r}분 → 단기로는 비슷'),
+  beNoHard: k('고난도 콜이 없으면 회복 시간의 효과도 없습니다.'),
+  beNote: k('아주 작은 곱셈 항을 뺀 근사입니다.'),
+  units: { min: k('분'), count: k('건'), people: k('명'), weeks: k('주'), percent: k('%') },
+};

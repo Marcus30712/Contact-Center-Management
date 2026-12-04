@@ -5,7 +5,8 @@
 import { h } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { RECOVERY_INPUTS, scenarios } from './model.js';
-import { RECOVERY_TEXT as T, fill } from './text.js';
+import { RECOVERY_TEXT as T, FORMULA_TEXT as F, fill } from './text.js';
+import { renderFormulas } from './render-formulas.js';
 
 const GROUPS = ['base', 'recovery', 'impact'];
 const COLUMNS = ['recovery', 'short', 'long'];
@@ -69,6 +70,12 @@ export function renderDashboard(root, values, lang, { onInput, statusDelay = 600
   let statusTimer = null;
   let announce = false; // nothing is announced for the first draw
   const retrain = h('p', { class: 'rl-retrain', 'data-retrain': true });
+  const formulaBody = h('div', { class: 'rl-formulas-body' });
+  const formulaBox = h('details', { class: 'rl-formulas', 'data-formulas': true }, [
+    h('summary', { text: tr(F.summary) }),
+    h('p', { class: 'rl-formulas-intro', text: tr(F.intro) }),
+    formulaBody,
+  ]);
 
   function update(v) {
     for (const input of RECOVERY_INPUTS) {
@@ -95,6 +102,7 @@ export function renderDashboard(root, values, lang, { onInput, statusDelay = 600
       statusTimer = setTimeout(() => { status.textContent = text; }, statusDelay);
     }
     retrain.textContent = fill(tr(T.retrainLine), s.retrain);
+    renderFormulas(formulaBody, v, s, lang);
   }
 
   const section = (cls, heading, children) => h('section', { class: cls }, [h('h2', { text: tr(heading) }), ...children]);
@@ -105,6 +113,7 @@ export function renderDashboard(root, values, lang, { onInput, statusDelay = 600
     section('rl-results', T.resultsHeading, [
       h('div', { class: 'rl-columns' }, columns),
       h('div', { class: 'rl-long-cost' }, [h('h3', { text: tr(T.retrainHeading) }), retrain]),
+      formulaBox,
     ]),
     section('rl-inputs', T.inputsHeading, groups),
     h('p', { class: 'rl-assumptions', text: tr(T.assumptions) }),

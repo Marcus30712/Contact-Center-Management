@@ -47,3 +47,18 @@
 @media (prefers-reduced-motion: reduce) { .rl-ring-progress { transition: none; } }
 .rl-timer-text { position: relative; display: flex; flex-direction: column; align-items: center; }
 .rl-remaining-label { margin: 0; font-size: 0.78rem; color: var(--muted); }
+
+/* formula box */
+.rl-formulas { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.rl-formulas > summary { cursor: pointer; padding: 12px 14px; font-weight: 700; color: var(--accent); min-height: 44px; }
+.rl-formulas > summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 12px; }
+.rl-formulas-intro { margin: 0 14px 6px; font-size: 0.85rem; color: var(--muted); }
+.rl-formulas-body { padding: 0 14px 14px; overflow-x: auto; }
+.f-head { margin: 14px 0 4px; font-size: 0.92rem; }
+.f-line { margin: 2px 0; font-size: 0.9rem; line-height: 1.7; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.f-label { color: var(--muted); }
+.f-sym { font-style: italic; font-family: Georgia, 'Times New Roman', serif; }
+.f-in { padding: 0 3px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.f-out { color: var(--ink); }
+.f-note { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+.f-line sup { font-size: 0.72em; }

@@ -3,7 +3,8 @@
 // term), and not giving it (short + long term). No DOM here.
 //
 // Every starting value is an example assumption for practice, not research.
-import { compute } from '../staffing-calculator/model.js';
+import { compute, INTERVAL_MINUTES } from '../staffing-calculator/model.js';
+import { trafficIntensity, waitingProbability } from '../staffing-calculator/erlang.js';
 
 export const RECOVERY_INPUTS = [
   { id: 'volume', group: 'base', min: 10, max: 300, step: 5, initial: 100, unit: 'count' },
@@ -31,12 +32,16 @@ const tidy = (x) => Math.round(x * 1e6) / 1e6;
 
 function column(base, { volume, aht, unplanned }) {
   const r = compute({ ...base, volume, aht, unplanned });
+  // The Erlang pieces, so the formula box can show the same numbers.
+  const intensity = trafficIntensity(volume, aht, INTERVAL_MINUTES);
   return {
     volume: tidy(volume),
     aht: tidy(aht),
     unplanned,
     seated: r.seated,
     overloaded: r.overloaded,
+    intensity,
+    pw: r.overloaded ? null : waitingProbability(r.seated, intensity),
     slPercent: r.overloaded ? null : (r.serviceLevel * 100).toFixed(1),
   };
 }
@@ -75,7 +80,16 @@ export function scenarios(values) {
     else verdict = diff > 0 ? { kind: 'recovery', diff: diff.toFixed(1) } : { kind: 'none', diff: (-diff).toFixed(1) };
   }
 
+  // Short-term break-even (approximation that drops the tiny cross term):
+  // recovery wins on its own while r < T × k × (a + q).
+  const limit = tidy(aht * values.affectedCalls * ((values.ahtIncrease + values.repeatRate) / 100));
+  let kind;
+  if (noHard) kind = 'noHard';
+  else if (Math.abs(values.recoveryMin - limit) < 1e-9) kind = 'equal';
+  else kind = values.recoveryMin < limit ? 'win' : 'lose';
+
   return {
+    breakeven: { limit, kind },
     recovery: giving,
     short,
     long,
