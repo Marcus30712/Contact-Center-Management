@@ -69,3 +69,22 @@ test('slider values and results are marked so they stand out', () => {
   assert.ok(formulas(root).querySelectorAll('.f-in').length > 10);
   assert.ok(formulas(root).querySelectorAll('.f-out').length > 8);
 });
+
+test('the formula box opens with what Erlang C is, its general formulas and a glossary link', () => {
+  const { root } = setupDom();
+  renderDashboard(root, recoveryInitial(), 'ko', { onInput() {} });
+  const intro = root.querySelector('[data-formula-erlang]');
+  const text = intro.textContent.replace(/\s+/g, ' ');
+  assert.match(text, /얼랑 C란/);
+  assert.match(text, /A = λ ÷ 30 × T/);
+  assert.match(text, /SL = 1 − Pw × e/);
+  assert.match(text, /기다리다 끊는 고객이 없다고/);
+  assert.equal(intro.querySelector('a[data-glossary]').getAttribute('href'), '../glossary/#erlang-c');
+  assert.ok(intro.compareDocumentPosition(root.querySelector('[data-formula="seated"]')) & 4, 'Erlang C comes before ①');
+});
+
+test('English formula box has no Hangul', () => {
+  const { root } = setupDom();
+  renderDashboard(root, recoveryInitial(), 'en', { onInput() {} });
+  assert.ok(!/[가-힣]/.test(root.querySelector('[data-formulas]').textContent));
+});

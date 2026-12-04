@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RECOVERY_TEXT as T } from '../../recovery-lab/text.js';
+import { RECOVERY_TEXT as T, FORMULA_TEXT as F } from '../../recovery-lab/text.js';
 import { RECOVERY_INPUTS } from '../../recovery-lab/model.js';
 
 function leaves(obj, path = []) {
@@ -47,4 +47,15 @@ test('site wording rules', () => {
   assert.match(T.verdict.recovery.ko, /\{diff\}/);
   assert.match(T.retrainLine.ko, /\{total\}.*\{leavers\}.*\{weeksEach\}/s);
   assert.match(T.exampleNote.ko, /예시 가정/);
+});
+
+test('the formula box has Korean and English', () => {
+  const all = leaves(F);
+  assert.ok(all.length > 30);
+  for (const [p, x] of all) {
+    assert.ok(x.ko.trim().length > 0, p);
+    assert.ok(x.en.trim().length > 0, `${p} needs English`);
+    assert.ok(!/[가-힣]/.test(x.en), `${p} English has Hangul`);
+  }
+  for (const k of ['beWin', 'beLose', 'beEqual']) assert.match(F[k].en, /\{r\}/);
 });

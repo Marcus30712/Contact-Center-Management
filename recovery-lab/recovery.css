@@ -62,3 +62,7 @@
 .f-out { color: var(--ink); }
 .f-note { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
 .f-line sup { font-size: 0.72em; }
+.f-erlang { padding: 4px 12px 10px; margin: 4px 0 6px; border-radius: 12px; background: var(--accent-soft); }
+.f-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 4px; }
+.f-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px 2px; }
+.f-frac > span:last-child { padding: 2px 4px 0; }

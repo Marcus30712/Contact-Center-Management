@@ -173,34 +173,58 @@ export const RECOVERY_TEXT = {
   reset: tx('처음부터', 'Start over'),
 };
 
-// Wording for the formula box (added 2026-12-05). Korean first; English is
-// filled in after the Korean review, so `en` is empty for now.
-const k = (ko) => ({ ko, en: '' });
+// Wording for the formula box (added 2026-12-05; English and the Erlang C
+// introduction added after the Korean review).
 export const FORMULA_TEXT = {
-  summary: k('계산식 보기'),
-  intro: k('지금 슬라이더 값을 넣은 식입니다. 강조된 숫자는 바꿀 수 있는 값과 계산 결과입니다. 슬라이더를 움직이면 함께 바뀝니다.'),
-  seated: k('① 착석 인원'),
-  seatedLong: k('(안 줄 때 장기)'),
-  recovery: k('② 회복 시간을 줄 때'),
-  short: k('③ 안 줄 때 (단기)'),
-  long: k('④ 안 줄 때 (단기 + 장기)'),
-  breakeven: k('⑤ 손익분기'),
-  retrain: k('⑥ 장기 비용'),
-  aht: k('처리 시간'),
-  volume: k('문의량'),
-  intensity: k('트래픽'),
-  pw: k('대기 확률'),
-  sl: k('서비스 레벨'),
-  unplanned: k('계획되지 않은 Shrinkage'),
-  erlang: k('얼랑'),
-  sameAsShort: k('처리 시간과 문의량은 단기와 같습니다.'),
-  zeroRecovery: k('회복 시간이 0분이면 안 줄 때 (단기 + 장기)와 같습니다.'),
-  overload: k('과부하 (S ≤ A): 대기열이 계속 늘어납니다'),
-  erlangNote: k('P_w는 얼랑 C로 구한 대기 확률이고, t는 목표 응답 시간(분)입니다. 식은 인력 산정 실험실과 같습니다.'),
-  beWin: k('지금 회복 {r}분 → 단기만으로도 이득'),
-  beLose: k('지금 회복 {r}분 → 단기로는 손해, 장기 영향(조퇴·결근, 퇴사)이 있어야 이득'),
-  beEqual: k('지금 회복 {r}분 → 단기로는 비슷'),
-  beNoHard: k('고난도 콜이 없으면 회복 시간의 효과도 없습니다.'),
-  beNote: k('아주 작은 곱셈 항을 뺀 근사입니다.'),
-  units: { min: k('분'), count: k('건'), people: k('명'), weeks: k('주'), percent: k('%') },
+  summary: tx('계산식 보기', 'Show the formulas'),
+  intro: tx(
+    '지금 슬라이더 값을 넣은 식입니다. 강조된 숫자는 바꿀 수 있는 값과 계산 결과입니다. 슬라이더를 움직이면 함께 바뀝니다.',
+    'These are the formulas with your current slider values put in. Highlighted numbers are values you can change and the results. They change as you move the sliders.',
+  ),
+  // ⓪ Erlang C
+  erlangHead: tx('⓪ 얼랑 C란?', '⓪ What is Erlang C?'),
+  erlangWhat: tx(
+    '문의가 무작위로 들어올 때, 상담사 S명이 트래픽 A를 받으면 고객이 기다리게 될 확률을 구하는 공식입니다. 이 확률로 서비스 레벨을 계산합니다.',
+    'A formula for the chance that a customer has to wait when contacts arrive at random and S agents take traffic A. Service level is worked out from that chance.',
+  ),
+  erlangTraffic: tx('트래픽: 일이 고르게 들어온다면 몇 명이 계속 바쁜가', 'Traffic: how many people the work would keep busy if it arrived evenly'),
+  erlangPw: tx('대기 확률: 고객이 기다리게 될 확률 (S가 A보다 커야 함)', 'Waiting probability: the chance a customer has to wait (S must be greater than A)'),
+  erlangSl: tx('서비스 레벨: 목표 시간 t 안에 응답하는 비율', 'Service level: the share answered within the target time t'),
+  erlangLimits: tx(
+    '가정: 문의가 무작위로 들어오고, 기다리다 끊는 고객이 없다고 봅니다. 그래서 실제보다 대기를 길게 볼 수 있습니다. 아래 ①~④는 이 식에 지금 값을 넣은 것입니다.',
+    'Assumptions: contacts arrive at random and no waiting customer hangs up, so it can show longer waits than real life. ① to ④ below put your current values into these formulas.',
+  ),
+  erlangLink: tx('용어집: 얼랑 C', 'Glossary: Erlang C'),
+  seated: tx('① 착석 인원', '① Agents seated'),
+  seatedLong: tx('(안 줄 때 장기)', '(without it, long term)'),
+  recovery: tx('② 회복 시간을 줄 때', '② With recovery time'),
+  short: tx('③ 안 줄 때 (단기)', '③ Without it (short term)'),
+  long: tx('④ 안 줄 때 (단기 + 장기)', '④ Without it (short + long term)'),
+  breakeven: tx('⑤ 손익분기', '⑤ Break-even'),
+  retrain: tx('⑥ 장기 비용', '⑥ Long-term cost'),
+  aht: tx('처리 시간', 'Handle time'),
+  volume: tx('문의량', 'Contacts'),
+  intensity: tx('트래픽', 'Traffic'),
+  pw: tx('대기 확률', 'Waiting probability'),
+  sl: tx('서비스 레벨', 'Service level'),
+  unplanned: tx('계획되지 않은 Shrinkage', 'Unplanned Shrinkage'),
+  erlang: tx('얼랑', 'Erlangs'),
+  sameAsShort: tx('처리 시간과 문의량은 단기와 같습니다.', 'Handle time and contacts are the same as the short term.'),
+  zeroRecovery: tx('회복 시간이 0분이면 안 줄 때 (단기 + 장기)와 같습니다.', 'With 0 minutes of recovery, this is the same as without it (short + long term).'),
+  overload: tx('과부하 (S ≤ A): 대기열이 계속 늘어납니다', 'Overloaded (S ≤ A): the queue keeps growing'),
+  erlangNote: tx(
+    'P_w는 얼랑 C로 구한 대기 확률이고, t는 목표 응답 시간(분)입니다. 식은 인력 산정 실험실과 같습니다.',
+    'P_w is the waiting probability from Erlang C, and t is the target answer time in minutes. The formulas are the same as the Staffing Lab.',
+  ),
+  beWin: tx('지금 회복 {r}분 → 단기만으로도 이득', 'Recovery now {r} min → it pays off even in the short term'),
+  beLose: tx(
+    '지금 회복 {r}분 → 단기로는 손해, 장기 영향(조퇴·결근, 퇴사)이 있어야 이득',
+    'Recovery now {r} min → a loss in the short term; it pays off only with the long-term effects (early leave and absence, leavers)',
+  ),
+  beEqual: tx('지금 회복 {r}분 → 단기로는 비슷', 'Recovery now {r} min → about even in the short term'),
+  beNoHard: tx('고난도 콜이 없으면 회복 시간의 효과도 없습니다.', 'With no hard calls, recovery time has no effect.'),
+  beNote: tx('아주 작은 곱셈 항을 뺀 근사입니다.', 'An approximation that leaves out a very small cross term.'),
+  units: {
+    min: tx('분', ' min'), count: tx('건', ' contacts'), people: tx('명', ' people'), weeks: tx('주', ' weeks'), percent: tx('%', '%'),
+  },
 };
