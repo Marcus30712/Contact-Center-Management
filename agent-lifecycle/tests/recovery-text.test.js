@@ -8,14 +8,27 @@ function leaves(obj, path = []) {
   return Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? leaves(v, [...path, k]) : []));
 }
 
-test('every text has Korean; English is a string (filled after Korean is confirmed)', () => {
+test('every text has Korean and English (English filled after the Korean review, 2026-12-05)', () => {
   const all = leaves(T);
   assert.ok(all.length > 40);
   for (const [p, x] of all) {
-    assert.equal(typeof x.ko, 'string', p);
     assert.ok(x.ko.trim().length > 0, p);
-    assert.equal(typeof x.en, 'string', p);
+    assert.ok(x.en.trim().length > 0, `${p} needs English`);
+    assert.ok(!/[가-힣]/.test(x.en), `${p} English has Hangul`);
   }
+});
+
+test('English keeps the placeholders and site terms', () => {
+  assert.match(T.verdict.recovery.en, /\{diff\}/);
+  assert.match(T.verdict.none.en, /\{diff\}/);
+  assert.match(T.retrainLine.en, /\{total\}.*\{leavers\}.*\{weeksEach\}/s);
+  assert.match(T.todayHard.en, /\{n\}/);
+  assert.match(T.alert.en, /\{n\}/);
+  assert.equal(T.label.aht.en, 'Average handle time (AHT)');
+  assert.equal(T.label.planned.en, 'Planned Shrinkage');
+  assert.equal(T.label.unplanned.en, 'Unplanned Shrinkage');
+  assert.match(T.hint.retrainWeeks.en, /Basic Training.*OJT.*Nesting.*Go Live/s);
+  assert.match(T.alert.en, /Team Leader/);
 });
 
 test('every input has a label and a hint; every unit is named', () => {
