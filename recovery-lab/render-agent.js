@@ -75,7 +75,7 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
       return h('section', { class: 'rl-phase rl-phase-call' }, [
         h('p', { class: 'rl-phase-name', 'data-phase': true, text: tr(T.onCall) }),
         h('p', { class: 'rl-phase-line', text: tr(T.onCallLine) }),
-        h('div', { class: 'rl-actions' }, [button('end', T.endCall), button('hard', T.hardCall, 'btn btn-primary')]),
+        h('div', { class: 'rl-actions' }, [button('end', T.endCall), button('hard', T.hardCall, 'btn primary')]),
       ]);
     }
     const left = recovery.endsAt - clock.now();
@@ -93,7 +93,7 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
         remainingEl,
       ]),
       h('p', { class: 'rl-breathe', text: tr(T.breathe) }),
-      h('div', { class: 'rl-actions' }, [button('ready', T.ready, 'btn btn-primary')]),
+      h('div', { class: 'rl-actions' }, [button('ready', T.ready, 'btn primary')]),
     ]);
   }
 
@@ -115,7 +115,7 @@ export function renderAgent(root, initial, lang, { clock = systemClock, reducedM
       phaseCard(),
       h('div', { class: 'rl-demo-tools' }, [
         h('label', { class: 'rl-fast', for: 'rl-fast' }, [fast, ' ', tr(T.fastDemo)]),
-        button('reset', T.reset, 'btn btn-quiet'),
+        button('reset', T.reset, 'btn ghost'),
       ]),
     );
   }
