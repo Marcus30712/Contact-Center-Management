@@ -209,3 +209,16 @@ export const CHANNEL_GLOSSARY = { seats: 'occupancy', needed: 'fte', weekly: 'sh
 export function fill(template, values) {
   return template.replace(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match));
 }
+
+// What both labs leave out, in three plain lines (shown folded under each lab).
+export const LIMITS_TEXT = {
+  summary: { ko: '이 실험실이 보지 않는 것', en: 'What this lab leaves out' },
+  items: [
+    { ko: '바쁜 시간대: 실제로는 문의가 몰리는 시간이 있습니다. 그 시간에는 여기서 나온 것보다 인원이 더 필요합니다.',
+      en: 'Busy hours: in real life contacts bunch up at certain times. In those hours you need more people than shown here.' },
+    { ko: '기다리다 끊는 고객: 이 계산은 고객이 끝까지 기다린다고 봅니다. 실제로는 일부가 끊어서, 서비스 레벨은 조금 높게 나오고 대신 포기한 고객이 생깁니다.',
+      en: 'Customers who hang up: this calculation assumes everyone waits. In real life some hang up, so service level comes out a little higher and some customers are lost instead.' },
+    { ko: '30분마다의 흔들림: 같은 조건이어도 들어오는 문의 수는 30분마다 다릅니다. 어떤 30분은 결과가 이보다 좋고, 어떤 30분은 나쁩니다.',
+      en: 'Swings between intervals: even with the same settings, the number of contacts differs every 30 minutes. Some intervals do better than this, some worse.' },
+  ],
+};

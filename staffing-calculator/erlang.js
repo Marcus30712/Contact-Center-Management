@@ -57,7 +57,9 @@ function roundHalfEven(x) {
 // Fewest seated positions that reach the target service level (`raw`), and
 // the headcount to roster once shrinkage is allowed for (`positions`).
 export function requiredPositions(intensity, aht, target, { serviceLevel: goal = 0.8, shrinkage = 0 } = {}) {
-  let raw = roundHalfEven(intensity + 1);
+  // Start at the first whole number above the traffic. (pyworkforce starts at
+  // round(intensity + 1), which can skip the true minimum by one seat.)
+  let raw = Math.floor(intensity) + 1;
   while (!(raw > intensity) || serviceLevel(raw, intensity, aht, target) < goal) raw += 1;
   return { raw, positions: Math.ceil(raw / (1 - shrinkage)) };
 }

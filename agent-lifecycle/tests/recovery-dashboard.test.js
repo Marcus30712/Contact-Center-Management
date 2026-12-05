@@ -6,12 +6,12 @@ import { recoveryInitial } from '../../recovery-lab/model.js';
 
 const metric = (root, col, m) => root.querySelector(`[data-column="${col}"] [data-metric="${m}"]`).textContent;
 
-test('sliders in three groups, each marked as example assumptions', () => {
+test('sliders in groups (four first, the rest folded), each marked as example assumptions', () => {
   const { root } = setupDom();
   renderDashboard(root, recoveryInitial(), 'ko', { onInput() {} });
   assert.equal(root.querySelectorAll('input[type=range][data-input]').length, 14);
   const groups = root.querySelectorAll('[data-group]');
-  assert.deepEqual([...groups].map((g) => g.getAttribute('data-group')), ['base', 'recovery', 'impact']);
+  assert.deepEqual([...groups].map((g) => g.getAttribute('data-group')), ['core', 'base', 'impact']);
   for (const g of groups) assert.match(g.querySelector('[data-example]').textContent, /예시 가정/);
 });
 
