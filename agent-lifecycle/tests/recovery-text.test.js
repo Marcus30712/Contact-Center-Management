@@ -59,3 +59,10 @@ test('the formula box has Korean and English', () => {
   }
   for (const k of ['beWin', 'beLose', 'beEqual']) assert.match(F[k].en, /\{r\}/);
 });
+
+test('the assumptions note says what the call-by-call simulation found (2026-12-05 verification)', () => {
+  assert.match(T.assumptions.ko, /상담사 한 명씩 실제 흐름대로 시뮬레이션하면/);
+  assert.match(T.assumptions.ko, /안 줄 때의 손실은 이보다 조금 작게/);
+  assert.match(T.assumptions.en, /call by call/);
+  assert.match(T.assumptions.en, /slightly smaller/);
+});

@@ -145,8 +145,8 @@ export const RECOVERY_TEXT = {
   ),
   retrainHeading: tx('장기 비용', 'Long-term cost'),
   assumptions: tx(
-    '이 숫자는 연구 결과가 아니라 예시 가정입니다. 고난도 콜 뒤 처리 시간, 재문의, 결근 기록처럼 우리 센터의 데이터로 바꿔 보는 것이 이 화면의 목적입니다. 회복 시간을 주면 지친 채 받는 콜의 영향(처리 시간 증가, 재문의, 조퇴·결근, 퇴사)이 생기지 않는다고 가정합니다. 서비스 레벨은 인력 산정 실험실과 같은 계산(얼랑 C, 30분 한 구간)입니다.',
-    'These numbers are example assumptions, not research findings. The point of this screen is to replace them with your own center\'s data, such as handle time after hard calls, repeat contacts and absence records. With recovery time, the effects of taking calls while worn out (longer handle time, repeat contacts, early leave and absence, leavers) are assumed not to happen. Service level uses the same calculation as the Staffing Lab (Erlang C, one 30-minute interval).',
+    '이 숫자는 연구 결과가 아니라 예시 가정입니다. 고난도 콜 뒤 처리 시간, 재문의, 결근 기록처럼 우리 센터의 데이터로 바꿔 보는 것이 이 화면의 목적입니다. 회복 시간을 주면 지친 채 받는 콜의 영향(처리 시간 증가, 재문의, 조퇴·결근, 퇴사)이 생기지 않는다고 가정합니다. 서비스 레벨은 인력 산정 실험실과 같은 계산(얼랑 C, 30분 한 구간)입니다. 상담사 한 명씩 실제 흐름대로 시뮬레이션하면 결론은 같지만, 안 줄 때의 손실은 이보다 조금 작게(예시 값에서 약 1%p) 나옵니다.',
+    'These numbers are example assumptions, not research findings. The point of this screen is to replace them with your own center\'s data, such as handle time after hard calls, repeat contacts and absence records. With recovery time, the effects of taking calls while worn out (longer handle time, repeat contacts, early leave and absence, leavers) are assumed not to happen. Service level uses the same calculation as the Staffing Lab (Erlang C, one 30-minute interval). Simulated call by call, agent by agent, the conclusion is the same, but the loss without recovery time comes out slightly smaller (about 1 point with the example values).',
   ),
   glossaryLink: tx('용어집', 'Glossary'),
 
