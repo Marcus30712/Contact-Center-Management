@@ -25,10 +25,12 @@ export const RECOVERY_TEXT = {
 
   // --- dashboard ---
   group: {
+    core: tx('먼저 바꿔 볼 값', 'Values to try first'),
     base: tx('기본 운영 값', 'Basic operations values'),
     recovery: tx('회복 시간', 'Recovery time'),
     impact: tx('회복 시간을 안 줄 때의 영향', 'Effects of not giving recovery time'),
   },
+  moreSummary: tx('가정 더 바꿔 보기 ({n}개)', 'Change more assumptions ({n})'),
   exampleTag: tx('예시 가정', 'Example assumption'),
   label: {
     volume: tx('문의량', 'Contact volume'),

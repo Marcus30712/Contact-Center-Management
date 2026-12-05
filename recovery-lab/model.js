@@ -6,19 +6,20 @@
 import { compute, INTERVAL_MINUTES } from '../staffing-calculator/model.js';
 import { trafficIntensity, waitingProbability } from '../staffing-calculator/erlang.js';
 
+// `core: true` marks the four sliders shown first; the rest sit under "change more assumptions".
 export const RECOVERY_INPUTS = [
   { id: 'volume', group: 'base', min: 10, max: 300, step: 5, initial: 100, unit: 'count' },
   { id: 'aht', group: 'base', min: 1, max: 15, step: 0.5, initial: 3, unit: 'min' },
-  { id: 'rostered', group: 'base', min: 1, max: 80, step: 1, initial: 20, unit: 'people' },
+  { id: 'rostered', core: true, group: 'base', min: 1, max: 80, step: 1, initial: 20, unit: 'people' },
   { id: 'planned', group: 'base', min: 0, max: 40, step: 1, initial: 20, unit: 'percent' },
   { id: 'unplanned', group: 'base', min: 0, max: 30, step: 1, initial: 10, unit: 'percent' },
   { id: 'target', group: 'base', min: 10, max: 120, step: 5, initial: 20, unit: 'sec' },
-  { id: 'hardShare', group: 'recovery', min: 0, max: 40, step: 1, initial: 10, unit: 'percent' },
-  { id: 'recoveryMin', group: 'recovery', min: 0, max: 10, step: 0.5, initial: 2, unit: 'min' },
+  { id: 'hardShare', core: true, group: 'recovery', min: 0, max: 40, step: 1, initial: 10, unit: 'percent' },
+  { id: 'recoveryMin', core: true, group: 'recovery', min: 0, max: 10, step: 0.5, initial: 2, unit: 'min' },
   { id: 'affectedCalls', group: 'impact', min: 0, max: 10, step: 1, initial: 3, unit: 'calls' },
   { id: 'ahtIncrease', group: 'impact', min: 0, max: 50, step: 1, initial: 15, unit: 'percent' },
   { id: 'repeatRate', group: 'impact', min: 0, max: 50, step: 1, initial: 10, unit: 'percent' },
-  { id: 'absenceUp', group: 'impact', min: 0, max: 15, step: 1, initial: 3, unit: 'points' },
+  { id: 'absenceUp', core: true, group: 'impact', min: 0, max: 15, step: 1, initial: 3, unit: 'points' },
   { id: 'extraLeavers', group: 'impact', min: 0, max: 10, step: 1, initial: 2, unit: 'people' },
   { id: 'retrainWeeks', group: 'impact', min: 1, max: 26, step: 1, initial: 8, unit: 'weeks' },
 ];

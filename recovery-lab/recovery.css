@@ -66,3 +66,7 @@
 .f-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 4px; }
 .f-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px 2px; }
 .f-frac > span:last-child { padding: 2px 4px 0; }
+.rl-more { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+.rl-more > summary { cursor: pointer; padding: 12px 14px; font-weight: 700; color: var(--accent); min-height: 44px; }
+.rl-more > summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 12px; }
+.rl-more > .rl-group { margin: 0 10px 12px; }

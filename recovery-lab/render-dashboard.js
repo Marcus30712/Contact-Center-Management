@@ -7,6 +7,7 @@ import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { RECOVERY_INPUTS, scenarios } from './model.js';
 import { RECOVERY_TEXT as T, FORMULA_TEXT as F, fill } from './text.js';
 import { renderFormulas } from './render-formulas.js';
+import { renderLimits } from '../staffing-calculator/limits.js';
 
 const GROUPS = ['base', 'recovery', 'impact'];
 const COLUMNS = ['recovery', 'short', 'long'];
@@ -43,10 +44,19 @@ export function renderDashboard(root, values, lang, { onInput, statusDelay = 600
       ]),
     ]);
   };
-  const groups = GROUPS.map((g) => h('fieldset', { class: 'rl-group', 'data-group': g }, [
-    h('legend', {}, [tr(T.group[g]), ' ', h('span', { class: 'rl-example', 'data-example': true, text: tr(T.exampleTag) })]),
-    ...RECOVERY_INPUTS.filter((i) => i.group === g).map(field),
-  ]));
+  // Four sliders first; the other ten are folded away so the screen stays simple.
+  const group = (id, inputs) => h('fieldset', { class: 'rl-group', 'data-group': id }, [
+    h('legend', {}, [tr(T.group[id]), ' ', h('span', { class: 'rl-example', 'data-example': true, text: tr(T.exampleTag) })]),
+    ...inputs.map(field),
+  ]);
+  const rest = RECOVERY_INPUTS.filter((i) => !i.core);
+  const groups = [
+    group('core', RECOVERY_INPUTS.filter((i) => i.core)),
+    h('details', { class: 'rl-more', 'data-more': true }, [
+      h('summary', { text: fill(tr(T.moreSummary), { n: rest.length }) }),
+      ...GROUPS.map((g) => [g, rest.filter((i) => i.group === g)]).filter(([, list]) => list.length).map(([g, list]) => group(g, list)),
+    ]),
+  ];
 
   // --- result columns ---
   const cells = {};
@@ -117,6 +127,7 @@ export function renderDashboard(root, values, lang, { onInput, statusDelay = 600
     ]),
     section('rl-inputs', T.inputsHeading, groups),
     h('p', { class: 'rl-assumptions', text: tr(T.assumptions) }),
+    renderLimits(lang),
   );
   update(values);
   announce = true;

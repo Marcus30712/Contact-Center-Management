@@ -4,6 +4,7 @@ import { h, s } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { INPUTS, compute } from './model.js';
 import { STAFFING_TEXT as T, GLOSSARY_LINKS, fill } from './text.js';
+import { renderLimits } from './limits.js';
 
 const COLUMNS = 10; // people per row in the picture
 const CELL = 24;
@@ -191,6 +192,7 @@ export function renderCalculator(root, values, lang, { onInput, statusDelay = 60
     ]),
     section('ref-section', T.limitsHeading, [
       h('p', {}, [`${tr(T.limits)} `, glossaryLink('limits', 'WFM')]),
+      renderLimits(lang),
       h('p', { text: tr(T.countryNote) }),
       h('p', {}, [`${tr(T.credit)} `, h('a', { 'data-credit': true, href: '../references/', text: tr(T.creditLink) })]),
     ]),
