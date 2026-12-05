@@ -25,7 +25,7 @@ export const STAFFING_TEXT = {
     target: { ko: '목표 응답 시간', en: 'Target answer time' },
   },
   hint: {
-    volume: { ko: '30분 동안 들어오는 문의 수입니다.', en: 'Contacts arriving in 30 minutes.' },
+    volume: { ko: '1시간 동안 들어오는 문의 수입니다.', en: 'Contacts arriving in 1 hour.' },
     aht: { ko: '문의 한 건을 처리하는 데 걸리는 평균 시간입니다.', en: 'The average time it takes to handle one contact.' },
     rostered: { ko: '이 시간대 근무표에 있는 상담사 수입니다.', en: 'Agents on the schedule for this time slot.' },
     planned: { ko: '휴식, 교육, 회의처럼 미리 계획된 시간입니다.', en: 'Time planned in advance, such as breaks, training and meetings.' },
@@ -129,11 +129,11 @@ export const GLOSSARY_LINKS = {
 
 // Channel comparison wording. Korean is the approved copy
 // (docs/superpowers/specs/2026-11-21-staffing-channels-copy.md), English follows
-// the .en.md doc; tests compare both. Wording shared with the 30-minute practice
+// the .en.md doc; tests compare both. Wording shared with the one-hour practice
 // (Shrinkage, AHT, target, gaps, notes) is read from STAFFING_TEXT, not copied.
 export const CHANNEL_TEXT = {
   tabsLabel: { ko: "실험실 화면", en: "Lab screens" },
-  tabPractice: { ko: "30분 연습", en: "30-minute practice" },
+  tabPractice: { ko: "1시간 연습", en: "1-hour practice" },
   tabChannels: { ko: "채널 비교", en: "Channel comparison" },
   channelsIntro: { ko: "전화·채팅·이메일을 나란히 놓고, 센터 전체로 필요한 인원과 근무 시간, 추가근무를 계산해 보는 연습 화면입니다.", en: "A practice screen: set phone, chat and email side by side and work out the staff, working hours and overtime the whole center needs." },
   commonHeading: { ko: "센터 공통 값", en: "Center-wide values" },
@@ -218,7 +218,7 @@ export const LIMITS_TEXT = {
       en: 'Busy hours: in real life contacts bunch up at certain times. In those hours you need more people than shown here.' },
     { ko: '기다리다 끊는 고객: 이 계산은 고객이 끝까지 기다린다고 봅니다. 실제로는 일부가 끊어서, 서비스 레벨은 조금 높게 나오고 대신 포기한 고객이 생깁니다.',
       en: 'Customers who hang up: this calculation assumes everyone waits. In real life some hang up, so service level comes out a little higher and some customers are lost instead.' },
-    { ko: '30분마다의 흔들림: 같은 조건이어도 들어오는 문의 수는 30분마다 다릅니다. 어떤 30분은 결과가 이보다 좋고, 어떤 30분은 나쁩니다.',
-      en: 'Swings between intervals: even with the same settings, the number of contacts differs every 30 minutes. Some intervals do better than this, some worse.' },
+    { ko: '시간마다의 흔들림: 같은 조건이어도 들어오는 문의 수는 시간마다 다릅니다. 어떤 시간은 결과가 이보다 좋고, 어떤 시간은 나쁩니다. WFM 예측표는 이를 15~30분 단위로 더 잘게 봅니다.',
+      en: 'Swings from hour to hour: even with the same settings, the number of contacts differs every hour. Some hours do better than this, some worse. WFM forecasts look at this in finer 15 to 30 minute steps.' },
   ],
 };

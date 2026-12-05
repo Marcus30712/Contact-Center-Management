@@ -22,7 +22,7 @@ export function renderChannels(root, state, lang, { onCommon, onChannel, onToggl
     'aria-label': `${tr(T.glossaryLink)}: ${name}`, text: tr(T.glossaryLink),
   });
 
-  // Wording shared with the 30-minute practice is read from its text.
+  // Wording shared with the one-hour practice is read from its text.
   const labelOf = (id) => C.label[id] ?? T.label[id];
   const hintOf = (kind, id) => {
     if (id === 'aht' && kind !== 'phone') return C.hint[kind === 'chat' ? 'ahtChat' : 'ahtEmail'];

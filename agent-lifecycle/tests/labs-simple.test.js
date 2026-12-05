@@ -61,3 +61,25 @@ test('Recovery Lab: four sliders first, the other ten folded away', () => {
   renderDashboard(en.root, recoveryInitial(), 'en', { onInput() {} });
   assert.ok(!/[가-힣]/.test(en.root.querySelector('.rl-inputs').textContent));
 });
+
+test('volume is per hour in both labs, with the same results as before (2026-12-05)', async () => {
+  const { INTERVAL_MINUTES, INPUTS, compute } = await import('../../staffing-calculator/model.js');
+  const { scenarios } = await import('../../recovery-lab/model.js');
+  const { STAFFING_TEXT } = await import('../../staffing-calculator/text.js');
+  const { RECOVERY_TEXT } = await import('../../recovery-lab/text.js');
+  assert.equal(INTERVAL_MINUTES, 60);
+  const vol = (list) => { const i = list.find((x) => x.id === 'volume'); return [i.min, i.max, i.step, i.initial]; };
+  assert.deepEqual(vol(INPUTS), [20, 600, 10, 200]);
+  assert.deepEqual(vol(RECOVERY_INPUTS), [20, 600, 10, 200]);
+  const r = compute(initialValues());
+  assert.equal(r.serviceLevelPercent, 89);
+  assert.equal(r.required.seated, 14);
+  const s = scenarios(recoveryInitial());
+  assert.deepEqual([s.recovery.slPercent, s.short.slPercent, s.long.slPercent], ['82.0', '81.0', '67.0']);
+  assert.equal(s.short.volume, 206);
+  assert.match(STAFFING_TEXT.hint.volume.ko, /1시간 동안/);
+  assert.match(RECOVERY_TEXT.metric.volume.ko, /1시간 문의량/);
+  assert.match(LIMITS_TEXT.items[2].ko, /15~30분 단위/);
+  const all = JSON.stringify([STAFFING_TEXT.hint, STAFFING_TEXT.tabPractice, RECOVERY_TEXT.hint, RECOVERY_TEXT.metric, RECOVERY_TEXT.assumptions]);
+  assert.ok(!/30분|30 min|30-minute/.test(all));
+});

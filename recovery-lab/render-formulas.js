@@ -29,11 +29,11 @@ export function renderFormulas(root, v, s, lang) {
 
   function erlangLines(prefix, col, ahtSym) {
     if (col.overloaded) {
-      return [line(`${prefix}-a`, F.intensity, [sym('A'), ' = ', IN(num(col.volume)), ' ÷ 30 × ', IN(num(col.aht)), ' = ', OUT(num(col.intensity, 2))]),
+      return [line(`${prefix}-a`, F.intensity, [sym('A'), ' = ', IN(num(col.volume)), ' ÷ 60 × ', IN(num(col.aht)), ' = ', OUT(num(col.intensity, 2))]),
         line(`${prefix}-sl`, F.sl, [OUT(tr(F.overload))])];
     }
     return [
-      line(`${prefix}-a`, F.intensity, [sym('A'), ' = ', num(col.volume), ' ÷ 30 × ', num(col.aht), ' = ', OUT(`${num(col.intensity, 2)} ${tr(F.erlang)}`)]),
+      line(`${prefix}-a`, F.intensity, [sym('A'), ' = ', num(col.volume), ' ÷ 60 × ', num(col.aht), ' = ', OUT(`${num(col.intensity, 2)} ${tr(F.erlang)}`)]),
       line(`${prefix}-pw`, F.pw, [sym('P', 'w'), ' = ', OUT(num(col.pw, 3))]),
       line(`${prefix}-sl`, F.sl, [
         'SL = 1 − ', num(col.pw, 3), ' × e', h('sup', {}, [`−(${col.seated} − ${num(col.intensity, 2)}) × (`, IN(v.target), ' ÷ 60) ÷ ', ahtSym]),
@@ -47,7 +47,7 @@ export function renderFormulas(root, v, s, lang) {
   const erlang = h('section', { class: 'f-erlang', 'data-formula-erlang': true }, [
     head(F.erlangHead),
     h('p', { class: 'f-line', text: tr(F.erlangWhat) }),
-    gen(F.erlangTraffic, [sym('A'), ' = λ ÷ 30 × ', sym('T')]),
+    gen(F.erlangTraffic, [sym('A'), ' = λ ÷ 60 × ', sym('T')]),
     gen(F.erlangPw, [
       sym('P', 'w'), ' = ', h('span', { class: 'f-frac' }, [
         h('span', {}, ['A', h('sup', { text: 'S' }), ' ÷ S! × S ÷ (S − A)']),

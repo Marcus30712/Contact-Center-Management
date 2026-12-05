@@ -4,12 +4,12 @@ import {
   trafficIntensity, serviceLevel, occupancy, averageWait, requiredPositions,
 } from './erlang.js';
 
-export const INTERVAL_MINUTES = 30;
+export const INTERVAL_MINUTES = 60; // volume is contacts per hour (was per 30 minutes until 2026-12-05)
 export const TARGET_SERVICE_LEVEL = 0.8; // shown as an example target
 
 // Screen order. `initial` values are examples for practice, not benchmarks.
 export const INPUTS = [
-  { id: 'volume', min: 10, max: 300, step: 5, initial: 100, unit: 'count' },
+  { id: 'volume', min: 20, max: 600, step: 10, initial: 200, unit: 'count' },
   { id: 'aht', min: 1, max: 15, step: 0.5, initial: 3, unit: 'min' },
   { id: 'rostered', min: 1, max: 80, step: 1, initial: 20, unit: 'people' },
   { id: 'planned', min: 0, max: 40, step: 1, initial: 20, unit: 'percent' },

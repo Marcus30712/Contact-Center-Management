@@ -19,7 +19,7 @@ test('example values: three columns, verdict and retraining line', () => {
   const { root } = setupDom();
   renderDashboard(root, recoveryInitial(), 'ko', { onInput() {} });
   assert.deepEqual(['recovery', 'short', 'long'].map((c) => metric(root, c, 'sl')), ['82.0%', '81.0%', '67.0%']);
-  assert.equal(metric(root, 'short', 'volume'), '103건');
+  assert.equal(metric(root, 'short', 'volume'), '206건');
   assert.equal(metric(root, 'long', 'unplanned'), '13%');
   assert.match(root.querySelector('[data-verdict]').textContent, /15\.0%p 높습니다/);
   assert.match(root.querySelector('[data-retrain]').textContent, /16주 \(퇴사 2명 × 8주\)/);
@@ -42,10 +42,10 @@ test('moving a slider calls onInput; update keeps the same nodes', () => {
 test('overload shows a message, not numbers, and the verdict still reads', () => {
   const { root } = setupDom();
   const view = renderDashboard(root, recoveryInitial(), 'ko', { onInput() {} });
-  view.update({ ...recoveryInitial(), volume: 125 });
+  view.update({ ...recoveryInitial(), volume: 250 });
   assert.match(root.querySelector('[data-column="long"]').textContent, /과부하/);
   assert.match(root.querySelector('[data-verdict]').textContent, /과부하가 됩니다/);
-  view.update({ ...recoveryInitial(), volume: 300 });
+  view.update({ ...recoveryInitial(), volume: 600 });
   assert.match(root.querySelector('[data-verdict]').textContent, /줘도, 안 줘도 과부하/);
   view.update({ ...recoveryInitial(), affectedCalls: 0, absenceUp: 0 });
   assert.match(root.querySelector('[data-verdict]').textContent, /주지 않는 쪽이/);

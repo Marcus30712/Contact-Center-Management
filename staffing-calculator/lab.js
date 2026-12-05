@@ -1,5 +1,5 @@
 // The Staffing Lab page: two tabs over one set of values. "#channels" opens
-// the channel comparison; anything else the 30-minute practice. Planned and
+// the channel comparison; anything else the one-hour practice. Planned and
 // unplanned Shrinkage are one value shared by both tabs.
 import { loadLang, saveLang, t } from '../agent-lifecycle/js/engine/i18n.js';
 import { renderLangToggle } from '../agent-lifecycle/js/render/langToggle.js';

@@ -1,4 +1,4 @@
-// Recovery Lab maths: the same 30-minute interval as the Staffing Lab, run
+// Recovery Lab maths: the same one-hour interval as the Staffing Lab, run
 // three times — giving recovery time after hard calls, not giving it (short
 // term), and not giving it (short + long term). No DOM here.
 //
@@ -8,7 +8,7 @@ import { trafficIntensity, waitingProbability } from '../staffing-calculator/erl
 
 // `core: true` marks the four sliders shown first; the rest sit under "change more assumptions".
 export const RECOVERY_INPUTS = [
-  { id: 'volume', group: 'base', min: 10, max: 300, step: 5, initial: 100, unit: 'count' },
+  { id: 'volume', group: 'base', min: 20, max: 600, step: 10, initial: 200, unit: 'count' },
   { id: 'aht', group: 'base', min: 1, max: 15, step: 0.5, initial: 3, unit: 'min' },
   { id: 'rostered', core: true, group: 'base', min: 1, max: 80, step: 1, initial: 20, unit: 'people' },
   { id: 'planned', group: 'base', min: 0, max: 40, step: 1, initial: 20, unit: 'percent' },
