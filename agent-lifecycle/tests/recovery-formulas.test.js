@@ -13,7 +13,7 @@ test('each column exposes the Erlang pieces used in its formula', () => {
   assert.equal(r2(s.recovery.pw), 0.25);
   assert.equal(r2(s.short.intensity), 10.76);
   assert.equal(s.long.seated, 13);
-  const over = scenarios(v({ volume: 300 }));
+  const over = scenarios(v({ volume: 600 }));
   assert.equal(over.recovery.pw, null);
 });
 
@@ -38,10 +38,10 @@ test('the formula box is closed at first and shows today\'s numbers', () => {
   assert.match(line(root, 'seated'), /⌊20 × \(100 − 20 − 10\) ÷ 100⌋ = 14명/);
   assert.match(line(root, 'seated-long'), /⌊20 × \(100 − 20 − 13\) ÷ 100⌋ = 13명/);
   assert.match(line(root, 'recovery-aht'), /3 \+ 0\.1 × 2 = 3\.2분/);
-  assert.match(line(root, 'recovery-a'), /100 ÷ 30 × 3\.2 = 10\.67/);
+  assert.match(line(root, 'recovery-a'), /200 ÷ 60 × 3\.2 = 10\.67/);
   assert.match(line(root, 'recovery-sl'), /= 82\.0%/);
   assert.match(line(root, 'short-aht'), /3 × \(1 \+ 0\.1 × 3 × 0\.15\) = 3\.135분/);
-  assert.match(line(root, 'short-volume'), /100 × \(1 \+ 0\.1 × 3 × 0\.1\) = 103건/);
+  assert.match(line(root, 'short-volume'), /200 × \(1 \+ 0\.1 × 3 × 0\.1\) = 206건/);
   assert.match(line(root, 'long-sl'), /= 67\.0%/);
   assert.match(line(root, 'breakeven'), /3 × 3 × \(0\.15 \+ 0\.1\) = 2\.25분/);
   assert.match(line(root, 'breakeven'), /단기만으로도 이득/);
@@ -57,7 +57,7 @@ test('moving a slider rewrites the numbers in the formulas and keeps the box ope
   assert.match(line(root, 'seated'), /⌊24 × /);
   assert.match(line(root, 'recovery-aht'), /3 \+ 0\.1 × 3 = 3\.3분/);
   assert.match(line(root, 'breakeven'), /장기 영향/);
-  view.update(v({ volume: 300 }));
+  view.update(v({ volume: 600 }));
   assert.match(line(root, 'recovery-sl'), /과부하/);
   view.update(v({ hardShare: 0 }));
   assert.match(line(root, 'breakeven'), /고난도 콜이 없/);
@@ -76,7 +76,7 @@ test('the formula box opens with what Erlang C is, its general formulas and a gl
   const intro = root.querySelector('[data-formula-erlang]');
   const text = intro.textContent.replace(/\s+/g, ' ');
   assert.match(text, /얼랑 C란/);
-  assert.match(text, /A = λ ÷ 30 × T/);
+  assert.match(text, /A = λ ÷ 60 × T/);
   assert.match(text, /SL = 1 − Pw × e/);
   assert.match(text, /기다리다 끊는 고객이 없다고/);
   assert.equal(intro.querySelector('a[data-glossary]').getAttribute('href'), '../glossary/#erlang-c');

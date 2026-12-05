@@ -9,7 +9,7 @@ const pct = (x) => Math.round(x * 100);
 
 test('the six inputs have the agreed ranges and example values', () => {
   assert.deepEqual(INPUTS, [
-    { id: 'volume', min: 10, max: 300, step: 5, initial: 100, unit: 'count' },
+    { id: 'volume', min: 20, max: 600, step: 10, initial: 200, unit: 'count' },
     { id: 'aht', min: 1, max: 15, step: 0.5, initial: 3, unit: 'min' },
     { id: 'rostered', min: 1, max: 80, step: 1, initial: 20, unit: 'people' },
     { id: 'planned', min: 0, max: 40, step: 1, initial: 20, unit: 'percent' },
@@ -17,7 +17,7 @@ test('the six inputs have the agreed ranges and example values', () => {
     { id: 'target', min: 10, max: 120, step: 5, initial: 20, unit: 'sec' },
   ]);
   assert.equal(TARGET_SERVICE_LEVEL, 0.8);
-  assert.equal(INTERVAL_MINUTES, 30);
+  assert.equal(INTERVAL_MINUTES, 60);
   for (const i of INPUTS) assert.ok(Number.isInteger((i.initial - i.min) / i.step), i.id);
 });
 
@@ -93,7 +93,7 @@ test('no slider extreme produces a broken number', () => {
       }
     }
   }
-  const worst = compute({ volume: 300, aht: 15, rostered: 1, planned: 40, unplanned: 30, target: 10 });
+  const worst = compute({ volume: 600, aht: 15, rostered: 1, planned: 40, unplanned: 30, target: 10 });
   for (const n of numbers(worst)) assert.ok(n === null || Number.isFinite(n));
 });
 
@@ -202,7 +202,7 @@ function mount(lang = 'ko', values = initialValues()) {
 test('the six sliders are labelled and show the example values', () => {
   const { $, $$ } = mount();
   assert.equal($$('input[type="range"]').length, 6);
-  const shown = { volume: '100건', aht: '3분', rostered: '20명', planned: '20%', unplanned: '10%', target: '20초' };
+  const shown = { volume: '200건', aht: '3분', rostered: '20명', planned: '20%', unplanned: '10%', target: '20초' };
   for (const input of INPUTS) {
     const el = $(`input[data-input="${input.id}"]`);
     assert.equal(el.min, String(input.min));
@@ -274,7 +274,7 @@ test('the English screen has no Korean left in it', () => {
   assert.equal($('h1').textContent, 'Staffing Lab');
   assert.ok(!/[가-힣]/.test(root.textContent));
   assert.equal(number('wait'), '8 sec');
-  assert.equal($('[data-value="volume"]').textContent, '100 contacts');
+  assert.equal($('[data-value="volume"]').textContent, '200 contacts');
 });
 
 test('links lead to the hub, the glossary and the references', () => {

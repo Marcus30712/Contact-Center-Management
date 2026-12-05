@@ -9,7 +9,7 @@
 | 키 | 한국어 |
 |---|---|
 | tabsLabel | 실험실 화면 |
-| tabPractice | 30분 연습 |
+| tabPractice | 1시간 연습 |
 | tabChannels | 채널 비교 |
 
 ## 채널 비교: 위쪽

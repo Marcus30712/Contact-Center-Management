@@ -86,7 +86,7 @@ def section_required(data):
 def staffing_expect(v):
     keep = 100 - v['planned'] - v['unplanned']
     seated = (v['rostered'] * keep) // 100
-    a = v['volume'] / 30 * v['aht']
+    a = v['volume'] / 60 * v['aht']
     t = v['target'] / 60
     if seated <= a:
         return seated, None
@@ -111,7 +111,7 @@ def section_staffing(data):
 def column(v, volume, aht, unplanned):
     keep = 100 - v['planned'] - unplanned
     seated = (v['rostered'] * keep) // 100
-    a = mp.mpf(volume) / 30 * mp.mpf(aht)
+    a = mp.mpf(volume) / 60 * mp.mpf(aht)
     if seated <= a:
         return {'seated': seated, 'overloaded': True, 'sl': None}
     return {'seated': seated, 'overloaded': False, 'sl': sl_exact(seated, a, mp.mpf(aht), mp.mpf(v['target']) / 60)}

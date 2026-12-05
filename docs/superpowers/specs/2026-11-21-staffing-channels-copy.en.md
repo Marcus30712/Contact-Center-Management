@@ -7,7 +7,7 @@ Written 2026-11-21. Follows the approved Korean (`2026-11-21-staffing-channels-c
 | Key | English |
 |---|---|
 | tabsLabel | Lab screens |
-| tabPractice | 30-minute practice |
+| tabPractice | 1-hour practice |
 | tabChannels | Channel comparison |
 
 ## Channel comparison: top

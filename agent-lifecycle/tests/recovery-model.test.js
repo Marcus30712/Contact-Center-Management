@@ -6,7 +6,7 @@ const v = (over = {}) => ({ ...recoveryInitial(), ...over });
 
 test('the 14 inputs have the agreed groups, ranges and example values', () => {
   assert.deepEqual(RECOVERY_INPUTS.map((i) => [i.id, i.group, i.min, i.max, i.step, i.initial, i.unit]), [
-    ['volume', 'base', 10, 300, 5, 100, 'count'],
+    ['volume', 'base', 20, 600, 10, 200, 'count'],
     ['aht', 'base', 1, 15, 0.5, 3, 'min'],
     ['rostered', 'base', 1, 80, 1, 20, 'people'],
     ['planned', 'base', 0, 40, 1, 20, 'percent'],
@@ -28,7 +28,7 @@ test('example values give the documented comparison', () => {
   const s = scenarios(v());
   assert.equal(s.recovery.aht, 3.2);
   assert.equal(s.short.aht, 3.135);
-  assert.equal(s.short.volume, 103);
+  assert.equal(s.short.volume, 206);
   assert.equal(s.long.unplanned, 13);
   assert.deepEqual([s.recovery.slPercent, s.short.slPercent, s.long.slPercent], ['82.0', '81.0', '67.0']);
   assert.deepEqual([s.recovery.seated, s.short.seated, s.long.seated], [14, 14, 13]);
@@ -52,11 +52,11 @@ test('when not giving recovery is better, the verdict says so', () => {
 });
 
 test('overload: no number, and the verdict does not break', () => {
-  const s = scenarios(v({ volume: 300 }));
+  const s = scenarios(v({ volume: 600 }));
   assert.equal(s.recovery.overloaded, true);
   assert.equal(s.recovery.slPercent, null);
   assert.equal(s.verdict.kind, 'overload');
-  const onlyLong = scenarios(v({ volume: 125 }));
+  const onlyLong = scenarios(v({ volume: 250 }));
   assert.equal(onlyLong.long.overloaded, true);
   assert.equal(onlyLong.long.slPercent, null);
   assert.equal(onlyLong.verdict.kind, 'recovery');
