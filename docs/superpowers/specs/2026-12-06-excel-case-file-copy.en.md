@@ -18,7 +18,7 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 | caseBest | My best score: {score} of {max} points |
 | scoreRule | Only questions you get right first time score points. You can still try again after a miss. |
 | bonusIntro | From here on it's the bonus. Look at the same table once more, this time for the whole project. |
-| caseDone | You've worked the case file through to the end. Now look through your real weekly results in the same order. |
+| caseDone | You've worked the case file through to the end. Now look through your real tables in the same order. |
 | levelScores | Score by level |
 | caseNext | You've finished the advanced lessons too. Now work one table from start to finish in the case file below. |
 
@@ -153,3 +153,396 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 - Decoy cards: `C13`
 - Result: 1898
 - Explanation: The week 1 average is 531000 ÷ 1800, 295 seconds. 560000 seconds divided by 295 is 1898 calls, about 300 more than the 1600 it took. When average handle time goes up, the same people take that many fewer calls.
+
+## Case 2 · Monday morning call surge
+
+### Table: Monday results by hour (example)
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| 1 | Hour | Forecast | Offered | Answered | Within 30 s | Staffed | Required |
+| 2 | 9:00 | 180 | 240 | 222 | 108 | 20 | 27 |
+| 3 | 10:00 | 200 | 260 | 236 | 117 | 21 | 29 |
+| 4 | 11:00 | 190 | 220 | 210 | 154 | 22 | 25 |
+| 5 | 12:00 | 150 | 150 | 138 | 96 | 14 | 17 |
+| 6 | 13:00 | 160 | 160 | 150 | 124 | 17 | 18 |
+| 7 | 14:00 | 170 | 165 | 162 | 147 | 20 | 19 |
+| 8 | 15:00 | 170 | 168 | 166 | 151 | 20 | 19 |
+| 9 | 16:00 | 160 | 158 | 156 | 142 | 20 | 18 |
+| 10 | 17:00 | 140 | 139 | 138 | 127 | 18 | 16 |
+
+### Briefing
+1. It's Monday evening. This morning the queue backed up badly, and at tomorrow morning's meeting you have to explain what happened. One row is one hour.
+2. This center's service level (example) is the calls answered within 30 seconds divided by the calls offered, and the target is 80%. Required is the number of people it would have taken to answer that hour's offered calls on target.
+3. Work out from the table which hours broke down, and whether the forecast was off or the staffing was short.
+
+### Level 1 · Reading the table (40 points each)
+
+#### 1-1 · cell
+- Question: Tap the cell with the calls that actually came in (Offered) at 10:00.
+- Answer: C3
+- Explanation: 10:00 is row 3 and Offered is column C, so it's C3: 260 calls. The 200 in B3 is the forecast.
+
+#### 1-2 · choice
+- Question: How do you get the calls that hung up unanswered (abandoned calls) from this table?
+- Options: Offered − Answered · Forecast − Offered · Answered − Within 30 s
+- Answer: Offered − Answered
+- Wrong: Forecast − Offered → That difference is how far off the forecast was. It isn't the calls that hung up.
+- Wrong: Answered − Within 30 s → That difference is the calls that were answered, but after more than 30 seconds.
+- Explanation: Take the answered calls from the offered calls and the unanswered ones are left. At 9:00 that is 240 − 222, 18 calls.
+
+### Level 2 · Adding up the day (60 points each)
+
+#### 2-1 · blank
+- Question: Find all the calls that went unanswered over the day (abandoned calls).
+- Formula: `=SUM(C2:C10)-SUM(___)`
+- Chips: D2:D10 · E2:E10 · B2:B10
+- Answer: D2:D10
+- Wrong: E2:E10 → Column E is calls answered within 30 seconds. This would count late answers as abandoned too.
+- Wrong: B2:B10 → Column B is the forecast. This gives the calls that came in over the forecast.
+- Result: 82
+- Explanation: 1660 offered minus 1578 answered leaves 82 calls.
+
+#### 2-2 · build
+- Question: Find the hour with the most offered calls.
+- Cards (answer order): `XLOOKUP(` · `MAX(` · `C2:C10` · `)` · `,` · `C2:C10` · `,` · `A2:A10` · `)`
+- Decoy cards: `B2:B10`
+- Result: 10:00
+- Explanation: The inner MAX finds the largest offered count, 260, and XLOOKUP returns the hour from the row that holds it.
+
+### Level 3 · Service level (100 points each)
+
+#### 3-1 · build
+- Question: Show the service level for the whole day as a percentage. TEXT(value, "0%") shows 0.7 as 70%.
+- Cards (answer order): `TEXT(` · `SUM(` · `E2:E10` · `)` · `/` · `SUM(` · `C2:C10` · `)` · `,` · `"0%"` · `)`
+- Decoy cards: `D2:D10`
+- Result: 70%
+- Explanation: 1166 calls within 30 seconds divided by 1660 offered is 0.702…, 70%. That is 10 points under the 80% target.
+
+#### 3-2 · choice
+- Question: Work the same day out as Within 30 s ÷ Answered and you get 74%. Why does it come out higher than 70%?
+- Options: Abandoned calls leave the divisor · It rounds at a different decimal place · The lunch hour is left out of the sum
+- Answer: Abandoned calls leave the divisor
+- Wrong: It rounds at a different decimal place → Both were rounded at the same place. The divisors differ: 1660 and 1578.
+- Wrong: The lunch hour is left out of the sum → Both sums used all nine rows, 9:00 to 17:00.
+- Explanation: Divide by answered calls and the 82 unanswered ones vanish from the sum. The more calls you miss, the better the figure looks, so check which one it was divided by first.
+
+### Level 4 · Judging hour by hour (120 points each)
+
+#### 4-1 · build
+- Question: Judge whether 13:00 (row 6) met the 80% target. Show "Met" if it did and "Missed" if not.
+- Cards (answer order): `IF(` · `E6` · `/` · `C6` · `>=` · `0.8` · `,` · `"Met"` · `,` · `"Missed"` · `)`
+- Decoy cards: `D6`
+- Result: Missed
+- Explanation: 124 ÷ 160 is 0.775, so it's "Missed". Divide by answered calls (D6) and you get 0.83 and "Met", so picking the wrong divisor flips the verdict.
+
+#### 4-2 · blank
+- Question: Add up how many people short you were across the four rows 9:00, 10:00, 11:00 and 12:00 (Required − Staffed).
+- Formula: `=SUM(G2:G5)-SUM(___)`
+- Chips: F2:F5 · F2:F10 · C2:C5
+- Answer: F2:F5
+- Wrong: F2:F10 → This adds Staffed all the way to 17:00. Use the same four rows as Required.
+- Wrong: C2:C5 → Column C is Offered. Staffed is in column F.
+- Result: 21
+- Explanation: Required, 27 + 29 + 25 + 17 = 98, minus Staffed, 20 + 21 + 22 + 14 = 77, is 21. Across the four rows you were 21 person-hours short (21 times one person working one hour).
+
+### Level 5 · Telling the causes apart (180 points each)
+
+#### 5-1 · choice
+- Question: From 9:00 to 11:00, 720 calls were offered against a forecast of 570. Of the possible reasons the morning service level broke down, which one does this table confirm directly?
+- Options: More calls came in than forecast · Handle time ran longer than usual · Many people were absent that morning
+- Answer: More calls came in than forecast
+- Wrong: Handle time ran longer than usual → This table has no handle time. It may be so, but you'd need other data to check.
+- Wrong: Many people were absent that morning → The table has Staffed but no planned headcount, so it can't tell you whether absence was the cause.
+- Explanation: In the three morning hours, 150 more calls came in than forecast: 26% over. That volume would have been too much even with everyone planned on shift, so look again at the Monday morning forecast first.
+
+#### 5-2 · choice
+- Question: At 12:00 offered calls matched the forecast at 150, yet the service level was 64%. Staffed fell from 22 at 11:00 to 14, and Required is 17. What do you change first for next Monday?
+- Options: Split lunch into two sittings · Raise the 12:00 call forecast · Lower the 12:00 service level target
+- Answer: Split lunch into two sittings
+- Wrong: Raise the 12:00 call forecast → At 12:00 the forecast and the offered calls were both 150. It wasn't the forecast that was off, it was the staffing.
+- Wrong: Lower the 12:00 service level target → Lower the target and customers wait just as long. Fix the staffing first.
+- Explanation: At 12:00 the volume was as forecast, yet 8 people left their seats at once and you were 3 short. The morning's cause is the forecast and 12:00's is the lunch schedule. Even within one day, you only see what to fix by splitting it hour by hour.
+
+### Bonus · The manager's view (125 points each, managers only)
+
+#### B-1 · blank
+- Question: From 9:00 to 11:00, how many times the forecast were the offered calls? Give two decimals.
+- Formula: `=ROUND(SUM(C2:C4)/SUM(___), 2)`
+- Chips: B2:B4 · B2:B10 · C2:C10
+- Answer: B2:B4
+- Wrong: B2:B10 → This adds the forecast for the whole day. Use the same three rows as Offered.
+- Wrong: C2:C10 → Column C is Offered. The forecast is in column B.
+- Result: 1.26
+- Explanation: 720 ÷ 570 is 1.26 times. Over the whole day it is 1660 ÷ 1520, 1.09 times, which looks like a forecast only 9% off. Judge forecast accuracy hour by hour, not on the day's total.
+
+#### B-2 · build
+- Question: If overtime had covered the 21 person-hours you were short across the four rows from 9:00 to 12:00, what would it have cost? Overtime pay is 15,000 won an hour (example).
+- Cards (answer order): `(` · `SUM(` · `G2:G5` · `)` · `-` · `SUM(` · `F2:F5` · `)` · `)` · `*` · `15000`
+- Decoy cards: `F2:F10`
+- Result: 315000
+- Explanation: 21 person-hours times 15,000 won is 315,000 won. Weigh that against what missing the service level costs (customers lost, penalty clauses in the contract) when you decide on extra Monday morning staff. The 3 person-hours at 12:00, though, are better fixed by rescheduling lunch than by overtime.
+
+## Case 3 · This month's QA scores
+
+### Table: This month's QA evaluations (example)
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| 1 | Agent | Team | Evaluator | Soft skills | Accuracy | Process | Total |
+| 2 | Seojun | Team A | Hanbyeol | 36 | 37 | 18 | 91 |
+| 3 | Seojun | Team A | Hanbyeol | 35 | 36 | 18 | 89 |
+| 4 | Jia | Team A | Hanbyeol | 37 | 36 | 19 | 92 |
+| 5 | Jia | Team A | Hanbyeol | 36 | 35 | 18 | 89 |
+| 6 | Minho | Team A | Hanbyeol | 36 | 37 | 18 | 91 |
+| 7 | Minho | Team A | Jeongwu | 29 | 36 | 18 | 83 |
+| 8 | Yuna | Team B | Jeongwu | 28 | 37 | 18 | 83 |
+| 9 | Yuna | Team B | Jeongwu | 27 | 36 | 17 | 80 |
+| 10 | Taeyun | Team B | Jeongwu | 29 | 37 | 18 | 84 |
+| 11 | Taeyun | Team B | Jeongwu | 28 | 35 | 18 | 81 |
+| 12 | Sohee | Team B | Jeongwu | 28 | 36 | 17 | 81 |
+| 13 | Sohee | Team B | Hanbyeol | 36 | 36 | 18 | 90 |
+
+### Briefing
+1. Ahead of the month-end quality meeting, this month's 12 QA evaluations have come in. One row is one evaluation.
+2. The total is out of 100: Soft skills 40, Accuracy 40 and Process 20 added together. The target (example) is 85 or more.
+3. It has been reported that Team B scores low. Check in the table whether it is a difference between the teams or whether something else is mixed in.
+
+### Level 1 · Reading the table (40 points each)
+
+#### 1-1 · cell
+- Question: Tap the cell with the total Jeongwu gave Minho.
+- Answer: G7
+- Explanation: Minho is in rows 6 and 7, and the row where the evaluator is Jeongwu is row 7. Total is column G, so it's G7: 83.
+
+#### 1-2 · choice
+- Question: How is Total (column G) made?
+- Options: The sum of the three items · The average of the three items · The highest of the three items
+- Answer: The sum of the three items
+- Wrong: The average of the three items → The three items in row 2 average 30.3. The total of 91 is 36 + 37 + 18.
+- Wrong: The highest of the three items → The highest item in row 2 is Accuracy at 37. The total is 91.
+- Explanation: Row 2 adds Soft skills 36, Accuracy 37 and Process 18 to make 91. To see which item the scores split on, you have to look at columns D, E and F separately.
+
+### Level 2 · Team averages (60 points each)
+
+#### 2-1 · blank
+- Question: Find Team A's average total to one decimal.
+- Formula: `=ROUND(AVERAGEIFS(G2:G13, ___, "Team A"), 1)`
+- Chips: B2:B13 · C2:C13 · A2:A13
+- Answer: B2:B13
+- Wrong: C2:C13 → Column C is the evaluator. The text "Team A" is in column B.
+- Wrong: A2:A13 → Column A is the agent's name. The team is in column B.
+- Result: 89.2
+- Explanation: Team A's six totals add up to 535; divided by 6 that is 89.17, which rounds to 89.2.
+
+#### 2-2 · build
+- Question: Find Team B's average total to one decimal.
+- Cards (answer order): `ROUND(` · `AVERAGEIFS(` · `G2:G13` · `,` · `B2:B13` · `,` · `"Team B"` · `)` · `,` · `1` · `)`
+- Decoy cards: `C2:C13`
+- Result: 83.2
+- Explanation: Team B's six totals add up to 499; divided by 6 that is 83.17, or 83.2. That is 6 points under Team A and short of the 85 target too.
+
+### Level 3 · Looking again by evaluator (100 points each)
+
+#### 3-1 · build
+- Question: Find the average of the totals Jeongwu gave, to one decimal.
+- Cards (answer order): `ROUND(` · `AVERAGEIFS(` · `G2:G13` · `,` · `C2:C13` · `,` · `"Jeongwu"` · `)` · `,` · `1` · `)`
+- Decoy cards: `B2:B13`
+- Result: 82
+- Explanation: Jeongwu's six evaluations average 82. Hanbyeol's, worked out the same way, average 90.3: more than 8 points apart.
+
+#### 3-2 · choice
+- Question: Team B's average (83.2) is lower than Team A's (89.2). But Jeongwu did 5 of Team B's 6 evaluations, and Hanbyeol did 5 of Team A's 6. How should you read the gap between the teams?
+- Options: You can't yet call it a team gap · Team B's soft skills are weaker · Jeongwu's scoring is simply wrong
+- Answer: You can't yet call it a team gap
+- Wrong: Team B's soft skills are weaker → It may be so, but you can't tell it apart from a gap that comes from having different evaluators.
+- Wrong: Jeongwu's scoring is simply wrong → This table can't tell you who is right. It shows only that the two score to different standards.
+- Explanation: Team and evaluator overlap almost completely, so you can't separate whether the 6 points come from the team or the evaluator. Look for rows where both evaluators scored the same agent.
+
+### Level 4 · Comparing on the same agent (120 points each)
+
+#### 4-1 · build
+- Question: Minho was scored by both Hanbyeol (row 6) and Jeongwu (row 7). Show "Calibrate" if the two totals are 5 points (example) or more apart, and "OK" if not.
+- Cards (answer order): `IF(` · `G6` · `-` · `G7` · `>=` · `5` · `,` · `"Calibrate"` · `,` · `"OK"` · `)`
+- Decoy cards: `G13`
+- Result: Calibrate
+- Explanation: It's the same agent, yet the totals are 91 and 83: 8 points apart. Sohee (rows 12 and 13) is 9 points apart too, at 81 and 90, which points to the evaluators working to different standards. Where the same evaluator scored one agent twice, the totals are only 2 to 3 points apart.
+
+#### 4-2 · blank
+- Question: Find the average Jeongwu gave for Soft skills, to one decimal.
+- Formula: `=ROUND(AVERAGEIFS(___, C2:C13, "Jeongwu"), 1)`
+- Chips: D2:D13 · E2:E13 · F2:F13
+- Answer: D2:D13
+- Wrong: E2:E13 → Column E is Accuracy. Soft skills is column D.
+- Wrong: F2:F13 → Column F is Process. Soft skills is column D.
+- Result: 28.2
+- Explanation: For Soft skills Jeongwu averages 28.2 and Hanbyeol 36.0, nearly 8 points apart. For Accuracy both average 36.2. The gap sits in the Soft skills item alone.
+
+### Level 5 · Before you report (180 points each)
+
+#### 5-1 · choice
+- Question: =COUNTIFS(G2:G13, "<85") gives 6. What is that 6 a count of?
+- Options: Evaluations under 85 · Agents scoring under 85 · Evaluators under 85
+- Answer: Evaluations under 85
+- Wrong: Agents scoring under 85 → Yuna and Taeyun are each in two rows. Counted as agents it is four: Minho, Yuna, Taeyun and Sohee.
+- Wrong: Evaluators under 85 → There are only two evaluators, Hanbyeol and Jeongwu. The 6 is a count of rows.
+- Explanation: One row is one evaluation, so COUNTIFS counts evaluations. Reporting "6 agents under target" would be wrong. Check what the table counts first.
+
+#### 5-2 · choice
+- Question: What do you do first, before you ask Team B's TL for a coaching plan?
+- Options: Have both evaluators align on the same calls · Retrain everyone in Team B on soft skills · Void all of Jeongwu's evaluations this month
+- Answer: Have both evaluators align on the same calls
+- Wrong: Retrain everyone in Team B on soft skills → Retrain while the standards still differ and the same gap comes back next month.
+- Wrong: Void all of Jeongwu's evaluations this month → You don't know yet whose standard is right. Align the standard before you throw one side out.
+- Explanation: The scores split on the Soft skills item, and by evaluator. Calibration comes first: both evaluators listen to the same calls together and agree the standard for Soft skills. If Team B is still low after that, plan the coaching then.
+
+### Bonus · The manager's view (125 points each, managers only)
+
+#### B-1 · blank
+- Question: Find the average total for the whole project, to one decimal.
+- Formula: `=ROUND(AVERAGE(___), 1)`
+- Chips: G2:G13 · D2:D13 · E2:E13
+- Answer: G2:G13
+- Wrong: D2:D13 → Column D is the Soft skills item alone. Total is column G.
+- Wrong: E2:E13 → Column E is the Accuracy item alone. Total is column G.
+- Result: 86.2
+- Explanation: The overall average is 86.2, over the 85 target. But the 6 evaluations Hanbyeol scored average 90.3 and the 6 Jeongwu scored average 82. The same agent came out 8 to 9 points apart depending on the evaluator, so the number you report to the client clears the target or misses it depending on who did the scoring.
+
+#### B-2 · build
+- Question: Count how many of Team A's 6 evaluations Hanbyeol did.
+- Cards (answer order): `COUNTIFS(` · `B2:B13` · `,` · `"Team A"` · `,` · `C2:C13` · `,` · `"Hanbyeol"` · `)`
+- Decoy cards: `"Jeongwu"`
+- Result: 5
+- Explanation: Hanbyeol did 5 of Team A's 6 evaluations, and Jeongwu did 5 of Team B's 6. Tie an evaluator to a team and team scores get mixed with the evaluator's standard. Cross-assign evaluators across teams from next month and team scores stop getting mixed with an evaluator's standard. The gap in standards itself is closed by regular calibration.
+
+## Case 4 · This month's attendance and absence
+
+### Table: This month's attendance record (example)
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| 1 | ID | Team | Scheduled (days) | Absent (days) | Late (times) | Mon/Fri absent | Tenure (months) |
+| 2 | S01 | Team A | 20 | 0 | 0 | 0 | 30 |
+| 3 | S02 | Team A | 20 | 1 | 0 | 0 | 18 |
+| 4 | S03 | Team A | 20 | 0 | 1 | 0 | 24 |
+| 5 | S04 | Team A | 20 | 1 | 0 | 1 | 12 |
+| 6 | S05 | Team B | 20 | 1 | 1 | 0 | 20 |
+| 7 | S06 | Team B | 20 | 0 | 0 | 0 | 36 |
+| 8 | S07 | Team B | 20 | 2 | 0 | 1 | 9 |
+| 9 | S08 | Team B | 20 | 0 | 2 | 0 | 15 |
+| 10 | S09 | Team C | 20 | 6 | 3 | 5 | 14 |
+| 11 | S10 | Team C | 20 | 0 | 0 | 0 | 28 |
+| 12 | S11 | Team C | 20 | 1 | 0 | 0 | 22 |
+| 13 | S12 | Team C | 10 | 1 | 1 | 0 | 1 |
+
+### Briefing
+1. It's the end of the month. This month's attendance record for the 12 agents in your three teams has come in. One row is one agent.
+2. The absence rate is Absent (days) divided by Scheduled (days), and this center's limit (example) is 5% or less. Absent (days) counts unplanned absence, not booked leave. Mon/Fri absent is how many of the days absent fell on a Monday or a Friday.
+3. Word is that Team C has a lot of absence. Check in the table whether it is the whole team's or someone's in particular.
+
+### Level 1 · Reading the table (40 points each)
+
+#### 1-1 · cell
+- Question: Tap the cell with S09's days absent.
+- Answer: D10
+- Explanation: S09 is in row 10 and Absent (days) is column D, so it's D10: 6 days.
+
+#### 1-2 · choice
+- Question: How do you work out one person's absence rate?
+- Options: Absent (days) ÷ Scheduled (days) · Absent (days) ÷ Late (times) · Scheduled (days) ÷ Absent (days)
+- Answer: Absent (days) ÷ Scheduled (days)
+- Wrong: Absent (days) ÷ Late (times) → The number of late arrivals has nothing to do with the absence rate. Divide by the days they were due to work.
+- Wrong: Scheduled (days) ÷ Absent (days) → Divide the other way round and you get one absence every so many days. With 0 days absent it can't even be worked out.
+- Explanation: It is the share of the days they were due to work that they missed. For S09 that is 6 ÷ 20, 30%.
+
+### Level 2 · Gathering by team (60 points each)
+
+#### 2-1 · blank
+- Question: Add up Team C's days absent.
+- Formula: `=SUMIFS(___, B2:B13, "Team C")`
+- Chips: D2:D13 · E2:E13 · C2:C13
+- Answer: D2:D13
+- Wrong: E2:E13 → Column E is Late (times). Absent (days) is column D.
+- Wrong: C2:C13 → Column C is Scheduled (days). Absent (days) is column D.
+- Result: 8
+- Explanation: The four people in Team C were absent 6 + 0 + 1 + 1, 8 days.
+
+#### 2-2 · build
+- Question: Show Team C's absence rate as a percentage with one decimal. TEXT(value, "0.0%") shows 0.114 as 11.4%.
+- Cards (answer order): `TEXT(` · `SUMIFS(` · `D2:D13` · `,` · `B2:B13` · `,` · `"Team C"` · `)` · `/` · `SUMIFS(` · `C2:C13` · `,` · `B2:B13` · `,` · `"Team C"` · `)` · `,` · `"0.0%"` · `)`
+- Decoy cards: `"Team A"`
+- Result: 11.4%
+- Explanation: Team C's 8 days absent divided by its 70 scheduled days is 11.4%. That is more than three times Team A's 2.5% and Team B's 3.8%, and over the 5% limit.
+
+### Level 3 · Seeing whose absence it is (100 points each)
+
+#### 3-1 · build
+- Question: How many people in Team C were absent 2 days or more?
+- Cards (answer order): `COUNTIFS(` · `B2:B13` · `,` · `"Team C"` · `,` · `D2:D13` · `,` · `">=2"` · `)`
+- Decoy cards: `">=1"`
+- Result: 1
+- Explanation: Only one person in Team C was absent 2 days or more: S09. Of Team C's 8 days absent, 6 are that one person's.
+
+#### 3-2 · choice
+- Question: Leave S09 out and Team C's absence rate is 2 ÷ 50, 4%, much like the other teams. How should you read Team C's 11.4%?
+- Options: More one person's matter than the team's · Team C's TL is too loose on attendance · Everyone in Team C needs attendance training
+- Answer: More one person's matter than the team's
+- Wrong: Team C's TL is too loose on attendance → The other three have an absence rate of 4%, much like the other teams. It's hard to call that a team management problem.
+- Wrong: Everyone in Team C needs attendance training → 6 of the 8 days absent are one person's. Training everyone spends the time of three people who are fine.
+- Explanation: An average gets pulled by one person's large value. When a team average is high, look first at who made it so.
+
+### Level 4 · The days absence falls on (120 points each)
+
+#### 4-1 · build
+- Question: Show "Check pattern" if half or more of S09's (row 10) days absent fell on a Monday or Friday, and "OK" if not.
+- Cards (answer order): `IF(` · `F10` · `/` · `D10` · `>=` · `0.5` · `,` · `"Check pattern"` · `,` · `"OK"` · `)`
+- Decoy cards: `C10`
+- Result: Check pattern
+- Explanation: 5 of the 6 days absent fell on a Monday or a Friday. 5 ÷ 6 is 0.83, over half, so it's "Check pattern". Monday and Friday are two of five working days, so by chance it would be about 40%.
+
+#### 4-2 · blank
+- Question: Put the same formula on S10 (row 11), who had 0 days absent, and it divides by zero and gives an error. Wrap it so that it shows "OK" instead of the error.
+- Formula: `=___(IF(F11/D11>=0.5, "Check pattern", "OK"), "OK")`
+- Chips: IFERROR · IF · AND
+- Answer: IFERROR
+- Wrong: IF → IF doesn't catch errors. The inner formula's error comes straight through.
+- Wrong: AND → AND only checks whether every condition is true. The error stays.
+- Result: OK
+- Explanation: 0 ÷ 0 is a #DIV/0! error. IFERROR sets what to show when there is an error. When you fill a ratio formula down a table that includes people with no absence, think first about the rows that divide by zero.
+
+### Level 5 · Deciding the next step (180 points each)
+
+#### 5-1 · choice
+- Question: New hire S12 (row 13) has an absence rate of 1 ÷ 10, 10%, level with S07 (2 ÷ 20) as the highest after S09. How should you read it?
+- Options: Few scheduled days inflate the rate · A new hire with an attitude problem · Manage it at the same level as S09's
+- Answer: Few scheduled days inflate the rate
+- Wrong: A new hire with an attitude problem → It was a single day absent. One day is too little to judge attitude on.
+- Wrong: Manage it at the same level as S09's → S09 was absent 6 days and S12 1 day. The rates look alike, but the days are far apart.
+- Explanation: With only 10 scheduled days, one day missed already makes 10%. S07 is at 10% too, but on 2 days out of 20. A small divisor makes a rate swing a lot, so look at the days alongside the rate.
+
+#### 5-2 · choice
+- Question: 5 of S09's 6 days absent fell on a Monday or Friday, and S09 was late 3 times. What do you do first?
+- Options: Hear S09 out first, with the TL · Send everyone in Team C a warning · Take S09 off Monday and Friday shifts
+- Answer: Hear S09 out first, with the TL
+- Wrong: Send everyone in Team C a warning → The other three have done nothing wrong. A warning to everyone lands on the wrong people.
+- Wrong: Take S09 off Monday and Friday shifts → Change the schedule without knowing the reason and the same thing may just move to other days.
+- Explanation: The numbers only show you a pattern. It may be health or family, so first hear S09 out one to one together with the TL, and then decide on a schedule change or the attendance procedure.
+
+### Bonus · The manager's view (125 points each, managers only)
+
+#### B-1 · blank
+- Question: Show the absence rate for all three teams together as a percentage with one decimal.
+- Formula: `=TEXT(SUM(D2:D13)/SUM(___), "0.0%")`
+- Chips: C2:C13 · E2:E13 · F2:F13
+- Answer: C2:C13
+- Wrong: E2:E13 → Column E is Late (times). Scheduled (days) is column C.
+- Wrong: F2:F13 → Column F is Mon/Fri absent. Scheduled (days) is column C.
+- Result: 5.7%
+- Explanation: 13 days absent divided by 230 scheduled days is 5.7%. That is over the 5% limit, but 6 of the 13 days are one person's. The answer is different depending on whether it is a team or a person that moves the project's number.
+
+#### B-2 · build
+- Question: If 10 people have to be in their seats each day, how many do you need to schedule at this absence rate? Give one decimal.
+- Cards (answer order): `ROUND(` · `10` · `/` · `(` · `1` · `-` · `SUM(` · `D2:D13` · `)` · `/` · `SUM(` · `C2:C13` · `)` · `)` · `,` · `1` · `)`
+- Decoy cards: `E2:E13`
+- Result: 10.6
+- Explanation: 10 people divided by (1 − the absence rate) is 10.6, so 11 once rounded up. Absence alone already takes one more person. Absence is only one part of shrinkage: divide by the whole shrinkage (leave, training, coaching and breaks too) to get the real number to schedule.

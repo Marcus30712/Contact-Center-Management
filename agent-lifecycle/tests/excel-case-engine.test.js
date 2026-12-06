@@ -16,9 +16,10 @@ const Q = (short) => all().find((x) => x.q.id === `${CASE.id}/${short}`).q;
 const stored = (value) => { const s = fakeStorage(); s.setItem(PROGRESS_KEY, JSON.stringify(value)); return s; };
 
 test('every case question grades right with its answer and wrong with a decoy', () => {
-  for (const lang of ['ko', 'en']) {
-    const sheet = CASE_SHEETS[CASE.id][lang];
-    for (const { q } of all()) {
+  assert.equal(EXCEL_CASES.length, 4);
+  for (const [c, lang] of EXCEL_CASES.flatMap((x) => [[x, 'ko'], [x, 'en']])) {
+    const sheet = CASE_SHEETS[c.id][lang];
+    for (const { q } of caseQuestions(c, { bonus: true })) {
       const where = `${lang} ${q.id}`;
       if (q.type === 'choice' || q.type === 'blank') {
         (q.options ?? q.chips).forEach((_, i) => assert.equal(grade(q, i, lang, sheet).correct, i === q.answer, `${where} pick ${i}`));
@@ -33,7 +34,7 @@ test('every case question grades right with its answer and wrong with a decoy', 
       }
       if (q.type === 'cell') {
         assert.equal(grade(q, q.answer, lang, sheet).correct, true, where);
-        assert.equal(grade(q, 'D13', lang, sheet).correct, false, where);
+        assert.equal(grade(q, 'A2', lang, sheet).correct, false, where);
       }
     }
   }
@@ -102,6 +103,8 @@ test('old or damaged records still load', () => {
   }
   p = loadProgress(stored({ ...base, cases: { [CASE.id]: { best: 900 }, 'case-9': { best: 1 } } }));
   assert.deepEqual(p.cases, { [CASE.id]: { best: 900, bonusBest: 0 } });
+  p = loadProgress(stored({ ...base, cases: { 'case-4': { best: 10 }, 'case-9': { best: 10 } } }));
+  assert.deepEqual(p.cases, { 'case-4': { best: 10, bonusBest: 0 } });
   p = loadProgress(stored({ ...base, cases: { [CASE.id]: { best: 1000, bonusBest: 250 } } }));
   assert.deepEqual(p.cases, { [CASE.id]: { best: 1000, bonusBest: 250 } });
   assert.deepEqual(loadProgress(fakeStorage()).cases, {});
@@ -114,4 +117,23 @@ test('finishing a lesson keeps case scores, and case scores survive a save and l
   assert.deepEqual(p.cases, { [CASE.id]: { best: 640, bonusBest: 250 } });
   saveProgress(s, p);
   assert.deepEqual(loadProgress(s), { completed: ['1'], scores: { 1: 5 }, cases: { [CASE.id]: { best: 640, bonusBest: 250 } } });
+});
+
+// Final review (2026-12-06): "rate × hours" is as natural as "hours × rate".
+test('a product written the other way round still counts', () => {
+  const c = EXCEL_CASES[1];
+  const q = caseQuestions(c, { bonus: true }).find((x) => x.q.id === 'case-2/B-2').q;
+  for (const lang of ['ko', 'en']) {
+    const sheet = CASE_SHEETS[c.id][lang];
+    const cards = q.cards[lang];
+    const at = cards.indexOf('*');
+    const swapped = [...cards.slice(at + 1), '*', ...cards.slice(0, at)];
+    assert.deepEqual(swapped.slice(0, 3), ['15000', '*', '(']);
+    const g = grade(q, swapped, lang, sheet);
+    assert.equal(g.correct, true, lang);
+    assert.equal(g.value, 315000);
+    // The same shape with the wrong range is still wrong.
+    const wrong = swapped.map((x) => (x === 'F2:F5' ? 'F2:F10' : x));
+    assert.equal(grade(q, wrong, lang, sheet).correct, false, lang);
+  }
 });

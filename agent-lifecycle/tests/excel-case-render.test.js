@@ -29,7 +29,7 @@ function page(opts, { storage = fakeStorage(), route = '', lang = 'ko', lessonsD
 }
 const text = (p, sel) => p.root.querySelector(sel)?.textContent ?? '';
 const has = (p, sel) => p.root.querySelector(sel) !== null;
-const start = (p) => { p.draw(CASE.id); click(p.root.querySelector('[data-start]')); };
+const start = (p, c = CASE) => { p.draw(c.id); click(p.root.querySelector('[data-start]')); };
 const next = (p) => click(p.root.querySelector('[data-next]'));
 
 function answerRight(p, q, lang = 'ko') {
@@ -58,8 +58,8 @@ function answerWrong(p, q) {
   if (q.type === 'cell') { click(r.querySelector('td[data-cell="A2"]')); click(r.querySelector('[data-check]')); }
 }
 // Answers every question right, except the ids in `miss` (wrong first, then retried right).
-function run(p, { bonus, miss = [], stopBefore = null }) {
-  for (const { q } of caseQuestions(CASE, { bonus })) {
+function run(p, { bonus, miss = [], stopBefore = null, c = CASE }) {
+  for (const { q } of caseQuestions(c, { bonus })) {
     if (q.id === stopBefore) return;
     if (miss.includes(q.id)) { answerWrong(p, q); click(p.root.querySelector('[data-retry]')); }
     answerRight(p, q, p.lang);
@@ -312,11 +312,10 @@ test('finishing the advanced lessons points an assistant manager at the case fil
   click(tl.root.querySelector('[data-start]'));
   for (const q of EXCEL_ADVANCED[4].questions) { answerRight(tl, q); next(tl); }
   assert.ok(!text(tl, '[data-done]').includes(CASE_UI.caseNext.ko));
-  // Once the case is done, the pointer goes away.
+  // Once this case is done, its own button goes away.
   start(p);
   run(p, { bonus: false });
   p.draw('');
-  assert.notEqual(intro(p), CASE_UI.caseNext.ko);
   assert.equal(p.root.querySelector(`li[data-case="${CASE.id}"] a.ex-go`), null);
   // Still locked: no pointer either.
   const locked = page(AM, { lessonsDone: false });
@@ -325,12 +324,116 @@ test('finishing the advanced lessons points an assistant manager at the case fil
 });
 
 test('the right option of a case question is never the single longest', () => {
-  for (const { q } of caseQuestions(CASE, { bonus: true })) {
+  for (const { q } of EXCEL_CASES.flatMap((c) => caseQuestions(c, { bonus: true }))) {
     if (q.type !== 'choice') continue;
     for (const lang of ['ko', 'en']) {
       const lengths = q.options.map((o) => o[lang].length);
       const longest = Math.max(...lengths);
       assert.ok(!(lengths[q.answer] === longest && lengths.filter((n) => n === longest).length === 1), `${lang} ${q.id}: ${q.options[q.answer][lang]}`);
     }
+  }
+});
+
+// 2026-12-06: cases 2 to 4.
+test('the list shows the four cases, all open once the advanced lessons are done', () => {
+  const locked = page(AM, { lessonsDone: false });
+  const items = (p) => [...p.root.querySelectorAll('[data-cases] li[data-case]')];
+  assert.deepEqual(items(locked).map((li) => li.getAttribute('data-case')), EXCEL_CASES.map((c) => c.id));
+  assert.ok(items(locked).every((li) => !li.querySelector('a') && li.textContent.includes(CASE_UI.caseLocked.ko)));
+  const open = page(AM);
+  assert.deepEqual(items(open).map((li) => li.querySelector('a').getAttribute('href')), EXCEL_CASES.map((c) => `#${c.id}`));
+  assert.deepEqual(items(open).map((li) => li.querySelector('a').textContent), EXCEL_CASES.map((c) => c.title.ko));
+  open.draw('', 'en');
+  assert.deepEqual(items(open).map((li) => li.querySelector('a').textContent), EXCEL_CASES.map((c) => c.title.en));
+});
+
+test('the pointer moves to the next case not yet worked, and goes away after the last', () => {
+  const p = page(AM);
+  const pointer = () => p.root.querySelector('[data-cases] a.ex-go')?.getAttribute('href') ?? null;
+  const intro = () => text(p, '.ex-intro p');
+  EXCEL_CASES.forEach((c, i) => {
+    p.draw('');
+    assert.equal(pointer(), `#${c.id}`, `before ${c.id}`);
+    assert.equal(p.root.querySelectorAll('[data-cases] a.ex-go').length, 1);
+    assert.equal(intro(), CASE_UI.caseNext.ko);
+    start(p, c);
+    run(p, { bonus: false, c });
+    assert.equal(text(p, '[data-case-result]'), '1000점 / 1000점', c.id);
+    assert.equal(p.root.querySelectorAll('[data-level-score]').length, 5);
+    assert.ok(p.root.textContent.includes(CASE_UI.caseDone.ko));
+    assert.equal(Object.keys(loadProgress(p.storage).cases).length, i + 1);
+  });
+  p.draw('');
+  assert.equal(pointer(), null);
+  assert.notEqual(intro(), CASE_UI.caseNext.ko);
+  assert.equal(p.root.querySelectorAll('[data-case-best]').length, 4);
+});
+
+test('someone who had only finished case 1 keeps that best score and sees the new cases open', () => {
+  const s = fakeStorage();
+  saveProgress(s, { completed: ALL_LESSONS, scores: {}, cases: { 'case-1': { best: 900, bonusBest: 125 } } });
+  const am = page(AM, { storage: s, lessonsDone: false });
+  assert.equal(text(am, 'li[data-case="case-1"] [data-case-best]'), '✓ 내 최고 점수 900점 / 1000점');
+  for (const id of ['case-2', 'case-3', 'case-4']) {
+    assert.ok(am.root.querySelector(`li[data-case="${id}"] a[href="#${id}"]`), id);
+    assert.equal(am.root.querySelector(`li[data-case="${id}"] [data-case-best]`), null, id);
+  }
+  assert.equal(am.root.querySelector('[data-cases] a.ex-go').getAttribute('href'), '#case-2');
+  const om = page(OM, { storage: s, lessonsDone: false });
+  assert.equal(text(om, 'li[data-case="case-1"] [data-case-best]'), '✓ 내 최고 점수 1025점 / 1250점');
+  // Working case 2 leaves case 1's record alone.
+  start(am, EXCEL_CASES[1]);
+  run(am, { bonus: false, c: EXCEL_CASES[1] });
+  assert.deepEqual(loadProgress(s).cases, { 'case-1': { best: 900, bonusBest: 125 }, 'case-2': { best: 1000, bonusBest: 0 } });
+});
+
+test('a case with a shorter table draws only its own rows', () => {
+  const c = EXCEL_CASES[1];
+  for (const lang of ['ko', 'en']) {
+    const p = page(AM, { route: c.id, lang });
+    assert.equal(text(p, 'figcaption'), CASE_SHEETS[c.id][lang].title);
+    assert.equal(p.root.querySelectorAll('tbody tr').length, 10);
+    assert.equal(p.root.querySelector('td[data-cell="A11"]'), null);
+    assert.equal(text(p, 'td[data-cell="G10"]'), '16');
+    click(p.root.querySelector('[data-start]'));
+    const q = caseQuestions(c)[0].q;
+    assert.equal(q.type, 'cell');
+    assert.equal(p.root.querySelectorAll('tbody tr').length, 10);
+    answerRight(p, q, lang);
+    assert.ok(has(p, '.ex-feedback.is-correct'), lang);
+  }
+});
+
+test('moving to another case in the middle of one starts that case fresh', () => {
+  const [one, two] = EXCEL_CASES;
+  const p = page(AM);
+  start(p, one);
+  run(p, { bonus: false, c: one, stopBefore: `${one.id}/3-1` });
+  assert.equal(text(p, '[data-score-now]'), '지금까지 200점');
+  p.draw(two.id);
+  assert.equal(text(p, 'h1'), two.title.ko);
+  assert.ok(has(p, '[data-start]'), 'case 2 opens at its briefing');
+  click(p.root.querySelector('[data-start]'));
+  assert.equal(text(p, '[data-level]'), '레벨 1 / 5 · 문제 1 / 10');
+  assert.equal(text(p, '[data-score-now]'), '지금까지 0점');
+  assert.equal(text(p, '[data-prompt]'), caseQuestions(two)[0].q.prompt.ko);
+  run(p, { bonus: false, c: two });
+  assert.equal(text(p, '[data-case-result]'), '1000점 / 1000점');
+  // Nothing from the half-worked case 1 was saved, and case 2's score is its own.
+  assert.deepEqual(loadProgress(p.storage).cases, { [two.id]: { best: 1000, bonusBest: 0 } });
+});
+
+test('every case can be worked to a full score by a manager, in both languages', () => {
+  for (const lang of ['ko', 'en']) {
+    const p = page(OM, { lang });
+    for (const c of EXCEL_CASES) {
+      p.draw(c.id);
+      assert.equal(p.root.querySelectorAll('[data-explain-card]').length, 3, c.id);
+      click(p.root.querySelector('[data-start]'));
+      run(p, { bonus: true, c });
+      assert.equal(text(p, '[data-case-result]'), lang === 'ko' ? '1250점 / 1250점' : '1250 of 1250 points', `${lang} ${c.id}`);
+      assert.match(text(p, '[data-level-score="bonus"]'), /250 \/ 250$/);
+    }
+    assert.deepEqual(Object.values(loadProgress(p.storage).cases), Array(4).fill({ best: 1000, bonusBest: 250 }));
   }
 });

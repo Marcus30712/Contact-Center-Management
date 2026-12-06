@@ -77,8 +77,11 @@ test('case wording, table and questions match both copy files', () => {
       assert.equal(sheet.title, d.sheet.title);
       assert.deepEqual(sheet.headers, d.sheet.headers);
       assert.deepEqual(sheet.cells, d.sheet.cells, `${lang} table cells`);
-      assert.equal(Object.keys(sheet.cells).length, 7 * 13);
-      assert.deepEqual(sheet.rows, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+      // Seven columns, a header row, and data rows numbered from 2 without a gap.
+      const dataRows = Object.keys(d.sheet.cells).length / 7 - 1;
+      assert.ok(Number.isInteger(dataRows) && dataRows >= 8 && dataRows <= 12, `${c.id} has ${dataRows} rows`);
+      assert.equal(Object.keys(sheet.cells).length, 7 * (dataRows + 1));
+      assert.deepEqual(sheet.rows, Array.from({ length: dataRows }, (_, k) => k + 2));
       assert.deepEqual(c.briefing.map((b) => b[lang]), d.briefing);
       assert.equal(d.briefing.length, 3);
       assert.deepEqual(c.levels.map((l) => [l.n, l.title[lang], l.points]), d.levels.map((l) => [l.n, l.title, l.points]));
@@ -142,12 +145,33 @@ test('every answer computes on the case table', () => {
         const r = evaluate(formula, sheet);
         assert.ok(r.ok, `${lang} ${q.id}: ${r.error}`);
         assert.equal(r.value, q.result[lang], `${lang} ${q.id}`);
-        (results[lang] ??= []).push(r.value);
+        ((results[c.id] ??= {})[lang] ??= []).push(r.value);
       }
     }
   }
-  assert.deepEqual(results.ko, [6900, 3, 318, '미달', 3, 5700, 1898]);
-  assert.deepEqual(results.en, [6900, 3, 318, 'Missed', 3, 5700, 1898]);
+  assert.deepEqual(results['case-1'].ko, [6900, 3, 318, '미달', 3, 5700, 1898]);
+  assert.deepEqual(results['case-1'].en, [6900, 3, 318, 'Missed', 3, 5700, 1898]);
+  // Seven worked formulas in every case (the rest are choices and one cell pick).
+  for (const c of EXCEL_CASES) assert.deepEqual([results[c.id].ko.length, results[c.id].en.length], [7, 7], c.id);
+  // Numbers come out the same in both languages; only wording differs.
+  for (const c of EXCEL_CASES) {
+    results[c.id].ko.forEach((v, i) => { if (typeof v === 'number') assert.equal(results[c.id].en[i], v, `${c.id} #${i}`); });
+  }
+});
+
+// 2026-12-06: three more cases, in the order the owner listed them.
+test('there are four cases, in the order of the copy', () => {
+  assert.deepEqual(EXCEL_CASES.map((c) => c.id), ['case-1', 'case-2', 'case-3', 'case-4']);
+  assert.deepEqual(EXCEL_CASES.map((c) => c.title.ko), ['세 팀 주간 실적 비교', '월요일 아침 콜 폭주', '이번 달 QA 점수표', '이번 달 근태·결근 표']);
+  assert.deepEqual(EXCEL_CASES.map((c) => CASE_SHEETS[c.id].ko.rows.length), [12, 9, 12, 12]);
+  for (const c of EXCEL_CASES) assert.equal(c.levels.length, 5, c.id);
+});
+
+test('every cell a case question points at is inside that case table', () => {
+  for (const c of EXCEL_CASES) {
+    const cells = CASE_SHEETS[c.id].ko.cells;
+    for (const q of allQuestions(c).filter((x) => x.type === 'cell')) assert.ok(q.answer in cells, q.id);
+  }
 });
 
 test('a wrong chip never gives the right value', () => {
