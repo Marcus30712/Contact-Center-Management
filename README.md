@@ -39,6 +39,7 @@
 | 인력 산정 실험실 / Staffing Lab | [`staffing-calculator/`](staffing-calculator/) | 슬라이더로 필요한 인원을 익히는 연습 화면(1시간 연습)과, 전화·채팅·이메일의 필요 인원·주간/월간 근무 시간·추가근무를 나란히 비교하는 채널 비교 탭. 계산은 `staffing-calculator/erlang.js`, `channels.js`에 있습니다 |
 | 회복 시간 실험실 / Recovery Lab | [`recovery-lab/`](recovery-lab/) | 힘든 콜 뒤 회복 시간을 타이머로 써 보는 상담사 화면과, 회복 시간을 줄 때와 안 줄 때의 서비스 레벨·결근·퇴사 비용을 비교하는 운영 대시보드. 모든 값은 예시 가정입니다. 계산은 `recovery-lab/model.js`에 있습니다 |
 | AI 대리인 응대 실험실 / AI Proxy Lab | [`ai-proxy-lab/`](ai-proxy-lab/) | 고객 대신 AI 비서가 연락해 올 때의 응대 절차를 전화, 채팅, 이메일별로 연습하는 상담사 화면과, 그 절차에 드는 인원과 확인을 거치는 건수를 보는 팀장 화면. 계산은 `ai-proxy-lab/model.js`에 있습니다 |
+| AI 인계 실험실 / AI Handoff Lab | [`ai-handoff-lab/`](ai-handoff-lab/) | 보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 상담사 화면(절차 4단계와 인계 메모를 읽고 첫 마디를 고르는 30초 연습)과, 다시 설명하는 시간이 처리 시간과 필요 인원에 주는 영향을 보는 팀장 화면. 모든 값은 예시 가정입니다. 계산은 `ai-handoff-lab/model.js`에 있습니다 |
 | 용어집 / Glossary | [`glossary/`](glossary/) | 운영 용어 51개를 검색·분류해 보는 페이지. 용어는 `glossary/terms.js`에 있습니다 |
 | 참고 자료 / References | [`references/`](references/) | 바탕 자료(BPO Contact Center Operation Codex 2.0)와 참고한 공개 자료 |
 | 개인정보처리방침 / Privacy Policy | [`privacy/`](privacy/) | 앱이 개인정보를 수집하지 않고 기록은 기기에만 둔다는 안내. 스토어 등록용 주소 (한국어/영어) |

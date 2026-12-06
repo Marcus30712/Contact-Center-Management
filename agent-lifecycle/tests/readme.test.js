@@ -76,7 +76,7 @@ test('the English README says Team Leader, not Team Lead', () => {
 
 test('the content licence lists the newer wording files', () => {
   const lic = readFileSync(new URL('../../LICENSE-CONTENT', import.meta.url), 'utf8');
-  for (const f of ['review/data.js', 'recovery-lab/text.js', 'ai-proxy-lab/text.js', 'excel/feedback.js', 'excel/role-copy.js']) {
+  for (const f of ['review/data.js', 'recovery-lab/text.js', 'ai-proxy-lab/text.js', 'ai-handoff-lab/text.js', 'excel/feedback.js', 'excel/role-copy.js']) {
     assert.ok(lic.includes(f), `LICENSE-CONTENT lacks ${f}`);
     assert.ok(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8').length > 0, f);
   }

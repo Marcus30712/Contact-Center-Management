@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = '283a6a66e6a7';
+const VERSION = '012a15fd40b9';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -79,6 +79,15 @@ const PRECACHE = [
   "agent/lessons/08-growth.js",
   "agent/lessons/index.js",
   "agent/ui.js",
+  "ai-handoff-lab/",
+  "ai-handoff-lab/handoff.css",
+  "ai-handoff-lab/handoff.js",
+  "ai-handoff-lab/index.html",
+  "ai-handoff-lab/lab.js",
+  "ai-handoff-lab/model.js",
+  "ai-handoff-lab/render-agent.js",
+  "ai-handoff-lab/render-manager.js",
+  "ai-handoff-lab/text.js",
   "ai-proxy-lab/",
   "ai-proxy-lab/index.html",
   "ai-proxy-lab/lab.js",

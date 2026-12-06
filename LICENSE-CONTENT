@@ -23,8 +23,8 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
   agent/lessons/
   agent-career/lessons/, agent-sop/lessons/, am/lessons/, am-sop/lessons/,
   om/lessons/, om-sop/lessons/, am-lifecycle/lessons/, om-lifecycle/lessons/,
-  review/data.js, recovery-lab/text.js, ai-proxy-lab/text.js, excel/feedback.js,
-  excel/role-copy.js
+  review/data.js, recovery-lab/text.js, ai-proxy-lab/text.js, ai-handoff-lab/text.js,
+  excel/feedback.js, excel/role-copy.js
 - design and wording documents: docs/
 - the Miso Kim character images: assets/miso/, art/miso/, icons/
 

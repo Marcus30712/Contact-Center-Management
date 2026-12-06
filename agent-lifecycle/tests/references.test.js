@@ -112,3 +112,28 @@ test('the reports behind the AI Proxy Lab are listed with links and a checked da
   assert.match(js, /'data-report': true/);
   assert.ok(js.indexOf("id: 'laws'") < js.indexOf("id: 'reports'"), 'reports come after the laws');
 });
+
+// 2026-12-07: the reports behind the AI Handoff Lab's market evidence.
+test('the reports behind the AI Handoff Lab are listed in the same section, with links', () => {
+  const R = REFERENCES_TEXT;
+  const reports = TEXT.REFERENCE_HANDOFF_REPORTS;
+  assert.deepEqual(reports.map((r) => r.firm), ['Gartner', 'Capgemini', 'McKinsey']);
+  for (const r of reports) {
+    assert.ok(r.text.ko && r.text.en);
+    assert.ok(!/[가-힣]/.test(r.text.en), r.text.en);
+    assert.match(r.url, /^https:\/\/(www\.)?(gartner|capgemini|mckinsey)\.com\//);
+    assert.ok(r.text.ko.startsWith(r.firm) && r.text.en.startsWith(r.firm), r.firm);
+  }
+  assert.match(reports[0].text.ko, /2026년 8월 4일/);
+  assert.match(reports[0].text.ko, /87%/);
+  assert.match(reports[2].text.ko, /440명/);
+  assert.match(R.handoffReportIntro.ko, /^AI 인계 실험실/);
+  assert.ok(!/[가-힣]/.test(R.handoffReportIntro.en));
+  assert.equal(R.handoffLabLink.ko, 'AI 인계 실험실 열기');
+  assert.match(R.reportNote.ko, /2026년 12월 6일과 7일/);
+  const js = readFileSync(new URL('../../references/references.js', import.meta.url), 'utf8');
+  assert.match(js, /REFERENCE_HANDOFF_REPORTS\.map/);
+  assert.match(js, /'data-handoff-lab-link': true, href: '\.\.\/ai-handoff-lab\/'/);
+  const reportsAt = js.indexOf("id: 'reports'");
+  assert.ok(js.indexOf('REFERENCE_REPORTS.map') > reportsAt && js.indexOf('REFERENCE_HANDOFF_REPORTS.map') > js.indexOf('REFERENCE_REPORTS.map'), 'handoff reports follow the proxy reports inside #reports');
+});

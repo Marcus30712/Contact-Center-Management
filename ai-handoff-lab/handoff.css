@@ -1,0 +1,31 @@
+/* AI Handoff Lab. The page also loads ../ai-proxy-lab/proxy.css for the shared
+   px-* pieces (cards, channel switch, steps, feedback, table); only what is new
+   here lives in this file. */
+
+/* two channels, not three */
+.hx-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hx-channel-note { margin: -8px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* the four steps weigh the same here (the Proxy Lab's sheet marks its third step) */
+.hx-steps > li:nth-child(3)::before { background: var(--accent-soft); color: var(--accent); }
+
+/* the bot's handoff memo: a small record card, field names in muted text */
+.hx-memo { padding: 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--bg); }
+.hx-memo-head { margin: 0 0 8px; font-size: 0.9rem; }
+.hx-memo-list { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; line-height: 1.5; }
+.hx-memo-list dt { color: var(--muted); font-size: 0.88rem; }
+.hx-memo-list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 340px) { .hx-memo-list { grid-template-columns: 1fr; gap: 0; } .hx-memo-list dd { margin-bottom: 6px; } }
+
+/* first words to choose from: full sentences, so one a row, left-aligned */
+.hx-options { display: flex; flex-direction: column; gap: 8px; }
+/* .btn centres its content; a sentence must start at the left, also when it fits on one line */
+.hx-option { min-height: 48px; padding: 10px 14px; border-radius: 14px; justify-content: flex-start; text-align: left; line-height: 1.5; white-space: normal; font-weight: 500; }
+/* After an answer the options lock. They are sentences people may still read, so
+   a locked option turns muted instead of fading (2.4:1 when faded). */
+.hx-option:disabled { opacity: 1; color: var(--muted); cursor: default; }
+.hx-option[data-picked="right"], .hx-option[data-right] { border-color: var(--good); background: var(--good-soft); color: var(--ink); }
+.hx-option[data-picked="wrong"] { border-color: var(--bad); background: var(--bad-soft); color: var(--ink); }
+
+/* team leader table: the count of repeated explanations is the number to watch */
+.px-table td[data-cell="repeated"] { font-weight: 700; color: var(--accent); }
