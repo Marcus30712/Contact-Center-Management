@@ -4,7 +4,7 @@ import { loadLang, saveLang, t } from '../agent-lifecycle/js/engine/i18n.js';
 import { renderLangToggle } from '../agent-lifecycle/js/render/langToggle.js';
 import { EXCEL_UI as UI } from './data.js';
 import { renderExcel, newExcelView } from './render.js';
-import { loadRole, showsAdvancedExcel } from '../shared/role.js';
+import { loadRole, showsAdvancedExcel, showsExcelCases, showsExcelBonus } from '../shared/role.js';
 
 function getStorage() {
   try {
@@ -31,7 +31,7 @@ function draw(focusTitle) {
     langRoot.querySelector(`[data-lang="${lang}"]`)?.focus();
   });
   const role = loadRole(storage);
-  renderExcel(app, lang, storage, route(), view, { advanced: showsAdvancedExcel(role), role });
+  renderExcel(app, lang, storage, route(), view, { advanced: showsAdvancedExcel(role), role, cases: showsExcelCases(role), bonus: showsExcelBonus(role) });
   if (focusTitle) app.querySelector('h1')?.focus();
 }
 

@@ -5,9 +5,11 @@ import { h } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { EXCEL_UI as UI, EXCEL_LESSONS, SHEETS } from './data.js';
 import { EXCEL_ADVANCED, ADVANCED_UI } from './advanced.js';
+import { EXCEL_CASES, CASE_UI, CASE_SHEETS } from './cases.js';
 import {
   grade, newBuild, displayOrder, tapBank, tapLine, lineTexts, pickCell, selectionText,
   applyAfter, loadProgress, saveProgress, finishLesson, isOpen, nextLessonAfter,
+  caseQuestions, caseScore, isCaseOpen, finishCase,
 } from './engine.js';
 import { EXCEL_ROLE_UI } from './role-copy.js';
 import { renderSheet, renderPivot } from './sheet.js';
@@ -53,8 +55,13 @@ function dropSecondTap(root, view) {
 
 // opts.advanced: false hides the advanced lessons (SMEs, agents); stored progress is kept.
 // opts.role: picks that role's intro and "all done" line (2026-11-26); none keeps EXCEL_UI's.
+// opts.cases: true shows the case files (assistant managers, managers); opts.bonus: true
+// adds their bonus questions (managers). A case runs through the lesson screens:
+// its briefing as the cards, its questions level by level, then its result.
 export function renderExcel(root, lang, storage, route, view, opts = {}) {
   const advancedOn = opts.advanced !== false;
+  const casesOn = opts.cases === true;
+  const bonusOn = casesOn && opts.bonus === true;
   const roleIntro = EXCEL_ROLE_UI.intro[opts.role] ?? UI.intro;
   const roleAllDone = EXCEL_ROLE_UI.allDone[opts.role] ?? UI.allDone;
   dropSecondTap(root, view);
@@ -83,31 +90,63 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
   if (status.textContent !== view.status) status.textContent = view.status;
 
   const m = /^lesson-(\d+)$/.exec(route || '');
-  const lesson = m && [...EXCEL_LESSONS, ...(advancedOn ? EXCEL_ADVANCED : [])].find((l) => l.id === m[1]);
+  const caseDef = (casesOn && isCaseOpen(progress) && EXCEL_CASES.find((c) => c.id === route)) || null;
+  // level: 1–5 or 'bonus'; points: what a first-try right answer is worth.
+  const asked = caseDef ? caseQuestions(caseDef, { bonus: bonusOn }) : null;
+  const lesson = caseDef
+    ? { id: caseDef.id, title: caseDef.title, cards: caseDef.briefing, questions: asked.map((x) => x.q), summary: [] }
+    : m && [...EXCEL_LESSONS, ...(advancedOn ? EXCEL_ADVANCED : [])].find((l) => l.id === m[1]);
   const advanced = Boolean(lesson && EXCEL_ADVANCED.includes(lesson));
-  if (!lesson || !isOpen(progress, lesson.id)) {
+  // A case brings its own table; lessons share Miso's team table.
+  const sheet = caseDef ? CASE_SHEETS[caseDef.id][lang] : SHEETS[lang];
+  const tableRows = caseDef ? { rows: sheet.rows } : {};
+  if (!lesson || (!caseDef && !isOpen(progress, lesson.id))) {
     view.lessonId = null;
     list();
     return;
   }
-  if (view.lessonId !== lesson.id) Object.assign(view, newExcelView(), { lessonId: lesson.id });
+  // A case's questions depend on the role (the bonus is for managers), and the
+  // role can change under an open page. A different question set starts the case
+  // again at its briefing, so the remembered place never points past the list.
+  const viewKey = caseDef ? `${caseDef.id}|${bonusOn ? 'bonus' : 'levels'}` : lesson.id;
+  if (view.lessonId !== viewKey) Object.assign(view, newExcelView(), { lessonId: viewKey });
   const index = EXCEL_LESSONS.indexOf(lesson);
 
   const head = h('header', { class: 'ex-head' }, [
     h('a', { class: 'ex-back', href: '#', text: `← ${tr(UI.backToList)}` }),
     // An advanced lesson is named by its section, not "lesson 12 of 11".
-    h('p', { class: 'ex-of', text: advanced ? tr(ADVANCED_UI.advancedHeading) : fill(tr(UI.lessonOf), { i: index + 1, n: EXCEL_LESSONS.length }) }),
-    h('h1', { tabindex: '-1', text: `${lesson.id}. ${tr(lesson.title)}` }),
+    h('p', { class: 'ex-of', text: caseDef ? tr(CASE_UI.caseHeading) : advanced ? tr(ADVANCED_UI.advancedHeading) : fill(tr(UI.lessonOf), { i: index + 1, n: EXCEL_LESSONS.length }) }),
+    h('h1', { tabindex: '-1', text: caseDef ? tr(lesson.title) : `${lesson.id}. ${tr(lesson.title)}` }),
   ]);
 
   if (view.stage === 'cards') {
     show_(head, h('section', { class: 'ex-cards' }, [
       miso('smile'),
       h('div', { class: 'ex-card-list' }, lesson.cards.map((c) => h('p', { class: 'ex-explain', 'data-explain-card': true, text: tr(c) }))),
-    ]), renderSheet(SHEETS[lang]), h('button', {
-      type: 'button', class: 'btn primary', 'data-start': true, text: tr(UI.start),
+    ]), caseDef ? h('p', { class: 'ex-note', 'data-score-rule': true, text: tr(CASE_UI.scoreRule) }) : null, renderSheet(sheet, tableRows), h('button', {
+      type: 'button', class: 'btn primary', 'data-start': true, text: tr(caseDef ? CASE_UI.caseStart : UI.start),
       onclick: () => { view.stage = 'q'; view.qi = 0; startQuestion(); redraw('[data-count]'); },
     }));
+    return;
+  }
+
+  if (view.stage === 'summary' && caseDef) {
+    const s = caseScore(caseDef, view.firstTry);
+    const line = (key, name, got, max) => h('li', { 'data-level-score': String(key), text: `${name} ${got} / ${max}` });
+    show_(head, h('section', { class: 'ex-done', 'data-done': true }, [
+      miso('proud'),
+      h('div', {}, [
+        h('h2', { tabindex: '-1', 'data-case-result': true, text: fill(tr(CASE_UI.caseResult), { score: s.regular + (bonusOn ? s.bonus : 0), max: 1000 + (bonusOn ? 250 : 0) }) }),
+        h('p', { text: tr(CASE_UI.caseDone) }),
+      ]),
+    ]), h('section', { class: 'ex-summary', 'data-summary': true }, [
+      h('ul', { class: 'ex-levels' }, [
+        ...caseDef.levels.map((l, i) => line(l.n, `${l.n}. ${tr(l.title)}`, s.levels[i], l.points * l.questions.length)),
+        bonusOn ? line('bonus', `${tr(CASE_UI.bonusLabel)}. ${tr(caseDef.bonus.title)}`, s.bonus, caseDef.bonus.points * caseDef.bonus.questions.length) : null,
+      ]),
+    ]), h('div', { class: 'ex-actions' }, [
+      h('a', { class: 'btn primary', href: '#', text: tr(UI.backToList) }),
+    ]));
     return;
   }
 
@@ -142,7 +181,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
     const placed = view.input.build
       ? view.input.build.line.map((id) => (q.type === 'steps' ? [...q.steps[lang], ...q.decoys[lang]] : [...q.cards[lang], ...q.decoys[lang]])[id])
       : view.input.picked;
-    view.graded = grade(q, placed, lang);
+    view.graded = grade(q, placed, lang, sheet);
     view.gradedLang = lang;
   }
   const g = view.graded;
@@ -154,7 +193,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
   }
   function check(answer) {
     view.input.picked = answer;
-    const result = grade(q, answer, lang);
+    const result = grade(q, answer, lang, sheet);
     view.gradedLang = lang;
     view.statusLang = lang;
     if (!(q.id in view.firstTry)) view.firstTry[q.id] = result.correct;
@@ -164,14 +203,25 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
   }
   function next() {
     view.status = '';
-    if (view.qi + 1 < lesson.questions.length) {
+    const last = view.qi + 1 >= lesson.questions.length;
+    if (caseDef) {
+      // The case counts as finished once level 5 is done; the bonus adds to it.
+      const s = caseScore(caseDef, view.firstTry);
+      const inBonus = asked[view.qi].level === 'bonus';
+      const endsLevels = !inBonus && (last || asked[view.qi + 1].level === 'bonus');
+      if (endsLevels) saveProgress(storage, finishCase(loadProgress(storage), caseDef.id, { regular: s.regular }));
+      if (inBonus && last) saveProgress(storage, finishCase(loadProgress(storage), caseDef.id, { regular: s.regular, bonus: s.bonus }));
+    }
+    if (!last) {
       view.qi += 1;
       startQuestion();
       redraw('[data-count]');
       return;
     }
-    const right = lesson.questions.filter((x) => view.firstTry[x.id]).length;
-    saveProgress(storage, finishLesson(progress, lesson.id, right));
+    if (!caseDef) {
+      const right = lesson.questions.filter((x) => view.firstTry[x.id]).length;
+      saveProgress(storage, finishLesson(progress, lesson.id, right));
+    }
     view.stage = 'summary';
     redraw('[data-done] h2');
   }
@@ -190,6 +240,9 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
   const buildState = () => ({ ...view.input.build, bank: view.input.build.bank.map((c) => ({ id: c.id, text: bankText(c.id) })) });
 
   const answered = Boolean(g);
+  // In a case: this question's level, and whether the bonus starts here.
+  const at = caseDef ? asked[view.qi] : null;
+  const firstBonus = Boolean(at && at.level === 'bonus' && asked[view.qi - 1]?.level !== 'bonus');
   let input = null;
   let sheetOpts = {};
   let hint = null;
@@ -294,10 +347,16 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
     head,
     h('div', { class: 'ex-qhead' }, [
       answered ? null : miso('think', 56),
-      h('p', { class: 'ex-count', 'data-count': true, tabindex: '-1', text: fill(tr(UI.questionOf), { i: view.qi + 1, n: lesson.questions.length }) }),
+      caseDef
+        ? h('div', {}, [
+          h('p', { class: 'ex-count', 'data-count': true, 'data-level': true, tabindex: '-1', text: at.level === 'bonus' ? tr(CASE_UI.bonusLabel) : fill(tr(CASE_UI.levelLabel), { n: at.level }) }),
+          h('p', { class: 'ex-note', 'data-score-now': true, text: fill(tr(CASE_UI.scoreNow), { score: asked.reduce((sum, x) => sum + (view.firstTry[x.q.id] === true ? x.points : 0), 0) }) }),
+        ])
+        : h('p', { class: 'ex-count', 'data-count': true, tabindex: '-1', text: fill(tr(UI.questionOf), { i: view.qi + 1, n: lesson.questions.length }) }),
     ]),
+    firstBonus ? h('p', { class: 'ex-explain', 'data-bonus-intro': true, text: tr(CASE_UI.bonusIntro) }) : null,
     h('p', { class: 'prompt', 'data-prompt': true, text: tr(q.prompt) }),
-    after ?? renderSheet(SHEETS[lang], sheetOpts),
+    after ?? renderSheet(sheet, { ...tableRows, ...sheetOpts }),
     hint ? h('p', { class: 'ex-hint', text: hint }) : null,
     input,
     feedback,
@@ -346,6 +405,21 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
             isNext ? h('a', { class: 'btn primary ex-go', href: `#lesson-${l.id}`, text: tr(UI.continue), 'aria-hidden': 'true', tabindex: '-1' }) : null,
             done ? h('span', { class: 'ex-score', text: `✓ ${fill(tr(UI.score), { n: progress.scores[l.id] ?? 0 })}` }) : null,
             open ? null : h('span', { class: 'ex-locked', text: fill(tr(ADVANCED_UI.lockedAfter), { list: needs(l) }) }),
+          ]);
+        })),
+      ]),
+      !casesOn ? null : h('section', { class: 'ex-cases', 'data-cases': true }, [
+        h('h2', { text: tr(CASE_UI.caseHeading) }),
+        h('p', { class: 'muted', text: tr(CASE_UI.caseNote) }),
+        h('ul', { class: 'ex-list' }, EXCEL_CASES.map((c) => {
+          const open = isCaseOpen(progress);
+          const saved = progress.cases[c.id];
+          // A manager's best includes the bonus; an assistant manager's is out of 1000.
+          const best = saved ? saved.best + (bonusOn ? saved.bonusBest : 0) : 0;
+          return h('li', { class: `ex-item${saved ? ' is-done' : ''}${open ? '' : ' is-locked'}`, 'data-case': c.id }, [
+            open ? h('a', { href: `#${c.id}`, text: tr(c.title) }) : h('span', { class: 'ex-name', text: tr(c.title) }),
+            saved ? h('span', { class: 'ex-score', 'data-case-best': true, text: `✓ ${fill(tr(CASE_UI.caseBest), { score: best })}` }) : null,
+            open ? null : h('span', { class: 'ex-locked', text: tr(CASE_UI.caseLocked) }),
           ]);
         })),
       ]),

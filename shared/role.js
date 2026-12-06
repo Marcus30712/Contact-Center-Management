@@ -30,6 +30,16 @@ export function showsAdvancedExcel(role) {
   return role !== 'sme' && role !== 'agent';
 }
 
+// The Excel case file (2026-12-06) is for assistant managers and managers;
+// its bonus questions are for managers only. No role means neither.
+export function showsExcelCases(role) {
+  return role === 'am' || role === 'om';
+}
+
+export function showsExcelBonus(role) {
+  return role === 'om';
+}
+
 // The role a course is written for (undefined for shared ones such as Excel).
 export function roleOf(courseId) {
   return Object.keys(ROLE_COURSES).find((r) => ROLE_COURSES[r].includes(courseId));

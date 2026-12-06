@@ -7,6 +7,7 @@ import { fakeStorage, throwingStorage } from './helpers.js';
 import {
   ROLE_KEY, ROLE_ASKED_KEY, ROLES, DEFAULT_ROLE, COURSE_ROLES, coursesFor, roleOf,
   loadRole, saveRole, shouldAskRole, markRoleAsked, ROLE_EVENT,
+  showsExcelCases, showsExcelBonus,
 } from '../../shared/role.js';
 import { ROLE_UI, ROLE_NAMES, ROLE_SHORT } from '../../shared/role-data.js';
 const HOME_COPY_DOC = readFileSync(new URL('../../docs/superpowers/specs/2026-11-25-role-home-copy.md', import.meta.url), 'utf8');
@@ -134,4 +135,15 @@ test('saving a role tells the page, so the menu can follow', async () => {
   assert.deepEqual(heard, ['sme'], 'only a real change is announced');
   const src = readFileSync(new URL('../../shared/appbar.js', import.meta.url), 'utf8');
   assert.match(src, /addEventListener\(ROLE_EVENT, draw\)/, 'the menu redraws when the role changes');
+});
+
+test('the Excel case file shows for assistant managers and managers only; the bonus for managers only', () => {
+  for (const role of ['agent', 'sme', 'tl', null, undefined, 'x']) {
+    assert.equal(showsExcelCases(role), false, String(role));
+    assert.equal(showsExcelBonus(role), false, String(role));
+  }
+  assert.equal(showsExcelCases('am'), true);
+  assert.equal(showsExcelCases('om'), true);
+  assert.equal(showsExcelBonus('am'), false);
+  assert.equal(showsExcelBonus('om'), true);
 });

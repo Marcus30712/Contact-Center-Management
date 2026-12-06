@@ -7,6 +7,7 @@ export const EXCEL_FEEDBACK_UI = {
 };
 
 import { ADVANCED_FEEDBACK } from './advanced.js';
+import { CASE_FEEDBACK } from './cases.js';
 
 export const EXCEL_FEEDBACK = {
   "1-1": {
@@ -187,4 +188,5 @@ export const EXCEL_FEEDBACK = {
   },
   // The advanced lessons' feedback, kept with their copy in excel/advanced.js.
   ...ADVANCED_FEEDBACK,
+  ...CASE_FEEDBACK,
 };
