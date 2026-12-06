@@ -73,3 +73,21 @@ test('the Codex is described but no PDF is published anywhere in the service', (
   const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n');
   assert.deepEqual(tracked.filter((f) => /\.pdf$/i.test(f)), []);
 });
+
+test('the privacy laws the AI Proxy Lab leans on are listed with links and a checked date', () => {
+  const R = REFERENCES_TEXT;
+  assert.equal(R.lawHeading.ko, '참고한 법령');
+  const laws = TEXT.REFERENCE_LAWS;
+  assert.equal(laws.length, 3);
+  for (const law of laws) {
+    assert.ok(law.text.ko && law.text.en);
+    assert.match(law.url, /^https:\/\//);
+  }
+  assert.match(laws[0].text.ko, /개인정보 보호법 제38조/);
+  assert.match(laws[1].text.ko, /GDPR 제12조/);
+  assert.match(laws[2].text.ko, /§ 7063/);
+  assert.match(R.lawNote.ko, /2026년 12월 6일/);
+  const js = readFileSync(new URL('../../references/references.js', import.meta.url), 'utf8');
+  assert.match(js, /REFERENCE_LAWS\.map/);
+  assert.match(js, /ai-proxy-lab/);
+});

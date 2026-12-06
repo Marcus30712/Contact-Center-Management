@@ -9,12 +9,12 @@ const tx = (ko, en) => ({ ko, en });
 
 const same = {
   split: tx(
-    '누구에게나 안내할 수 있는 일반 문의인지, 계정을 보거나 바꾸는 요청인지 나눕니다. 일반 문의는 바로 안내합니다.',
-    'Decide whether it is a general question anyone may be told, or a request to see or change an account. Answer general questions straight away.',
+    '요청을 세 가지로 나눕니다. 누구에게나 안내할 수 있는 일반 문의는 바로 안내합니다. 계정을 보거나 바꾸는 요청은 본인 동의 확인으로 갑니다. 개인정보 열람, 정정, 삭제, 처리정지 요청은 법이 정한 위임 증빙이 필요하므로 담당 부서의 절차로 넘깁니다.',
+    'Sort the request into one of three kinds. Answer a general question anyone may be told straight away. Take a request to see or change an account to the customer check. Pass a personal data request (access, correction, deletion, restriction) to the responsible team\'s process, because the law asks for proof of authorization.',
   ),
   close: tx(
-    '"고객님의 정보를 지키기 위해 본인 확인 후 도와드리겠습니다"라고 안내하고, 본인이 확인할 방법을 알려 준 뒤 이력을 남깁니다.',
-    'Say "To protect the customer\'s information, we will help once the customer has confirmed", explain how the customer can confirm, and log the contact.',
+    'AI 비서라는 이유로 거절하지 않습니다. "고객님의 정보를 지키기 위해 본인 확인 후 도와드리겠습니다"라고 안내하고, 본인이 직접 확인하거나 위임 증빙을 내는 방법을 알려 준 뒤 이력을 남깁니다.',
+    'Do not refuse because it is an AI assistant. Say "To protect the customer\'s information, we will help once the customer has confirmed", explain how the customer can confirm directly or send proof of authorization, and log the contact.',
   ),
 };
 
@@ -41,16 +41,16 @@ export const PROXY_TEXT = {
     {
       title: tx('누가 연락했는지 묻기', 'Ask who is contacting you'),
       phone: tx(
-        '"고객님 본인이신가요, 아니면 대신 연락 주셨나요?"라고 묻습니다. AI 비서라고 밝히면 대리인 유형을 "AI 비서"로 기록합니다.',
-        'Ask "Are you the customer, or contacting us for them?" If the caller says it is an AI assistant, record the proxy type as "AI assistant".',
+        '"고객님 본인이신가요, 아니면 대신 연락 주셨나요?"라고 묻습니다. AI 비서라고 밝히면 대리인 유형을 "AI 비서"로 기록합니다. 이 기록은 이력용입니다. 다음에 연락이 오면 확인을 처음부터 다시 합니다.',
+        'Ask "Are you the customer, or contacting us for them?" If the caller says it is an AI assistant, record the proxy type as "AI assistant". The record is for history only. Start the check again from the beginning at the next contact.',
       ),
       chat: tx(
-        '첫 응대에 같은 질문을 넣습니다. AI 비서라고 밝히면 대리인 유형을 "AI 비서"로 기록합니다.',
-        'Put the same question in your first reply. If the sender says it is an AI assistant, record the proxy type as "AI assistant".',
+        '첫 응대에 같은 질문을 넣습니다. AI 비서라고 밝히면 대리인 유형을 "AI 비서"로 기록합니다. 이 기록은 이력용입니다. 다음에 연락이 오면 확인을 처음부터 다시 합니다.',
+        'Put the same question in your first reply. If the sender says it is an AI assistant, record the proxy type as "AI assistant". The record is for history only. Start the check again from the beginning at the next contact.',
       ),
       email: tx(
-        '서명이나 본문에 대신 작성했다는 표시가 있으면 대리인 유형을 기록합니다. 표시가 없어도 다음 단계로 갑니다.',
-        'If the signature or body says it was written for the customer, record the proxy type. Go on to the next step even if nothing says so.',
+        '서명이나 본문에 대신 작성했다는 표시가 있으면 대리인 유형을 기록합니다. 표시가 없어도 다음 단계로 갑니다. 이 기록은 이력용입니다. 다음에 연락이 오면 확인을 처음부터 다시 합니다.',
+        'If the signature or body says it was written for the customer, record the proxy type. Go on to the next step even if nothing says so. The record is for history only. Start the check again from the beginning at the next contact.',
       ),
     },
     { title: tx('요청 나누기', 'Sort the request'), phone: same.split, chat: same.split, email: same.split },
@@ -71,6 +71,14 @@ export const PROXY_TEXT = {
     },
     { title: tx('확인이 안 될 때', 'When you cannot confirm'), phone: same.close, chat: same.close, email: same.close },
   ],
+  lawSummary: tx('법 기준 참고', 'Legal basis'),
+  laws: [
+    tx('한국: 개인정보 보호법 제38조, 시행령 제45조. 대리인이 열람, 정정, 삭제, 처리정지를 요구할 때는 위임장을 냅니다.', 'Korea: Personal Information Protection Act, Article 38, and Enforcement Decree, Article 45. A representative who asks for access, correction, deletion or suspension submits a power-of-attorney form.'),
+    tx('EU: GDPR 제12조. 신원이 확인되면 구두로도 정보를 제공할 수 있고, 신원에 합리적 의심이 있으면 추가 정보를 요청할 수 있습니다.', 'EU: GDPR, Article 12. Information may be given orally once identity is proven, and more information may be requested where there are reasonable doubts about identity.'),
+    tx('미국 캘리포니아: CCPA 규정 § 7063. 기업은 서명된 허가의 증빙을 요구하거나 소비자에게 직접 확인할 수 있고, 위임장(Power of Attorney)을 필수로 요구할 수 없습니다.', 'California, USA: CCPA regulations, § 7063. A business may ask for proof of signed permission or confirm directly with the consumer, and may not require a power of attorney.'),
+    tx('금융과 통신은 별도 법령으로 더 엄격합니다. 실제 기준은 회사 정책과 법무 검토를 따릅니다.', 'Finance and telecoms follow stricter rules of their own. Real standards follow company policy and legal review.'),
+  ],
+  lawLink: tx('참고 자료에서 원문 보기', 'See the sources in References'),
   fieldNoteLabel: tx('현장 경험', 'From the field'),
   fieldNote: tx(
     '가족이 대신 전화하면 등록된 성함, 이메일, 전화번호를 확인한 뒤 대리인 정보를 추가로 등록했습니다. AI 비서는 이 정보를 이미 알고 있어서, 본인 동의를 확인하는 단계가 하나 더 필요합니다.',
