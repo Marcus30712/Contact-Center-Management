@@ -171,7 +171,7 @@ test('every answer computes on the case table', () => {
 test('there are seven cases; the last three are for managers only', () => {
   assert.deepEqual(EXCEL_CASES.map((c) => c.id), ['case-1', 'case-2', 'case-3', 'case-4', 'case-5', 'case-6', 'case-7']);
   assert.deepEqual(EXCEL_CASES.map((c) => c.title.ko),
-    ['세 팀 주간 실적 비교', '월요일 아침 콜 폭주', '이번 달 QA 점수표', '이번 달 근태·결근 표', '월 손익표', '계약 SLA와 벌금', '여섯 달 인력 계획']);
+    ['세 팀 주간 실적 비교', '월요일 아침 콜 폭주', '이번 달 QA 점수표', '이번 달 근태·결근 표', '월 손익표', '계약 SLA와 페널티', '여섯 달 인력 계획']);
   assert.deepEqual(EXCEL_CASES.map((c) => c.roles.join('+')), ['am+om', 'am+om', 'am+om', 'am+om', 'om', 'om', 'om']);
   assert.deepEqual(EXCEL_CASES.map((c) => CASE_SHEETS[c.id].ko.rows.length), [12, 9, 12, 12, 8, 5, 6]);
   assert.equal(CASE_UI.caseManagerOnly.ko, '매니저 전용');
