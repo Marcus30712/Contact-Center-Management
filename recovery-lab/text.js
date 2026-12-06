@@ -50,7 +50,7 @@ export const RECOVERY_TEXT = {
   },
   hint: {
     volume: tx('1시간 동안 들어오는 문의 수입니다.', 'Contacts arriving in 1 hour.'),
-    aht: tx('문의 한 건을 처리하는 데 걸리는 평균 시간입니다.', 'The average time it takes to handle one contact.'),
+    aht: tx('문의 한 건을 처리하는 데 걸리는 평균 시간입니다. 통화, 보류, 후처리(ACW) 시간을 합친 값입니다.', 'The average time it takes to handle one contact. It adds up talk, hold and after-call work (ACW) time.'),
     rostered: tx('이 시간대 근무표에 있는 상담사 수입니다.', 'Agents on the schedule for this time slot.'),
     planned: tx('휴식, 교육, 회의처럼 미리 계획된 시간입니다.', 'Time planned in advance, such as breaks, training and meetings.'),
     unplanned: tx('결근, 지각, 병가처럼 계획되지 않은 시간입니다.', 'Time that is not planned, such as absence, lateness and sick leave.'),
@@ -60,8 +60,8 @@ export const RECOVERY_TEXT = {
       'The share of emotionally draining calls, such as abusive callers, strong complaints and long disputes.',
     ),
     recoveryMin: tx(
-      '고난도 콜이 끝난 뒤 다음 콜을 받기 전에 쉬는 시간입니다. 콜 뒤 처리 시간처럼 상담사를 붙잡아 둡니다.',
-      'A short break after a hard call, before the next call. Like after-call work, it keeps the agent off the queue.',
+      '고난도 콜이 끝난 뒤 다음 콜을 받기 전에 쉬는 시간입니다. 후처리 시간(ACW)처럼 상담사를 붙잡아 둡니다.',
+      'A short break after a hard call, before the next call. Like after-call work (ACW), it keeps the agent off the queue.',
     ),
     affectedCalls: tx(
       '쉬지 못하고 바로 받은 다음 콜 가운데 피로의 영향을 받는 콜 수입니다.',

@@ -16,9 +16,19 @@ const term = (id, category, label, [nameKo, nameEn], [defKo, defEn], seen = []) 
 export const TERMS = [
   // ---------- 지표 / Metrics ----------
   term('aht', 'metric', 'AHT', ['평균 처리 시간', 'Average Handle Time'],
-    ['문의 한 건을 처리하는 데 걸리는 평균 시간입니다. 고객과 응대한 시간에 그 건을 마무리하는 후처리 시간까지 포함합니다. 업무 효율을 보는 지표입니다.',
-     'The average time it takes to handle one contact. It includes the time spent with the customer and the after-contact work to wrap it up. It is a measure of efficiency.'],
+    ['문의 한 건을 처리하는 데 걸리는 평균 시간입니다. 고객과 응대한 시간에 그 건을 마무리하는 후처리 시간(ACW)까지 포함합니다. 업무 효율을 보는 지표입니다.',
+     'The average time it takes to handle one contact. It includes the time spent with the customer and the after-call work (ACW) to wrap it up. It is a measure of efficiency.'],
     ['nesting', 'coaching']),
+  {
+    ...term('acw', 'metric', 'ACW', ['후처리 시간', 'After-Call Work'],
+      ['통화나 문의가 끝난 뒤 상담사가 기록, 분류, 후속 조치를 마무리하는 시간으로, 그동안에는 다음 문의를 받을 수 없습니다. 평균 처리 시간(AHT)에 포함됩니다. 업무가 손에 익을수록 짧아지므로, 신입이 많은 팀은 이 시간이 길게 나옵니다.',
+       'The time after a call or contact ends when the agent finishes notes, coding and follow-up tasks, and cannot take the next contact. It is part of average handle time (AHT). It gets shorter with practice, so a team with many new agents shows a longer time.']),
+    // One person's experience, shown apart from the definition (definitions carry no figures).
+    fieldNote: {
+      ko: '센터와 업무에 따라 다르지만, 근무 6개월 이상인 능숙한 상담사는 대개 1~2분, 6개월 미만인 상담사는 2~3분 정도 걸렸습니다.',
+      en: 'It varies by center and work, but agents with 6 months or more on the job usually took about 1 to 2 minutes, and newer agents about 2 to 3.',
+    },
+  },
   term('fcr', 'metric', 'FCR', ['최초 통화 해결률', 'First Contact Resolution'],
     ['고객의 문의가 첫 번째 응대에서 해결된 비율입니다. 높을수록 고객이 같은 문제로 다시 연락하지 않았다는 뜻입니다.',
      'The share of customer issues resolved in the first contact. The higher it is, the fewer customers had to come back about the same problem.'],

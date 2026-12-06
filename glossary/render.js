@@ -24,6 +24,7 @@ export const GLOSSARY_UI = {
   },
   empty: { ko: '찾는 용어가 없습니다.', en: 'No matching terms.' },
   seen: { ko: '강의에서 보기', en: 'See it in the course' },
+  fieldNote: { ko: '현장 경험', en: 'From the field' },
   sop: { ko: '팀장 SOP 라이브러리에서 보기', en: 'See it in the TL SOP Library' },
   count: { ko: '개', en: 'terms' },
   translationComing: { ko: '영어 번역 준비 중', en: 'Translation coming soon' },
@@ -56,6 +57,8 @@ function termCard(term, lang, focusId, lessons) {
           ? h('span', { 'data-term-alt': true, lang: other(lang), text: term.name[other(lang)] }) : null,
       ]),
       h('p', { class: 'term-definition', 'data-definition': true, text: tr(term.definition) }),
+      // A field note is one person's experience, kept apart from the definition.
+      term.fieldNote ? h('p', { class: 'term-field-note', 'data-field-note': true }, [h('strong', { text: `${tr(GLOSSARY_UI.fieldNote)}: ` }), tr(term.fieldNote)]) : null,
       links.length ? h('p', { class: 'term-seen' }, [h('span', { text: `${tr(GLOSSARY_UI.seen)}: ` }), ...links]) : null,
       // The step-by-step procedure for this term, in the TL SOP Library course.
       term.sop ? h('p', { class: 'term-seen' }, [h('a', {

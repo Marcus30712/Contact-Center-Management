@@ -200,16 +200,16 @@ import { lessonText } from './helpers.js';
 
 const lessonIds = LESSONS.map((l) => l.id);
 const term = (id) => TERMS.find((x) => x.id === id);
-const ORDER = ['aht', 'fcr', 'csat', 'dsat', 'backlog', 'quality-score', 'sla', 'service-level', 'asa', 'kpi', 'shrinkage', 'planned-shrinkage', 'unplanned-shrinkage',
+const ORDER = ['aht', 'acw', 'fcr', 'csat', 'dsat', 'backlog', 'quality-score', 'sla', 'service-level', 'asa', 'kpi', 'shrinkage', 'planned-shrinkage', 'unplanned-shrinkage',
   'occupancy', 'schedule-adherence', 'forecast-accuracy', 'attrition',
   'agent', 'sme', 'team-lead', 'assistant-manager', 'operation-manager', 'qa', 'trainer', 'wfm', 'rta', 'fte', 'buddy',
   'rjp', 'ojt', 'nesting', 'floor-walking', 'calibration', 'escalation', 'scrubbing', 'rca', 'one-on-one-coaching', 'grow', 'pip', 'sop', 'voc', 'eap',
   'crm', 'cti', 'ticket', 'knowledge-base', 'call-recording', 'chat-log', 'email-log', 'erlang-c'];
 
-test('the glossary has the 50 agreed terms in order', () => {
+test('the glossary has the 51 agreed terms in order', () => {
   assert.deepEqual(TERMS.map((x) => x.id), ORDER);
   const count = (c) => TERMS.filter((x) => x.category === c).length;
-  assert.deepEqual([count('metric'), count('role'), count('process'), count('tool')], [17, 11, 14, 8]);
+  assert.deepEqual([count('metric'), count('role'), count('process'), count('tool')], [18, 11, 14, 8]);
 });
 
 test('the terms are valid', () => {
@@ -399,4 +399,29 @@ test('Erlang C explains what it answers, its formulas and its limits, in both la
   assert.deepEqual(e.name, { ko: '얼랑 C', en: 'Erlang C' });
   for (const w of ['기다리게 될 확률', 'P_w', 'SL = 1 − P_w', '무작위', '끊지 않는다', '인력 산정 실험실', '회복 시간 실험실']) assert.ok(e.definition.ko.includes(w), w);
   for (const w of ['probability', 'P_w', 'SL = 1 − P_w', 'random', 'hang up', 'Staffing Lab', 'Recovery Lab']) assert.ok(e.definition.en.includes(w), w);
+});
+
+test('ACW: what it is, that AHT includes it, and the field experience kept apart from the definition', () => {
+  const e = term('acw');
+  assert.equal(e.term, 'ACW');
+  assert.deepEqual(e.name, { ko: '후처리 시간', en: 'After-Call Work' });
+  for (const w of ['다음 문의를 받을 수 없', '평균 처리 시간(AHT)에 포함', '신입이 많은 팀']) assert.ok(e.definition.ko.includes(w), w);
+  for (const w of ['cannot take the next contact', 'average handle time (AHT)', 'new agents']) assert.ok(e.definition.en.includes(w), w);
+  for (const w of ['6개월 이상', '1~2분', '6개월 미만', '2~3분', '센터와 업무에 따라']) assert.ok(e.fieldNote.ko.includes(w), w);
+  for (const w of ['1 to 2 minutes', '2 to 3', 'varies']) assert.ok(e.fieldNote.en.includes(w), w);
+  assert.ok(!/[가-힣]/.test(e.fieldNote.en));
+  assert.ok(term('aht').definition.ko.includes('후처리 시간(ACW)'));
+  assert.equal(TERMS.filter((x) => x.fieldNote).length, 1);
+});
+
+test('a field note shows under the definition with its own label', async () => {
+  const { setupDom } = await import('./dom.js');
+  const { renderGlossary } = await import('../../glossary/render.js');
+  for (const [lang, label] of [['ko', '현장 경험'], ['en', 'From the field']]) {
+    const { root } = setupDom();
+    renderGlossary(root, TERMS, { query: '', category: 'all', focusId: null }, lang, { onQuery() {}, onCategory() {} });
+    const note = root.querySelector('#acw [data-field-note]');
+    assert.ok(note.textContent.startsWith(`${label}: `), note.textContent);
+    assert.equal(root.querySelector('#aht [data-field-note]'), null);
+  }
 });

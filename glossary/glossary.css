@@ -40,3 +40,4 @@
 @media (min-width: 900px) {
   .term-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.term-field-note { margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); font-size: 0.9rem; }

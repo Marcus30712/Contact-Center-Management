@@ -26,7 +26,7 @@ export const STAFFING_TEXT = {
   },
   hint: {
     volume: { ko: '1시간 동안 들어오는 문의 수입니다.', en: 'Contacts arriving in 1 hour.' },
-    aht: { ko: '문의 한 건을 처리하는 데 걸리는 평균 시간입니다.', en: 'The average time it takes to handle one contact.' },
+    aht: { ko: '문의 한 건을 처리하는 데 걸리는 평균 시간입니다. 통화, 보류, 후처리(ACW) 시간을 합친 값입니다.', en: 'The average time it takes to handle one contact. It adds up talk, hold and after-call work (ACW) time.' },
     rostered: { ko: '이 시간대 근무표에 있는 상담사 수입니다.', en: 'Agents on the schedule for this time slot.' },
     planned: { ko: '휴식, 교육, 회의처럼 미리 계획된 시간입니다.', en: 'Time planned in advance, such as breaks, training and meetings.' },
     unplanned: { ko: '결근, 지각, 병가처럼 계획되지 않은 시간입니다.', en: 'Time that is not planned, such as absence, lateness and sick leave.' },
@@ -94,8 +94,8 @@ export const STAFFING_TEXT = {
     en: 'Raise unplanned Shrinkage by 10 points. How many more people do you need to roster?',
   },
   try3: {
-    ko: '평균 처리 시간을 30초 늘려 보세요. 통화가 조금 길어졌을 뿐인데 무엇이 달라지나요?',
-    en: 'Add 30 seconds to the average handle time. Contacts are only a little longer, so what changes?',
+    ko: '신입이 많은 팀은 후처리(ACW)가 1분쯤 더 걸립니다. 평균 처리 시간을 1분 늘려 보세요. 필요한 편성 인원이 몇 명 늘어나나요?',
+    en: 'A team with many new agents takes about a minute longer on after-call work (ACW). Add 1 minute to the average handle time. How many more people do you need to roster?',
   },
   limitsHeading: { ko: '이 계산의 한계', en: 'Limits of this calculation' },
   limits: {
