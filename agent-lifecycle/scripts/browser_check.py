@@ -406,7 +406,7 @@ def main():
         page.wait_for_selector("#app h1")
         check("(w) glossary follows the course language", page.inner_text("#app h1") == "Glossary", page.inner_text("#app h1"))
         check("(w) English glossary needs no translation note", not page.is_visible("[data-translation-note]"))
-        check("(w) English glossary lists every term", page.locator("[data-term]").count() == 49, str(page.locator("[data-term]").count()))
+        check("(w) English glossary lists every term", page.locator("[data-term]").count() == 51, str(page.locator("[data-term]").count()))
         page.screenshot(path=str(OUT / "glossary-390-en.png"), full_page=False)
         page.goto(HUB + "references/")
         page.wait_for_selector("#app h1")
@@ -697,7 +697,8 @@ def main():
             page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             gap = page.evaluate("""(() => {
                 const bar = document.querySelector('nav.appbar').getBoundingClientRect().top;
-                const items = [...document.querySelectorAll('#app *')].filter((el) => el.offsetParent && el.getClientRects().length);
+                // Text inside a folded <details> still reports a box; only count what is drawn.
+                const items = [...document.querySelectorAll('#app *')].filter((el) => el.offsetParent && el.getClientRects().length && el.checkVisibility({ contentVisibilityAuto: true }));
                 return bar - Math.max(...items.map((el) => el.getBoundingClientRect().bottom));
             })()""")
             check(f"(a2) {path or 'home'} content ends above the menu", gap >= 0, f"gap={gap}")
