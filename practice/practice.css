@@ -28,4 +28,7 @@
 .pr-shelf li span { font-size: 0.82rem; color: var(--muted); }
 .pr-shelf li.is-earned { border-color: var(--good); background: var(--good-soft); }
 .pr-shelf li.is-earned strong::before { content: '★ '; color: var(--good); }
-.pr-shelf li.is-locked { opacity: 0.6; }
+/* Not yet earned: a dashed edge and a muted name; the line that says how to
+   earn it stays readable (2026-12-06). */
+.pr-shelf li.is-locked { border-style: dashed; }
+.pr-shelf li.is-locked strong { color: var(--muted); }

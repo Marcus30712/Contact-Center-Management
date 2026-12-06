@@ -467,12 +467,12 @@ test('Learn shows only the role\'s cards', () => {
 
 test('the Excel card line depends on the role', () => {
   const excelText = (role, lang = 'ko') => homeOf(role, lang).querySelector('#learn a[href="./excel/"] span').textContent;
-  const sme = rhRows(3).find((r) => r[0] === 'SME' && r[1] === '엑셀');
-  const shared = rhRows(3).find((r) => r[1] === '엑셀' && r[0] !== 'SME');
-  assert.equal(excelText('tl'), '팀장이 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다.');
-  assert.equal(excelText('sme'), sme[3]);
-  assert.equal(excelText('sme', 'en'), sme[5]);
-  for (const r of ['agent', 'am', 'om']) assert.equal(excelText(r), shared[3], r);
+  // 2026-12-06: team leaders, assistant managers and managers each get their own line.
+  const row = (who) => rhRows(3).find((r) => r[0] === who && r[1] === '엑셀');
+  for (const [role, who] of [['tl', 'TL'], ['sme', 'SME'], ['agent', '상담사'], ['am', 'AM'], ['om', 'OM']]) {
+    assert.equal(excelText(role), row(who)[3], role);
+    assert.equal(excelText(role, 'en'), row(who)[5], role);
+  }
 });
 
 test('the SME home links to the SME guide', () => {
@@ -559,4 +559,20 @@ test('the Excel line on the home screen still counts the 11 basic lessons with a
   s.setItem('excel-practice:v1', JSON.stringify({ completed: ['1', '2', '3'], scores: {}, cases: { 'case-1': { best: 1000, bonusBest: 250 } } }));
   const excel = myLearning(s).find((c) => c.id === 'excel');
   assert.deepEqual([excel.done, excel.total, excel.next.id], [3, 11, '4']);
+});
+
+// 2026-12-06: the Excel card says what each role gets beyond the 11 basics.
+test('the Excel card names the advanced lessons and case files a role gets', async () => {
+  const { homeFor } = await import('../../home/role-home.js');
+  const { EXCEL_ADVANCED } = await import('../../excel/advanced.js');
+  const { casesForRole } = await import('../../excel/engine.js');
+  const text = (role) => homeFor(role).learn.find((c) => c.id === 'excel').text;
+  for (const role of ['tl', 'am', 'om']) {
+    assert.ok(text(role).ko.includes(`심화 ${EXCEL_ADVANCED.length}개`), `${role}: ${text(role).ko}`);
+    assert.ok(/five advanced/.test(text(role).en), `${role}: ${text(role).en}`);
+    assert.ok(!/[가-힣]/.test(text(role).en));
+  }
+  for (const role of ['am', 'om']) assert.ok(text(role).ko.includes(`사건 파일 ${casesForRole(role).length}개`), `${role}: ${text(role).ko}`);
+  assert.ok(text('om').ko.includes('보너스 문제'));
+  for (const role of ['agent', 'sme']) assert.ok(!text(role).ko.includes('심화') && !text(role).ko.includes('사건 파일'), role);
 });

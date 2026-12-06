@@ -26,7 +26,7 @@ How to read: the formula line starts with `=` already in place; the learner pick
 | key | English |
 |---|---|
 | title | Miso's Excel Practice |
-| intro | Learn the 11 Excel skills a Team Leader needs, using one example table of Miso's team's calls. No typing: just tap. |
+| intro | Learn the 11 Excel skills a Team Leader needs, using one example table of Miso's team's calls. Five advanced lessons follow. No typing: just tap. |
 | lessonOf | Lesson {i} of {n} |
 | questionOf | Question {i} of {n} |
 | start | Start |

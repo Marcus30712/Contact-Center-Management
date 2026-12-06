@@ -30,6 +30,9 @@ export const HOME_COPY = {
   amSop: { title: AMS_UI.courseTitle, text: AMS_UI.homeCard },
   omSop: { title: OMS_UI.courseTitle, text: OMS_UI.homeCard },
   excelSme: { ko: '직무전문가가 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다.', en: 'The 11 Excel skills SMEs use most, learned by tapping.' },
+  excelTl: { ko: '팀장이 꼭 쓰는 엑셀 11가지와 심화 5개를 눌러서 익힙니다.', en: 'The 11 Excel skills Team Leaders use most, plus five advanced lessons, learned by tapping.' },
+  excelAm: { ko: '엑셀 11가지와 심화 5개, 표 하나를 끝까지 푸는 사건 파일 4개를 눌러서 익힙니다.', en: 'The 11 Excel skills, five advanced lessons and four case files that take one table to the end, learned by tapping.' },
+  excelOm: { ko: '엑셀 11가지와 심화 5개, 사건 파일 7개와 보너스 문제를 눌러서 익힙니다.', en: 'The 11 Excel skills, five advanced lessons, seven case files and bonus questions, learned by tapping.' },
   excelShared: { ko: '고객센터에서 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다.', en: 'The 11 Excel skills used most in a contact center, learned by tapping.' },
   startExcel: { ko: '처음이라면 미소의 엑셀 연습 레슨 1부터 시작해 보세요.', en: "New here? Start with lesson 1 of Miso's Excel Practice." },
 };
@@ -53,7 +56,7 @@ export function homeFor(role) {
         { id: 'lifecycle', ...byHref('./agent-lifecycle/') },
         { id: 'tl-support', ...byHref('./tl-support/') },
         { id: 'sop', ...byHref('./sop-library/') },
-        excel(EXCEL_UI.homeCardLine),
+        excel(HOME_COPY.excelTl),
       ],
     };
   }
@@ -83,14 +86,14 @@ export function homeFor(role) {
     // AM First Steps and the AM SOP Library (2026-11-28) and the AM guide (2026-12-01) are built.
     return {
       guide: { id: 'guide', href: './am-guide/', title: withRole(HOME_COPY.guideTitle, role), text: GUIDE_CARD.text },
-      learn: [{ id: 'am', ...byHref('./am/') }, { id: 'am-lifecycle', ...byHref('./am-lifecycle/') }, { id: 'am-sop', ...byHref('./am-sop/') }, excel(HOME_COPY.excelShared)],
+      learn: [{ id: 'am', ...byHref('./am/') }, { id: 'am-lifecycle', ...byHref('./am-lifecycle/') }, { id: 'am-sop', ...byHref('./am-sop/') }, excel(HOME_COPY.excelAm)],
     };
   }
   if (role === 'om') {
     // OM First Steps, the OM SOP Library and the OM guide are built (2026-12-01).
     return {
       guide: { id: 'guide', href: './om-guide/', title: withRole(HOME_COPY.guideTitle, role), text: GUIDE_CARD.text },
-      learn: [{ id: 'om', ...byHref('./om/') }, { id: 'om-lifecycle', ...byHref('./om-lifecycle/') }, { id: 'om-sop', ...byHref('./om-sop/') }, excel(HOME_COPY.excelShared)],
+      learn: [{ id: 'om', ...byHref('./om/') }, { id: 'om-lifecycle', ...byHref('./om-lifecycle/') }, { id: 'om-sop', ...byHref('./om-sop/') }, excel(HOME_COPY.excelOm)],
     };
   }
   return {

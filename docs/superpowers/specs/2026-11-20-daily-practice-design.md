@@ -131,7 +131,7 @@
 
 | 키 | 한국어 | English |
 |---|---|---|
-| title | 오늘의 연습 | Today's practice |
+| title | 오늘의 연습 | Today's Practice |
 | intro | 마친 레슨에서 문제 {n}개를 골랐어요. 틈틈이 풀어 보세요. | {n} for today from lessons you've finished. Try them when you have a moment. |
 | streak | 🔥 {n}일째 | 🔥 Day {n} |
 | streakPending | 오늘 하면 {n}일째 | Practice today for day {n} |
@@ -156,7 +156,7 @@
 | cardsDone | 오늘 카드 끝! | That's all the cards for today! |
 | badgesTitle | 배지 | Badges |
 | badgeNew | 새 배지: {name} | New badge: {name} |
-| homeCard | 오늘의 연습 | Today's practice |
+| homeCard | 오늘의 연습 | Today's Practice |
 | homeToday | 오늘 {x}/{n} | Today {x}/{n} |
 | homeDone | 오늘 연습 완료 | Today's practice done |
 | homeLocked | 레슨 하나를 마치면 열려요 | Opens once you finish a lesson |

@@ -434,3 +434,12 @@ test('advanced progress is kept but not asked', async () => {
   const tl = fakeStorage({ [PROGRESS_KEY]: stored, 'queuecraft:role': 'tl' });
   assert.ok(pool(tl).some((q) => q.course === 'excel' && q.lessonId === adv));
 });
+
+// 2026-12-06: the intro tells team leaders and managers what follows the 11 basics.
+test('the role intro names the advanced lessons and case files that follow', async () => {
+  const { EXCEL_ROLE_UI } = await import('../../excel/role-copy.js');
+  const { casesForRole } = await import('../../excel/engine.js');
+  for (const role of ['tl', 'am', 'om']) assert.ok(EXCEL_ROLE_UI.intro[role].ko.includes(`심화 ${EXCEL_ADVANCED.length}개`), EXCEL_ROLE_UI.intro[role].ko);
+  for (const role of ['am', 'om']) assert.ok(EXCEL_ROLE_UI.intro[role].ko.includes(`사건 파일 ${casesForRole(role).length}개`), EXCEL_ROLE_UI.intro[role].ko);
+  for (const role of ['agent', 'sme']) assert.ok(!EXCEL_ROLE_UI.intro[role].ko.includes('심화'));
+});

@@ -4,7 +4,7 @@
 export const ROLE_NAMES = {
   agent: { ko: '상담사 / Agent', en: 'Agent' },
   sme: { ko: '직무전문가 / SME', en: 'Subject Matter Expert / SME' },
-  tl: { ko: '팀장 / TL', en: 'Team Lead / TL' },
+  tl: { ko: '팀장 / TL', en: 'Team Leader / TL' },
   am: { ko: '부매니저 / AM', en: 'Assistant Manager / AM' },
   om: { ko: '매니저 / OM', en: 'Operation Manager / OM' },
 };

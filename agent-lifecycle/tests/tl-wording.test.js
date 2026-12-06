@@ -34,3 +34,13 @@ test('lesson titles and subtitles spell out Team Leader, never TL', async () => 
   const hits = Object.values(COURSE_INFO).flatMap((c) => c.lessons.flatMap((l) => [l.title.en, l.subtitle.en])).filter((s) => /\bTLs?\b/.test(s));
   assert.deepEqual(hits, []);
 });
+
+// 2026-12-06: the label is "Team Leader" everywhere, the role picker and the Codex included.
+test('no "Team Lead" without "er" in anything the site shows', () => {
+  const hits = [];
+  for (const f of files(ROOT)) {
+    const src = strip(readFileSync(f, 'utf8'));
+    for (const m of src.matchAll(/.{0,30}\bTeam Lead(?!er)\b.{0,20}/g)) hits.push(`${f.slice(ROOT.length)}: ${m[0]}`);
+  }
+  assert.deepEqual(hits, []);
+});

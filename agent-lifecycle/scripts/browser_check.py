@@ -1960,7 +1960,7 @@ def main():
         page.click("[data-lang='en']")
         page.wait_for_timeout(200)
         names = page.evaluate("[...document.querySelectorAll('.topbar select.role-switch option')].map(o => o.textContent)")
-        check("(rs6) the picker follows the page into English", names[2] == "Team Lead / TL" and page.get_attribute(".topbar select.role-switch", "aria-label") == "My role", str(names))
+        check("(rs6) the picker follows the page into English", names[2] == "Team Leader / TL" and page.get_attribute(".topbar select.role-switch", "aria-label") == "My role", str(names))
         page.click("[data-lang='ko']")
         page.goto(HUB + "sme-guide/")
         page.wait_for_selector("[data-card]")
@@ -2128,6 +2128,49 @@ def main():
             if (width, lang) == (390, "en"):
                 page.locator("figure.ex-sheet").screenshot(path=str(OUT / "excel-case-7-table-en-390.png"))
             page.context.close()
+
+        # (y) whole-site check (2026-12-06): text on the pressed channel chip and the
+        # hints on locked items are readable in both themes, and the top-bar links are
+        # big enough to tap on a phone.
+        CONTRAST = """(sel) => {
+          const parse = (c) => { const p = c.match(/[\\d.]+/g).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+          const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+          const over = (t, u) => ({ r: t.r * t.a + u.r * (1 - t.a), g: t.g * t.a + u.g * (1 - t.a), b: t.b * t.a + u.b * (1 - t.a), a: 1 });
+          return [...document.querySelectorAll(sel)].filter((el) => el.checkVisibility()).map((el) => {
+            const stack = []; let op = 1;
+            for (let p = el; p && p.nodeType === 1; p = p.parentElement) { const st = getComputedStyle(p); op *= parseFloat(st.opacity); const c = parse(st.backgroundColor); if (c.a > 0) stack.push(c); }
+            let bg = { r: 255, g: 255, b: 255, a: 1 };
+            for (let i = stack.length - 1; i >= 0; i--) bg = over(stack[i], bg);
+            const fg0 = parse(getComputedStyle(el).color); const fg = over({ ...fg0, a: fg0.a * op }, bg);
+            const a = lum(fg), b = lum(bg);
+            return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100;
+          });
+        }"""
+        for scheme in ("light", "dark"):
+            page = new_page(browser, errors, scheme=scheme, init=f"try {{ localStorage.setItem('queuecraft:theme', '{scheme}'); localStorage.setItem('queuecraft:role', 'om'); }} catch (e) {{}}")
+            page.goto(HUB + "staffing-calculator/#channels")
+            page.wait_for_selector(".ch-chip[aria-pressed='true']")
+            chip = page.evaluate(CONTRAST, ".ch-chip[aria-pressed='true']")
+            check(f"(y) {scheme}: the pressed channel chip is readable", chip and min(chip) >= 4.5, str(chip))
+            page.goto(HUB + "excel/")
+            page.wait_for_selector(".ex-item.is-locked")
+            hint = page.evaluate(CONTRAST, ".ex-item.is-locked .ex-locked, .ex-item.is-locked .ex-name, .ex-item.is-locked .ex-tag")
+            check(f"(y) {scheme}: locked Excel lessons and their hints are readable", hint and min(hint) >= 4.5, str(hint))
+            page.goto(HUB + "practice/")
+            page.wait_for_selector("#app > *")
+            shelf = page.evaluate(CONTRAST, ".pr-shelf li.is-locked strong, .pr-shelf li.is-locked span")
+            check(f"(y) {scheme}: badges not yet earned are readable", not shelf or min(shelf) >= 4.5, str(shelf))
+            page.context.close()
+        page = new_page(browser, errors, width=390)
+        for path in ("agent/", "om/#pnl-0", "tl/", "sop-library/"):
+            page.goto(HUB + path)
+            page.wait_for_selector("#app > *")
+            sizes = page.evaluate("[...document.querySelectorAll('.kb-link, .brand')].filter((e) => e.checkVisibility()).map((e) => { const r = e.getBoundingClientRect(); return [e.className, Math.round(r.width), Math.round(r.height)]; })")
+            check(f"(y) {path}: the top-bar links are at least 24px to tap", bool(sizes) and all(w >= 24 and h >= 24 for _, w, h in sizes), str(sizes))
+            over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+            check(f"(y) {path}: the top bar still fits a phone", over <= 0, str(over))
+        page.screenshot(path=str(OUT / "topbar-390.png"), clip={"x": 0, "y": 0, "width": 390, "height": 120})
+        page.context.close()
 
         browser.close()
     server.shutdown()
