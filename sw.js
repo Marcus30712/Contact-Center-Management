@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = '012a15fd40b9';
+const VERSION = '4f2801f5f6f4';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -380,6 +380,10 @@ const PRECACHE = [
   "sop-library/sop.css",
   "sop-library/ui.js",
   "staffing-calculator/",
+  "staffing-calculator/ai-mix-render.js",
+  "staffing-calculator/ai-mix-text.js",
+  "staffing-calculator/ai-mix.css",
+  "staffing-calculator/ai-mix.js",
   "staffing-calculator/calculator.css",
   "staffing-calculator/calculator.js",
   "staffing-calculator/channels-render.js",

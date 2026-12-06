@@ -43,6 +43,11 @@ export const REFERENCES_TEXT = {
     en: 'The AI Handoff Lab is about a center\'s voicebot or chatbot passing a contact it could not solve to an agent. We checked how these reports see that.',
   },
   handoffLabLink: { ko: 'AI 인계 실험실 열기', en: 'Open the AI Handoff Lab' },
+  aiMixReportIntro: {
+    ko: '인력 산정 실험실의 "AI와 함께" 탭은 AI가 문의 일부를 해결할 때 필요한 상담사 인원을 다룹니다. 아래 Gartner 보고서 두 건을 확인했고, McKinsey 보고서는 위에 있습니다.',
+    en: 'The Staffing Lab\'s "With AI" tab is about the agents needed when AI resolves part of the contacts. We checked the two Gartner reports below; the McKinsey report is above.',
+  },
+  aiMixLink: { ko: '"AI와 함께" 탭 열기', en: 'Open the "With AI" tab' },
   reportNote: {
     ko: '2026년 12월 6일과 7일에 원문을 확인했습니다. 전망과 설문은 발표한 회사의 관점이므로, 정확한 수치보다 방향으로 읽으세요. 보고서의 문장은 옮겨 적지 않고 요지만 정리했습니다.',
     en: 'Sources checked on December 6 and 7, 2026. Forecasts and surveys reflect the view of the firm that published them, so read them for direction rather than exact figures. The reports are summarized here, not quoted.',
@@ -148,8 +153,28 @@ export const REFERENCE_HANDOFF_REPORTS = [
     firm: 'McKinsey',
     url: 'https://www.mckinsey.com/capabilities/operations/our-insights/building-trust-how-customer-care-leaders-pull-ahead-with-ai',
     text: {
-      ko: 'McKinsey (2026년 2월 23일): 고객센터 리더와 임원 440명을 조사했습니다. 사람과 AI가 함께 일하는 환경에서 사람은 복잡하고 중요한 상담에 집중하게 된다고 봤고, 응답자의 70% 가까이가 공감과 신뢰에는 늘 사람이 필요하다고 답했습니다.',
-      en: 'McKinsey (February 23, 2026): a survey of 440 customer care leaders and executives. In a setting where people and AI work together, it expects people to focus on complex, high-stakes contacts, and nearly 70% of respondents agree that empathy and trust will always need a person.',
+      ko: 'McKinsey (2026년 2월 23일): 고객센터 리더와 임원 440명을 조사했습니다. 사람과 AI가 함께 일하는 환경에서 사람은 복잡하고 중요한 상담에 집중하게 된다고 봤고, 응답자의 70% 가까이가 공감과 신뢰에는 늘 사람이 필요하다고 답했습니다. AI가 처리 대상이 되는 문의의 최대 60%를 맡을 수 있다는 전망도 실었습니다.',
+      en: 'McKinsey (February 23, 2026): a survey of 440 customer care leaders and executives. In a setting where people and AI work together, it expects people to focus on complex, high-stakes contacts, and nearly 70% of respondents agree that empathy and trust will always need a person. It also projects that AI could unlock up to 60% of addressable care volume.',
+    },
+  },
+];
+
+// The two Gartner reports behind the Staffing Lab's "With AI" tab (2026-12-07).
+export const REFERENCE_AI_MIX_REPORTS = [
+  {
+    firm: 'Gartner',
+    url: 'https://www.gartner.com/en/newsroom/press-releases/2026-03-31-gartner-predicts-over-50-percent-of-customer-service-organizations-will-double-their-technology-spend-by-2028',
+    text: {
+      ko: 'Gartner (2026년 3월 31일 보도자료): 고객서비스 리더 321명을 조사했습니다. AI 때문에 상담 인력을 줄였다는 조직은 20%였고, 2028년까지 절반이 넘는 조직이 기술 지출을 두 배로 늘리지만 그만큼 인력이 줄지는 않을 것으로 봤습니다. 자동화만으로 인력을 대체하려 하지 말고 인원을 급히 줄이지 말라고 권했습니다.',
+      en: 'Gartner (press release, March 31, 2026): a survey of 321 customer service leaders. 20% of organizations said they had reduced agent headcount because of AI, and it expects over half to double technology spend by 2028 without an equal reduction in staff. It advises not relying on automation alone to replace the workforce and not cutting staff quickly.',
+    },
+  },
+  {
+    firm: 'Gartner',
+    url: 'https://www.gartner.com/en/newsroom/press-releases/2026-01-26-gartner-predicts-genai-cost-per-resolution-for-customer-service-will-exceed-offshore-human-agent-costs-by-2030',
+    text: {
+      ko: 'Gartner (2026년 1월 26일 보도자료): 2030년이면 생성형 AI가 문의 한 건을 해결하는 비용이 3달러를 넘어 소비자 대상(B2C) 해외 상담사 상당수보다 비싸질 것으로 내다봤습니다. 데이터센터 비용 상승, AI 회사들의 수익 중심 전환, 더 복잡한 쓰임새를 이유로 들었습니다.',
+      en: 'Gartner (press release, January 26, 2026): by 2030 it expects generative AI to cost more than $3 per resolved contact, more than many B2C offshore human agents. It gives rising data center costs, AI vendors turning to profit, and more complex uses as the reasons.',
     },
   },
 ];

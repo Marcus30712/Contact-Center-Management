@@ -2196,7 +2196,7 @@ def main():
             top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
             check(f"(z) {lang}: the link lands on the reports section", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
             links = page.evaluate("[...document.querySelectorAll('section#reports a[data-report]')].map((a) => a.href)")
-            check(f"(z) {lang}: seven report links (four for the Proxy Lab, three for the Handoff Lab), each to the firm's own site", len(links) == 7 and all(l.startswith("https://") for l in links), str(links))
+            check(f"(z) {lang}: nine report links (four Proxy Lab, three Handoff Lab, two Staffing Lab AI tab), each to the firm's own site", len(links) == 9 and all(l.startswith("https://") for l in links), str(links))
             check(f"(z) {lang}: the references page fits the phone", page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
             if lang == "ko":
                 page.locator("section#reports").screenshot(path=str(OUT / "references-reports-390.png"))
@@ -2251,7 +2251,7 @@ def main():
             page.wait_for_timeout(300)
             top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
             check(f"(aa) {lang}: the evidence link lands on the reports", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
-            check(f"(aa) {lang}: seven report links in all, and the page fits", page.locator("section#reports a[data-report]").count() == 7 and page.evaluate(fits) <= 0)
+            check(f"(aa) {lang}: nine report links in all, and the page fits", page.locator("section#reports a[data-report]").count() == 9 and page.evaluate(fits) <= 0)
             page.click("a[data-handoff-lab-link]")
             page.wait_for_selector("[data-practice]")
             check(f"(aa) {lang}: the references link opens the lab", "/ai-handoff-lab/" in page.url)
@@ -2282,6 +2282,42 @@ def main():
         page.wait_for_selector("[data-practice]")
         check("(aa) the Browse card opens the lab", page.inner_text("h1") == "AI 인계 실험실")
         page.context.close()
+
+        # (ab) Staffing Lab "With AI" tab (2026-12-07): fits a phone, sliders turn the
+        # verdict, a channel switched off on #channels leaves the AI table, English has no
+        # Hangul, and the verdict, table and hints are readable in both themes.
+        for lang in ("ko", "en"):
+            page = new_page(browser, errors, width=390, init=f"try {{ localStorage.setItem('agent-lifecycle-course:lang', '{lang}'); }} catch (e) {{}}")
+            page.goto(HUB + "staffing-calculator/#ai")
+            page.wait_for_selector("[data-verdict]")
+            check(f"(ab) {lang}: the AI tab starts on a cut of 72 to 63 and fits", page.get_attribute("[data-verdict]", "data-verdict-kind") == "cut" and "63" in page.inner_text("tr[data-row='total']") and page.evaluate(fits) <= 0, page.inner_text("tr[data-row='total']"))
+            if lang == "ko":
+                page.screenshot(path=str(OUT / "staffing-ai-390.png"), full_page=True)
+            else:
+                check("(ab) en: the tab is in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('#app').innerHTML)"))
+            page.evaluate("() => { const s = document.querySelector(\"input[data-ai-input='easyLength']\"); s.value = 100; s.dispatchEvent(new Event('input', { bubbles: true })); }")
+            check(f"(ab) {lang}: average contacts give the even verdict", page.get_attribute("[data-verdict]", "data-verdict-kind") == "even")
+            page.click("a[data-tab='channels']")
+            page.wait_for_selector("[data-ch-toggle='chat']")
+            page.uncheck("[data-ch-toggle='chat']")
+            page.click("a[data-tab='ai']")
+            page.wait_for_selector("[data-verdict]")
+            rows_now = page.evaluate("[...document.querySelectorAll('table[data-ai-mix] tbody tr')].map((r) => r.dataset.row)")
+            check(f"(ab) {lang}: chat switched off leaves the AI table, sliders kept", rows_now == ["phone", "email", "total"] and page.get_attribute("[data-verdict]", "data-verdict-kind") == "even", str(rows_now))
+            page.click("details[data-evidence] > summary")
+            page.click("a[data-evidence-link]")
+            page.wait_for_selector("section#reports a[data-ai-mix-link]")
+            page.click("a[data-ai-mix-link]")
+            page.wait_for_selector("[data-ai-intro]")
+            check(f"(ab) {lang}: References links back to the AI tab", page.url.endswith("staffing-calculator/#ai"))
+            page.context.close()
+        for scheme in ("light", "dark"):
+            page = new_page(browser, errors, width=390, scheme=scheme, init=f"try {{ localStorage.setItem('queuecraft:theme', '{scheme}'); }} catch (e) {{}}")
+            page.goto(HUB + "staffing-calculator/#ai")
+            page.wait_for_selector("[data-verdict]")
+            ratios = page.evaluate(CONTRAST, "[data-verdict], [data-ai-intro], table[data-ai-mix] th, table[data-ai-mix] td, .field-hint, .ai-note, .ai-example, .field-value")
+            check(f"(ab) {scheme}: the tab's text is readable", ratios and min(ratios) >= 4.5, str(sorted(ratios)[:4]))
+            page.context.close()
 
         browser.close()
     server.shutdown()

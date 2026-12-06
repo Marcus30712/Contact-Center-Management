@@ -137,3 +137,32 @@ test('the reports behind the AI Handoff Lab are listed in the same section, with
   const reportsAt = js.indexOf("id: 'reports'");
   assert.ok(js.indexOf('REFERENCE_REPORTS.map') > reportsAt && js.indexOf('REFERENCE_HANDOFF_REPORTS.map') > js.indexOf('REFERENCE_REPORTS.map'), 'handoff reports follow the proxy reports inside #reports');
 });
+
+// 2026-12-07: the reports behind the Staffing Lab's "AI와 함께" tab.
+test('the reports behind the AI tab are listed in the same section, with links', () => {
+  const R = REFERENCES_TEXT;
+  const reports = TEXT.REFERENCE_AI_MIX_REPORTS;
+  assert.deepEqual(reports.map((r) => r.firm), ['Gartner', 'Gartner']);
+  for (const r of reports) {
+    assert.match(r.url, /^https:\/\/www\.gartner\.com\/en\/newsroom\/press-releases\/2026-0[13]-/);
+    assert.ok(r.text.ko.startsWith('Gartner (') && r.text.en.startsWith('Gartner ('));
+    assert.ok(!/[가-힣]/.test(r.text.en));
+  }
+  assert.match(reports[0].text.ko, /321명.*20%/);
+  assert.match(reports[1].text.ko, /3달러/);
+  assert.match(R.aiMixReportIntro.ko, /^인력 산정 실험실의 "AI와 함께" 탭/);
+  assert.match(R.aiMixReportIntro.ko, /McKinsey/);
+  assert.equal(R.aiMixLink.ko, '"AI와 함께" 탭 열기');
+  const js = readFileSync(new URL('../../references/references.js', import.meta.url), 'utf8');
+  assert.match(js, /REFERENCE_AI_MIX_REPORTS\.map/);
+  assert.match(js, /'data-ai-mix-link': true, href: '\.\.\/staffing-calculator\/#ai'/);
+  assert.ok(js.indexOf('REFERENCE_AI_MIX_REPORTS.map') > js.indexOf('REFERENCE_HANDOFF_REPORTS.map'));
+  assert.ok(js.indexOf('REFERENCE_AI_MIX_REPORTS.map') < js.indexOf('T.reportNote'), 'the checked-date note stays last');
+});
+
+test('the McKinsey summary in References carries the 60% point the AI tab cites', () => {
+  const m = TEXT.REFERENCE_HANDOFF_REPORTS.find((r) => r.firm === 'McKinsey');
+  assert.match(m.text.ko, /최대 60%/);
+  assert.match(m.text.en, /up to 60% of addressable/);
+  assert.match(TEXT.REFERENCE_AI_MIX_REPORTS[1].text.ko, /B2C/);
+});
