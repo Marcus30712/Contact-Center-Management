@@ -43,3 +43,14 @@ test('both READMEs list the same folders', () => {
   const folders = (text) => [...text.matchAll(/\]\(([a-z-]+\/)\)/g)].map((m) => m[1]);
   assert.deepEqual(folders(readEn()), folders(README));
 });
+
+// 2026-12-06: the Excel row names the case file for assistant managers and managers.
+test('both READMEs name the Excel case file', async () => {
+  const { EXCEL_CASES } = await import('../../excel/cases.js');
+  const ko = README.split('\n').find((l) => l.includes('(excel/)'));
+  assert.ok(ko.includes(`사건 파일 ${EXCEL_CASES.length}개`), ko);
+  assert.ok(ko.includes('보너스 문제'), ko);
+  const en = readEn().split('\n').find((l) => l.includes('(excel/)'));
+  assert.ok(en.includes(`${EXCEL_CASES.length} case file`), en);
+  assert.ok(en.includes('bonus questions'), en);
+});

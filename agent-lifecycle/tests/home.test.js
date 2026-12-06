@@ -552,3 +552,11 @@ test('on a weekend with no weekday run, the home practice card says Monday inste
   const line = root.querySelector('[data-practice] .hm-practice-streak');
   assert.equal(line.textContent, P.homeWeekendZero.ko);
 });
+
+// 2026-12-06: the case file is extra; the home line stays on the 11 basic lessons.
+test('the Excel line on the home screen still counts the 11 basic lessons with a case finished', () => {
+  const s = fakeStorage();
+  s.setItem('excel-practice:v1', JSON.stringify({ completed: ['1', '2', '3'], scores: {}, cases: { 'case-1': { best: 1000, bonusBest: 250 } } }));
+  const excel = myLearning(s).find((c) => c.id === 'excel');
+  assert.deepEqual([excel.done, excel.total, excel.next.id], [3, 11, '4']);
+});

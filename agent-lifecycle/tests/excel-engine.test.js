@@ -154,9 +154,9 @@ test('after views match the confirmed copy', () => {
 test('progress survives junk, keeps the best score, opens lessons in order', () => {
   for (const raw of ['[]', 'nope', '{"completed":5}', '{"scores":[1]}']) {
     const p = loadProgress(fakeStorage({ [PROGRESS_KEY]: raw }));
-    assert.deepEqual(p, { completed: [], scores: {} }, raw);
+    assert.deepEqual(p, { completed: [], scores: {}, cases: {} }, raw);
   }
-  assert.deepEqual(loadProgress(throwingStorage), { completed: [], scores: {} });
+  assert.deepEqual(loadProgress(throwingStorage), { completed: [], scores: {}, cases: {} });
   assert.doesNotThrow(() => saveProgress(throwingStorage, { completed: [], scores: {} }));
   let p = finishLesson({ completed: [], scores: {} }, '1', 4);
   p = finishLesson(p, '1', 2);
@@ -166,7 +166,7 @@ test('progress survives junk, keeps the best score, opens lessons in order', () 
   assert.ok(isOpen(p, '1') && isOpen(p, '2') && !isOpen(p, '3'));
   const s = fakeStorage();
   saveProgress(s, p);
-  assert.deepEqual(loadProgress(s), p);
+  assert.deepEqual(loadProgress(s), { ...p, cases: {} });
   assert.ok(!isOpen({ completed: [], scores: {} }, '2'));
 });
 

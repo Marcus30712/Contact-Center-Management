@@ -481,3 +481,17 @@ test('Update now shows it is working, runs once, keeps the learning records, and
     assert.equal(d2.activeElement, r2.querySelector('[data-refresh]'));
   }
 });
+
+// 2026-12-06: the Excel case file keeps its best scores inside the Excel record.
+test('a backup keeps Excel case scores and a learning reset clears them', async () => {
+  const { loadProgress, saveProgress, finishCase, PROGRESS_KEY: EXCEL_KEY } = await import('../../excel/engine.js');
+  const s = fakeStorage({ [ROLE_KEY]: 'om' });
+  saveProgress(s, finishCase({ completed: ['1'], scores: { 1: 6 }, cases: {} }, 'case-1', { regular: 820, bonus: 125 }));
+  const backup = makeBackup(s, '2026-12-06');
+  const fresh = fakeStorage();
+  assert.equal(restoreBackup(fresh, backup.data), true);
+  assert.deepEqual(loadProgress(fresh), { completed: ['1'], scores: { 1: 6 }, cases: { 'case-1': { best: 820, bonusBest: 125 } } });
+  assert.equal(resetLearning(fresh), true);
+  assert.equal(fresh.getItem(EXCEL_KEY), null);
+  assert.deepEqual(loadProgress(fresh).cases, {});
+});

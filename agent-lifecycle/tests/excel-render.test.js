@@ -86,7 +86,7 @@ test('a lesson goes cards → six questions → summary, and saves progress', ()
   assert.ok(p.root.querySelector('img[data-miso="proud"]'));
   assert.ok(text(p.root, '[data-score]').includes('6개 중 6개'));
   assert.equal(p.root.querySelectorAll('[data-summary] li').length, 3);
-  assert.deepEqual(loadProgress(p.storage), { completed: ['1', '2'], scores: { 2: 6 } });
+  assert.deepEqual(loadProgress(p.storage), { completed: ['1', '2'], scores: { 2: 6 }, cases: {} });
 });
 
 test('building: tap to the line, tap to take out, check shows the result and used cells', () => {

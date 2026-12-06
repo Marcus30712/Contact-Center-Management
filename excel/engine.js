@@ -4,6 +4,7 @@
 import { evaluate } from './formula.js';
 import { SHEETS, EXCEL_LESSONS } from './data.js';
 import { EXCEL_ADVANCED } from './advanced.js';
+import { EXCEL_CASES } from './cases.js';
 
 export const PROGRESS_KEY = 'excel-practice:v1';
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -56,7 +57,8 @@ const sameCards = (a, b) => a.length === b.length && [...a].sort().every((x, i) 
 
 // answer: choice/blank → option or chip index; build → card texts in order;
 // cell → 'E9' or 'C2:C9'; steps → step texts in order.
-export function grade(q, answer, lang) {
+// sheet: the table the formulas are worked out on (a case file brings its own).
+export function grade(q, answer, lang, sheet = SHEETS[lang]) {
   switch (q.type) {
     case 'choice':
       return { correct: answer === q.answer };
@@ -64,14 +66,14 @@ export function grade(q, answer, lang) {
       if (!q.result) return { correct: answer === q.answer };
       const chip = q.chips[answer]?.[lang];
       if (chip === undefined) return { correct: false };
-      const r = evaluate(q.template[lang].replace('___', chip), SHEETS[lang]);
-      const want = evaluate(q.template[lang].replace('___', q.chips[q.answer][lang]), SHEETS[lang]);
+      const r = evaluate(q.template[lang].replace('___', chip), sheet);
+      const want = evaluate(q.template[lang].replace('___', q.chips[q.answer][lang]), sheet);
       return r.ok ? { correct: want.ok && same(r.value, want.value), value: r.value, cells: r.cells } : { correct: false };
     }
     case 'build': {
       if (!Array.isArray(answer) || !answer.length) return { correct: false };
-      const r = run(answer, lang);
-      const want = run(q.cards[lang], lang);
+      const r = run(answer, lang, sheet);
+      const want = run(q.cards[lang], lang, sheet);
       // The value alone isn't enough: an IF's result is one of its own cards.
       // Every answer card must be used; their order may differ.
       // Advanced builds (nested functions) grade by order: the example table
@@ -203,8 +205,11 @@ export function applyAfter(sheet, after, lang) {
 const BASIC_IDS = EXCEL_LESSONS.map((l) => l.id);
 const LESSON_IDS = [...BASIC_IDS, ...EXCEL_ADVANCED.map((l) => l.id)];
 
+const CASE_IDS = EXCEL_CASES.map((c) => c.id);
+const wholeUpTo = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+
 export function loadProgress(storage) {
-  const empty = { completed: [], scores: {} };
+  const empty = { completed: [], scores: {}, cases: {} };
   let raw;
   try {
     raw = JSON.parse(storage.getItem(PROGRESS_KEY));
@@ -219,7 +224,17 @@ export function loadProgress(storage) {
       if (LESSON_IDS.includes(id) && Number.isInteger(n) && n >= 0 && n <= 6) scores[id] = n;
     }
   }
-  return { completed: [...new Set(completed)], scores };
+  // Case files keep their own best scores (levels out of 1000, bonus out of 250);
+  // an entry that doesn't fit is dropped on its own, never the lesson record.
+  const cases = {};
+  if (isObj(raw.cases)) {
+    for (const [id, c] of Object.entries(raw.cases)) {
+      if (!CASE_IDS.includes(id) || !isObj(c) || !wholeUpTo(c.best, 1000)) continue;
+      const bonusBest = c.bonusBest ?? 0;
+      if (wholeUpTo(bonusBest, 250)) cases[id] = { best: c.best, bonusBest };
+    }
+  }
+  return { completed: [...new Set(completed)], scores, cases };
 }
 
 export function saveProgress(storage, progress) {
@@ -231,7 +246,7 @@ export function saveProgress(storage, progress) {
 export function finishLesson(progress, id, firstTryRight) {
   const completed = progress.completed.includes(id) ? progress.completed : [...progress.completed, id];
   const best = Math.max(progress.scores[id] ?? 0, firstTryRight);
-  return { completed, scores: { ...progress.scores, [id]: best } };
+  return { ...progress, completed, scores: { ...progress.scores, [id]: best } };
 }
 
 export function isOpen(progress, id) {
@@ -251,4 +266,33 @@ export function nextLessonAfter(progress, id) {
   const at = adv.indexOf(id);
   const order = at < 0 ? adv : [...adv.slice(at + 1), ...adv.slice(0, at)];
   return order.find((a) => !progress.completed.includes(a) && isOpen(progress, a)) ?? null;
+}
+
+// ---- case files ---------------------------------------------------------------------
+
+// The questions of a case in the order they are asked, each with its level
+// (1–5, or 'bonus') and what a first-try right answer is worth.
+export function caseQuestions(c, { bonus = false } = {}) {
+  const out = c.levels.flatMap((l) => l.questions.map((q) => ({ q, level: l.n, points: l.points })));
+  return bonus ? [...out, ...c.bonus.questions.map((q) => ({ q, level: 'bonus', points: c.bonus.points }))] : out;
+}
+
+// firstTry: { [question id]: true when it was right the first time }.
+export function caseScore(c, firstTry) {
+  const earned = (questions, points) => questions.filter((q) => firstTry[q.id] === true).length * points;
+  const levels = c.levels.map((l) => earned(l.questions, l.points));
+  return { levels, regular: levels.reduce((a, b) => a + b, 0), bonus: earned(c.bonus.questions, c.bonus.points) };
+}
+
+// A case opens once every advanced lesson is finished.
+export function isCaseOpen(progress) {
+  return EXCEL_ADVANCED.every((l) => progress.completed.includes(l.id));
+}
+
+// Keeps the best of each part. A run without the bonus (bonus undefined)
+// leaves the bonus best as it was.
+export function finishCase(progress, id, { regular, bonus }) {
+  const before = progress.cases?.[id] ?? { best: 0, bonusBest: 0 };
+  const entry = { best: Math.max(before.best, regular), bonusBest: Math.max(before.bonusBest, bonus ?? 0) };
+  return { ...progress, cases: { ...progress.cases, [id]: entry } };
 }

@@ -1967,6 +1967,83 @@ def main():
         page.screenshot(path=str(OUT / "sme-guide-390.png"), full_page=True)
         page.context.close()
 
+        # (x) Excel case file (2026-12-06): assistant managers and managers only; the bonus for managers
+        ALL16 = '["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"]'
+        BASIC_ONLY = '["1","2","3","4","5","6","7","8","9","10","11"]'
+
+        def excel_as(role, done):
+            record = '{"completed":' + done + ',"scores":{}}'
+            return "try { localStorage.setItem('queuecraft:role', '" + role + "'); localStorage.setItem('excel-practice:v1', '" + record + "'); } catch (e) {}"
+
+        GAP = """(() => { window.scrollTo(0, document.documentElement.scrollHeight);
+            const bar = document.querySelector('nav.appbar').getBoundingClientRect().top;
+            const items = [...document.querySelectorAll('#app *')].filter((el) => el.offsetParent && el.getClientRects().length && el.checkVisibility({ contentVisibilityAuto: true }));
+            return { gap: bar - Math.max(...items.map((el) => el.getBoundingClientRect().bottom)), w: document.documentElement.scrollWidth, iw: innerWidth }; })()"""
+        page = new_page(browser, errors, init=excel_as("tl", ALL16))
+        page.goto(HUB + "excel/")
+        page.wait_for_selector("[data-advanced]")
+        check("(x1) a TL sees no case section", page.locator("[data-cases]").count() == 0)
+        page.goto(HUB + "excel/#case-1")
+        page.wait_for_timeout(200)
+        check("(x1) a TL opening #case-1 gets the list", page.locator("[data-start]").count() == 0 and page.locator("[data-advanced]").count() == 1)
+        page.context.close()
+        page = new_page(browser, errors, init=excel_as("am", BASIC_ONLY))
+        page.goto(HUB + "excel/")
+        page.wait_for_selector("[data-cases]")
+        check("(x2) an AM sees the case, locked until the advanced lessons are done",
+              page.locator("[data-case='case-1'] a").count() == 0 and page.locator("[data-case='case-1'] .ex-locked").count() == 1)
+        page.screenshot(path=str(OUT / "excel-case-list-390.png"), full_page=True)
+        page.context.close()
+        for width in (320, 390):
+            page = new_page(browser, errors, width=width, init=excel_as("om", ALL16))
+            page.goto(HUB + "excel/")
+            page.wait_for_selector("[data-case='case-1'] a")
+            page.click("[data-case='case-1'] a")
+            page.wait_for_selector("[data-start]")
+            box = page.evaluate(GAP)
+            check(f"(x3) {width}: the briefing shows the 12-row table inside the screen", page.locator("tbody tr").count() == 13 and box["w"] <= box["iw"] and box["gap"] >= 0, str(box))
+            if width == 390:
+                page.evaluate("window.scrollTo(0, 0)")
+                page.screenshot(path=str(OUT / "excel-case-briefing-390.png"), full_page=True)
+            page.click("[data-start]")
+            qs = page.evaluate("import('../excel/cases.js').then((m) => [...m.EXCEL_CASES[0].levels.flatMap((l) => l.questions), ...m.EXCEL_CASES[0].bonus.questions].map((q) => ({ t: q.type, a: q.answer, c: q.cards ? q.cards.ko : null })))")
+            check(f"(x4) {width}: a manager is asked 12 questions", len(qs) == 12, str(len(qs)))
+            for i, q in enumerate(qs):
+                box = page.evaluate(GAP)
+                check(f"(x3) {width}: case question {i + 1} fits the screen and ends above the menu", box["w"] <= box["iw"] and box["gap"] >= 0, str(box))
+                if q["t"] == "build":
+                    out = page.evaluate("[...document.querySelectorAll('[data-bank] [data-card]')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).length")
+                    check(f"(x3) {width}: case question {i + 1} keeps every card on screen", out == 0, str(out))
+                if width == 390 and i == 4:
+                    page.evaluate("window.scrollTo(0, 0)")
+                    page.screenshot(path=str(OUT / "excel-case-390.png"), full_page=True)
+                if i == 10:
+                    check(f"(x4) {width}: the bonus is introduced once", page.locator("[data-bonus-intro]").count() == 1)
+                if q["t"] == "choice":
+                    page.click(f"[data-option='{q['a']}']")
+                elif q["t"] == "blank":
+                    page.click(f"[data-chip='{q['a']}']")
+                elif q["t"] == "build":
+                    for card in q["c"]:
+                        page.evaluate("(w) => [...document.querySelectorAll('[data-bank] [data-card]')].find((b) => b.textContent === w && !b.disabled).click()", card)
+                    page.click("[data-check]")
+                elif q["t"] == "cell":
+                    page.click(f"td[data-cell='{q['a']}']")
+                    page.click("[data-check]")
+                check(f"(x4) {width}: case question {i + 1} grades right", page.locator(".ex-feedback.is-correct").count() == 1)
+                page.click("[data-next]")
+            page.wait_for_selector("[data-case-result]")
+            check(f"(x4) {width}: a manager's full score is 1,250", page.inner_text("[data-case-result]") == "1250점 / 1250점", page.inner_text("[data-case-result]"))
+            box = page.evaluate(GAP)
+            check(f"(x4) {width}: the result fits the screen", box["w"] <= box["iw"] and box["gap"] >= 0, str(box))
+            if width == 390:
+                page.evaluate("window.scrollTo(0, 0)")
+                page.screenshot(path=str(OUT / "excel-case-result-390.png"), full_page=True)
+            page.click("[data-lang='en']")
+            check(f"(x4) {width}: the result follows the language", page.inner_text("[data-case-result]") == "1250 of 1250 points", page.inner_text("[data-case-result]"))
+            page.click("[data-lang='ko']")
+            page.context.close()
+
         browser.close()
     server.shutdown()
 

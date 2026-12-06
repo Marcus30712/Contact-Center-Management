@@ -287,3 +287,17 @@ test('passing a review quiz is a course fact', async () => {
   const a = fakeStorage({ 'queuecraft:review:v1': JSON.stringify({ agent: { best: 5, total: 6, passed: true } }) });
   assert.equal(courseFacts(a, empty(), []).reviewAgent, true);
 });
+
+// 2026-12-06: case-file questions need the case's own table, so they stay in the Excel practice.
+test("today's practice never draws a case question", async () => {
+  const { EXCEL_LESSONS } = await import('../../excel/data.js');
+  const { EXCEL_ADVANCED } = await import('../../excel/advanced.js');
+  const s = store();
+  s.setItem('queuecraft:role', 'om');
+  s.setItem('excel-practice:v1', JSON.stringify({
+    completed: [...EXCEL_LESSONS, ...EXCEL_ADVANCED].map((l) => l.id), scores: {}, cases: { 'case-1': { best: 1000, bonusBest: 250 } },
+  }));
+  const keys = pool(s).map((q) => q.key).filter((k) => k.startsWith('excel:'));
+  assert.ok(keys.length > 0);
+  assert.deepEqual(keys.filter((k) => k.includes('case-')), []);
+});
