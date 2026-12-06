@@ -2,7 +2,7 @@
 import { loadLang, saveLang, t } from '../agent-lifecycle/js/engine/i18n.js';
 import { renderLangToggle } from '../agent-lifecycle/js/render/langToggle.js';
 import { h } from '../agent-lifecycle/js/render/dom.js';
-import { REFERENCES_TEXT as T, PYWORKFORCE_URL, REFERENCE_LAWS, REFERENCE_REPORTS } from './text.js';
+import { REFERENCES_TEXT as T, PYWORKFORCE_URL, REFERENCE_LAWS, REFERENCE_REPORTS, REFERENCE_HANDOFF_REPORTS } from './text.js';
 
 function getStorage() {
   try {
@@ -59,8 +59,14 @@ function draw() {
         tr(report.text), ' ',
         h('a', { 'data-report': true, href: report.url, rel: 'noopener', text: tr(T.reportLink) }),
       ])),
-      h('p', { text: tr(T.reportNote) }),
       h('p', {}, [h('a', { 'data-proxy-lab-link': true, href: '../ai-proxy-lab/', text: tr(T.proxyLabLink) })]),
+      h('p', { 'data-handoff-intro': true, text: tr(T.handoffReportIntro) }),
+      ...REFERENCE_HANDOFF_REPORTS.map((report) => h('p', {}, [
+        tr(report.text), ' ',
+        h('a', { 'data-report': true, href: report.url, rel: 'noopener', text: tr(T.reportLink) }),
+      ])),
+      h('p', {}, [h('a', { 'data-handoff-lab-link': true, href: '../ai-handoff-lab/', text: tr(T.handoffLabLink) })]),
+      h('p', { text: tr(T.reportNote) }),
     ]),
     section(T.noteHeading, [
       h('p', { text: tr(T.countryNote) }),

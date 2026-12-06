@@ -2196,11 +2196,92 @@ def main():
             top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
             check(f"(z) {lang}: the link lands on the reports section", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
             links = page.evaluate("[...document.querySelectorAll('section#reports a[data-report]')].map((a) => a.href)")
-            check(f"(z) {lang}: four report links, each to the firm's own site", len(links) == 4 and all(l.startswith("https://") for l in links), str(links))
+            check(f"(z) {lang}: seven report links (four for the Proxy Lab, three for the Handoff Lab), each to the firm's own site", len(links) == 7 and all(l.startswith("https://") for l in links), str(links))
             check(f"(z) {lang}: the references page fits the phone", page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
             if lang == "ko":
                 page.locator("section#reports").screenshot(path=str(OUT / "references-reports-390.png"))
             page.context.close()
+
+        # (aa) AI Handoff Lab (2026-12-07): the practice can be finished on a phone, the
+        # sliders change the verdict, the evidence link lands on the reports, English has
+        # no Hangul, and the memo and options are readable in both themes.
+        RIGHT = {"phone": ["b", "a", "c"], "chat": ["a", "b", "c"]}
+        fits = "document.documentElement.scrollWidth - innerWidth"
+        for lang in ("ko", "en"):
+            page = new_page(browser, errors, width=390, init=f"try {{ localStorage.setItem('agent-lifecycle-course:lang', '{lang}'); }} catch (e) {{}}")
+            page.goto(HUB + "ai-handoff-lab/")
+            page.wait_for_selector("[data-practice]")
+            check(f"(aa) {lang}: the agent screen fits the phone", page.evaluate(fits) <= 0, str(page.evaluate(fits)))
+            for channel in ("phone", "chat"):
+                if channel == "chat":
+                    page.click("[data-channel='chat']")
+                    page.wait_for_selector("[data-channel='chat'][aria-pressed='true']")
+                for i, right in enumerate(RIGHT[channel]):
+                    if channel == "phone" and i == 0:
+                        wrong = "a"
+                        page.click(f"[data-option='{wrong}']")
+                        check(f"(aa) {lang}: a wrong first line marks the right one", page.locator("[data-option][data-right]").count() == 1 and page.get_attribute("[data-feedback]", "data-result") == "wrong")
+                        if lang == "ko":
+                            page.screenshot(path=str(OUT / "handoff-agent-390.png"), full_page=True)
+                    else:
+                        page.click(f"[data-option='{right}']")
+                        check(f"(aa) {lang} {channel} {i + 1}: the right first line is accepted", page.get_attribute("[data-feedback]", "data-result") == "right")
+                    check(f"(aa) {lang} {channel} {i + 1}: answered, it still fits", page.evaluate(fits) <= 0, str(page.evaluate(fits)))
+                    page.click("[data-action='next']")
+                want = {"phone": 2, "chat": 3}[channel]
+                score = page.inner_text("[data-score]")
+                check(f"(aa) {lang} {channel}: the score counts {want} of 3", str(want) in score and "3" in score, score)
+            page.click("[data-tab='manager']")
+            page.wait_for_selector("[data-verdict]")
+            check(f"(aa) {lang}: the team leader screen starts absorbed and fits", page.get_attribute("[data-verdict]", "data-verdict-kind") == "free" and page.evaluate(fits) <= 0)
+            for sid, value in (("handoffShare", 40), ("repeatShare", 80), ("repeatMin", 1.5)):
+                page.evaluate("([id, v]) => { const s = document.querySelector(`input[data-input='${id}']`); s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }", [sid, value])
+            check(f"(aa) {lang}: heavier values turn the verdict into a cost of 2", page.get_attribute("[data-verdict]", "data-verdict-kind") == "cost" and "(+2)" in page.inner_text("tr[data-row='total']"), page.inner_text("tr[data-row='total']"))
+            check(f"(aa) {lang}: the table still fits", page.evaluate(fits) <= 0, str(page.evaluate(fits)))
+            if lang == "ko":
+                page.screenshot(path=str(OUT / "handoff-manager-390.png"), full_page=True)
+            else:
+                check("(aa) en: both screens are in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('#app').innerText)"))
+                page.click("[data-tab='agent']")
+                page.wait_for_selector("[data-practice]")
+                check("(aa) en: the agent screen is in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('#app').innerHTML)"))
+            page.click("details[data-evidence] > summary")
+            page.click("a[data-evidence-link]")
+            page.wait_for_selector("section#reports a[data-handoff-lab-link]")
+            page.wait_for_timeout(300)
+            top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
+            check(f"(aa) {lang}: the evidence link lands on the reports", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
+            check(f"(aa) {lang}: seven report links in all, and the page fits", page.locator("section#reports a[data-report]").count() == 7 and page.evaluate(fits) <= 0)
+            page.click("a[data-handoff-lab-link]")
+            page.wait_for_selector("[data-practice]")
+            check(f"(aa) {lang}: the references link opens the lab", "/ai-handoff-lab/" in page.url)
+            page.context.close()
+        for scheme in ("light", "dark"):
+            page = new_page(browser, errors, width=390, scheme=scheme, init=f"try {{ localStorage.setItem('queuecraft:theme', '{scheme}'); }} catch (e) {{}}")
+            page.goto(HUB + "ai-handoff-lab/")
+            page.wait_for_selector("[data-practice]")
+            before = page.evaluate(CONTRAST, "[data-memo] dt, [data-memo] dd, [data-option], [data-channel-note], [data-memo-note], [data-memo-tag]")
+            page.click("[data-option='a']")
+            after = page.evaluate(CONTRAST, "[data-option], [data-feedback]")
+            check(f"(aa) {scheme}: the memo, the options and the feedback are readable", min(before + after) >= 4.5, f"{before} {after}")
+            if scheme == "dark":
+                page.screenshot(path=str(OUT / "handoff-agent-dark-390.png"), full_page=True)
+            page.context.close()
+        # From the final review: on a wide screen a one-line option sat centred in its button.
+        page = new_page(browser, errors, width=1280, height=900)
+        page.goto(HUB + "ai-handoff-lab/")
+        page.wait_for_selector("[data-option]")
+        offsets = page.evaluate("[...document.querySelectorAll('[data-option]')].map((b) => { const r = document.createRange(); r.selectNodeContents(b); return Math.round(r.getBoundingClientRect().left - b.getBoundingClientRect().left); })")
+        check("(aa) wide screen: option sentences start at the left of their button", all(0 <= o <= 24 for o in offsets), str(offsets))
+        page.context.close()
+        page = new_page(browser, errors, width=390)
+        page.goto(HUB + "browse/")
+        page.wait_for_selector("#app a[href*='ai-handoff-lab']")
+        check("(aa) Browse lists the lab and still fits", page.evaluate(fits) <= 0)
+        page.click("#app a[href*='ai-handoff-lab']")
+        page.wait_for_selector("[data-practice]")
+        check("(aa) the Browse card opens the lab", page.inner_text("h1") == "AI 인계 실험실")
+        page.context.close()
 
         browser.close()
     server.shutdown()

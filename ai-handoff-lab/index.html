@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script src="../shared/theme-boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI 인계 실험실</title>
+  <meta name="description" content="보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 연습을 하고, 다시 설명하는 시간의 운영 숫자를 확인하는 시연 화면. A demo for practicing how to take over a contact handed on by a bot, and for seeing what repeated explanations cost.">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../agent-lifecycle/css/styles.css">
+  <link rel="stylesheet" href="../glossary/glossary.css">
+  <link rel="stylesheet" href="../staffing-calculator/calculator.css">
+  <link rel="stylesheet" href="../ai-proxy-lab/proxy.css">
+  <link rel="stylesheet" href="./handoff.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b6f6b">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <span class="role-slot" data-role-slot></span>
+      <div id="lang"></div>
+    </div>
+    <main id="app"></main>
+    <noscript><p class="noscript">이 페이지는 JavaScript가 필요합니다. / This page needs JavaScript.</p></noscript>
+  </div>
+  <script type="module" src="./handoff.js"></script>
+  <script type="module" src="../shared/appbar.js"></script>
+</body>
+</html>

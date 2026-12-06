@@ -38,9 +38,14 @@ export const REFERENCES_TEXT = {
     en: 'The AI Proxy Lab is about AI assistants contacting a company for a customer. These reports show how consulting and research firms see that.',
   },
   reportLink: { ko: '원문 보기', en: 'Read the source' },
+  handoffReportIntro: {
+    ko: 'AI 인계 실험실이 다루는 상황, 곧 센터의 보이스봇이나 챗봇이 풀지 못한 문의를 상담사에게 넘기는 일은 아래 보고서에서 확인했습니다.',
+    en: 'The AI Handoff Lab is about a center\'s voicebot or chatbot passing a contact it could not solve to an agent. We checked how these reports see that.',
+  },
+  handoffLabLink: { ko: 'AI 인계 실험실 열기', en: 'Open the AI Handoff Lab' },
   reportNote: {
-    ko: '2026년 12월 6일에 원문을 확인했습니다. 전망과 설문은 발표한 회사의 관점이므로, 정확한 수치보다 방향으로 읽으세요. 보고서의 문장은 옮겨 적지 않고 요지만 정리했습니다.',
-    en: 'Sources checked on December 6, 2026. Forecasts and surveys reflect the view of the firm that published them, so read them for direction rather than exact figures. The reports are summarized here, not quoted.',
+    ko: '2026년 12월 6일과 7일에 원문을 확인했습니다. 전망과 설문은 발표한 회사의 관점이므로, 정확한 수치보다 방향으로 읽으세요. 보고서의 문장은 옮겨 적지 않고 요지만 정리했습니다.',
+    en: 'Sources checked on December 6 and 7, 2026. Forecasts and surveys reflect the view of the firm that published them, so read them for direction rather than exact figures. The reports are summarized here, not quoted.',
   },
   noteHeading: { ko: '안내', en: 'Note' },
   countryNote: {
@@ -116,6 +121,35 @@ export const REFERENCE_REPORTS = [
     text: {
       ko: 'Accenture (Consumer Pulse Research 2026): 16개국 소비자 25,590명을 2026년 1월에 조사했습니다. 74%가 불만 해결, 구독 갱신, 재주문 같은 일을 AI 비서가 대신 처리하는 데 열려 있다고 답했고, 보험, 통신, 공과금처럼 되풀이되는 서비스에서 맡기려는 뜻이 가장 높았습니다.',
       en: 'Accenture (Consumer Pulse Research 2026): a survey of 25,590 consumers in 16 countries in January 2026. 74% are open to an AI assistant carrying out tasks such as resolving complaints, renewing subscriptions and reordering, and openness is highest for recurring services such as insurance, telecoms and utilities.',
+    },
+  },
+];
+
+// The three reports behind the AI Handoff Lab's market evidence (2026-12-07).
+// English says "agent" for a person and "voicebot", "chatbot" or "AI" for the machine.
+export const REFERENCE_HANDOFF_REPORTS = [
+  {
+    firm: 'Gartner',
+    url: 'https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0',
+    text: {
+      ko: 'Gartner (2026년 8월 4일 보도자료): 고객 3,566명을 조사했습니다. 87%가 생성형 AI를 쓰는 회사라도 사람 상담사에게 갈 수 있어야 한다고 답했습니다. AI를 모든 문의의 필수 첫 단계로 두지 말고, 정보를 모으고 의도를 파악하는 데 쓰며, 사람으로 가는 길을 분명히 두라고 권했습니다.',
+      en: 'Gartner (press release, August 4, 2026): a survey of 3,566 customers. 87% say a company that uses generative AI for service must still offer a way to reach a human agent. It advises against making AI a mandatory first step for every issue, and for using it to gather information and understand intent while keeping a clear path to a person.',
+    },
+  },
+  {
+    firm: 'Capgemini',
+    url: 'https://www.capgemini.com/wp-content/uploads/2026/12/The-customer-is-getting-an-agent-whitepaper.pdf',
+    text: {
+      ko: 'Capgemini (2026년 백서): 사람에게 넘길 때는 맥락을 함께 넘겨 고객이 다시 설명하지 않게 하라고 했습니다. 사람이 끼어든 건마다 왜 사람이 필요했는지 묻고 앞 단계의 원인을 고치라고도 했습니다.',
+      en: 'Capgemini (white paper, 2026): when handing over to a person, pass the context along so that the customer does not have to explain again. It also says to treat each case a person had to step into as a signal: ask why a person was needed and fix the cause upstream.',
+    },
+  },
+  {
+    firm: 'McKinsey',
+    url: 'https://www.mckinsey.com/capabilities/operations/our-insights/building-trust-how-customer-care-leaders-pull-ahead-with-ai',
+    text: {
+      ko: 'McKinsey (2026년 2월 23일): 고객센터 리더와 임원 440명을 조사했습니다. 사람과 AI가 함께 일하는 환경에서 사람은 복잡하고 중요한 상담에 집중하게 된다고 봤고, 응답자의 70% 가까이가 공감과 신뢰에는 늘 사람이 필요하다고 답했습니다.',
+      en: 'McKinsey (February 23, 2026): a survey of 440 customer care leaders and executives. In a setting where people and AI work together, it expects people to focus on complex, high-stakes contacts, and nearly 70% of respondents agree that empathy and trust will always need a person.',
     },
   },
 ];
