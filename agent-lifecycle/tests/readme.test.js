@@ -76,7 +76,7 @@ test('the English README says Team Leader, not Team Lead', () => {
 
 test('the content licence lists the newer wording files', () => {
   const lic = readFileSync(new URL('../../LICENSE-CONTENT', import.meta.url), 'utf8');
-  for (const f of ['review/data.js', 'recovery-lab/text.js', 'ai-proxy-lab/text.js', 'ai-handoff-lab/text.js', 'excel/feedback.js', 'excel/role-copy.js']) {
+  for (const f of ['review/data.js', 'recovery-lab/text.js', 'ai-proxy-lab/text.js', 'ai-handoff-lab/text.js', 'staffing-calculator/ai-mix-text.js', 'excel/feedback.js', 'excel/role-copy.js']) {
     assert.ok(lic.includes(f), `LICENSE-CONTENT lacks ${f}`);
     assert.ok(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8').length > 0, f);
   }
@@ -85,4 +85,11 @@ test('the content licence lists the newer wording files', () => {
 test('the install description calls the center what the pages call it', () => {
   const m = JSON.parse(readFileSync(new URL('../../manifest.webmanifest', import.meta.url), 'utf8'));
   assert.ok(m.description.startsWith('고객센터'), m.description);
+});
+
+test('both READMEs mention the Staffing Lab\'s AI tab', () => {
+  const ko = README.split('\n').find((l) => l.startsWith('| 인력 산정 실험실'));
+  const en = readEn().split('\n').find((l) => l.startsWith('| Staffing Lab'));
+  assert.match(ko, /"AI와 함께" 탭/);
+  assert.match(en, /"With AI" tab/);
 });
