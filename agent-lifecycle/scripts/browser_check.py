@@ -328,7 +328,9 @@ def main():
         page.goto(HUB + "references/")
         page.wait_for_selector("#app h1")
         page.screenshot(path=str(OUT / "references-390.png"), full_page=True)
-        check("(x) references show the Codex without a PDF link", "Codex 2.0" in page.inner_text("#app") and page.locator("a[href$='.pdf']").count() == 0)
+        # An outside report may be a PDF (2026-12-06); the Codex PDF must not be linked from this site.
+        own_pdfs = page.evaluate("[...document.querySelectorAll(\"a[href$='.pdf']\")].filter((a) => a.host === location.host).length")
+        check("(x) references show the Codex without a PDF link", "Codex 2.0" in page.inner_text("#app") and own_pdfs == 0)
         page.click("a[data-privacy]")
         page.wait_for_selector("#app h1")
         check("(p6) references link opens the privacy policy", page.inner_text("#app h1") == "개인정보처리방침", page.inner_text("#app h1"))
@@ -2171,6 +2173,34 @@ def main():
             check(f"(y) {path}: the top bar still fits a phone", over <= 0, str(over))
         page.screenshot(path=str(OUT / "topbar-390.png"), clip={"x": 0, "y": 0, "width": 390, "height": 120})
         page.context.close()
+
+        # (z) market evidence (2026-12-06): the AI Proxy Lab folds four reports under its
+        # intro on both screens, and its link lands on the reports in References.
+        for lang in ("ko", "en"):
+            page = new_page(browser, errors, width=390, init=f"try {{ localStorage.setItem('agent-lifecycle-course:lang', '{lang}'); }} catch (e) {{}}")
+            page.goto(HUB + "ai-proxy-lab/")
+            page.wait_for_selector("details[data-evidence]")
+            check(f"(z) {lang}: the evidence box starts folded", page.evaluate("!document.querySelector('details[data-evidence]').open"))
+            page.click("details[data-evidence] > summary")
+            for tab in ("agent", "manager"):
+                page.click(f"[data-tab='{tab}']")
+                page.wait_for_selector(f"[data-tab-body='{tab}']")
+                check(f"(z) {lang} {tab}: the opened box stays open, shows four reports and fits the phone", page.evaluate("document.querySelector('details[data-evidence]').open") and page.locator("details[data-evidence] li").count() == 4 and page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
+                if lang == "en":
+                    check(f"(z) en {tab}: the evidence is in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('details[data-evidence]').textContent)"))
+            if lang == "ko":
+                page.screenshot(path=str(OUT / "proxy-evidence-390.png"))
+            page.click("a[data-evidence-link]")
+            page.wait_for_selector("section#reports")
+            page.wait_for_timeout(300)
+            top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
+            check(f"(z) {lang}: the link lands on the reports section", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
+            links = page.evaluate("[...document.querySelectorAll('section#reports a[data-report]')].map((a) => a.href)")
+            check(f"(z) {lang}: four report links, each to the firm's own site", len(links) == 4 and all(l.startswith("https://") for l in links), str(links))
+            check(f"(z) {lang}: the references page fits the phone", page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
+            if lang == "ko":
+                page.locator("section#reports").screenshot(path=str(OUT / "references-reports-390.png"))
+            page.context.close()
 
         browser.close()
     server.shutdown()

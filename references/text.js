@@ -32,6 +32,16 @@ export const REFERENCES_TEXT = {
     en: 'Sources checked on December 6, 2026. Laws change, and some sectors such as finance and telecoms follow stricter rules of their own. This is not legal advice; follow company policy and legal review before applying it.',
   },
   proxyLabLink: { ko: 'AI 대리인 응대 실험실 열기', en: 'Open the AI Proxy Lab' },
+  reportHeading: { ko: '참고한 보고서', en: 'Reports we checked' },
+  reportIntro: {
+    ko: 'AI 대리인 응대 실험실이 다루는 상황, 곧 고객 대신 AI 비서가 연락해 오는 일을 컨설팅과 리서치 회사가 어떻게 보는지 아래 보고서에서 확인했습니다.',
+    en: 'The AI Proxy Lab is about AI assistants contacting a company for a customer. These reports show how consulting and research firms see that.',
+  },
+  reportLink: { ko: '원문 보기', en: 'Read the source' },
+  reportNote: {
+    ko: '2026년 12월 6일에 원문을 확인했습니다. 전망과 설문은 발표한 회사의 관점이므로, 정확한 수치보다 방향으로 읽으세요. 보고서의 문장은 옮겨 적지 않고 요지만 정리했습니다.',
+    en: 'Sources checked on December 6, 2026. Forecasts and surveys reflect the view of the firm that published them, so read them for direction rather than exact figures. The reports are summarized here, not quoted.',
+  },
   noteHeading: { ko: '안내', en: 'Note' },
   countryNote: {
     ko: '법과 제도는 국가마다 다를 수 있습니다. CX 2회차의 내용은 일반적인 운영 원칙이며, 실제 적용 전에 해당 국가와 조직의 규정을 확인하세요.',
@@ -69,6 +79,43 @@ export const REFERENCE_LAWS = [
     text: {
       ko: '미국 캘리포니아: CCPA 규정 11 CCR § 7063. 대리인이 열람, 정정, 삭제를 요청하면 기업은 서명된 허가의 증빙을 요구하거나 소비자에게 직접 확인할 수 있고, 위임장(Power of Attorney)을 필수로 요구할 수 없습니다.',
       en: 'California, USA: CCPA regulations, 11 CCR § 7063. When an authorized agent makes a request to know, correct or delete, a business may ask for proof of signed permission or confirm directly with the consumer, and may not require a power of attorney.',
+    },
+  },
+];
+
+// The four reports behind the AI Proxy Lab's market evidence (2026-12-06).
+// English says "AI assistant", never "AI agent": on this site an agent is a person.
+export const REFERENCE_REPORTS = [
+  {
+    firm: 'Gartner',
+    url: 'https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290',
+    text: {
+      ko: 'Gartner (2025년 3월 5일 보도자료): 고객이 자기 AI에게 서비스 요청을 맡기게 되면서 서비스 조직은 사람 고객과 늘어나는 \'기계 고객\'을 함께 응대하게 된다고 봤습니다. AI가 만드는 문의량에 대비하고, 사람과 AI의 연락을 구분해 연결하며, 개인정보와 보안, 에스컬레이션을 다루는 AI 응대 방침을 정하라고 권했습니다.',
+      en: 'Gartner (press release, March 5, 2025): as customers hand service requests to their own AI, service teams will serve human customers alongside a growing number of "machine customers". It advises planning for AI-driven volume, routing human and AI contacts apart, and setting AI interaction policies that cover data privacy, security and escalation.',
+    },
+  },
+  {
+    firm: 'Deloitte Digital',
+    url: 'https://www.deloittedigital.com/us/en/insights/perspective/personal-ai-agents-customer-service.html',
+    text: {
+      ko: 'Deloitte Digital (2026년 11월 4일): 개인 AI 비서가 이미 고객 대신 불만을 접수하고 청구서에 이의를 제기하며 전화, 문자, 채팅으로 연락하고 있다고 봤습니다. AI가 건 연락을 사람의 연락과 따로 재고, 그런 연락을 어떻게 받을지 규칙으로 정하며, 현장 직원에게 분명한 응대 절차를 교육하고, AI가 어느 고객을 대리하고 무엇을 할 수 있는지 확인하는 장치를 두라고 권했습니다.',
+      en: 'Deloitte Digital (November 4, 2026): personal AI assistants already file complaints, dispute bills and call, text and chat on customers\' behalf. It advises measuring AI-originated contacts apart from human ones, deciding by rule how such contacts are received, training frontline staff in a clear procedure, and adding a way to verify which customer an AI represents and what it may do.',
+    },
+  },
+  {
+    firm: 'Capgemini',
+    url: 'https://www.capgemini.com/wp-content/uploads/2026/12/The-customer-is-getting-an-agent-whitepaper.pdf',
+    text: {
+      ko: 'Capgemini (2026년 백서): 고객이 목표를 자기 AI에게 맡기는 흐름을 다뤘습니다. 기업은 AI가 누구를 대리하는지, 어떤 정보를 볼 수 있는지, 어떤 일을 할 수 있는지, 언제 사람의 확인이 필요한지를 정하고, AI가 한 일을 기록으로 남겨야 한다고 했습니다. 고객센터는 판단과 공감이 필요한 예외를 맡는다고 봤습니다.',
+      en: 'Capgemini (white paper, 2026): on customers handing their goals to their own AI. A business has to settle whom the AI represents, what information it may see, what it may do and when a person must confirm, and keep a record of what the AI did. The contact center takes the exceptions that need judgment and empathy.',
+    },
+  },
+  {
+    firm: 'Accenture',
+    url: 'https://www.accenture.com/gb-en/insights/consulting/talk-my-ai-agent',
+    text: {
+      ko: 'Accenture (Consumer Pulse Research 2026): 16개국 소비자 25,590명을 2026년 1월에 조사했습니다. 74%가 불만 해결, 구독 갱신, 재주문 같은 일을 AI 비서가 대신 처리하는 데 열려 있다고 답했고, 보험, 통신, 공과금처럼 되풀이되는 서비스에서 맡기려는 뜻이 가장 높았습니다.',
+      en: 'Accenture (Consumer Pulse Research 2026): a survey of 25,590 consumers in 16 countries in January 2026. 74% are open to an AI assistant carrying out tasks such as resolving complaints, renewing subscriptions and reordering, and openness is highest for recurring services such as insurance, telecoms and utilities.',
     },
   },
 ];
