@@ -6,7 +6,7 @@ import { EXCEL_CASES, CASE_SHEETS } from '../../excel/cases.js';
 import { EXCEL_ADVANCED } from '../../excel/advanced.js';
 import { EXCEL_LESSONS } from '../../excel/data.js';
 import {
-  grade, caseQuestions, caseScore, isCaseOpen, finishCase, finishLesson, loadProgress, saveProgress, PROGRESS_KEY,
+  grade, caseQuestions, caseScore, isCaseOpen, finishCase, finishLesson, loadProgress, saveProgress, PROGRESS_KEY, casesForRole,
 } from '../../excel/engine.js';
 import { fakeStorage } from './helpers.js';
 
@@ -16,7 +16,7 @@ const Q = (short) => all().find((x) => x.q.id === `${CASE.id}/${short}`).q;
 const stored = (value) => { const s = fakeStorage(); s.setItem(PROGRESS_KEY, JSON.stringify(value)); return s; };
 
 test('every case question grades right with its answer and wrong with a decoy', () => {
-  assert.equal(EXCEL_CASES.length, 4);
+  assert.equal(EXCEL_CASES.length, 7);
   for (const [c, lang] of EXCEL_CASES.flatMap((x) => [[x, 'ko'], [x, 'en']])) {
     const sheet = CASE_SHEETS[c.id][lang];
     for (const { q } of caseQuestions(c, { bonus: true })) {
@@ -136,4 +136,26 @@ test('a product written the other way round still counts', () => {
     const wrong = swapped.map((x) => (x === 'F2:F5' ? 'F2:F10' : x));
     assert.equal(grade(q, wrong, lang, sheet).correct, false, lang);
   }
+});
+
+// 2026-12-06: manager-only cases.
+test('the two arguments of MAX may come in either order', () => {
+  const c = EXCEL_CASES.find((x) => x.id === 'case-7');
+  const q = caseQuestions(c, { bonus: true }).find((x) => x.q.id === 'case-7/3-1').q;
+  for (const lang of ['ko', 'en']) {
+    const sheet = CASE_SHEETS[c.id][lang];
+    assert.deepEqual(q.cards[lang], ['MAX(', 'B5', '-', 'F5', ',', '0', ')']);
+    const g = grade(q, ['MAX(', '0', ',', 'B5', '-', 'F5', ')'], lang, sheet);
+    assert.equal(g.correct, true, lang);
+    assert.equal(g.value, 18);
+    assert.equal(grade(q, ['MAX(', '0', ',', 'B5', '-', 'C5', ')'], lang, sheet).correct, false, lang);
+    assert.equal(grade(q, ['MAX(', 'F5', '-', 'B5', ',', '0', ')'], lang, sheet).correct, false, lang);
+  }
+});
+
+test('each role gets its own cases', () => {
+  assert.deepEqual(casesForRole('am').map((c) => c.id), ['case-1', 'case-2', 'case-3', 'case-4']);
+  assert.deepEqual(casesForRole('om').map((c) => c.id), EXCEL_CASES.map((c) => c.id));
+  assert.equal(casesForRole('om').length, 7);
+  for (const role of ['tl', 'sme', 'agent', null, undefined, 'x']) assert.deepEqual(casesForRole(role), [], String(role));
 });

@@ -21,6 +21,7 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 | caseDone | You've worked the case file through to the end. Now look through your real tables in the same order. |
 | levelScores | Score by level |
 | caseNext | You've finished the advanced lessons too. Now work one table from start to finish in the case file below. |
+| caseManagerOnly | Managers only |
 
 ## Case 1 · Comparing three teams' weekly results
 
@@ -546,3 +547,390 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 - Decoy cards: `E2:E13`
 - Result: 10.6
 - Explanation: 10 people divided by (1 − the absence rate) is 10.6, so 11 once rounded up. Absence alone already takes one more person. Absence is only one part of shrinkage: divide by the whole shrinkage (leave, training, coaching and breaks too) to get the real number to schedule.
+
+## Case 5 · Monthly P&L
+
+Audience: managers
+
+### Table: October project P&L, in units of 10,000 won (example)
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| 1 | Item | Type | Oct plan | Oct actual | Sep actual | Aug actual | Nature |
+| 2 | Call billing | Revenue | 12000 | 11700 | 12100 | 12000 | Variable |
+| 3 | Performance bonus | Revenue | 600 | 0 | 600 | 600 | Variable |
+| 4 | Base pay | Cost | 8000 | 7800 | 8000 | 8000 | Fixed |
+| 5 | Overtime pay | Cost | 300 | 700 | 420 | 310 | Variable |
+| 6 | Hiring & training | Cost | 200 | 480 | 260 | 190 | Variable |
+| 7 | Facilities & systems | Cost | 1500 | 1500 | 1500 | 1500 | Fixed |
+| 8 | Head office overhead | Cost | 900 | 900 | 900 | 900 | Fixed |
+| 9 | Other | Cost | 100 | 110 | 95 | 100 | Variable |
+
+### Briefing
+1. It's the first week of November. The October P&L report has come in, and profit is far below plan. One row is one P&L item, and amounts are in units of 10,000 won.
+2. All figures are examples. Call billing is paid per call handled, and the performance bonus is revenue you receive when the month's contract metrics are met. The Nature column separates items that move straight away with call volume or the month's circumstances (Variable) from items that stay put unless headcount or the contract changes (Fixed).
+3. Before you report to head office, find in the table where profit fell and by how much, and what lay behind it.
+
+### Level 1 · Reading the table (40 points each)
+
+#### 1-1 · cell
+- Question: Tap the cell with the overtime pay actually paid in October.
+- Answer: D5
+- Explanation: Overtime pay is row 5 and Oct actual is column D, so it's D5: 700. The plan in C5 was 300.
+
+#### 1-2 · choice
+- Question: How do you get a month's profit from this table?
+- Options: Total revenue − total cost · Total actual − total plan · Total revenue ÷ total cost
+- Answer: Total revenue − total cost
+- Wrong: Total actual − total plan → That is the gap from plan. Adding revenue and cost together means nothing.
+- Wrong: Total revenue ÷ total cost → Dividing gives a ratio. Profit is an amount, so you subtract.
+- Explanation: Take what was spent (rows whose Type is Cost) from what was earned (rows whose Type is Revenue). The October plan is 12600 − 11000, 1600.
+
+### Level 2 · Gathering revenue and cost (60 points each)
+
+#### 2-1 · blank
+- Question: Add up October's actual revenue.
+- Formula: `=SUMIFS(___, B2:B9, "Revenue")`
+- Chips: D2:D9 · C2:C9 · E2:E9
+- Answer: D2:D9
+- Wrong: C2:C9 → Column C is the October plan. The actual is in column D.
+- Wrong: E2:E9 → Column E is the September actual. October's actual is in column D.
+- Result: 11700
+- Explanation: Call billing of 11700 plus a performance bonus of 0 makes 11700. That is 900 under the plan of 12600.
+
+#### 2-2 · build
+- Question: Find October's actual profit.
+- Cards (answer order): `SUMIFS(` · `D2:D9` · `,` · `B2:B9` · `,` · `"Revenue"` · `)` · `-` · `SUMIFS(` · `D2:D9` · `,` · `B2:B9` · `,` · `"Cost"` · `)`
+- Decoy cards: `C2:C9`
+- Result: 210
+- Explanation: Revenue of 11700 minus cost of 11490 is 210. That is only 13% of the planned 1600.
+
+### Level 3 · Profit and margin (100 points each)
+
+#### 3-1 · build
+- Question: Show October's actual profit margin (profit ÷ revenue) as a percentage with one decimal. Revenue is rows 2–3 and cost is rows 4–9.
+- Cards (answer order): `TEXT(` · `(` · `SUM(` · `D2:D3` · `)` · `-` · `SUM(` · `D4:D9` · `)` · `)` · `/` · `SUM(` · `D2:D3` · `)` · `,` · `"0.0%"` · `)`
+- Decoy cards: `C2:C3`
+- Result: 1.8%
+- Explanation: Profit of 210 divided by revenue of 11700 is 1.8%. That is nearly 11 points down from the planned margin of 12.7%.
+
+#### 3-2 · choice
+- Question: Profit is 1390 below plan. Yet cost is only 490 above plan. Where did the other 900 come from?
+- Options: Revenue came in 900 under plan · Fixed costs came in 900 over plan · Cost was 900 higher than in September
+- Answer: Revenue came in 900 under plan
+- Wrong: Fixed costs came in 900 over plan → Fixed costs actually fell by 200, from a plan of 10400 to 10200.
+- Wrong: Cost was 900 higher than in September → September's cost was 11175, 315 away from October's. And the comparison here is with plan.
+- Explanation: Revenue fell 900, from 12600 to 11700: 300 of call billing and 600 of performance bonus. When profit falls it's tempting to look at cost first, but this month the revenue side is the bigger part.
+
+### Level 4 · Looking line by line (120 points each)
+
+#### 4-1 · build
+- Question: Show "Check" if actual overtime pay (row 5) is more than 1.5 times (example) its plan, and "OK" if not.
+- Cards (answer order): `IF(` · `D5` · `/` · `C5` · `>` · `1.5` · `,` · `"Check"` · `,` · `"OK"` · `)`
+- Decoy cards: `E5`
+- Result: Check
+- Explanation: 700 ÷ 300 is 2.3 times, so it's "Check". Put the same formula on Hiring & training (row 6) and 480 ÷ 200, 2.4 times, gives "Check" too.
+
+#### 4-2 · blank
+- Question: Add up only the October actual costs whose Nature is Variable.
+- Formula: `=SUMIFS(D2:D9, B2:B9, "Cost", G2:G9, ___)`
+- Chips: "Variable" · "Fixed" · "Revenue"
+- Answer: "Variable"
+- Wrong: "Fixed" → That gives the fixed costs, 10200. The question asks for the variable ones.
+- Wrong: "Revenue" → "Revenue" is a word used in Type (column B). It isn't in Nature (column G), so you get 0.
+- Result: 1290
+- Explanation: Overtime pay 700, Hiring & training 480 and Other 110 add up to 1290. The plan was 600, so it is more than double. Fixed costs actually fell, so the place to look in cost is the variable items.
+
+### Level 5 · Reading the flow (180 points each)
+
+#### 5-1 · choice
+- Question: Over three months overtime pay went 310 → 420 → 700 and Hiring & training went 190 → 260 → 480, while Base pay fell from 8000 to 7800. Taken together, what do the three rows suggest happened?
+- Options: People left and the gaps are being filled · Contacts rose and more people are being hired · Pay went up and staff costs are rising
+- Answer: People left and the gaps are being filled
+- Wrong: Contacts rose and more people are being hired → If contacts had risen, call billing would have risen too, but it fell from 12000 to 11700. Base pay fell as well.
+- Wrong: Pay went up and staff costs are rising → Base pay fell from 8000 to 7800. What rose was overtime and hiring and training.
+- Explanation: Base pay doesn't change while headcount stays the same, so a fall means fewer people. People left, so base pay fell, while overtime for those who stayed and hiring and training for new people rose. Billing fell by the calls that went unanswered, and the missed metrics lost the performance bonus too. Several rows of the P&L trace back to one thing: attrition.
+
+#### 5-2 · choice
+- Question: What do you do first to stop the P&L sliding month after month?
+- Options: Find why people leave and cut attrition first · Ban overtime starting from this month · Cut hiring and training spend back to the plan
+- Answer: Find why people leave and cut attrition first
+- Wrong: Ban overtime starting from this month → The empty seats are still empty, so stopping overtime means more unanswered calls and more billing and bonus lost.
+- Wrong: Cut hiring and training spend back to the plan → Cut hiring and the empty seats stay empty, so overtime grows further.
+- Explanation: Overtime and hiring and training are results; the cause is attrition. Squeeze the result-side costs and other rows get worse. Start with the exit interview records together with the AM, and check which teams and which period the leavers cluster in.
+
+### Bonus · When you report to head office (125 points each, managers only)
+
+#### B-1 · blank
+- Question: If the contract metrics had been met in October and the performance bonus had come in as planned, what would profit have been?
+- Formula: `=SUM(D2:D3)-SUM(D4:D9)+___`
+- Chips: C3 · D3 · C2
+- Answer: C3
+- Wrong: D3 → D3 is the performance bonus actually received, 0. Adding it leaves 210 as it is.
+- Wrong: C2 → C2 is the plan for call billing. The plan for the performance bonus is in C3.
+- Result: 810
+- Explanation: With the 600 performance bonus, profit would have been 810. Of the 1390 that profit fell, 600 is this one row. Tell head office "we missed the bonus on the metrics" before "costs went up".
+
+#### B-2 · build
+- Question: Add up the actual profit for the three months from August to October.
+- Cards (answer order): `SUM(` · `D2:F3` · `)` · `-` · `SUM(` · `D4:F9` · `)`
+- Decoy cards: `C2:C3`
+- Result: 3335
+- Explanation: Three months of revenue, 37000, minus cost, 33665, is 3335. If each month were planned like October at 1600, three months would be 4800, and this is about 69% of that. At 1600 in August, 1525 in September and 210 in October it is falling month by month, so report it as a trend, not as one bad month.
+
+## Case 6 · Contract SLA and penalty
+
+Audience: managers
+
+### Table: October service level tracker (example)
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| 1 | Period | Status | Offered | Within 30 s | Outage offered | Outage within 30 s | Billing (10,000 won) |
+| 2 | Week 1 | Actual | 8000 | 6560 | 0 | 0 | 2800 |
+| 3 | Week 2 | Actual | 8200 | 6478 | 0 | 0 | 2870 |
+| 4 | Week 3 | Actual | 8400 | 6048 | 1200 | 120 | 2940 |
+| 5 | Week 4 | Forecast | 8000 | 6400 | 0 | 0 | 2800 |
+| 6 | Week 5 | Forecast | 7400 | 5920 | 0 | 0 | 2590 |
+
+### Briefing
+1. The third week of October is over. The AM has put together the results so far and the forecast for the two weeks left. One row is one week.
+2. All figures are examples. The contract's service level target is 80% for the month (Within 30 s ÷ Offered), and if you miss it you pay 2% of that month's billing as a penalty. Under this contract, calls that came in during an outage on the client's side can be left out of the calculation if you submit a record and the client accepts it.
+3. In week 3 the client's system went down. Find in the table whether you can meet the target at month end, and what to do first.
+
+### Level 1 · Reading the table (40 points each)
+
+#### 1-1 · cell
+- Question: Tap the cell with the calls that came in during the client's outage in week 3.
+- Answer: E4
+- Explanation: Week 3 is row 4 and Outage offered is column E, so it's E4: 1200 calls. Only the 120 in F4 were answered within 30 seconds.
+
+#### 1-2 · choice
+- Question: How should you read the numbers in rows whose Status is "Forecast"?
+- Options: A forecast for weeks still to come · Actual results from weeks already past · Volume the client has committed to
+- Answer: A forecast for weeks still to come
+- Wrong: Actual results from weeks already past → The actuals are weeks 1 to 3, where Status is "Actual". Weeks 4 and 5 haven't happened yet.
+- Wrong: Volume the client has committed to → It isn't a value the client set; it's a forecast we made. The real figure may differ.
+- Explanation: Weeks 4 and 5 are a forecast entered on the assumption of answering at the 80% target. 6400 ÷ 8000 and 5920 ÷ 7400 are both 80%. On a trend of 82%, 79% and 72%, even that is optimistic.
+
+### Level 2 · Results so far (60 points each)
+
+#### 2-1 · blank
+- Question: Add up the calls answered within 30 seconds over the three actual weeks.
+- Formula: `=SUMIFS(___, B2:B6, "Actual")`
+- Chips: D2:D6 · C2:C6 · F2:F6
+- Answer: D2:D6
+- Wrong: C2:C6 → Column C is Offered. Within 30 s is column D.
+- Wrong: F2:F6 → Column F is calls answered within 30 seconds during the outage. The full count is in column D.
+- Result: 19086
+- Explanation: 6560 + 6478 + 6048 is 19086 calls.
+
+#### 2-2 · build
+- Question: Show the service level for the three actual weeks as a percentage with one decimal.
+- Cards (answer order): `TEXT(` · `SUMIFS(` · `D2:D6` · `,` · `B2:B6` · `,` · `"Actual"` · `)` · `/` · `SUMIFS(` · `C2:C6` · `,` · `B2:B6` · `,` · `"Actual"` · `)` · `,` · `"0.0%"` · `)`
+- Decoy cards: `"Forecast"`
+- Result: 77.6%
+- Explanation: 19086 ÷ 24600 is 77.6%. That is 2.4 points under the 80% target. Week by week it has come down: 82%, 79%, 72%.
+
+### Level 3 · The month-end forecast (100 points each)
+
+#### 3-1 · build
+- Question: Show the month-end service level, if the two weeks left go as forecast, as a percentage with one decimal.
+- Cards (answer order): `TEXT(` · `SUM(` · `D2:D6` · `)` · `/` · `SUM(` · `C2:C6` · `)` · `,` · `"0.0%"` · `)`
+- Decoy cards: `D2:D4`
+- Result: 78.5%
+- Explanation: 31406 ÷ 40000 is 78.5%. Even answering the two weeks left at 80%, the month ends under target.
+
+#### 3-2 · choice
+- Question: Why does the month still fall short of 80% when the two weeks left are answered at 80%, the same as the target?
+- Options: The shortfall from 3 weeks is still there · The two weeks left have fewer offered calls · The outage calls are being counted twice
+- Answer: The shortfall from 3 weeks is still there
+- Wrong: The two weeks left have fewer offered calls → Lower volume does shrink their effect, but a week answered at 80% can't lift the average above 80%.
+- Wrong: The outage calls are being counted twice → The outage calls are in Offered and in Within 30 s once each.
+- Explanation: You are at 77.6% so far, so answering the weeks left at exactly 80% puts the month somewhere in between. To make up the shortfall the weeks left have to be above 80%.
+
+### Level 4 · What the rest of the month needs (120 points each)
+
+#### 4-1 · build
+- Question: Show "On track" if the month-end forecast is at or above the 80% target, and "At risk" if not.
+- Cards (answer order): `IF(` · `SUM(` · `D2:D6` · `)` · `/` · `SUM(` · `C2:C6` · `)` · `>=` · `0.8` · `,` · `"On track"` · `,` · `"At risk"` · `)`
+- Decoy cards: `C2:C5`
+- Result: At risk
+- Explanation: 0.785 is less than 0.8, so it's "At risk". Find this out at month end and there's no time left to act, so run this check every week.
+
+#### 4-2 · blank
+- Question: The month's target is 80% of 40000 offered calls: 32000. Find how many calls have to be answered within 30 seconds in the two weeks left.
+- Formula: `=32000-SUMIFS(___, B2:B6, "Actual")`
+- Chips: D2:D6 · C2:C6 · F2:F6
+- Answer: D2:D6
+- Wrong: C2:C6 → Column C is Offered. The calls already answered within 30 seconds are in column D.
+- Wrong: F2:F6 → Column F holds only the 120 answered during the outage. Everything answered so far is in column D.
+- Result: 12914
+- Explanation: 32000 minus the 19086 so far leaves 12914 calls. The two weeks left are forecast at 15400 offered calls, so most of them have to be answered within 30 seconds.
+
+### Level 5 · Recalculating for the outage (180 points each)
+
+#### 5-1 · blank
+- Question: Take the calls during the client's outage out of both Offered and Within 30 s, and work out the month-end forecast again.
+- Formula: `=TEXT((SUM(D2:D6)-SUM(F2:F6))/(SUM(C2:C6)-SUM(___)), "0.0%")`
+- Chips: E2:E6 · F2:F6 · D2:D6
+- Answer: E2:E6
+- Wrong: F2:F6 → Column F is calls answered within 30 seconds during the outage. From Offered you take away Outage offered (column E).
+- Wrong: D2:D6 → Column D is all calls within 30 seconds. What comes off Offered is Outage offered (column E).
+- Result: 80.6%
+- Explanation: With Within 30 s as 31406 − 120 and Offered as 40000 − 1200, it comes to 31286 ÷ 38800, 80.6%. Whether the 1200 outage calls come out decides between a miss and a pass.
+
+#### 5-2 · choice
+- Question: Recalculated, it is 80.6%, 0.6 points over target. What do you do first?
+- Options: Agree the recalculation using the outage record · Carry on as planned now you're over target · Cut staff for the weeks left now that there's slack
+- Answer: Agree the recalculation using the outage record
+- Wrong: Carry on as planned now you're over target → 80.6% only exists once the client agrees to leave the outage calls out. Until then it is 78.5%.
+- Wrong: Cut staff for the weeks left now that there's slack → The slack is only 0.6 points and nothing is agreed yet. One shaky week and you're under again.
+- Explanation: An exclusion only becomes a number with a record and an agreement. Send the client the record of when the outage was and what it affected, agree the recalculation in writing, and keep the staffing for the two weeks left as it is because the margin is thin.
+
+### Bonus · When you tell the client (125 points each, managers only)
+
+#### B-1 · blank
+- Question: If the recalculation isn't agreed and the month ends as a miss, what is the penalty? The penalty is 2% of that month's billing.
+- Formula: `=ROUND(SUM(___)*0.02, 0)`
+- Chips: G2:G6 · G2:G4 · C2:C6
+- Answer: G2:G6
+- Wrong: G2:G4 → That adds only the three actual weeks of billing. The penalty is charged on the whole month's billing.
+- Wrong: C2:C6 → Column C is Offered. Billing is in column G.
+- Result: 280
+- Explanation: 2% of the month's billing of 14000 is 280, which is 2.8 million won. That much rides on one agreement.
+
+#### B-2 · build
+- Question: In case it isn't agreed, show the service level the two weeks left would need, as a percentage with one decimal. The calls to answer are 32000 minus Within 30 s for the three actual weeks (rows 2–4), and the offered calls left are rows 5–6.
+- Cards (answer order): `TEXT(` · `(` · `32000` · `-` · `SUM(` · `D2:D4` · `)` · `)` · `/` · `SUM(` · `C5:C6` · `)` · `,` · `"0.0%"` · `)`
+- Decoy cards: `C2:C4`
+- Result: 83.9%
+- Explanation: 12914 ÷ 15400 is 83.9%. The best week this month was 82%, so it is hard to reach without adding hours: overtime, help from another team, or moving training and coaching time. Tell the client now, not at month end, with the forecast and the plan together.
+
+## Case 7 · Six-month staffing plan
+
+Audience: managers
+
+### Table: Six-month staffing plan (example)
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| 1 | Month | Required | Start headcount | Expected leavers | New hires placed | End headcount | Start hiring |
+| 2 | Nov | 100 | 100 | 4 | 4 | 100 | Sep |
+| 3 | Dec | 104 | 100 | 4 | 4 | 100 | Oct |
+| 4 | Jan | 112 | 100 | 5 | 4 | 99 | Nov |
+| 5 | Feb | 116 | 99 | 5 | 4 | 98 | Dec |
+| 6 | Mar | 108 | 98 | 4 | 4 | 98 | Jan |
+| 7 | Apr | 96 | 98 | 4 | 4 | 98 | Feb |
+
+### Briefing
+1. It's the first week of November. With the winter peak ahead, you're going over the staffing plan for the next six months. One row is one month.
+2. All figures are examples. End headcount is Start headcount minus Expected leavers plus New hires placed. Start hiring is the month hiring has to begin for new hires to be placed that month: hiring and training take two months.
+3. The current plan only hires as many as leave. Find in the table which months are short and by how many, and when hiring has to start.
+
+### Level 1 · Reading the table (40 points each)
+
+#### 1-1 · cell
+- Question: Tap the cell with the people required in February.
+- Answer: B5
+- Explanation: February is row 5 and Required is column B, so it's B5: 116 people. That is the most of the six months.
+
+#### 1-2 · choice
+- Question: How is End headcount worked out?
+- Options: Start headcount − leavers + new hires · Start headcount + leavers − new hires · Required − leavers + new hires
+- Answer: Start headcount − leavers + new hires
+- Wrong: Start headcount + leavers − new hires → Leavers go out and new hires come in. The signs are the wrong way round.
+- Wrong: Required − leavers + new hires → Required is how many you need. The people you actually have start from Start headcount.
+- Explanation: January is 100 − 5 + 4, 99 people. That value carries over as February's Start headcount.
+
+### Level 2 · Adding up six months (60 points each)
+
+#### 2-1 · blank
+- Question: Add up the expected leavers over the six months.
+- Formula: `=SUM(___)`
+- Chips: D2:D7 · E2:E7 · B2:B7
+- Answer: D2:D7
+- Wrong: E2:E7 → Column E is New hires placed. Expected leavers is column D.
+- Wrong: B2:B7 → Column B is Required. Expected leavers is column D.
+- Result: 26
+- Explanation: 4 + 4 + 5 + 5 + 4 + 4 is 26 people. A quarter of today's 100 people change within six months.
+
+#### 2-2 · build
+- Question: Over the six months, how many more people are expected to leave than new hires are placed?
+- Cards (answer order): `SUM(` · `D2:D7` · `)` · `-` · `SUM(` · `E2:E7` · `)`
+- Decoy cards: `B2:B7`
+- Result: 2
+- Explanation: 26 leavers against 24 new hires placed leaves you 2 short. The current plan doesn't even replace everyone who leaves, and it takes no account at all of the rising requirement.
+
+### Level 3 · The shortfall month by month (100 points each)
+
+#### 3-1 · build
+- Question: Find the shortfall for February (row 5). Wrap it in MAX so that a month with people to spare gives 0.
+- Cards (answer order): `MAX(` · `B5` · `-` · `F5` · `,` · `0` · `)`
+- Decoy cards: `C5`
+- Result: 18
+- Explanation: 116 required minus an End headcount of 98 leaves you 18 short. MAX(…, 0) turns a month where the subtraction is negative, a month with people to spare, into 0.
+
+#### 3-2 · choice
+- Question: Work out the six-month shortfall as =SUM(B2:B7)-SUM(F2:F7) and you get 43; work it out month by month and add it up and you get 45. Why the difference?
+- Options: April's 2 spare people cut the shortfall · Expected leavers are being taken off twice · November's shortfall has been left out
+- Answer: April's 2 spare people cut the shortfall
+- Wrong: Expected leavers are being taken off twice → Both sums use End headcount as it stands. Leavers are reflected in End headcount once only.
+- Wrong: November's shortfall has been left out → November has 100 required and an End headcount of 100, a shortfall of 0. It goes into both sums the same way.
+- Explanation: April has 96 required against an End headcount of 98, so 2 people are spare. Subtract total from total and those 2 look as if they covered another month's shortfall. People spare in April can't take February's calls, so work the shortfall out for each month and then add.
+
+### Level 4 · When to start (120 points each)
+
+#### 4-1 · build
+- Question: Show "Add" if February's (row 5) shortfall is more than 10% (example) of Required, and "Hold" if not.
+- Cards (answer order): `IF(` · `(` · `B5` · `-` · `F5` · `)` · `/` · `B5` · `>` · `0.1` · `,` · `"Add"` · `,` · `"Hold"` · `)`
+- Decoy cards: `0.2`
+- Result: Add
+- Explanation: 18 ÷ 116 is 15.5%, over 10%, so it's "Add". January gets the same verdict at 13 ÷ 112, 11.6%.
+
+#### 4-2 · blank
+- Question: To place new hires on the floor in January, in which month does hiring have to start?
+- Formula: `=XLOOKUP("Jan", A2:A7, ___)`
+- Chips: G2:G7 · F2:F7 · B2:B7
+- Answer: G2:G7
+- Wrong: F2:F7 → Column F is End headcount. The month to start hiring is in column G.
+- Wrong: B2:B7 → Column B is Required. The month to start hiring is in column G.
+- Result: Nov
+- Explanation: Hiring and training take two months, so a January placement has to start in November. It is the first week of November now, so this month is the last chance.
+
+### Level 5 · What to decide now (180 points each)
+
+#### 5-1 · choice
+- Question: It's the first week of November. Can you cover December's shortfall of 4 with new hires?
+- Options: Too late: it had to start in October · Start now and it can be done by December · December has no shortfall, so no need to hire
+- Answer: Too late: it had to start in October
+- Wrong: Start now and it can be done by December → Hiring and training take two months. Someone you start on now is placed in January at the earliest.
+- Wrong: December has no shortfall, so no need to hire → December has 104 required against an End headcount of 100, so it is 4 short.
+- Explanation: Hiring for a December placement had to start in October. That has passed, so December's 4 have to be covered by something you can use straight away, such as overtime or help from another team. First separate the months hiring can fix from the ones it can't.
+
+#### 5-2 · choice
+- Question: From January to March you are 13, 18 and 10 people short. What do you do first, now?
+- Options: Start hiring extra people this month · Hire once the shortfall shows in January · Get through three months on overtime
+- Answer: Start hiring extra people this month
+- Wrong: Hire once the shortfall shows in January → Start in January and they are placed in March. The busiest months, January and February, go by as they are.
+- Wrong: Get through three months on overtime → Cover a shortfall of over 10% in January and February and over 9% in March with overtime for three months running and more people will leave.
+- Explanation: Hiring takes two months, so count back from the month you need people and start now. Check the peak volume outlook with the client again, and send head office the number to add together with the start date. People will be spare after the peak, so send the way out as well: stop replacing leavers from March, or hire on fixed-term contracts.
+
+### Bonus · When you ask for more staff (125 points each, managers only)
+
+#### B-1 · blank
+- Question: If you add no one and cover the shortfall from January to March with overtime, how many person-months does that take in all?
+- Formula: `=SUM(B4:B6)-SUM(___)`
+- Chips: F4:F6 · F2:F7 · C4:C6
+- Answer: F4:F6
+- Wrong: F2:F7 → That adds End headcount for all six months. Use the same three months as Required.
+- Wrong: C4:C6 → Column C is Start headcount. Use End headcount (column F), which reflects that month's leavers and new hires.
+- Result: 41
+- Explanation: 336 person-months required minus 295 of End headcount is 41 person-months. All three months are short, so total minus total gives the same as adding month by month here. That means the people you have working about 14% more for three months running, which overtime alone can hardly carry.
+
+#### B-2 · build
+- Question: How many people do you need to hire to cover February's shortfall of 18? Assume 10% (example) drop out during training, and give no decimals.
+- Cards (answer order): `ROUND(` · `(` · `B5` · `-` · `F5` · `)` · `/` · `(` · `1` · `-` · `0.1` · `)` · `,` · `0` · `)`
+- Decoy cards: `C5`
+- Result: 20
+- Explanation: 18 people divided by (1 − 0.1) is 20. Hire only the number you need and you're short again once training is over. Here it divides exactly; when it doesn't, round up (ROUNDUP in Excel), not to the nearest, or you'll still be short. Send head office the number to hire and the month to start, not the number you're short.

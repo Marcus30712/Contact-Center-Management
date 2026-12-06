@@ -29,6 +29,10 @@
 .ex-sheet th, .ex-sheet td { border: 1px solid var(--line); padding: 3px 4px; text-align: left; line-height: 1.25; }
 .ex-sheet thead th, .ex-sheet tbody th { background: var(--bg); color: var(--muted); font-weight: 600; text-align: center; }
 .ex-sheet td.is-head { font-weight: 700; background: var(--bg); }
+/* Case tables have short labels in narrow columns: break at spaces, never inside a word
+   (the page's overflow-wrap: anywhere would otherwise split "매출" in two). Korean only: English labels are long
+   enough that keeping them whole pushed the last columns off a phone. The box scrolls sideways if it must. */
+html[lang="ko"] .ex-sheet.is-case td { word-break: keep-all; overflow-wrap: normal; }
 .ex-sheet td[role='button'] { cursor: pointer; }
 .ex-sheet td.is-selected { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-soft); }
 .ex-sheet td.is-used { background: var(--accent-soft); font-weight: 700; }
@@ -68,6 +72,8 @@
 .ex-cases .ex-list, .ex-levels { list-style: none; padding-left: 0; }
 .ex-levels { margin: 0; display: grid; gap: 6px; }
 .ex-qhead .ex-note { margin: 2px 0 0; }
+/* "Managers only" on a case that assistant managers are not shown. */
+.ex-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
 /* Advanced builds (up to 22 cards): the formula line stays at the top while the
    cards scroll, and the cards are a little smaller (still at least 44px to tap). */
 .ex-build.is-advanced .ex-line { position: sticky; top: 0; z-index: 5; background: var(--bg); }

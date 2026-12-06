@@ -63,6 +63,10 @@ export const CASE_UI = {
   "caseNext": {
     "ko": "심화 레슨까지 모두 마쳤어요. 이제 아래 사건 파일에서 표 하나를 끝까지 풀어 보세요.",
     "en": "You've finished the advanced lessons too. Now work one table from start to finish in the case file below."
+  },
+  "caseManagerOnly": {
+    "ko": "매니저 전용",
+    "en": "Managers only"
   }
 };
 
@@ -979,6 +983,454 @@ export const CASE_SHEETS = {
         13
       ]
     }
+  },
+  "case-5": {
+    "ko": {
+      "title": "10월 프로젝트 손익, 단위 만 원 (예시)",
+      "headers": [
+        "항목",
+        "구분",
+        "10월 계획",
+        "10월 실제",
+        "9월 실제",
+        "8월 실제",
+        "성격"
+      ],
+      "cells": {
+        "A1": "항목",
+        "B1": "구분",
+        "C1": "10월 계획",
+        "D1": "10월 실제",
+        "E1": "9월 실제",
+        "F1": "8월 실제",
+        "G1": "성격",
+        "A2": "콜 과금",
+        "B2": "매출",
+        "C2": 12000,
+        "D2": 11700,
+        "E2": 12100,
+        "F2": 12000,
+        "G2": "변동",
+        "A3": "성과 보너스",
+        "B3": "매출",
+        "C3": 600,
+        "D3": 0,
+        "E3": 600,
+        "F3": 600,
+        "G3": "변동",
+        "A4": "인건비(기본급)",
+        "B4": "비용",
+        "C4": 8000,
+        "D4": 7800,
+        "E4": 8000,
+        "F4": 8000,
+        "G4": "고정",
+        "A5": "초과 근무 수당",
+        "B5": "비용",
+        "C5": 300,
+        "D5": 700,
+        "E5": 420,
+        "F5": 310,
+        "G5": "변동",
+        "A6": "채용·교육비",
+        "B6": "비용",
+        "C6": 200,
+        "D6": 480,
+        "E6": 260,
+        "F6": 190,
+        "G6": "변동",
+        "A7": "시설·시스템",
+        "B7": "비용",
+        "C7": 1500,
+        "D7": 1500,
+        "E7": 1500,
+        "F7": 1500,
+        "G7": "고정",
+        "A8": "본사 관리비",
+        "B8": "비용",
+        "C8": 900,
+        "D8": 900,
+        "E8": 900,
+        "F8": 900,
+        "G8": "고정",
+        "A9": "기타",
+        "B9": "비용",
+        "C9": 100,
+        "D9": 110,
+        "E9": 95,
+        "F9": 100,
+        "G9": "변동"
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "en": {
+      "title": "October project P&L, in units of 10,000 won (example)",
+      "headers": [
+        "Item",
+        "Type",
+        "Oct plan",
+        "Oct actual",
+        "Sep actual",
+        "Aug actual",
+        "Nature"
+      ],
+      "cells": {
+        "A1": "Item",
+        "B1": "Type",
+        "C1": "Oct plan",
+        "D1": "Oct actual",
+        "E1": "Sep actual",
+        "F1": "Aug actual",
+        "G1": "Nature",
+        "A2": "Call billing",
+        "B2": "Revenue",
+        "C2": 12000,
+        "D2": 11700,
+        "E2": 12100,
+        "F2": 12000,
+        "G2": "Variable",
+        "A3": "Performance bonus",
+        "B3": "Revenue",
+        "C3": 600,
+        "D3": 0,
+        "E3": 600,
+        "F3": 600,
+        "G3": "Variable",
+        "A4": "Base pay",
+        "B4": "Cost",
+        "C4": 8000,
+        "D4": 7800,
+        "E4": 8000,
+        "F4": 8000,
+        "G4": "Fixed",
+        "A5": "Overtime pay",
+        "B5": "Cost",
+        "C5": 300,
+        "D5": 700,
+        "E5": 420,
+        "F5": 310,
+        "G5": "Variable",
+        "A6": "Hiring & training",
+        "B6": "Cost",
+        "C6": 200,
+        "D6": 480,
+        "E6": 260,
+        "F6": 190,
+        "G6": "Variable",
+        "A7": "Facilities & systems",
+        "B7": "Cost",
+        "C7": 1500,
+        "D7": 1500,
+        "E7": 1500,
+        "F7": 1500,
+        "G7": "Fixed",
+        "A8": "Head office overhead",
+        "B8": "Cost",
+        "C8": 900,
+        "D8": 900,
+        "E8": 900,
+        "F8": 900,
+        "G8": "Fixed",
+        "A9": "Other",
+        "B9": "Cost",
+        "C9": 100,
+        "D9": 110,
+        "E9": 95,
+        "F9": 100,
+        "G9": "Variable"
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "case-6": {
+    "ko": {
+      "title": "10월 서비스 레벨 추적 (예시)",
+      "headers": [
+        "구간",
+        "구분",
+        "인입 콜",
+        "30초 내",
+        "장애 인입",
+        "장애 30초 내",
+        "과금(만 원)"
+      ],
+      "cells": {
+        "A1": "구간",
+        "B1": "구분",
+        "C1": "인입 콜",
+        "D1": "30초 내",
+        "E1": "장애 인입",
+        "F1": "장애 30초 내",
+        "G1": "과금(만 원)",
+        "A2": "1주",
+        "B2": "실적",
+        "C2": 8000,
+        "D2": 6560,
+        "E2": 0,
+        "F2": 0,
+        "G2": 2800,
+        "A3": "2주",
+        "B3": "실적",
+        "C3": 8200,
+        "D3": 6478,
+        "E3": 0,
+        "F3": 0,
+        "G3": 2870,
+        "A4": "3주",
+        "B4": "실적",
+        "C4": 8400,
+        "D4": 6048,
+        "E4": 1200,
+        "F4": 120,
+        "G4": 2940,
+        "A5": "4주",
+        "B5": "예상",
+        "C5": 8000,
+        "D5": 6400,
+        "E5": 0,
+        "F5": 0,
+        "G5": 2800,
+        "A6": "5주",
+        "B6": "예상",
+        "C6": 7400,
+        "D6": 5920,
+        "E6": 0,
+        "F6": 0,
+        "G6": 2590
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "en": {
+      "title": "October service level tracker (example)",
+      "headers": [
+        "Period",
+        "Status",
+        "Offered",
+        "Within 30 s",
+        "Outage offered",
+        "Outage within 30 s",
+        "Billing (10,000 won)"
+      ],
+      "cells": {
+        "A1": "Period",
+        "B1": "Status",
+        "C1": "Offered",
+        "D1": "Within 30 s",
+        "E1": "Outage offered",
+        "F1": "Outage within 30 s",
+        "G1": "Billing (10,000 won)",
+        "A2": "Week 1",
+        "B2": "Actual",
+        "C2": 8000,
+        "D2": 6560,
+        "E2": 0,
+        "F2": 0,
+        "G2": 2800,
+        "A3": "Week 2",
+        "B3": "Actual",
+        "C3": 8200,
+        "D3": 6478,
+        "E3": 0,
+        "F3": 0,
+        "G3": 2870,
+        "A4": "Week 3",
+        "B4": "Actual",
+        "C4": 8400,
+        "D4": 6048,
+        "E4": 1200,
+        "F4": 120,
+        "G4": 2940,
+        "A5": "Week 4",
+        "B5": "Forecast",
+        "C5": 8000,
+        "D5": 6400,
+        "E5": 0,
+        "F5": 0,
+        "G5": 2800,
+        "A6": "Week 5",
+        "B6": "Forecast",
+        "C6": 7400,
+        "D6": 5920,
+        "E6": 0,
+        "F6": 0,
+        "G6": 2590
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "case-7": {
+    "ko": {
+      "title": "여섯 달 인력 계획 (예시)",
+      "headers": [
+        "월",
+        "필요 인원",
+        "월초 인원",
+        "예상 퇴사",
+        "신입 배치",
+        "월말 인원",
+        "채용 시작"
+      ],
+      "cells": {
+        "A1": "월",
+        "B1": "필요 인원",
+        "C1": "월초 인원",
+        "D1": "예상 퇴사",
+        "E1": "신입 배치",
+        "F1": "월말 인원",
+        "G1": "채용 시작",
+        "A2": "11월",
+        "B2": 100,
+        "C2": 100,
+        "D2": 4,
+        "E2": 4,
+        "F2": 100,
+        "G2": "9월",
+        "A3": "12월",
+        "B3": 104,
+        "C3": 100,
+        "D3": 4,
+        "E3": 4,
+        "F3": 100,
+        "G3": "10월",
+        "A4": "1월",
+        "B4": 112,
+        "C4": 100,
+        "D4": 5,
+        "E4": 4,
+        "F4": 99,
+        "G4": "11월",
+        "A5": "2월",
+        "B5": 116,
+        "C5": 99,
+        "D5": 5,
+        "E5": 4,
+        "F5": 98,
+        "G5": "12월",
+        "A6": "3월",
+        "B6": 108,
+        "C6": 98,
+        "D6": 4,
+        "E6": 4,
+        "F6": 98,
+        "G6": "1월",
+        "A7": "4월",
+        "B7": 96,
+        "C7": 98,
+        "D7": 4,
+        "E7": 4,
+        "F7": 98,
+        "G7": "2월"
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "en": {
+      "title": "Six-month staffing plan (example)",
+      "headers": [
+        "Month",
+        "Required",
+        "Start headcount",
+        "Expected leavers",
+        "New hires placed",
+        "End headcount",
+        "Start hiring"
+      ],
+      "cells": {
+        "A1": "Month",
+        "B1": "Required",
+        "C1": "Start headcount",
+        "D1": "Expected leavers",
+        "E1": "New hires placed",
+        "F1": "End headcount",
+        "G1": "Start hiring",
+        "A2": "Nov",
+        "B2": 100,
+        "C2": 100,
+        "D2": 4,
+        "E2": 4,
+        "F2": 100,
+        "G2": "Sep",
+        "A3": "Dec",
+        "B3": 104,
+        "C3": 100,
+        "D3": 4,
+        "E3": 4,
+        "F3": 100,
+        "G3": "Oct",
+        "A4": "Jan",
+        "B4": 112,
+        "C4": 100,
+        "D4": 5,
+        "E4": 4,
+        "F4": 99,
+        "G4": "Nov",
+        "A5": "Feb",
+        "B5": 116,
+        "C5": 99,
+        "D5": 5,
+        "E5": 4,
+        "F5": 98,
+        "G5": "Dec",
+        "A6": "Mar",
+        "B6": 108,
+        "C6": 98,
+        "D6": 4,
+        "E6": 4,
+        "F6": 98,
+        "G6": "Jan",
+        "A7": "Apr",
+        "B7": 96,
+        "C7": 98,
+        "D7": 4,
+        "E7": 4,
+        "F7": 98,
+        "G7": "Feb"
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
   }
 };
 
@@ -989,6 +1441,10 @@ export const EXCEL_CASES = [
       "ko": "세 팀 주간 실적 비교",
       "en": "Comparing three teams' weekly results"
     },
+    "roles": [
+      "am",
+      "om"
+    ],
     "briefing": [
       {
         "ko": "월요일 주간 회의 30분 전이에요. 맡고 있는 A·B·C 세 팀의 지난 4주 실적 표가 도착했어요. 한 줄이 한 팀의 한 주예요.",
@@ -1354,15 +1810,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "E9",
-                  ">=",
-                  "85",
-                  ",",
                   "D9",
                   "/",
                   "C9",
                   "<=",
                   "300",
+                  ",",
+                  "85",
+                  "<=",
+                  "E9",
                   ")",
                   ",",
                   "\"달성\"",
@@ -1373,34 +1829,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
+                  "E9",
+                  ">=",
                   "85",
+                  ",",
+                  "D9",
+                  "/",
+                  "C9",
                   "<=",
-                  "E9",
-                  ",",
                   "300",
-                  ">=",
-                  "D9",
-                  "/",
-                  "C9",
-                  ")",
-                  ",",
-                  "\"달성\"",
-                  ",",
-                  "\"미달\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "300",
-                  ">=",
-                  "D9",
-                  "/",
-                  "C9",
-                  ",",
-                  "E9",
-                  ">=",
-                  "85",
                   ")",
                   ",",
                   "\"달성\"",
@@ -1430,6 +1867,25 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
+                  "300",
+                  ">=",
+                  "D9",
+                  "/",
+                  "C9",
+                  ",",
+                  "E9",
+                  ">=",
+                  "85",
+                  ")",
+                  ",",
+                  "\"달성\"",
+                  ",",
+                  "\"미달\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
                   "E9",
                   ">=",
                   "85",
@@ -1449,15 +1905,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "D9",
-                  "/",
-                  "C9",
-                  "<=",
-                  "300",
-                  ",",
                   "85",
                   "<=",
                   "E9",
+                  ",",
+                  "300",
+                  ">=",
+                  "D9",
+                  "/",
+                  "C9",
                   ")",
                   ",",
                   "\"달성\"",
@@ -1470,44 +1926,6 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "D9",
-                  "/",
-                  "C9",
-                  "<=",
-                  "300",
-                  ",",
-                  "85",
-                  "<=",
-                  "E9",
-                  ")",
-                  ",",
-                  "\"Met\"",
-                  ",",
-                  "\"Missed\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "85",
-                  "<=",
-                  "E9",
-                  ",",
-                  "D9",
-                  "/",
-                  "C9",
-                  "<=",
-                  "300",
-                  ")",
-                  ",",
-                  "\"Met\"",
-                  ",",
-                  "\"Missed\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
                   "E9",
                   ">=",
                   "85",
@@ -1517,25 +1935,6 @@ export const EXCEL_CASES = [
                   "D9",
                   "/",
                   "C9",
-                  ")",
-                  ",",
-                  "\"Met\"",
-                  ",",
-                  "\"Missed\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "300",
-                  ">=",
-                  "D9",
-                  "/",
-                  "C9",
-                  ",",
-                  "85",
-                  "<=",
-                  "E9",
                   ")",
                   ",",
                   "\"Met\"",
@@ -1571,9 +1970,28 @@ export const EXCEL_CASES = [
                   "/",
                   "C9",
                   ",",
-                  "E9",
-                  ">=",
                   "85",
+                  "<=",
+                  "E9",
+                  ")",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
+                  "D9",
+                  "/",
+                  "C9",
+                  "<=",
+                  "300",
+                  ",",
+                  "85",
+                  "<=",
+                  "E9",
                   ")",
                   ",",
                   "\"Met\"",
@@ -1593,6 +2011,44 @@ export const EXCEL_CASES = [
                   "D9",
                   "/",
                   "C9",
+                  ")",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
+                  "85",
+                  "<=",
+                  "E9",
+                  ",",
+                  "D9",
+                  "/",
+                  "C9",
+                  "<=",
+                  "300",
+                  ")",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
+                  "300",
+                  ">=",
+                  "D9",
+                  "/",
+                  "C9",
+                  ",",
+                  "E9",
+                  ">=",
+                  "85",
                   ")",
                   ",",
                   "\"Met\"",
@@ -1809,6 +2265,10 @@ export const EXCEL_CASES = [
       "ko": "월요일 아침 콜 폭주",
       "en": "Monday morning call surge"
     },
+    "roles": [
+      "am",
+      "om"
+    ],
     "briefing": [
       {
         "ko": "월요일 저녁이에요. 오늘 아침 대기 콜이 길게 밀렸고, 내일 아침 회의에서 무슨 일이 있었는지 설명해야 해요. 한 줄이 한 시간이에요.",
@@ -2397,6 +2857,10 @@ export const EXCEL_CASES = [
       "ko": "이번 달 QA 점수표",
       "en": "This month's QA scores"
     },
+    "roles": [
+      "am",
+      "om"
+    ],
     "briefing": [
       {
         "ko": "월말 품질 회의를 앞두고 이번 달 QA 평가 12건이 정리돼 왔어요. 한 줄이 평가 한 건이에요.",
@@ -2981,6 +3445,10 @@ export const EXCEL_CASES = [
       "ko": "이번 달 근태·결근 표",
       "en": "This month's attendance and absence"
     },
+    "roles": [
+      "am",
+      "om"
+    ],
     "briefing": [
       {
         "ko": "월말이에요. 세 팀 상담사 12명의 이번 달 근태 기록이 정리돼 왔어요. 한 줄이 상담사 한 명이에요.",
@@ -3586,6 +4054,1795 @@ export const EXCEL_CASES = [
         }
       ]
     }
+  },
+  {
+    "id": "case-5",
+    "title": {
+      "ko": "월 손익표",
+      "en": "Monthly P&L"
+    },
+    "roles": [
+      "om"
+    ],
+    "briefing": [
+      {
+        "ko": "11월 첫 주예요. 10월 손익 보고가 올라왔는데 이익이 계획에 한참 못 미쳐요. 한 줄이 손익 항목 하나이고, 금액 단위는 만 원이에요.",
+        "en": "It's the first week of November. The October P&L report has come in, and profit is far below plan. One row is one P&L item, and amounts are in units of 10,000 won."
+      },
+      {
+        "ko": "수치는 모두 예시예요. 콜 과금은 응대한 콜 수만큼, 성과 보너스는 그달 계약 지표를 달성하면 받는 매출이에요. 성격 열은 콜 물량이나 그달 상황에 따라 바로 움직이는 항목(변동)과, 인원이나 계약이 바뀌지 않으면 그대로인 항목(고정)을 나눈 것이에요.",
+        "en": "All figures are examples. Call billing is paid per call handled, and the performance bonus is revenue you receive when the month's contract metrics are met. The Nature column separates items that move straight away with call volume or the month's circumstances (Variable) from items that stay put unless headcount or the contract changes (Fixed)."
+      },
+      {
+        "ko": "본사에 보고하기 전에, 이익이 어디서 얼마나 줄었는지와 그 뒤에 어떤 일이 있었는지를 표에서 찾아보세요.",
+        "en": "Before you report to head office, find in the table where profit fell and by how much, and what lay behind it."
+      }
+    ],
+    "levels": [
+      {
+        "n": 1,
+        "title": {
+          "ko": "표 읽기",
+          "en": "Reading the table"
+        },
+        "points": 40,
+        "questions": [
+          {
+            "id": "case-5/1-1",
+            "type": "cell",
+            "prompt": {
+              "ko": "10월에 실제로 나간 초과 근무 수당 칸을 누르세요.",
+              "en": "Tap the cell with the overtime pay actually paid in October."
+            },
+            "explanation": {
+              "ko": "초과 근무 수당은 5행이고 10월 실제는 D열이라 D5, 700만 원이에요. 계획은 C5의 300만 원이었어요.",
+              "en": "Overtime pay is row 5 and Oct actual is column D, so it's D5: 700. The plan in C5 was 300."
+            },
+            "answer": "D5"
+          },
+          {
+            "id": "case-5/1-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "이 표에서 한 달의 이익은 어떻게 구할까요?",
+              "en": "How do you get a month's profit from this table?"
+            },
+            "explanation": {
+              "ko": "번 돈(구분이 매출인 줄)에서 쓴 돈(구분이 비용인 줄)을 빼요. 10월 계획은 12600−11000, 1600만 원이에요.",
+              "en": "Take what was spent (rows whose Type is Cost) from what was earned (rows whose Type is Revenue). The October plan is 12600 − 11000, 1600."
+            },
+            "options": [
+              {
+                "ko": "매출 합계 − 비용 합계",
+                "en": "Total revenue − total cost"
+              },
+              {
+                "ko": "실제 합계 − 계획 합계",
+                "en": "Total actual − total plan"
+              },
+              {
+                "ko": "매출 합계 ÷ 비용 합계",
+                "en": "Total revenue ÷ total cost"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": {
+          "ko": "매출과 비용 모으기",
+          "en": "Gathering revenue and cost"
+        },
+        "points": 60,
+        "questions": [
+          {
+            "id": "case-5/2-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "10월의 실제 매출을 모두 더하세요.",
+              "en": "Add up October's actual revenue."
+            },
+            "explanation": {
+              "ko": "콜 과금 11700과 성과 보너스 0을 더해 11700만 원이에요. 계획 12600보다 900 적어요.",
+              "en": "Call billing of 11700 plus a performance bonus of 0 makes 11700. That is 900 under the plan of 12600."
+            },
+            "template": {
+              "ko": "=SUMIFS(___, B2:B9, \"매출\")",
+              "en": "=SUMIFS(___, B2:B9, \"Revenue\")"
+            },
+            "chips": [
+              {
+                "ko": "D2:D9",
+                "en": "D2:D9"
+              },
+              {
+                "ko": "C2:C9",
+                "en": "C2:C9"
+              },
+              {
+                "ko": "E2:E9",
+                "en": "E2:E9"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 11700,
+              "en": 11700
+            }
+          },
+          {
+            "id": "case-5/2-2",
+            "type": "build",
+            "prompt": {
+              "ko": "10월의 실제 이익을 구하세요.",
+              "en": "Find October's actual profit."
+            },
+            "explanation": {
+              "ko": "매출 11700에서 비용 11490을 빼면 210만 원이에요. 계획 1600만 원의 13%밖에 안 돼요.",
+              "en": "Revenue of 11700 minus cost of 11490 is 210. That is only 13% of the planned 1600."
+            },
+            "cards": {
+              "ko": [
+                "SUMIFS(",
+                "D2:D9",
+                ",",
+                "B2:B9",
+                ",",
+                "\"매출\"",
+                ")",
+                "-",
+                "SUMIFS(",
+                "D2:D9",
+                ",",
+                "B2:B9",
+                ",",
+                "\"비용\"",
+                ")"
+              ],
+              "en": [
+                "SUMIFS(",
+                "D2:D9",
+                ",",
+                "B2:B9",
+                ",",
+                "\"Revenue\"",
+                ")",
+                "-",
+                "SUMIFS(",
+                "D2:D9",
+                ",",
+                "B2:B9",
+                ",",
+                "\"Cost\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "C2:C9"
+              ],
+              "en": [
+                "C2:C9"
+              ]
+            },
+            "result": {
+              "ko": 210,
+              "en": 210
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": {
+          "ko": "이익과 이익률",
+          "en": "Profit and margin"
+        },
+        "points": 100,
+        "questions": [
+          {
+            "id": "case-5/3-1",
+            "type": "build",
+            "prompt": {
+              "ko": "10월의 실제 이익률(이익 ÷ 매출)을 소수 첫째 자리 퍼센트로 보여 주세요. 매출은 2~3행, 비용은 4~9행이에요.",
+              "en": "Show October's actual profit margin (profit ÷ revenue) as a percentage with one decimal. Revenue is rows 2–3 and cost is rows 4–9."
+            },
+            "explanation": {
+              "ko": "이익 210을 매출 11700으로 나누면 1.8%예요. 계획 이익률 12.7%에서 11%p 가까이 내려갔어요.",
+              "en": "Profit of 210 divided by revenue of 11700 is 1.8%. That is nearly 11 points down from the planned margin of 12.7%."
+            },
+            "cards": {
+              "ko": [
+                "TEXT(",
+                "(",
+                "SUM(",
+                "D2:D3",
+                ")",
+                "-",
+                "SUM(",
+                "D4:D9",
+                ")",
+                ")",
+                "/",
+                "SUM(",
+                "D2:D3",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ],
+              "en": [
+                "TEXT(",
+                "(",
+                "SUM(",
+                "D2:D3",
+                ")",
+                "-",
+                "SUM(",
+                "D4:D9",
+                ")",
+                ")",
+                "/",
+                "SUM(",
+                "D2:D3",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "C2:C3"
+              ],
+              "en": [
+                "C2:C3"
+              ]
+            },
+            "result": {
+              "ko": "1.8%",
+              "en": "1.8%"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          },
+          {
+            "id": "case-5/3-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "이익은 계획보다 1390 줄었어요. 그런데 비용은 계획보다 490 늘었을 뿐이에요. 나머지 900은 어디서 왔을까요?",
+              "en": "Profit is 1390 below plan. Yet cost is only 490 above plan. Where did the other 900 come from?"
+            },
+            "explanation": {
+              "ko": "매출이 12600에서 11700으로 900 줄었어요. 콜 과금 300과 성과 보너스 600이에요. 이익이 줄면 비용부터 보기 쉽지만, 이번 달은 매출 쪽이 더 커요.",
+              "en": "Revenue fell 900, from 12600 to 11700: 300 of call billing and 600 of performance bonus. When profit falls it's tempting to look at cost first, but this month the revenue side is the bigger part."
+            },
+            "options": [
+              {
+                "ko": "매출이 계획보다 900 적었다",
+                "en": "Revenue came in 900 under plan"
+              },
+              {
+                "ko": "고정 비용이 900 더 들었다",
+                "en": "Fixed costs came in 900 over plan"
+              },
+              {
+                "ko": "9월보다 비용이 900 늘었다",
+                "en": "Cost was 900 higher than in September"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": {
+          "ko": "줄별로 보기",
+          "en": "Looking line by line"
+        },
+        "points": 120,
+        "questions": [
+          {
+            "id": "case-5/4-1",
+            "type": "build",
+            "prompt": {
+              "ko": "초과 근무 수당(5행)의 실제가 계획의 1.5배(예시)를 넘으면 \"점검\", 아니면 \"양호\"로 판정하세요.",
+              "en": "Show \"Check\" if actual overtime pay (row 5) is more than 1.5 times (example) its plan, and \"OK\" if not."
+            },
+            "explanation": {
+              "ko": "700÷300은 2.3배라 \"점검\"이에요. 같은 수식을 채용·교육비(6행)에 넣어도 480÷200, 2.4배로 \"점검\"이 나와요.",
+              "en": "700 ÷ 300 is 2.3 times, so it's \"Check\". Put the same formula on Hiring & training (row 6) and 480 ÷ 200, 2.4 times, gives \"Check\" too."
+            },
+            "cards": {
+              "ko": [
+                "IF(",
+                "D5",
+                "/",
+                "C5",
+                ">",
+                "1.5",
+                ",",
+                "\"점검\"",
+                ",",
+                "\"양호\"",
+                ")"
+              ],
+              "en": [
+                "IF(",
+                "D5",
+                "/",
+                "C5",
+                ">",
+                "1.5",
+                ",",
+                "\"Check\"",
+                ",",
+                "\"OK\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "E5"
+              ],
+              "en": [
+                "E5"
+              ]
+            },
+            "result": {
+              "ko": "점검",
+              "en": "Check"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "IF(",
+                  "1.5",
+                  "<",
+                  "D5",
+                  "/",
+                  "C5",
+                  ",",
+                  "\"점검\"",
+                  ",",
+                  "\"양호\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "IF(",
+                  "1.5",
+                  "<",
+                  "D5",
+                  "/",
+                  "C5",
+                  ",",
+                  "\"Check\"",
+                  ",",
+                  "\"OK\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-5/4-2",
+            "type": "blank",
+            "prompt": {
+              "ko": "10월 실제 비용 가운데 성격이 변동인 항목만 더하세요.",
+              "en": "Add up only the October actual costs whose Nature is Variable."
+            },
+            "explanation": {
+              "ko": "초과 근무 수당 700, 채용·교육비 480, 기타 110을 더해 1290만 원이에요. 계획은 600이었으니 두 배가 넘어요. 고정 비용은 오히려 줄었으니, 비용에서 볼 곳은 변동 항목이에요.",
+              "en": "Overtime pay 700, Hiring & training 480 and Other 110 add up to 1290. The plan was 600, so it is more than double. Fixed costs actually fell, so the place to look in cost is the variable items."
+            },
+            "template": {
+              "ko": "=SUMIFS(D2:D9, B2:B9, \"비용\", G2:G9, ___)",
+              "en": "=SUMIFS(D2:D9, B2:B9, \"Cost\", G2:G9, ___)"
+            },
+            "chips": [
+              {
+                "ko": "\"변동\"",
+                "en": "\"Variable\""
+              },
+              {
+                "ko": "\"고정\"",
+                "en": "\"Fixed\""
+              },
+              {
+                "ko": "\"매출\"",
+                "en": "\"Revenue\""
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 1290,
+              "en": 1290
+            }
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": {
+          "ko": "흐름 읽기",
+          "en": "Reading the flow"
+        },
+        "points": 180,
+        "questions": [
+          {
+            "id": "case-5/5-1",
+            "type": "choice",
+            "prompt": {
+              "ko": "석 달 동안 초과 근무 수당은 310 → 420 → 700, 채용·교육비는 190 → 260 → 480으로 늘었고, 인건비(기본급)는 8000에서 7800으로 줄었어요. 세 줄을 함께 보면 어떤 일이 있었다고 볼 수 있을까요?",
+              "en": "Over three months overtime pay went 310 → 420 → 700 and Hiring & training went 190 → 260 → 480, while Base pay fell from 8000 to 7800. Taken together, what do the three rows suggest happened?"
+            },
+            "explanation": {
+              "ko": "기본급은 인원이 그대로면 변하지 않으니, 줄었다는 것은 사람이 줄었다는 뜻이에요. 사람이 빠져 기본급이 줄고, 남은 사람의 초과 근무와 새 사람의 채용·교육비가 늘었어요. 받지 못한 콜만큼 과금이 줄고, 지표를 못 맞춰 성과 보너스도 놓쳤어요. 손익표의 여러 줄이 퇴사 하나로 이어져요.",
+              "en": "Base pay doesn't change while headcount stays the same, so a fall means fewer people. People left, so base pay fell, while overtime for those who stayed and hiring and training for new people rose. Billing fell by the calls that went unanswered, and the missed metrics lost the performance bonus too. Several rows of the P&L trace back to one thing: attrition."
+            },
+            "options": [
+              {
+                "ko": "퇴사가 늘어 빈자리를 메우고 있다",
+                "en": "People left and the gaps are being filled"
+              },
+              {
+                "ko": "문의가 늘어 인원을 더 뽑고 있다",
+                "en": "Contacts rose and more people are being hired"
+              },
+              {
+                "ko": "급여를 올려 인건비가 늘고 있다",
+                "en": "Pay went up and staff costs are rising"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "id": "case-5/5-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "손익이 석 달째 내려가는 흐름을 끊으려면 무엇부터 할까요?",
+              "en": "What do you do first to stop the P&L sliding month after month?"
+            },
+            "explanation": {
+              "ko": "초과 근무와 채용·교육비는 결과이고 원인은 퇴사예요. 결과 쪽 비용을 누르면 다른 줄이 더 나빠져요. 부매니저와 함께 퇴사 면담 기록부터 보고, 어느 팀과 어느 시기에 몰렸는지 확인해요.",
+              "en": "Overtime and hiring and training are results; the cause is attrition. Squeeze the result-side costs and other rows get worse. Start with the exit interview records together with the AM, and check which teams and which period the leavers cluster in."
+            },
+            "options": [
+              {
+                "ko": "퇴사 원인을 찾아 이탈부터 줄인다",
+                "en": "Find why people leave and cut attrition first"
+              },
+              {
+                "ko": "초과 근무를 이번 달부터 금지한다",
+                "en": "Ban overtime starting from this month"
+              },
+              {
+                "ko": "채용·교육비를 계획대로 줄인다",
+                "en": "Cut hiring and training spend back to the plan"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    ],
+    "bonus": {
+      "title": {
+        "ko": "본사에 보고할 때",
+        "en": "When you report to head office"
+      },
+      "points": 125,
+      "questions": [
+        {
+          "id": "case-5/B-1",
+          "type": "blank",
+          "prompt": {
+            "ko": "10월에 계약 지표를 달성해 성과 보너스를 계획대로 받았다면 이익은 얼마였을까요?",
+            "en": "If the contract metrics had been met in October and the performance bonus had come in as planned, what would profit have been?"
+          },
+          "explanation": {
+            "ko": "성과 보너스 600을 받았다면 이익은 810만 원이에요. 줄어든 이익 1390 가운데 600이 이 한 줄이에요. 본사에는 \"비용이 늘었다\"보다 \"지표 미달로 보너스를 놓쳤다\"를 먼저 말해야 해요.",
+            "en": "With the 600 performance bonus, profit would have been 810. Of the 1390 that profit fell, 600 is this one row. Tell head office \"we missed the bonus on the metrics\" before \"costs went up\"."
+          },
+          "template": {
+            "ko": "=SUM(D2:D3)-SUM(D4:D9)+___",
+            "en": "=SUM(D2:D3)-SUM(D4:D9)+___"
+          },
+          "chips": [
+            {
+              "ko": "C3",
+              "en": "C3"
+            },
+            {
+              "ko": "D3",
+              "en": "D3"
+            },
+            {
+              "ko": "C2",
+              "en": "C2"
+            }
+          ],
+          "answer": 0,
+          "result": {
+            "ko": 810,
+            "en": 810
+          }
+        },
+        {
+          "id": "case-5/B-2",
+          "type": "build",
+          "prompt": {
+            "ko": "8월부터 10월까지 석 달의 실제 이익을 모두 더하세요.",
+            "en": "Add up the actual profit for the three months from August to October."
+          },
+          "explanation": {
+            "ko": "석 달 매출 37000에서 비용 33665를 빼면 3335만 원이에요. 10월 계획 이익 1600을 석 달로 치면 4800이니, 그 69%쯤이에요. 8월 1600, 9월 1525, 10월 210으로 달마다 내려가고 있으니, 한 달의 사고가 아니라 추세로 보고해요.",
+            "en": "Three months of revenue, 37000, minus cost, 33665, is 3335. If each month were planned like October at 1600, three months would be 4800, and this is about 69% of that. At 1600 in August, 1525 in September and 210 in October it is falling month by month, so report it as a trend, not as one bad month."
+          },
+          "cards": {
+            "ko": [
+              "SUM(",
+              "D2:F3",
+              ")",
+              "-",
+              "SUM(",
+              "D4:F9",
+              ")"
+            ],
+            "en": [
+              "SUM(",
+              "D2:F3",
+              ")",
+              "-",
+              "SUM(",
+              "D4:F9",
+              ")"
+            ]
+          },
+          "decoys": {
+            "ko": [
+              "C2:C3"
+            ],
+            "en": [
+              "C2:C3"
+            ]
+          },
+          "result": {
+            "ko": 3335,
+            "en": 3335
+          },
+          "exact": true,
+          "alternatives": {
+            "ko": [],
+            "en": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-6",
+    "title": {
+      "ko": "계약 SLA와 벌금",
+      "en": "Contract SLA and penalty"
+    },
+    "roles": [
+      "om"
+    ],
+    "briefing": [
+      {
+        "ko": "10월 셋째 주가 끝났어요. 부매니저가 지금까지의 실적과 남은 두 주의 예상을 정리해 왔어요. 한 줄이 한 주예요.",
+        "en": "The third week of October is over. The AM has put together the results so far and the forecast for the two weeks left. One row is one week."
+      },
+      {
+        "ko": "수치는 모두 예시예요. 계약의 서비스 레벨 목표는 월 80%(30초 내 ÷ 인입 콜)이고, 못 미치면 그달 과금의 2%를 벌금으로 내요. 이 계약에서는 고객사 쪽 장애 중에 들어온 콜을, 기록을 내고 고객사가 인정하면 계산에서 뺄 수 있어요.",
+        "en": "All figures are examples. The contract's service level target is 80% for the month (Within 30 s ÷ Offered), and if you miss it you pay 2% of that month's billing as a penalty. Under this contract, calls that came in during an outage on the client's side can be left out of the calculation if you submit a record and the client accepts it."
+      },
+      {
+        "ko": "3주차에 고객사 시스템 장애가 있었어요. 월말에 목표를 맞출 수 있는지, 무엇을 먼저 해야 하는지 표에서 찾아보세요.",
+        "en": "In week 3 the client's system went down. Find in the table whether you can meet the target at month end, and what to do first."
+      }
+    ],
+    "levels": [
+      {
+        "n": 1,
+        "title": {
+          "ko": "표 읽기",
+          "en": "Reading the table"
+        },
+        "points": 40,
+        "questions": [
+          {
+            "id": "case-6/1-1",
+            "type": "cell",
+            "prompt": {
+              "ko": "3주차에 고객사 장애 중에 들어온 콜 수 칸을 누르세요.",
+              "en": "Tap the cell with the calls that came in during the client's outage in week 3."
+            },
+            "explanation": {
+              "ko": "3주는 4행이고 장애 인입은 E열이라 E4, 1200건이에요. 그 가운데 30초 안에 받은 콜은 F4의 120건뿐이에요.",
+              "en": "Week 3 is row 4 and Outage offered is column E, so it's E4: 1200 calls. Only the 120 in F4 were answered within 30 seconds."
+            },
+            "answer": "E4"
+          },
+          {
+            "id": "case-6/1-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "구분이 \"예상\"인 줄의 숫자는 어떻게 읽어야 할까요?",
+              "en": "How should you read the numbers in rows whose Status is \"Forecast\"?"
+            },
+            "explanation": {
+              "ko": "4주와 5주는 목표 80%로 받는다고 보고 넣은 예상이에요. 6400÷8000, 5920÷7400 모두 80%예요. 82%, 79%, 72%로 내려온 추세로 보면 이마저 낙관적인 예상이에요.",
+              "en": "Weeks 4 and 5 are a forecast entered on the assumption of answering at the 80% target. 6400 ÷ 8000 and 5920 ÷ 7400 are both 80%. On a trend of 82%, 79% and 72%, even that is optimistic."
+            },
+            "options": [
+              {
+                "ko": "아직 오지 않은 주의 예상이다",
+                "en": "A forecast for weeks still to come"
+              },
+              {
+                "ko": "이미 확정된 지난 주의 실적이다",
+                "en": "Actual results from weeks already past"
+              },
+              {
+                "ko": "고객사가 약속한 물량이다",
+                "en": "Volume the client has committed to"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": {
+          "ko": "지금까지의 실적",
+          "en": "Results so far"
+        },
+        "points": 60,
+        "questions": [
+          {
+            "id": "case-6/2-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "실적 3주 동안 30초 안에 받은 콜을 모두 더하세요.",
+              "en": "Add up the calls answered within 30 seconds over the three actual weeks."
+            },
+            "explanation": {
+              "ko": "6560+6478+6048은 19086건이에요.",
+              "en": "6560 + 6478 + 6048 is 19086 calls."
+            },
+            "template": {
+              "ko": "=SUMIFS(___, B2:B6, \"실적\")",
+              "en": "=SUMIFS(___, B2:B6, \"Actual\")"
+            },
+            "chips": [
+              {
+                "ko": "D2:D6",
+                "en": "D2:D6"
+              },
+              {
+                "ko": "C2:C6",
+                "en": "C2:C6"
+              },
+              {
+                "ko": "F2:F6",
+                "en": "F2:F6"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 19086,
+              "en": 19086
+            }
+          },
+          {
+            "id": "case-6/2-2",
+            "type": "build",
+            "prompt": {
+              "ko": "실적 3주의 서비스 레벨을 소수 첫째 자리 퍼센트로 보여 주세요.",
+              "en": "Show the service level for the three actual weeks as a percentage with one decimal."
+            },
+            "explanation": {
+              "ko": "19086÷24600은 77.6%예요. 목표 80%에 2.4%p 모자라요. 주별로는 82%, 79%, 72%로 내려왔어요.",
+              "en": "19086 ÷ 24600 is 77.6%. That is 2.4 points under the 80% target. Week by week it has come down: 82%, 79%, 72%."
+            },
+            "cards": {
+              "ko": [
+                "TEXT(",
+                "SUMIFS(",
+                "D2:D6",
+                ",",
+                "B2:B6",
+                ",",
+                "\"실적\"",
+                ")",
+                "/",
+                "SUMIFS(",
+                "C2:C6",
+                ",",
+                "B2:B6",
+                ",",
+                "\"실적\"",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ],
+              "en": [
+                "TEXT(",
+                "SUMIFS(",
+                "D2:D6",
+                ",",
+                "B2:B6",
+                ",",
+                "\"Actual\"",
+                ")",
+                "/",
+                "SUMIFS(",
+                "C2:C6",
+                ",",
+                "B2:B6",
+                ",",
+                "\"Actual\"",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "\"예상\""
+              ],
+              "en": [
+                "\"Forecast\""
+              ]
+            },
+            "result": {
+              "ko": "77.6%",
+              "en": "77.6%"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": {
+          "ko": "월말 예상",
+          "en": "The month-end forecast"
+        },
+        "points": 100,
+        "questions": [
+          {
+            "id": "case-6/3-1",
+            "type": "build",
+            "prompt": {
+              "ko": "남은 두 주가 예상대로일 때 월말 서비스 레벨을 소수 첫째 자리 퍼센트로 보여 주세요.",
+              "en": "Show the month-end service level, if the two weeks left go as forecast, as a percentage with one decimal."
+            },
+            "explanation": {
+              "ko": "31406÷40000은 78.5%예요. 남은 두 주를 80%로 받아도 월말은 목표에 못 미쳐요.",
+              "en": "31406 ÷ 40000 is 78.5%. Even answering the two weeks left at 80%, the month ends under target."
+            },
+            "cards": {
+              "ko": [
+                "TEXT(",
+                "SUM(",
+                "D2:D6",
+                ")",
+                "/",
+                "SUM(",
+                "C2:C6",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ],
+              "en": [
+                "TEXT(",
+                "SUM(",
+                "D2:D6",
+                ")",
+                "/",
+                "SUM(",
+                "C2:C6",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "D2:D4"
+              ],
+              "en": [
+                "D2:D4"
+              ]
+            },
+            "result": {
+              "ko": "78.5%",
+              "en": "78.5%"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          },
+          {
+            "id": "case-6/3-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "남은 두 주를 목표와 같은 80%로 받는데도 월말이 80%가 안 되는 까닭은 무엇일까요?",
+              "en": "Why does the month still fall short of 80% when the two weeks left are answered at 80%, the same as the target?"
+            },
+            "explanation": {
+              "ko": "지금까지가 77.6%라, 남은 주를 딱 80%로 받으면 월말은 그 사이의 값이 돼요. 모자란 몫을 메우려면 남은 주는 80%보다 높아야 해요.",
+              "en": "You are at 77.6% so far, so answering the weeks left at exactly 80% puts the month somewhere in between. To make up the shortfall the weeks left have to be above 80%."
+            },
+            "options": [
+              {
+                "ko": "지난 3주의 모자란 몫이 남아서",
+                "en": "The shortfall from 3 weeks is still there"
+              },
+              {
+                "ko": "남은 두 주의 인입 콜이 더 적어서",
+                "en": "The two weeks left have fewer offered calls"
+              },
+              {
+                "ko": "장애 콜을 두 번 세고 있어서",
+                "en": "The outage calls are being counted twice"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": {
+          "ko": "남은 기간에 필요한 것",
+          "en": "What the rest of the month needs"
+        },
+        "points": 120,
+        "questions": [
+          {
+            "id": "case-6/4-1",
+            "type": "build",
+            "prompt": {
+              "ko": "월말 예상이 목표 80% 이상이면 \"달성\", 아니면 \"위험\"으로 판정하세요.",
+              "en": "Show \"On track\" if the month-end forecast is at or above the 80% target, and \"At risk\" if not."
+            },
+            "explanation": {
+              "ko": "0.785는 0.8보다 작아 \"위험\"이에요. 월말에 알게 되면 손쓸 시간이 없으니, 이 판정은 매주 해요.",
+              "en": "0.785 is less than 0.8, so it's \"At risk\". Find this out at month end and there's no time left to act, so run this check every week."
+            },
+            "cards": {
+              "ko": [
+                "IF(",
+                "SUM(",
+                "D2:D6",
+                ")",
+                "/",
+                "SUM(",
+                "C2:C6",
+                ")",
+                ">=",
+                "0.8",
+                ",",
+                "\"달성\"",
+                ",",
+                "\"위험\"",
+                ")"
+              ],
+              "en": [
+                "IF(",
+                "SUM(",
+                "D2:D6",
+                ")",
+                "/",
+                "SUM(",
+                "C2:C6",
+                ")",
+                ">=",
+                "0.8",
+                ",",
+                "\"On track\"",
+                ",",
+                "\"At risk\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "C2:C5"
+              ],
+              "en": [
+                "C2:C5"
+              ]
+            },
+            "result": {
+              "ko": "위험",
+              "en": "At risk"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "IF(",
+                  "0.8",
+                  "<=",
+                  "SUM(",
+                  "D2:D6",
+                  ")",
+                  "/",
+                  "SUM(",
+                  "C2:C6",
+                  ")",
+                  ",",
+                  "\"달성\"",
+                  ",",
+                  "\"위험\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "IF(",
+                  "0.8",
+                  "<=",
+                  "SUM(",
+                  "D2:D6",
+                  ")",
+                  "/",
+                  "SUM(",
+                  "C2:C6",
+                  ")",
+                  ",",
+                  "\"On track\"",
+                  ",",
+                  "\"At risk\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-6/4-2",
+            "type": "blank",
+            "prompt": {
+              "ko": "월 목표는 인입 40000건의 80%, 32000건이에요. 남은 두 주에 30초 안에 받아야 하는 콜 수를 구하세요.",
+              "en": "The month's target is 80% of 40000 offered calls: 32000. Find how many calls have to be answered within 30 seconds in the two weeks left."
+            },
+            "explanation": {
+              "ko": "32000에서 지금까지의 19086을 빼면 12914건이에요. 남은 두 주의 예상 인입은 15400건이라, 그 대부분을 30초 안에 받아야 해요.",
+              "en": "32000 minus the 19086 so far leaves 12914 calls. The two weeks left are forecast at 15400 offered calls, so most of them have to be answered within 30 seconds."
+            },
+            "template": {
+              "ko": "=32000-SUMIFS(___, B2:B6, \"실적\")",
+              "en": "=32000-SUMIFS(___, B2:B6, \"Actual\")"
+            },
+            "chips": [
+              {
+                "ko": "D2:D6",
+                "en": "D2:D6"
+              },
+              {
+                "ko": "C2:C6",
+                "en": "C2:C6"
+              },
+              {
+                "ko": "F2:F6",
+                "en": "F2:F6"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 12914,
+              "en": 12914
+            }
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": {
+          "ko": "장애 시간 다시 계산하기",
+          "en": "Recalculating for the outage"
+        },
+        "points": 180,
+        "questions": [
+          {
+            "id": "case-6/5-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "고객사 장애 중의 콜을 인입 콜과 30초 내에서 모두 빼고 월말 예상을 다시 계산하세요.",
+              "en": "Take the calls during the client's outage out of both Offered and Within 30 s, and work out the month-end forecast again."
+            },
+            "explanation": {
+              "ko": "30초 내는 31406−120, 인입은 40000−1200으로 다시 계산하면 31286÷38800, 80.6%예요. 장애 콜 1200건을 빼느냐에 따라 미달과 달성이 갈려요.",
+              "en": "With Within 30 s as 31406 − 120 and Offered as 40000 − 1200, it comes to 31286 ÷ 38800, 80.6%. Whether the 1200 outage calls come out decides between a miss and a pass."
+            },
+            "template": {
+              "ko": "=TEXT((SUM(D2:D6)-SUM(F2:F6))/(SUM(C2:C6)-SUM(___)), \"0.0%\")",
+              "en": "=TEXT((SUM(D2:D6)-SUM(F2:F6))/(SUM(C2:C6)-SUM(___)), \"0.0%\")"
+            },
+            "chips": [
+              {
+                "ko": "E2:E6",
+                "en": "E2:E6"
+              },
+              {
+                "ko": "F2:F6",
+                "en": "F2:F6"
+              },
+              {
+                "ko": "D2:D6",
+                "en": "D2:D6"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": "80.6%",
+              "en": "80.6%"
+            }
+          },
+          {
+            "id": "case-6/5-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "다시 계산하면 80.6%로 목표를 0.6%p 넘어요. 무엇을 먼저 할까요?",
+              "en": "Recalculated, it is 80.6%, 0.6 points over target. What do you do first?"
+            },
+            "explanation": {
+              "ko": "면책은 기록과 합의가 있어야 숫자가 돼요. 장애 시각과 영향을 적은 기록을 고객사에 보내 재계산을 문서로 합의하고, 여유가 작으니 남은 두 주의 배치는 그대로 지켜요.",
+              "en": "An exclusion only becomes a number with a record and an agreement. Send the client the record of when the outage was and what it affected, agree the recalculation in writing, and keep the staffing for the two weeks left as it is because the margin is thin."
+            },
+            "options": [
+              {
+                "ko": "장애 기록으로 고객사와 재계산을 합의한다",
+                "en": "Agree the recalculation using the outage record"
+              },
+              {
+                "ko": "목표를 넘겼으니 지금 계획대로 간다",
+                "en": "Carry on as planned now you're over target"
+              },
+              {
+                "ko": "여유가 생겼으니 남은 주의 인원을 줄인다",
+                "en": "Cut staff for the weeks left now that there's slack"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    ],
+    "bonus": {
+      "title": {
+        "ko": "고객사에 알릴 때",
+        "en": "When you tell the client"
+      },
+      "points": 125,
+      "questions": [
+        {
+          "id": "case-6/B-1",
+          "type": "blank",
+          "prompt": {
+            "ko": "재계산이 합의되지 않아 미달로 끝나면 벌금은 얼마일까요? 벌금은 그달 과금의 2%예요.",
+            "en": "If the recalculation isn't agreed and the month ends as a miss, what is the penalty? The penalty is 2% of that month's billing."
+          },
+          "explanation": {
+            "ko": "한 달 과금 14000만 원의 2%는 280만 원이에요. 합의 하나에 280만 원이 걸려 있어요.",
+            "en": "2% of the month's billing of 14000 is 280, which is 2.8 million won. That much rides on one agreement."
+          },
+          "template": {
+            "ko": "=ROUND(SUM(___)*0.02, 0)",
+            "en": "=ROUND(SUM(___)*0.02, 0)"
+          },
+          "chips": [
+            {
+              "ko": "G2:G6",
+              "en": "G2:G6"
+            },
+            {
+              "ko": "G2:G4",
+              "en": "G2:G4"
+            },
+            {
+              "ko": "C2:C6",
+              "en": "C2:C6"
+            }
+          ],
+          "answer": 0,
+          "result": {
+            "ko": 280,
+            "en": 280
+          }
+        },
+        {
+          "id": "case-6/B-2",
+          "type": "build",
+          "prompt": {
+            "ko": "합의가 안 될 때를 대비해, 남은 두 주에 필요한 서비스 레벨을 소수 첫째 자리 퍼센트로 보여 주세요. 받아야 하는 콜은 32000에서 실적 3주(2~4행)의 30초 내를 뺀 값이고, 남은 인입은 5~6행이에요.",
+            "en": "In case it isn't agreed, show the service level the two weeks left would need, as a percentage with one decimal. The calls to answer are 32000 minus Within 30 s for the three actual weeks (rows 2–4), and the offered calls left are rows 5–6."
+          },
+          "explanation": {
+            "ko": "12914÷15400은 83.9%예요. 이번 달 가장 좋았던 주가 82%였으니, 초과 근무나 다른 팀 지원, 교육·코칭 시간 조정으로 응대 시간을 늘리지 않고는 어려운 수준이에요. 고객사에는 월말이 아니라 지금, 예상과 대응 계획을 함께 알려요.",
+            "en": "12914 ÷ 15400 is 83.9%. The best week this month was 82%, so it is hard to reach without adding hours: overtime, help from another team, or moving training and coaching time. Tell the client now, not at month end, with the forecast and the plan together."
+          },
+          "cards": {
+            "ko": [
+              "TEXT(",
+              "(",
+              "32000",
+              "-",
+              "SUM(",
+              "D2:D4",
+              ")",
+              ")",
+              "/",
+              "SUM(",
+              "C5:C6",
+              ")",
+              ",",
+              "\"0.0%\"",
+              ")"
+            ],
+            "en": [
+              "TEXT(",
+              "(",
+              "32000",
+              "-",
+              "SUM(",
+              "D2:D4",
+              ")",
+              ")",
+              "/",
+              "SUM(",
+              "C5:C6",
+              ")",
+              ",",
+              "\"0.0%\"",
+              ")"
+            ]
+          },
+          "decoys": {
+            "ko": [
+              "C2:C4"
+            ],
+            "en": [
+              "C2:C4"
+            ]
+          },
+          "result": {
+            "ko": "83.9%",
+            "en": "83.9%"
+          },
+          "exact": true,
+          "alternatives": {
+            "ko": [],
+            "en": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-7",
+    "title": {
+      "ko": "여섯 달 인력 계획",
+      "en": "Six-month staffing plan"
+    },
+    "roles": [
+      "om"
+    ],
+    "briefing": [
+      {
+        "ko": "11월 첫 주예요. 겨울 성수기를 앞두고 여섯 달의 인력 계획을 다시 보고 있어요. 한 줄이 한 달이에요.",
+        "en": "It's the first week of November. With the winter peak ahead, you're going over the staffing plan for the next six months. One row is one month."
+      },
+      {
+        "ko": "수치는 모두 예시예요. 월말 인원은 월초 인원에서 예상 퇴사를 빼고 신입 배치를 더한 값이에요. 채용 시작은 그달에 신입을 배치하려면 채용을 시작해야 하는 달로, 채용과 교육에 두 달이 걸려요.",
+        "en": "All figures are examples. End headcount is Start headcount minus Expected leavers plus New hires placed. Start hiring is the month hiring has to begin for new hires to be placed that month: hiring and training take two months."
+      },
+      {
+        "ko": "지금 계획은 나가는 만큼만 뽑아요. 몇 월에 몇 명이 모자라는지, 채용을 언제 시작해야 하는지 표에서 찾아보세요.",
+        "en": "The current plan only hires as many as leave. Find in the table which months are short and by how many, and when hiring has to start."
+      }
+    ],
+    "levels": [
+      {
+        "n": 1,
+        "title": {
+          "ko": "표 읽기",
+          "en": "Reading the table"
+        },
+        "points": 40,
+        "questions": [
+          {
+            "id": "case-7/1-1",
+            "type": "cell",
+            "prompt": {
+              "ko": "2월의 필요 인원 칸을 누르세요.",
+              "en": "Tap the cell with the people required in February."
+            },
+            "explanation": {
+              "ko": "2월은 5행이고 필요 인원은 B열이라 B5, 116명이에요. 여섯 달 가운데 가장 많아요.",
+              "en": "February is row 5 and Required is column B, so it's B5: 116 people. That is the most of the six months."
+            },
+            "answer": "B5"
+          },
+          {
+            "id": "case-7/1-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "월말 인원은 어떻게 계산한 값일까요?",
+              "en": "How is End headcount worked out?"
+            },
+            "explanation": {
+              "ko": "1월은 100−5+4, 99명이에요. 이 값이 2월의 월초 인원으로 이어져요.",
+              "en": "January is 100 − 5 + 4, 99 people. That value carries over as February's Start headcount."
+            },
+            "options": [
+              {
+                "ko": "월초 인원 − 예상 퇴사 + 신입 배치",
+                "en": "Start headcount − leavers + new hires"
+              },
+              {
+                "ko": "월초 인원 + 예상 퇴사 − 신입 배치",
+                "en": "Start headcount + leavers − new hires"
+              },
+              {
+                "ko": "필요 인원 − 예상 퇴사 + 신입 배치",
+                "en": "Required − leavers + new hires"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": {
+          "ko": "여섯 달 모으기",
+          "en": "Adding up six months"
+        },
+        "points": 60,
+        "questions": [
+          {
+            "id": "case-7/2-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "여섯 달 동안의 예상 퇴사를 모두 더하세요.",
+              "en": "Add up the expected leavers over the six months."
+            },
+            "explanation": {
+              "ko": "4+4+5+5+4+4는 26명이에요. 지금 인원 100명의 4분의 1이 여섯 달 안에 바뀌어요.",
+              "en": "4 + 4 + 5 + 5 + 4 + 4 is 26 people. A quarter of today's 100 people change within six months."
+            },
+            "template": {
+              "ko": "=SUM(___)",
+              "en": "=SUM(___)"
+            },
+            "chips": [
+              {
+                "ko": "D2:D7",
+                "en": "D2:D7"
+              },
+              {
+                "ko": "E2:E7",
+                "en": "E2:E7"
+              },
+              {
+                "ko": "B2:B7",
+                "en": "B2:B7"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 26,
+              "en": 26
+            }
+          },
+          {
+            "id": "case-7/2-2",
+            "type": "build",
+            "prompt": {
+              "ko": "여섯 달 동안 예상 퇴사가 신입 배치보다 몇 명 많을까요?",
+              "en": "Over the six months, how many more people are expected to leave than new hires are placed?"
+            },
+            "explanation": {
+              "ko": "퇴사 26명, 신입 배치 24명으로 2명이 모자라요. 지금 계획은 나가는 사람도 다 못 채우고, 늘어나는 필요 인원은 전혀 반영하지 않아요.",
+              "en": "26 leavers against 24 new hires placed leaves you 2 short. The current plan doesn't even replace everyone who leaves, and it takes no account at all of the rising requirement."
+            },
+            "cards": {
+              "ko": [
+                "SUM(",
+                "D2:D7",
+                ")",
+                "-",
+                "SUM(",
+                "E2:E7",
+                ")"
+              ],
+              "en": [
+                "SUM(",
+                "D2:D7",
+                ")",
+                "-",
+                "SUM(",
+                "E2:E7",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "B2:B7"
+              ],
+              "en": [
+                "B2:B7"
+              ]
+            },
+            "result": {
+              "ko": 2,
+              "en": 2
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": {
+          "ko": "달마다의 부족",
+          "en": "The shortfall month by month"
+        },
+        "points": 100,
+        "questions": [
+          {
+            "id": "case-7/3-1",
+            "type": "build",
+            "prompt": {
+              "ko": "2월(5행)의 부족 인원을 구하세요. 사람이 남는 달은 0이 되도록 MAX로 감싸요.",
+              "en": "Find the shortfall for February (row 5). Wrap it in MAX so that a month with people to spare gives 0."
+            },
+            "explanation": {
+              "ko": "필요 116명에서 월말 98명을 빼면 18명이 모자라요. MAX(…, 0)은 뺀 값이 음수인 달, 곧 사람이 남는 달을 0으로 만들어요.",
+              "en": "116 required minus an End headcount of 98 leaves you 18 short. MAX(…, 0) turns a month where the subtraction is negative, a month with people to spare, into 0."
+            },
+            "cards": {
+              "ko": [
+                "MAX(",
+                "B5",
+                "-",
+                "F5",
+                ",",
+                "0",
+                ")"
+              ],
+              "en": [
+                "MAX(",
+                "B5",
+                "-",
+                "F5",
+                ",",
+                "0",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "C5"
+              ],
+              "en": [
+                "C5"
+              ]
+            },
+            "result": {
+              "ko": 18,
+              "en": 18
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "MAX(",
+                  "0",
+                  ",",
+                  "B5",
+                  "-",
+                  "F5",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "MAX(",
+                  "0",
+                  ",",
+                  "B5",
+                  "-",
+                  "F5",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-7/3-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "여섯 달의 부족을 =SUM(B2:B7)-SUM(F2:F7)로 구하면 43, 달마다 부족을 구해 더하면 45예요. 왜 다를까요?",
+              "en": "Work out the six-month shortfall as =SUM(B2:B7)-SUM(F2:F7) and you get 43; work it out month by month and add it up and you get 45. Why the difference?"
+            },
+            "explanation": {
+              "ko": "4월은 필요 96명에 월말 98명으로 2명이 남아요. 합계끼리 빼면 이 2명이 다른 달의 부족을 메운 것처럼 계산돼요. 4월에 남는 사람이 2월의 전화를 받을 수는 없으니, 부족은 달마다 따로 구해 더해요.",
+              "en": "April has 96 required against an End headcount of 98, so 2 people are spare. Subtract total from total and those 2 look as if they covered another month's shortfall. People spare in April can't take February's calls, so work the shortfall out for each month and then add."
+            },
+            "options": [
+              {
+                "ko": "4월에 남는 2명이 부족을 깎아서",
+                "en": "April's 2 spare people cut the shortfall"
+              },
+              {
+                "ko": "예상 퇴사를 두 번씩 빼고 있어서",
+                "en": "Expected leavers are being taken off twice"
+              },
+              {
+                "ko": "11월의 부족이 빠져 있어서",
+                "en": "November's shortfall has been left out"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": {
+          "ko": "언제 시작할지",
+          "en": "When to start"
+        },
+        "points": 120,
+        "questions": [
+          {
+            "id": "case-7/4-1",
+            "type": "build",
+            "prompt": {
+              "ko": "2월(5행)의 부족이 필요 인원의 10%(예시)를 넘으면 \"증원\", 아니면 \"유지\"로 판정하세요.",
+              "en": "Show \"Add\" if February's (row 5) shortfall is more than 10% (example) of Required, and \"Hold\" if not."
+            },
+            "explanation": {
+              "ko": "18÷116은 15.5%로 10%를 넘어 \"증원\"이에요. 1월도 13÷112, 11.6%로 같은 판정이에요.",
+              "en": "18 ÷ 116 is 15.5%, over 10%, so it's \"Add\". January gets the same verdict at 13 ÷ 112, 11.6%."
+            },
+            "cards": {
+              "ko": [
+                "IF(",
+                "(",
+                "B5",
+                "-",
+                "F5",
+                ")",
+                "/",
+                "B5",
+                ">",
+                "0.1",
+                ",",
+                "\"증원\"",
+                ",",
+                "\"유지\"",
+                ")"
+              ],
+              "en": [
+                "IF(",
+                "(",
+                "B5",
+                "-",
+                "F5",
+                ")",
+                "/",
+                "B5",
+                ">",
+                "0.1",
+                ",",
+                "\"Add\"",
+                ",",
+                "\"Hold\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "0.2"
+              ],
+              "en": [
+                "0.2"
+              ]
+            },
+            "result": {
+              "ko": "증원",
+              "en": "Add"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "IF(",
+                  "0.1",
+                  "<",
+                  "(",
+                  "B5",
+                  "-",
+                  "F5",
+                  ")",
+                  "/",
+                  "B5",
+                  ",",
+                  "\"증원\"",
+                  ",",
+                  "\"유지\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "IF(",
+                  "0.1",
+                  "<",
+                  "(",
+                  "B5",
+                  "-",
+                  "F5",
+                  ")",
+                  "/",
+                  "B5",
+                  ",",
+                  "\"Add\"",
+                  ",",
+                  "\"Hold\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-7/4-2",
+            "type": "blank",
+            "prompt": {
+              "ko": "1월에 신입을 실전 배치하려면 채용을 어느 달에 시작해야 할까요?",
+              "en": "To place new hires on the floor in January, in which month does hiring have to start?"
+            },
+            "explanation": {
+              "ko": "채용과 교육에 두 달이 걸려서, 1월 배치는 11월에 시작해야 해요. 지금이 11월 첫 주이니 이번 달이 마지막 기회예요.",
+              "en": "Hiring and training take two months, so a January placement has to start in November. It is the first week of November now, so this month is the last chance."
+            },
+            "template": {
+              "ko": "=XLOOKUP(\"1월\", A2:A7, ___)",
+              "en": "=XLOOKUP(\"Jan\", A2:A7, ___)"
+            },
+            "chips": [
+              {
+                "ko": "G2:G7",
+                "en": "G2:G7"
+              },
+              {
+                "ko": "F2:F7",
+                "en": "F2:F7"
+              },
+              {
+                "ko": "B2:B7",
+                "en": "B2:B7"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": "11월",
+              "en": "Nov"
+            }
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": {
+          "ko": "지금 정할 것",
+          "en": "What to decide now"
+        },
+        "points": 180,
+        "questions": [
+          {
+            "id": "case-7/5-1",
+            "type": "choice",
+            "prompt": {
+              "ko": "지금은 11월 첫 주예요. 12월의 부족 4명을 새로 뽑아서 채울 수 있을까요?",
+              "en": "It's the first week of November. Can you cover December's shortfall of 4 with new hires?"
+            },
+            "explanation": {
+              "ko": "12월 배치의 채용 시작은 10월이었어요. 이미 지나서, 12월의 4명은 초과 근무나 다른 팀의 지원처럼 바로 쓸 수 있는 방법으로 메워야 해요. 채용으로 풀 수 있는 달과 없는 달을 먼저 갈라요.",
+              "en": "Hiring for a December placement had to start in October. That has passed, so December's 4 have to be covered by something you can use straight away, such as overtime or help from another team. First separate the months hiring can fix from the ones it can't."
+            },
+            "options": [
+              {
+                "ko": "늦었다, 10월에 시작했어야 한다",
+                "en": "Too late: it had to start in October"
+              },
+              {
+                "ko": "지금 시작하면 12월에 맞출 수 있다",
+                "en": "Start now and it can be done by December"
+              },
+              {
+                "ko": "12월은 부족이 없어 뽑지 않아도 된다",
+                "en": "December has no shortfall, so no need to hire"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "id": "case-7/5-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "1월부터 3월까지 13명, 18명, 10명이 모자라요. 지금 무엇을 먼저 할까요?",
+              "en": "From January to March you are 13, 18 and 10 people short. What do you do first, now?"
+            },
+            "explanation": {
+              "ko": "채용에 두 달이 걸리니 필요한 달에서 거꾸로 세어 지금 시작해요. 고객사와 성수기 물량 전망을 다시 확인하고, 본사에는 증원 인원과 시작 날짜를 함께 올려요. 성수기 뒤에는 사람이 남으니, 3월부터는 나가는 만큼 채우지 않는 계획(또는 기간제 채용)도 함께 올려요.",
+              "en": "Hiring takes two months, so count back from the month you need people and start now. Check the peak volume outlook with the client again, and send head office the number to add together with the start date. People will be spare after the peak, so send the way out as well: stop replacing leavers from March, or hire on fixed-term contracts."
+            },
+            "options": [
+              {
+                "ko": "이번 달에 증원 채용을 시작한다",
+                "en": "Start hiring extra people this month"
+              },
+              {
+                "ko": "1월에 부족이 보이면 그때 채용한다",
+                "en": "Hire once the shortfall shows in January"
+              },
+              {
+                "ko": "석 달을 초과 근무로 버틴다",
+                "en": "Get through three months on overtime"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    ],
+    "bonus": {
+      "title": {
+        "ko": "증원을 요청할 때",
+        "en": "When you ask for more staff"
+      },
+      "points": 125,
+      "questions": [
+        {
+          "id": "case-7/B-1",
+          "type": "blank",
+          "prompt": {
+            "ko": "증원하지 않고 1월부터 3월까지의 부족을 초과 근무로 메운다면 모두 몇 명·월이 필요할까요?",
+            "en": "If you add no one and cover the shortfall from January to March with overtime, how many person-months does that take in all?"
+          },
+          "explanation": {
+            "ko": "필요 336명·월에서 월말 인원 295명·월을 빼면 41명·월이에요. 석 달 모두 모자라는 달이라 합계끼리 빼도 달마다 더한 값과 같아요. 지금 인원이 석 달 내내 14%쯤 더 일해야 하는 양이라, 초과 근무만으로는 버티기 어려워요.",
+            "en": "336 person-months required minus 295 of End headcount is 41 person-months. All three months are short, so total minus total gives the same as adding month by month here. That means the people you have working about 14% more for three months running, which overtime alone can hardly carry."
+          },
+          "template": {
+            "ko": "=SUM(B4:B6)-SUM(___)",
+            "en": "=SUM(B4:B6)-SUM(___)"
+          },
+          "chips": [
+            {
+              "ko": "F4:F6",
+              "en": "F4:F6"
+            },
+            {
+              "ko": "F2:F7",
+              "en": "F2:F7"
+            },
+            {
+              "ko": "C4:C6",
+              "en": "C4:C6"
+            }
+          ],
+          "answer": 0,
+          "result": {
+            "ko": 41,
+            "en": 41
+          }
+        },
+        {
+          "id": "case-7/B-2",
+          "type": "build",
+          "prompt": {
+            "ko": "2월의 부족 18명을 채우려면 몇 명을 뽑아야 할까요? 교육 중에 10%(예시)가 그만둔다고 보고, 소수 없이 구하세요.",
+            "en": "How many people do you need to hire to cover February's shortfall of 18? Assume 10% (example) drop out during training, and give no decimals."
+          },
+          "explanation": {
+            "ko": "18명을 (1 − 0.1)로 나누면 20명이에요. 필요한 수만큼만 뽑으면 교육을 마쳤을 때 다시 모자라요. 이번에는 딱 나누어떨어지지만, 소수가 나오면 반올림이 아니라 올림(엑셀의 ROUNDUP)으로 뽑아야 모자라지 않아요. 본사에는 모자란 수가 아니라 뽑아야 하는 수와 시작할 달을 올려요.",
+            "en": "18 people divided by (1 − 0.1) is 20. Hire only the number you need and you're short again once training is over. Here it divides exactly; when it doesn't, round up (ROUNDUP in Excel), not to the nearest, or you'll still be short. Send head office the number to hire and the month to start, not the number you're short."
+          },
+          "cards": {
+            "ko": [
+              "ROUND(",
+              "(",
+              "B5",
+              "-",
+              "F5",
+              ")",
+              "/",
+              "(",
+              "1",
+              "-",
+              "0.1",
+              ")",
+              ",",
+              "0",
+              ")"
+            ],
+            "en": [
+              "ROUND(",
+              "(",
+              "B5",
+              "-",
+              "F5",
+              ")",
+              "/",
+              "(",
+              "1",
+              "-",
+              "0.1",
+              ")",
+              ",",
+              "0",
+              ")"
+            ]
+          },
+          "decoys": {
+            "ko": [
+              "C5"
+            ],
+            "en": [
+              "C5"
+            ]
+          },
+          "result": {
+            "ko": 20,
+            "en": 20
+          },
+          "exact": true,
+          "alternatives": {
+            "ko": [],
+            "en": []
+          }
+        }
+      ]
+    }
   }
 ];
 
@@ -3869,6 +6126,216 @@ export const CASE_FEEDBACK = {
     "2": {
       "ko": "F열은 월·금 결근이에요. 예정(일)은 C열에 있어요.",
       "en": "Column F is Mon/Fri absent. Scheduled (days) is column C."
+    }
+  },
+  "case-5/1-2": {
+    "1": {
+      "ko": "그 값은 계획과의 차이예요. 매출과 비용을 섞어 더하면 뜻이 없어요.",
+      "en": "That is the gap from plan. Adding revenue and cost together means nothing."
+    },
+    "2": {
+      "ko": "나누면 비율이 돼요. 이익은 금액이라 빼서 구해요.",
+      "en": "Dividing gives a ratio. Profit is an amount, so you subtract."
+    }
+  },
+  "case-5/2-1": {
+    "1": {
+      "ko": "C열은 10월 계획이에요. 실제는 D열에 있어요.",
+      "en": "Column C is the October plan. The actual is in column D."
+    },
+    "2": {
+      "ko": "E열은 9월 실제예요. 10월 실제는 D열에 있어요.",
+      "en": "Column E is the September actual. October's actual is in column D."
+    }
+  },
+  "case-5/3-2": {
+    "1": {
+      "ko": "고정 비용은 계획 10400에서 실제 10200으로 오히려 200 줄었어요.",
+      "en": "Fixed costs actually fell by 200, from a plan of 10400 to 10200."
+    },
+    "2": {
+      "ko": "9월 비용은 11175라 10월과 315 차이예요. 그리고 지금은 계획과 견주는 중이에요.",
+      "en": "September's cost was 11175, 315 away from October's. And the comparison here is with plan."
+    }
+  },
+  "case-5/4-2": {
+    "1": {
+      "ko": "고정 비용의 합 10200이 나와요. 물어본 것은 변동 비용이에요.",
+      "en": "That gives the fixed costs, 10200. The question asks for the variable ones."
+    },
+    "2": {
+      "ko": "\"매출\"은 구분(B열)에 쓰는 말이에요. 성격(G열)에는 없어서 0이 나와요.",
+      "en": "\"Revenue\" is a word used in Type (column B). It isn't in Nature (column G), so you get 0."
+    }
+  },
+  "case-5/5-1": {
+    "1": {
+      "ko": "문의가 늘었다면 콜 과금도 늘었을 텐데 12000에서 11700으로 줄었어요. 기본급도 줄었어요.",
+      "en": "If contacts had risen, call billing would have risen too, but it fell from 12000 to 11700. Base pay fell as well."
+    },
+    "2": {
+      "ko": "기본급은 8000에서 7800으로 줄었어요. 늘어난 것은 초과 근무와 채용·교육이에요.",
+      "en": "Base pay fell from 8000 to 7800. What rose was overtime and hiring and training."
+    }
+  },
+  "case-5/5-2": {
+    "1": {
+      "ko": "빈자리가 그대로인데 초과 근무를 막으면 받지 못하는 콜이 늘어 과금과 성과 보너스를 더 잃어요.",
+      "en": "The empty seats are still empty, so stopping overtime means more unanswered calls and more billing and bonus lost."
+    },
+    "2": {
+      "ko": "채용을 줄이면 빈자리가 채워지지 않아 초과 근무가 더 늘어요.",
+      "en": "Cut hiring and the empty seats stay empty, so overtime grows further."
+    }
+  },
+  "case-5/B-1": {
+    "1": {
+      "ko": "D3은 실제로 받은 성과 보너스 0이에요. 더해도 210 그대로예요.",
+      "en": "D3 is the performance bonus actually received, 0. Adding it leaves 210 as it is."
+    },
+    "2": {
+      "ko": "C2는 콜 과금의 계획이에요. 성과 보너스의 계획은 C3에 있어요.",
+      "en": "C2 is the plan for call billing. The plan for the performance bonus is in C3."
+    }
+  },
+  "case-6/1-2": {
+    "1": {
+      "ko": "실적은 구분이 \"실적\"인 1~3주예요. 4주와 5주는 아직 오지 않았어요.",
+      "en": "The actuals are weeks 1 to 3, where Status is \"Actual\". Weeks 4 and 5 haven't happened yet."
+    },
+    "2": {
+      "ko": "고객사가 정해 준 값이 아니라 우리가 세운 예상이에요. 실제는 달라질 수 있어요.",
+      "en": "It isn't a value the client set; it's a forecast we made. The real figure may differ."
+    }
+  },
+  "case-6/2-1": {
+    "1": {
+      "ko": "C열은 인입 콜이에요. 30초 내는 D열에 있어요.",
+      "en": "Column C is Offered. Within 30 s is column D."
+    },
+    "2": {
+      "ko": "F열은 장애 중에 30초 안에 받은 콜이에요. 전체는 D열에 있어요.",
+      "en": "Column F is calls answered within 30 seconds during the outage. The full count is in column D."
+    }
+  },
+  "case-6/3-2": {
+    "1": {
+      "ko": "물량이 적어 영향이 줄기는 하지만, 80%로 받는 주는 평균을 80% 위로 올리지 못해요.",
+      "en": "Lower volume does shrink their effect, but a week answered at 80% can't lift the average above 80%."
+    },
+    "2": {
+      "ko": "장애 콜은 인입 콜과 30초 내에 한 번씩만 들어 있어요.",
+      "en": "The outage calls are in Offered and in Within 30 s once each."
+    }
+  },
+  "case-6/4-2": {
+    "1": {
+      "ko": "C열은 인입 콜이에요. 이미 30초 안에 받은 콜은 D열에 있어요.",
+      "en": "Column C is Offered. The calls already answered within 30 seconds are in column D."
+    },
+    "2": {
+      "ko": "F열은 장애 중에 받은 120건뿐이에요. 지금까지 받은 전체는 D열에 있어요.",
+      "en": "Column F holds only the 120 answered during the outage. Everything answered so far is in column D."
+    }
+  },
+  "case-6/5-1": {
+    "1": {
+      "ko": "F열은 장애 중에 30초 안에 받은 콜이에요. 인입 콜에서는 장애 인입(E열)을 빼야 해요.",
+      "en": "Column F is calls answered within 30 seconds during the outage. From Offered you take away Outage offered (column E)."
+    },
+    "2": {
+      "ko": "D열은 30초 내 전체예요. 인입 콜에서 빼야 하는 것은 장애 인입(E열)이에요.",
+      "en": "Column D is all calls within 30 seconds. What comes off Offered is Outage offered (column E)."
+    }
+  },
+  "case-6/5-2": {
+    "1": {
+      "ko": "80.6%는 고객사가 장애 콜을 빼는 데 동의해야 생기는 숫자예요. 합의 전에는 78.5%예요.",
+      "en": "80.6% only exists once the client agrees to leave the outage calls out. Until then it is 78.5%."
+    },
+    "2": {
+      "ko": "여유는 0.6%p뿐이고 아직 합의도 안 됐어요. 한 주만 흔들려도 다시 미달이에요.",
+      "en": "The slack is only 0.6 points and nothing is agreed yet. One shaky week and you're under again."
+    }
+  },
+  "case-6/B-1": {
+    "1": {
+      "ko": "실적 3주의 과금만 더했어요. 벌금은 한 달 과금 전체에 매겨요.",
+      "en": "That adds only the three actual weeks of billing. The penalty is charged on the whole month's billing."
+    },
+    "2": {
+      "ko": "C열은 인입 콜이에요. 과금은 G열에 있어요.",
+      "en": "Column C is Offered. Billing is in column G."
+    }
+  },
+  "case-7/1-2": {
+    "1": {
+      "ko": "퇴사는 빠지는 사람이고 신입은 들어오는 사람이에요. 부호가 거꾸로예요.",
+      "en": "Leavers go out and new hires come in. The signs are the wrong way round."
+    },
+    "2": {
+      "ko": "필요 인원은 있어야 하는 수예요. 실제로 있는 사람은 월초 인원에서 시작해요.",
+      "en": "Required is how many you need. The people you actually have start from Start headcount."
+    }
+  },
+  "case-7/2-1": {
+    "1": {
+      "ko": "E열은 신입 배치예요. 예상 퇴사는 D열에 있어요.",
+      "en": "Column E is New hires placed. Expected leavers is column D."
+    },
+    "2": {
+      "ko": "B열은 필요 인원이에요. 예상 퇴사는 D열에 있어요.",
+      "en": "Column B is Required. Expected leavers is column D."
+    }
+  },
+  "case-7/3-2": {
+    "1": {
+      "ko": "두 계산 모두 월말 인원을 그대로 썼어요. 퇴사는 월말 인원에 한 번만 반영돼 있어요.",
+      "en": "Both sums use End headcount as it stands. Leavers are reflected in End headcount once only."
+    },
+    "2": {
+      "ko": "11월은 필요 100명, 월말 100명으로 부족이 0이에요. 두 계산에 똑같이 들어가요.",
+      "en": "November has 100 required and an End headcount of 100, a shortfall of 0. It goes into both sums the same way."
+    }
+  },
+  "case-7/4-2": {
+    "1": {
+      "ko": "F열은 월말 인원이에요. 채용을 시작할 달은 G열에 있어요.",
+      "en": "Column F is End headcount. The month to start hiring is in column G."
+    },
+    "2": {
+      "ko": "B열은 필요 인원이에요. 채용을 시작할 달은 G열에 있어요.",
+      "en": "Column B is Required. The month to start hiring is in column G."
+    }
+  },
+  "case-7/5-1": {
+    "1": {
+      "ko": "채용과 교육에 두 달이 걸려요. 지금 시작한 사람은 1월에야 배치돼요.",
+      "en": "Hiring and training take two months. Someone you start on now is placed in January at the earliest."
+    },
+    "2": {
+      "ko": "12월은 필요 104명에 월말 100명으로 4명이 모자라요.",
+      "en": "December has 104 required against an End headcount of 100, so it is 4 short."
+    }
+  },
+  "case-7/5-2": {
+    "1": {
+      "ko": "1월에 시작하면 3월에야 배치돼요. 가장 바쁜 1월과 2월을 그대로 지나가요.",
+      "en": "Start in January and they are placed in March. The busiest months, January and February, go by as they are."
+    },
+    "2": {
+      "ko": "1·2월은 10%가 넘고 3월도 9%가 넘는 부족을 석 달 내내 초과 근무로 메우면 퇴사가 더 늘어요.",
+      "en": "Cover a shortfall of over 10% in January and February and over 9% in March with overtime for three months running and more people will leave."
+    }
+  },
+  "case-7/B-1": {
+    "1": {
+      "ko": "월말 인원을 여섯 달 모두 더했어요. 필요 인원과 같은 석 달만 써야 해요.",
+      "en": "That adds End headcount for all six months. Use the same three months as Required."
+    },
+    "2": {
+      "ko": "C열은 월초 인원이에요. 그달의 퇴사와 신입이 반영된 월말 인원(F열)을 써요.",
+      "en": "Column C is Start headcount. Use End headcount (column F), which reflects that month's leavers and new hires."
     }
   }
 };

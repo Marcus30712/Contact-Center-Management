@@ -26,9 +26,11 @@ export function renderSheet(sheet, opts = {}) {
   };
   const head = h('tr', {}, [h('th', { class: 'ex-corner', 'aria-hidden': 'true' }), ...COLS.map((c) => h('th', { scope: 'col', text: c }))]);
   const line = (r) => h('tr', {}, [h('th', { scope: 'row', text: String(r) }), ...COLS.map((c) => cell(`${c}${r}`, sheet.cells[`${c}${r}`] ?? '', r === 1))]);
-  return h('figure', { class: 'ex-sheet' }, [
+  // opts.keepWords: a case table, whose short Korean words must not split across lines.
+  return h('figure', { class: opts.keepWords ? 'ex-sheet is-case' : 'ex-sheet' }, [
     h('figcaption', { text: sheet.title }),
-    h('div', { class: 'ex-sheet-scroll' }, [
+    // A case table can be wider than a narrow phone: its scrolling box takes focus and has a name.
+    h('div', opts.keepWords ? { class: 'ex-sheet-scroll', tabindex: '0', role: 'region', 'aria-label': sheet.title } : { class: 'ex-sheet-scroll' }, [
       h('table', {}, [h('thead', {}, [head]), h('tbody', {}, [line(1), ...rows.map(line)])]),
     ]),
   ]);

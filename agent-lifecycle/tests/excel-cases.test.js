@@ -11,11 +11,11 @@ import { evaluate } from '../../excel/formula.js';
 
 const read = (name) => readFileSync(new URL(`../../docs/superpowers/specs/${name}`, import.meta.url), 'utf8');
 const T = {
-  ko: { doc: read('2026-12-06-excel-case-file-copy-ko.md'), ui: '## 화면 문구', caseHead: /^## 사건 (\d+) · (.+)$/, table: /^### 표: (.+)$/, briefing: '### 브리핑',
+  ko: { doc: read('2026-12-06-excel-case-file-copy-ko.md'), ui: '## 화면 문구', audience: '대상: 매니저', caseHead: /^## 사건 (\d+) · (.+)$/, table: /^### 표: (.+)$/, briefing: '### 브리핑',
     level: /^### 레벨 (\d) · (.+) \(문제당 (\d+)점\)$/, bonus: /^### 보너스 · (.+) \(문제당 (\d+)점, 매니저만\)$/,
     types: { '칸 누르기': 'cell', 객관식: 'choice', 빈칸: 'blank', '수식 조립': 'build' },
     keys: { 질문: 'prompt', 보기: 'options', 정답: 'answer', 해설: 'explanation', 수식: 'template', 칩: 'chips', '결과 값': 'result', '카드(정답 순서)': 'cards', '헷갈림 카드': 'decoys', 오답: 'wrong' } },
-  en: { doc: read('2026-12-06-excel-case-file-copy.en.md'), ui: '## Screen wording', caseHead: /^## Case (\d+) · (.+)$/, table: /^### Table: (.+)$/, briefing: '### Briefing',
+  en: { doc: read('2026-12-06-excel-case-file-copy.en.md'), ui: '## Screen wording', audience: 'Audience: managers', caseHead: /^## Case (\d+) · (.+)$/, table: /^### Table: (.+)$/, briefing: '### Briefing',
     level: /^### Level (\d) · (.+) \((\d+) points each\)$/, bonus: /^### Bonus · (.+) \((\d+) points each, managers only\)$/,
     types: { cell: 'cell', choice: 'choice', blank: 'blank', build: 'build' },
     keys: { Question: 'prompt', Options: 'options', Answer: 'answer', Explanation: 'explanation', Formula: 'template', Chips: 'chips', Result: 'result', 'Cards (answer order)': 'cards', 'Decoy cards': 'decoys', Wrong: 'wrong' } },
@@ -33,7 +33,9 @@ function parse(lang) {
   for (const line of t.doc.split('\n')) {
     let m;
     if (line === t.ui) { section = 'ui'; continue; }
-    if ((m = t.caseHead.exec(line))) { c = { n: Number(m[1]), title: m[2], sheet: { title: '', headers: [], cells: {} }, briefing: [], levels: [], bonus: null }; cases.push(c); section = 'case'; continue; }
+    if ((m = t.caseHead.exec(line))) { c = { n: Number(m[1]), title: m[2], managersOnly: false, sheet: { title: '', headers: [], cells: {} }, briefing: [], levels: [], bonus: null }; cases.push(c); section = 'case'; continue; }
+    // A line under the case title marks a case that only managers see.
+    if (section === 'case' && line === t.audience) { c.managersOnly = true; continue; }
     if ((m = t.table.exec(line))) { c.sheet.title = m[1]; section = 'table'; continue; }
     if (line === t.briefing) { section = 'briefing'; continue; }
     if ((m = t.level.exec(line))) { group = { n: Number(m[1]), title: m[2], points: Number(m[3]), questions: [] }; c.levels.push(group); section = 'q'; continue; }
@@ -64,7 +66,7 @@ const allQuestions = (c) => [...c.levels.flatMap((l) => l.questions), ...c.bonus
 const num = (v) => (/^-?\d+(\.\d+)?$/.test(String(v)) ? Number(v) : v);
 
 test('case wording, table and questions match both copy files', () => {
-  assert.equal(Object.keys(CASE_UI).length, 15);
+  assert.equal(Object.keys(CASE_UI).length, 16);
   for (const lang of ['ko', 'en']) {
     const doc = DOC[lang];
     assert.deepEqual(Object.fromEntries(Object.entries(CASE_UI).map(([k, v]) => [k, v[lang]])), doc.ui, `${lang} screen wording`);
@@ -73,13 +75,14 @@ test('case wording, table and questions match both copy files', () => {
       const d = doc.cases[ci];
       assert.equal(c.id, `case-${d.n}`);
       assert.equal(c.title[lang], d.title);
+      assert.deepEqual(c.roles, d.managersOnly ? ['om'] : ['am', 'om'], `${lang} ${c.id} audience`);
       const sheet = CASE_SHEETS[c.id][lang];
       assert.equal(sheet.title, d.sheet.title);
       assert.deepEqual(sheet.headers, d.sheet.headers);
       assert.deepEqual(sheet.cells, d.sheet.cells, `${lang} table cells`);
       // Seven columns, a header row, and data rows numbered from 2 without a gap.
       const dataRows = Object.keys(d.sheet.cells).length / 7 - 1;
-      assert.ok(Number.isInteger(dataRows) && dataRows >= 8 && dataRows <= 12, `${c.id} has ${dataRows} rows`);
+      assert.ok(Number.isInteger(dataRows) && dataRows >= 4 && dataRows <= 12, `${c.id} has ${dataRows} rows`);
       assert.equal(Object.keys(sheet.cells).length, 7 * (dataRows + 1));
       assert.deepEqual(sheet.rows, Array.from({ length: dataRows }, (_, k) => k + 2));
       assert.deepEqual(c.briefing.map((b) => b[lang]), d.briefing);
@@ -151,8 +154,12 @@ test('every answer computes on the case table', () => {
   }
   assert.deepEqual(results['case-1'].ko, [6900, 3, 318, '미달', 3, 5700, 1898]);
   assert.deepEqual(results['case-1'].en, [6900, 3, 318, 'Missed', 3, 5700, 1898]);
-  // Seven worked formulas in every case (the rest are choices and one cell pick).
-  for (const c of EXCEL_CASES) assert.deepEqual([results[c.id].ko.length, results[c.id].en.length], [7, 7], c.id);
+  // At least seven worked formulas in every case, the same number in both languages
+  // (the rest are choices and one cell pick; case 6 has a fill-in at level 5 too).
+  for (const c of EXCEL_CASES) {
+    assert.ok(results[c.id].ko.length >= 7, c.id);
+    assert.equal(results[c.id].en.length, results[c.id].ko.length, c.id);
+  }
   // Numbers come out the same in both languages; only wording differs.
   for (const c of EXCEL_CASES) {
     results[c.id].ko.forEach((v, i) => { if (typeof v === 'number') assert.equal(results[c.id].en[i], v, `${c.id} #${i}`); });
@@ -160,10 +167,14 @@ test('every answer computes on the case table', () => {
 });
 
 // 2026-12-06: three more cases, in the order the owner listed them.
-test('there are four cases, in the order of the copy', () => {
-  assert.deepEqual(EXCEL_CASES.map((c) => c.id), ['case-1', 'case-2', 'case-3', 'case-4']);
-  assert.deepEqual(EXCEL_CASES.map((c) => c.title.ko), ['세 팀 주간 실적 비교', '월요일 아침 콜 폭주', '이번 달 QA 점수표', '이번 달 근태·결근 표']);
-  assert.deepEqual(EXCEL_CASES.map((c) => CASE_SHEETS[c.id].ko.rows.length), [12, 9, 12, 12]);
+// 2026-12-06 (later the same day): cases 5 to 7 are for managers only.
+test('there are seven cases; the last three are for managers only', () => {
+  assert.deepEqual(EXCEL_CASES.map((c) => c.id), ['case-1', 'case-2', 'case-3', 'case-4', 'case-5', 'case-6', 'case-7']);
+  assert.deepEqual(EXCEL_CASES.map((c) => c.title.ko),
+    ['세 팀 주간 실적 비교', '월요일 아침 콜 폭주', '이번 달 QA 점수표', '이번 달 근태·결근 표', '월 손익표', '계약 SLA와 벌금', '여섯 달 인력 계획']);
+  assert.deepEqual(EXCEL_CASES.map((c) => c.roles.join('+')), ['am+om', 'am+om', 'am+om', 'am+om', 'om', 'om', 'om']);
+  assert.deepEqual(EXCEL_CASES.map((c) => CASE_SHEETS[c.id].ko.rows.length), [12, 9, 12, 12, 8, 5, 6]);
+  assert.equal(CASE_UI.caseManagerOnly.ko, '매니저 전용');
   for (const c of EXCEL_CASES) assert.equal(c.levels.length, 5, c.id);
 });
 
