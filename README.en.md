@@ -5,7 +5,7 @@
 **👉 [Open the app](https://marcus30712.github.io/Contact-Center-Management/)**
 
 <p align="center"><img src="docs/img/card-en-01.png" alt="Card 1: The contact center lessons I wish I'd known — home screen and Miso Kim" width="100%"></p>
-<p align="center"><img src="docs/img/card-en-02.png" alt="Card 2: Pick the role you're getting ready for — 112 lessons and SOP walk-throughs, 90 situations, 50 terms" width="49%"> <img src="docs/img/card-en-03.png" alt="Card 3: Try it — Staffing Lab, Recovery Lab and Miso's Excel Practice" width="49%"><br><img src="docs/img/card-en-04.png" alt="Card 4: Start from your situation — Situation Guides, SOP Libraries, Today's Practice" width="49%"> <img src="docs/img/card-en-05.png" alt="Card 5: Start today — the address and Add to Home Screen" width="49%"></p>
+<p align="center"><img src="docs/img/card-en-02.png" alt="Card 2: Pick the role you're getting ready for — 112 lessons and SOP walk-throughs, 90 situations, 51 terms" width="49%"> <img src="docs/img/card-en-03.png" alt="Card 3: Try it — Staffing Lab, Recovery Lab and Miso's Excel Practice" width="49%"><br><img src="docs/img/card-en-04.png" alt="Card 4: Start from your situation — Situation Guides, SOP Libraries, Today's Practice" width="49%"> <img src="docs/img/card-en-05.png" alt="Card 5: Start today — the address and Add to Home Screen" width="49%"></p>
 
 A learning app for getting ready for your next contact center role, from agent to manager. On first open you pick the role you are preparing for (Agent, SME, Team Lead, Assistant Manager, Operation Manager); that role's course comes first, and you can change it in Settings. It is a collection of interactive lessons, one topic at a time. Add it to your phone's home screen to use it like an app; once opened, it also works offline. Miso Kim, a senior manager, greets you on the home screen and helps you pick up where you left off.
 
@@ -37,7 +37,7 @@ A learning app for getting ready for your next contact center role, from agent t
 | TL SOP Library | [`sop-library/`](sop-library/) | Lessons that walk through the SOPs a team lead needs to know, step by step (Korean/English) |
 | Codex One-Pagers | [`codex/`](codex/) | The four chapters of the Codex (operations optimisation principles, the five core teams, the career matrix, daily work by role), one page each; tap for detail (Korean/English) |
 | Staffing Lab | [`staffing-calculator/`](staffing-calculator/) | A practice screen to learn staffing with sliders (one-hour interval), and a channel comparison tab that sets phone, chat and email side by side: staff needed, weekly/monthly hours and overtime. The maths is in `staffing-calculator/erlang.js` and `channels.js` |
-| Glossary | [`glossary/`](glossary/) | 50 operations terms to search and browse by category. The terms are in `glossary/terms.js` |
+| Glossary | [`glossary/`](glossary/) | 51 operations terms to search and browse by category. The terms are in `glossary/terms.js` |
 | References | [`references/`](references/) | The source material (BPO Contact Center Operation Codex 2.0) and the public sources consulted |
 | Privacy Policy | [`privacy/`](privacy/) | States that the app collects no personal data and keeps records on the device only. The address used for store listings (Korean/English) |
 | Settings | [`settings/`](settings/) | Language, your role, appearance (system, light, dark), backup (export and import a file), offline status, how to add to the home screen, version. The fifth tab of the bottom menu (Korean/English) |

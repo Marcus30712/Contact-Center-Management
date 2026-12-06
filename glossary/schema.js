@@ -31,6 +31,10 @@ export function validateTerms(terms, { requireEnglish = false, lessonIds = [], s
       if (requireEnglish && !filled(text.en)) err(`missing ${field}.en`);
       if (filled(text.ko) && text.ko.includes(BANNED_KO)) err(`${field}.ko uses the banned word ${BANNED_KO}`);
     }
+    if (term.fieldNote !== undefined) {
+      if (!filled(term.fieldNote.ko)) err('missing fieldNote.ko');
+      if (requireEnglish && !filled(term.fieldNote.en)) err('missing fieldNote.en');
+    }
     for (const lang of ['ko', 'en']) {
       const definition = term.definition?.[lang];
       if (!filled(definition)) continue;

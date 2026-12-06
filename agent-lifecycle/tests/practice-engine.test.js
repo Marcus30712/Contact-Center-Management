@@ -162,7 +162,7 @@ test('cards: open by lesson, unlinked terms after any lesson, deck order, max 5'
   assert.ok(hiring.some((t) => t.seen.includes('hiring')));
   assert.ok(!hiring.some((t) => t.seen.length && !t.seen.includes('hiring')));
   const terms = openTerms(store({ life: ALL_LIFE }));
-  assert.equal(terms.length, 50);
+  assert.equal(terms.length, 51);
   let st = empty();
   st.cards[terms[0].id] = { known: true, last: '2026-11-01' };
   st.cards[terms[1].id] = { known: false, last: '2026-11-19' };

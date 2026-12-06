@@ -5,7 +5,7 @@
 **👉 [서비스 바로가기 / Open the app](https://marcus30712.github.io/Contact-Center-Management/)**
 
 <p align="center"><img src="docs/img/card-ko-01.png" alt="카드 1: 그때 알았더라면 좋았을 고객센터 이야기 — 홈 화면과 김미소" width="100%"></p>
-<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 준비하는 직급 고르기 — 상담사부터 매니저까지, 강의와 SOP 레슨 112 · 상황별 길잡이 90 · 운영 용어 50" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 직접 해 보기 — 인력 산정 실험실, 회복 시간 실험실, 미소의 엑셀 연습" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 지금 상황에서 시작 — 상황별 길잡이, SOP 라이브러리, 오늘의 연습" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘 시작 — 주소와 홈 화면에 추가" width="49%"></p>
+<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 준비하는 직급 고르기 — 상담사부터 매니저까지, 강의와 SOP 레슨 112 · 상황별 길잡이 90 · 운영 용어 51" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 직접 해 보기 — 인력 산정 실험실, 회복 시간 실험실, 미소의 엑셀 연습" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 지금 상황에서 시작 — 상황별 길잡이, SOP 라이브러리, 오늘의 연습" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘 시작 — 주소와 홈 화면에 추가" width="49%"></p>
 
 상담사부터 매니저까지, 고객센터의 새 자리를 미리 배우는 학습 앱입니다. 처음 열 때 준비하는 직급(상담사·SME·팀장·부매니저·매니저)을 고르면 그 직급의 강의가 먼저 보이고, 설정에서 언제든 바꿀 수 있습니다. 고객센터 운영 관리를 주제별로 다루는 인터랙티브 학습 자료 모음입니다. 휴대폰 홈 화면에 추가하면 앱처럼 쓰고, 한 번 연 뒤에는 오프라인에서도 볼 수 있습니다. 선배 매니저 김미소가 첫 화면에서 내 학습을 이어 가도록 안내합니다.
 
@@ -37,7 +37,7 @@
 | TL SOP 라이브러리 / TL SOP Library | [`sop-library/`](sop-library/) | 팀장이 알아야 할 SOP를 순서대로 배우는 강의 (한국어/영어) |
 | Codex 원페이저 / Codex One-Pagers | [`codex/`](codex/) | Codex의 네 장(운영 최적화 원칙, 5대 핵심팀, 커리어 매트릭스, 직무별 일일 업무)을 한 장씩, 누르면 자세히 (한국어/영어) |
 | 인력 산정 실험실 / Staffing Lab | [`staffing-calculator/`](staffing-calculator/) | 슬라이더로 필요한 인원을 익히는 연습 화면(1시간 연습)과, 전화·채팅·이메일의 필요 인원·주간/월간 근무 시간·추가근무를 나란히 비교하는 채널 비교 탭. 계산은 `staffing-calculator/erlang.js`, `channels.js`에 있습니다 |
-| 용어집 / Glossary | [`glossary/`](glossary/) | 운영 용어 50개를 검색·분류해 보는 페이지. 용어는 `glossary/terms.js`에 있습니다 |
+| 용어집 / Glossary | [`glossary/`](glossary/) | 운영 용어 51개를 검색·분류해 보는 페이지. 용어는 `glossary/terms.js`에 있습니다 |
 | 참고 자료 / References | [`references/`](references/) | 바탕 자료(BPO Contact Center Operation Codex 2.0)와 참고한 공개 자료 |
 | 개인정보처리방침 / Privacy Policy | [`privacy/`](privacy/) | 앱이 개인정보를 수집하지 않고 기록은 기기에만 둔다는 안내. 스토어 등록용 주소 (한국어/영어) |
 | 설정 / Settings | [`settings/`](settings/) | 언어, 내 직급, 화면(시스템·밝게·어둡게), 기록 백업(파일로 내보내기·가져오기), 오프라인 준비 상태, 홈 화면 추가 안내, 버전. 아래 메뉴 다섯 번째 칸 (한국어/영어) |

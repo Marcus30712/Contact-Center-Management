@@ -148,7 +148,7 @@ test('the Korean wording is the approved wording', () => {
     countryNote: '근무 시간과 휴식에 관한 법과 제도는 국가마다 다를 수 있습니다.',
     try1: '편성 인원을 1명씩 줄여 보세요. 서비스 레벨이 어디서 급하게 떨어지나요?',
     try2: '계획되지 않은 Shrinkage를 10%p 올려 보세요. 필요한 편성 인원이 몇 명 늘어나나요?',
-    try3: '평균 처리 시간을 30초 늘려 보세요. 통화가 조금 길어졌을 뿐인데 무엇이 달라지나요?',
+    try3: '신입이 많은 팀은 후처리(ACW)가 1분쯤 더 걸립니다. 평균 처리 시간을 1분 늘려 보세요. 필요한 편성 인원이 몇 명 늘어나나요?',
   };
   for (const [key, ko] of Object.entries(approved)) assert.equal(T[key].ko, ko, key);
 });

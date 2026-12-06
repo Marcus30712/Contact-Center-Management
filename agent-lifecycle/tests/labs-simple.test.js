@@ -83,3 +83,19 @@ test('volume is per hour in both labs, with the same results as before (2026-12-
   const all = JSON.stringify([STAFFING_TEXT.hint, STAFFING_TEXT.tabPractice, RECOVERY_TEXT.hint, RECOVERY_TEXT.metric, RECOVERY_TEXT.assumptions]);
   assert.ok(!/30분|30 min|30-minute/.test(all));
 });
+
+test('ACW is explained without a new slider (2026-12-06)', async () => {
+  const { STAFFING_TEXT } = await import('../../staffing-calculator/text.js');
+  const { RECOVERY_TEXT } = await import('../../recovery-lab/text.js');
+  for (const T of [STAFFING_TEXT, RECOVERY_TEXT]) {
+    assert.match(T.hint.aht.ko, /통화, 보류, 후처리\(ACW\) 시간을 합친 값/);
+    assert.match(T.hint.aht.en, /talk, hold and after-call work \(ACW\)/);
+  }
+  assert.match(STAFFING_TEXT.try3.ko, /신입이 많은 팀.*후처리.*1분 늘려/s);
+  assert.match(STAFFING_TEXT.try3.en, /after-call work.*1 minute/s);
+  assert.match(RECOVERY_TEXT.hint.recoveryMin.ko, /후처리 시간\(ACW\)처럼/);
+  assert.match(RECOVERY_TEXT.hint.recoveryMin.en, /after-call work \(ACW\)/);
+  const a = setupDom();
+  renderStaffing(a.root, initialValues(), 'ko', { onInput() {} });
+  assert.equal(a.root.querySelectorAll('input[type=range]').length, 6);
+});
