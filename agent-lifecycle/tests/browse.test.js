@@ -30,3 +30,8 @@ test('the old browse address opens the browse page', () => {
   assert.equal(browseRedirect('https://x.test/kb/#learn'), null);
   assert.equal(browseRedirect('https://x.test/kb/'), null);
 });
+
+// 2026-12-06: the intro names every card on the page, the two newer labs included.
+test('the intro names every card on the page', () => {
+  for (const lang of ['ko', 'en']) for (const c of BROWSE) assert.ok(BROWSE_UI.intro[lang].includes(c.title[lang]), `${lang}: ${c.title[lang]}`);
+});

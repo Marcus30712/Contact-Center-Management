@@ -171,7 +171,7 @@ export const TEAMS = {
       "roles": [
         "Agent",
         "Subject Matter Expert (SME)",
-        "Team Lead (TL)",
+        "Team Leader (TL)",
         "Assistant Manager (AM)",
         "Operation Manager (OM)"
       ],

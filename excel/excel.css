@@ -12,7 +12,10 @@
 .ex-list { list-style: none; margin: 16px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ex-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .ex-item a { font-weight: 700; }
-.ex-item.is-locked { opacity: 0.6; }
+/* Locked: a dashed edge and a muted name. Not faded as a whole, so the
+   "finish the lesson before" hint stays readable (2026-12-06). */
+.ex-item.is-locked { border-style: dashed; }
+.ex-item.is-locked .ex-name { color: var(--muted); }
 .ex-item.is-done { border-color: var(--good); }
 .ex-item.is-next { border: 2px solid var(--accent); }
 .ex-go { width: 100%; text-align: center; }

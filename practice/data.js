@@ -1,7 +1,7 @@
 // Words on the practice page. Korean confirmed 2026-11-20 (spec §6);
 // tests check these against docs/superpowers/specs/2026-11-20-daily-practice-design.md.
 export const PRACTICE_UI = {
-  title: { ko: '오늘의 연습', en: 'Today\'s practice' },
+  title: { ko: '오늘의 연습', en: 'Today\'s Practice' },
   intro: { ko: '마친 레슨에서 문제 {n}개를 골랐어요. 틈틈이 풀어 보세요.', en: '{n} for today from lessons you\'ve finished. Try them when you have a moment.' },
   streak: { ko: '🔥 {n}일째', en: '🔥 Day {n}' },
   streakPending: { ko: '오늘 하면 {n}일째', en: 'Practice today for day {n}' },
@@ -26,7 +26,7 @@ export const PRACTICE_UI = {
   cardsDone: { ko: '오늘 카드 끝!', en: 'That\'s all the cards for today!' },
   badgesTitle: { ko: '배지', en: 'Badges' },
   badgeNew: { ko: '새 배지: {name}', en: 'New badge: {name}' },
-  homeCard: { ko: '오늘의 연습', en: 'Today\'s practice' },
+  homeCard: { ko: '오늘의 연습', en: 'Today\'s Practice' },
   homeToday: { ko: '오늘 {x}/{n}', en: 'Today {x}/{n}' },
   homeDone: { ko: '오늘 연습 완료', en: 'Today\'s practice done' },
   homeLocked: { ko: '레슨 하나를 마치면 열려요', en: 'Opens once you finish a lesson' },

@@ -10,7 +10,7 @@
   |---|---|---|
   | agent | 상담사 / Agent | Agent |
   | sme | 직무전문가 / SME | Subject Matter Expert / SME |
-  | tl | 팀장 / TL | Team Lead / TL |
+  | tl | 팀장 / TL | Team Leader / TL |
   | am | 부매니저 / AM | Assistant Manager / AM |
   | om | 매니저 / OM | Operation Manager / OM |
 
@@ -43,7 +43,7 @@
 - 한국어 문자열 안의 약칭만 바꿉니다. 영어 문자열, 코드 이름(`sme-lifecycle`, `SME_FIGURE` 등), 주소는 그대로 둡니다.
 - 약칭이 그대로 남는 곳은 두 군데입니다.
   - 직급 이름 표기("직무전문가 / SME")
-  - 한글 이름 뒤 괄호 속 약칭("팀장 (TL)"). 용어집 항목 이름 "SME", "Team Lead"도 그대로입니다.
+  - 한글 이름 뒤 괄호 속 약칭("팀장 (TL)"). 용어집 항목 이름 "SME", "Team Leader"도 그대로입니다.
 - 조사를 맞춥니다.
   - SME → 직무전문가: 둘 다 모음으로 끝나 조사가 그대로입니다.
   - TL → 팀장: 받침이 있는 그대로이고, "TL로"만 "팀장으로"가 됩니다.

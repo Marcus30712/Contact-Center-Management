@@ -3,7 +3,7 @@
 import { tx, option } from '../agent-lifecycle/js/lessons/build.js';
 
 export const REVIEW_UI = {
-  title: tx("복습 퀴즈", "Review quiz"),
+  title: tx("복습 퀴즈", "Review Quiz"),
   intro: tx("범위에 적힌 강의를 모두 마쳤다면, 여러 레슨을 함께 떠올려야 풀리는 상황 문제로 복습해 보세요. 복습용 퀴즈이며 공식 평가가 아닙니다.", "Finished the courses listed in the scope? Review with scenario questions that make you recall several lessons at once. This quiz is for review, not an official assessment."),
   nameTl: tx("팀장 복습 퀴즈", "TL review quiz"),
   scopeTl: tx("상담사 라이프사이클 6개 + 팀장 SOP 라이브러리 10개", "The Agent Lifecycle (6) + TL SOP Library (10)"),
@@ -34,7 +34,7 @@ export const REVIEW_UI = {
   best: tx("최고 기록 {x}/{n}", "Best {x}/{n}"),
   passMark: tx("✓ 통과", "✓ Passed"),
   homeStart: tx("복습 퀴즈 풀기 →", "Take the review quiz →"),
-  homeDone: tx("복습 퀴즈 · 최고 기록 {x}/{n} · 다시 풀기 →", "Review quiz · best {x}/{n} · try again →"),
+  homeDone: tx("복습 퀴즈 · 최고 기록 {x}/{n} · 다시 풀기 →", "Review Quiz · best {x}/{n} · try again →"),
 };
 
 export const QUIZZES = {

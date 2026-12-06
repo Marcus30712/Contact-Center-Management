@@ -36,7 +36,7 @@ test('the role names read Korean / short form, and English on English pages', ()
   assert.deepEqual(Object.fromEntries(Object.entries(ROLE_NAMES).map(([k, v]) => [k, [v.ko, v.en]])), {
     agent: ['상담사 / Agent', 'Agent'],
     sme: ['직무전문가 / SME', 'Subject Matter Expert / SME'],
-    tl: ['팀장 / TL', 'Team Lead / TL'],
+    tl: ['팀장 / TL', 'Team Leader / TL'],
     am: ['부매니저 / AM', 'Assistant Manager / AM'],
     om: ['매니저 / OM', 'Operation Manager / OM'],
   });

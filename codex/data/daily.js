@@ -336,7 +336,7 @@ export const DAILY = {
       "id": "tl",
       "name": {
         "ko": "팀장 (TL)",
-        "en": "Team Lead"
+        "en": "Team Leader"
       },
       "tasks": [
         {

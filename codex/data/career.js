@@ -108,7 +108,7 @@ export const CAREER = {
           "id": "tl",
           "name": {
             "ko": "팀장 (TL)",
-            "en": "Team Lead"
+            "en": "Team Leader"
           },
           "role": {
             "ko": "팀 성과 관리 및 동기 부여, 목표 달성 견인",

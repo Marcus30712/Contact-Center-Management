@@ -8,7 +8,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 위치 | English |
 |---|---|
-| 페이지 제목 | Review quiz |
+| 페이지 제목 | Review Quiz |
 | 페이지 소개 | Finished the courses listed in the scope? Review with scenario questions that make you recall several lessons at once. This quiz is for review, not an official assessment. |
 | 팀장 퀴즈 이름 | TL review quiz |
 | 팀장 퀴즈 범위 | The Agent Lifecycle (6) + TL SOP Library (10) |
@@ -31,7 +31,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 | 최고 기록 | Best {x}/{n} |
 | 통과 표시 | ✓ Passed |
 | 홈 카드 (통과 전) | Take the review quiz → |
-| 홈 카드 (통과 뒤) | Review quiz · best {x}/{n} · try again → |
+| 홈 카드 (통과 뒤) | Review Quiz · best {x}/{n} · try again → |
 
 ## 2. Badges
 

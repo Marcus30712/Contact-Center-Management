@@ -37,7 +37,10 @@
 | 상담사 | 첫걸음 · SOP | 상담사 첫걸음 · 상담사 SOP 라이브러리 | 준비 중 (§1) | Agent First Steps · Agent SOP Library | Coming soon (§1) |
 | AM | 첫걸음 · SOP | 부매니저 첫걸음 · 부매니저 SOP 라이브러리 | 준비 중 (§1) | AM First Steps · AM SOP Library | Coming soon (§1) |
 | OM | 첫걸음 · SOP | 매니저 첫걸음 · 매니저 SOP 라이브러리 | 준비 중 (§1) | OM First Steps · OM SOP Library | Coming soon (§1) |
-| 상담사·부매니저·매니저 | 엑셀 | 미소의 엑셀 연습 | 고객센터에서 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다. | Miso's Excel Practice | The 11 Excel skills used most in a contact center, learned by tapping. |
+| 상담사 | 엑셀 | 미소의 엑셀 연습 | 고객센터에서 꼭 쓰는 엑셀 11가지를 눌러서 익힙니다. | Miso's Excel Practice | The 11 Excel skills used most in a contact center, learned by tapping. |
+| TL | 엑셀 | 미소의 엑셀 연습 | 팀장이 꼭 쓰는 엑셀 11가지와 심화 5개를 눌러서 익힙니다. | Miso's Excel Practice | The 11 Excel skills Team Leaders use most, plus five advanced lessons, learned by tapping. |
+| AM | 엑셀 | 미소의 엑셀 연습 | 엑셀 11가지와 심화 5개, 표 하나를 끝까지 푸는 사건 파일 4개를 눌러서 익힙니다. | Miso's Excel Practice | The 11 Excel skills, five advanced lessons and four case files that take one table to the end, learned by tapping. |
+| OM | 엑셀 | 미소의 엑셀 연습 | 엑셀 11가지와 심화 5개, 사건 파일 7개와 보너스 문제를 눌러서 익힙니다. | Miso's Excel Practice | The 11 Excel skills, five advanced lessons, seven case files and bonus questions, learned by tapping. |
 
 ①을 배포할 때는 직무전문가 서포트 라이프사이클과 직무전문가 SOP 라이브러리 카드도 "준비 중"으로 보입니다. 설명은 위 문장 뒤에 §1의 "준비 중" 표시를 붙입니다. 엑셀 심화는 직무전문가에게만 숨기고, 상담사·부매니저·매니저에게는 지금처럼 보입니다.
 
@@ -54,7 +57,7 @@
 | 위치 | 한국어 | English |
 |---|---|---|
 | 페이지 제목 | 찾아보기 | Browse |
-| 페이지 소개 | 필요할 때 꺼내 보는 자료입니다: Codex 원페이저, 인력 산정 실험실, 용어집, 참고 자료. | Material to pull up when you need it: the Codex One-Pagers, Staffing Lab, Glossary and References. |
+| 페이지 소개 | 필요할 때 꺼내 보는 자료입니다: Codex 원페이저, 인력 산정 실험실, 회복 시간 실험실, AI 대리인 응대 실험실, 용어집, 참고 자료. | Material to pull up when you need it: the Codex One-Pagers, Staffing Lab, Recovery Lab, AI Proxy Lab, Glossary and References. |
 | 카드 4장 | 지금 홈의 찾아보기 카드 그대로 | as now |
 
 ## 6. 튜토리얼
@@ -76,7 +79,7 @@
 |---|---|---|
 | 상담사 | 상담사 / Agent | Agent |
 | SME | 직무전문가 / SME | Subject Matter Expert / SME |
-| TL | 팀장 / TL | Team Lead / TL |
+| TL | 팀장 / TL | Team Leader / TL |
 | AM | 부매니저 / AM | Assistant Manager / AM |
 | OM | 매니저 / OM | Operation Manager / OM |
 

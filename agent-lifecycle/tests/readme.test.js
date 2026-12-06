@@ -54,3 +54,35 @@ test('both READMEs name the Excel case file', async () => {
   assert.ok(en.includes(`${EXCEL_CASES.length} case file`), en);
   assert.ok(en.includes('bonus questions'), en);
 });
+
+// ---------- 2026-12-06: whole-site check ----------
+test('both READMEs have a row for every Browse card', async () => {
+  const { BROWSE } = await import('../../home/data.js');
+  for (const c of BROWSE) {
+    const folder = c.href.replace('./', '');
+    assert.ok(README.includes(`(${folder})`), `Korean README lacks ${folder}`);
+    assert.ok(readEn().includes(`(${folder})`), `English README lacks ${folder}`);
+  }
+});
+
+test('the Korean README names roles in Korean, as the site does', () => {
+  const hits = README.match(/\b(?:TL|SME|AM|OM)(?=[가-힣:,·]| [가-힣])|·(?:TL|SME|AM|OM)\b|\b(?:TL|SME) SOP 라이브러리/g) ?? [];
+  assert.deepEqual(hits, []);
+});
+
+test('the English README says Team Leader, not Team Lead', () => {
+  assert.deepEqual(readEn().match(/.{0,20}Team Lead(?!er).{0,10}/g) ?? [], []);
+});
+
+test('the content licence lists the newer wording files', () => {
+  const lic = readFileSync(new URL('../../LICENSE-CONTENT', import.meta.url), 'utf8');
+  for (const f of ['review/data.js', 'recovery-lab/text.js', 'ai-proxy-lab/text.js', 'excel/feedback.js', 'excel/role-copy.js']) {
+    assert.ok(lic.includes(f), `LICENSE-CONTENT lacks ${f}`);
+    assert.ok(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8').length > 0, f);
+  }
+});
+
+test('the install description calls the center what the pages call it', () => {
+  const m = JSON.parse(readFileSync(new URL('../../manifest.webmanifest', import.meta.url), 'utf8'));
+  assert.ok(m.description.startsWith('고객센터'), m.description);
+});

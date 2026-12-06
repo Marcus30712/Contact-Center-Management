@@ -118,7 +118,7 @@
 
 ### 운영팀 (Operation)
 - 핵심 미션: 최고의 고객 경험을 제공하여 비즈니스 목표를 달성하고, 지속 가능한 성장을 이끌어냅니다.
-- 역할 및 책임: Agent, Subject Matter Expert (SME), Team Lead (TL), Assistant Manager (AM), Operation Manager (OM)
+- 역할 및 책임: Agent, Subject Matter Expert (SME), Team Leader (TL), Assistant Manager (AM), Operation Manager (OM)
 - KPI: CSAT (Customer Satisfaction) | 고객 만족도. | 서비스 품질의 최종 척도
 - KPI: Quality Score (QS) | 상담 품질 점수. | 프로세스 준수 및 응대 태도
 - KPI: AHT (Average Handle Time) | 평균 처리 시간. | 업무 효율성

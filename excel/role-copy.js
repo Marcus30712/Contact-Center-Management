@@ -12,16 +12,16 @@ export const EXCEL_ROLE_UI = {
       "en": "Learn the 11 Excel skills for sorting contact types and trends, using one example table of Miso's team's calls. No typing: just tap."
     },
     "tl": {
-      "ko": "미소 팀 하루 콜 기록(예시) 하나로 팀장에게 꼭 필요한 엑셀 11가지를 익혀요. 타자 없이 눌러서만 풀어요.",
-      "en": "Learn the 11 Excel skills a Team Leader needs, using one example table of Miso's team's calls. No typing: just tap."
+      "ko": "미소 팀 하루 콜 기록(예시) 하나로 팀장에게 꼭 필요한 엑셀 11가지를 익혀요. 이어서 심화 5개가 나와요. 타자 없이 눌러서만 풀어요.",
+      "en": "Learn the 11 Excel skills a Team Leader needs, using one example table of Miso's team's calls. Five advanced lessons follow. No typing: just tap."
     },
     "am": {
-      "ko": "미소 팀 하루 콜 기록(예시) 하나로 여러 팀의 실적을 비교할 때 쓰는 엑셀 11가지를 익혀요. 타자 없이 눌러서만 풀어요.",
-      "en": "Learn the 11 Excel skills for comparing several teams, using one example table of Miso's team's calls. No typing: just tap."
+      "ko": "미소 팀 하루 콜 기록(예시) 하나로 여러 팀의 실적을 비교할 때 쓰는 엑셀 11가지를 익혀요. 이어서 심화 5개와 사건 파일 4개가 나와요. 타자 없이 눌러서만 풀어요.",
+      "en": "Learn the 11 Excel skills for comparing several teams, using one example table of Miso's team's calls. Five advanced lessons and four case files follow. No typing: just tap."
     },
     "om": {
-      "ko": "미소 팀 하루 콜 기록(예시) 하나로 프로젝트 실적을 한눈에 볼 때 쓰는 엑셀 11가지를 익혀요. 타자 없이 눌러서만 풀어요.",
-      "en": "Learn the 11 Excel skills for seeing the whole project at a glance, using one example table of Miso's team's calls. No typing: just tap."
+      "ko": "미소 팀 하루 콜 기록(예시) 하나로 프로젝트 실적을 한눈에 볼 때 쓰는 엑셀 11가지를 익혀요. 이어서 심화 5개와 사건 파일 7개가 나와요. 타자 없이 눌러서만 풀어요.",
+      "en": "Learn the 11 Excel skills for seeing the whole project at a glance, using one example table of Miso's team's calls. Five advanced lessons and seven case files follow. No typing: just tap."
     }
   },
   "allDone": {
