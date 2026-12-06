@@ -1973,7 +1973,8 @@ def main():
 
         def excel_as(role, done):
             record = '{"completed":' + done + ',"scores":{}}'
-            return "try { localStorage.setItem('queuecraft:role', '" + role + "'); localStorage.setItem('excel-practice:v1', '" + record + "'); } catch (e) {}"
+            # Runs on every page load, so it only fills an empty record: what the page saves must survive a reload.
+            return "try { localStorage.setItem('queuecraft:role', '" + role + "'); if (!localStorage.getItem('excel-practice:v1')) localStorage.setItem('excel-practice:v1', '" + record + "'); } catch (e) {}"
 
         GAP = """(() => { window.scrollTo(0, document.documentElement.scrollHeight);
             const bar = document.querySelector('nav.appbar').getBoundingClientRect().top;
@@ -2043,6 +2044,52 @@ def main():
             check(f"(x4) {width}: the result follows the language", page.inner_text("[data-case-result]") == "1250 of 1250 points", page.inner_text("[data-case-result]"))
             page.click("[data-lang='ko']")
             page.context.close()
+
+        # (x5) cases 2 to 4 (2026-12-06): a manager works each one through at 390px
+        page = new_page(browser, errors, init=excel_as("om", ALL16))
+        page.goto(HUB + "excel/")
+        page.wait_for_selector("[data-cases]")
+        check("(x5) four cases are listed and open", page.locator("[data-cases] li[data-case] a:not(.ex-go)").count() == 4)
+        check("(x5) the button points at the first case", page.get_attribute("[data-cases] a.ex-go", "href") == "#case-1")
+        for n in (2, 3, 4):
+            page.goto(HUB + f"excel/#case-{n}")
+            page.wait_for_selector("[data-start]")
+            info = page.evaluate("(i) => import('../excel/cases.js').then((m) => { const c = m.EXCEL_CASES[i]; return { rows: m.CASE_SHEETS[c.id].ko.rows.length, qs: [...c.levels.flatMap((l) => l.questions), ...c.bonus.questions].map((q) => ({ t: q.type, a: q.answer, c: q.cards ? q.cards.ko : null })) }; })", n - 1)
+            box = page.evaluate(GAP)
+            check(f"(x5) case {n}: the briefing shows its own table inside the screen", page.locator("tbody tr").count() == info["rows"] + 1 and box["w"] <= box["iw"] and box["gap"] >= 0, str(box))
+            page.click("[data-start]")
+            for i, q in enumerate(info["qs"]):
+                box = page.evaluate(GAP)
+                check(f"(x5) case {n} question {i + 1} fits the screen and ends above the menu", box["w"] <= box["iw"] and box["gap"] >= 0, str(box))
+                if q["t"] == "build":
+                    out = page.evaluate("[...document.querySelectorAll('[data-bank] [data-card]')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).length")
+                    check(f"(x5) case {n} question {i + 1} keeps every card on screen", out == 0, str(out))
+                if i == 4:
+                    page.evaluate("window.scrollTo(0, 0)")
+                    page.screenshot(path=str(OUT / f"excel-case-{n}-390.png"), full_page=True)
+                if q["t"] == "choice":
+                    page.click(f"[data-option='{q['a']}']")
+                elif q["t"] == "blank":
+                    page.click(f"[data-chip='{q['a']}']")
+                elif q["t"] == "build":
+                    for card in q["c"]:
+                        page.evaluate("(w) => [...document.querySelectorAll('[data-bank] [data-card]')].find((b) => b.textContent === w && !b.disabled).click()", card)
+                    page.click("[data-check]")
+                elif q["t"] == "cell":
+                    page.click(f"td[data-cell='{q['a']}']")
+                    page.click("[data-check]")
+                check(f"(x5) case {n} question {i + 1} grades right", page.locator(".ex-feedback.is-correct").count() == 1)
+                page.click("[data-next]")
+            page.wait_for_selector("[data-case-result]")
+            check(f"(x5) case {n}: a manager's full score is 1,250", page.inner_text("[data-case-result]") == "1250점 / 1250점", page.inner_text("[data-case-result]"))
+        page.goto(HUB + "excel/")
+        page.wait_for_selector("[data-cases]")
+        check("(x5) after cases 2 to 4 the button goes back to case 1, the only one left", page.get_attribute("[data-cases] a.ex-go", "href") == "#case-1")
+        bests = page.evaluate("[...document.querySelectorAll('[data-cases] [data-case-best]')].map((e) => e.textContent)")
+        check("(x5) the three finished cases keep their best score after a reload", bests == ["✓ 내 최고 점수 1250점 / 1250점"] * 3, str(bests))
+        page.evaluate("document.querySelector('[data-cases]').scrollIntoView()")
+        page.locator("[data-cases]").screenshot(path=str(OUT / "excel-case-list-4-390.png"))
+        page.context.close()
 
         browser.close()
     server.shutdown()

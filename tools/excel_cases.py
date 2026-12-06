@@ -82,11 +82,27 @@ def parse(lang):
     return ui, cases
 
 
+def product_swaps(cards):
+    """A formula that is one product at the top level (A * B) is the same written B * A."""
+    depth, at = 0, None
+    for i, c in enumerate(cards):
+        if c.endswith('('):
+            depth += 1
+        elif c == ')':
+            depth -= 1
+        elif depth == 0 and c in ('*', '+', '-', '/', ',', '&', '=', '<>', '<', '>', '<=', '>='):
+            if c != '*' or at is not None:
+                return []
+            at = i
+    return [] if at is None else [cards[at + 1:] + ['*'] + cards[:at]]
+
+
 def run_values(jobs):
     """jobs: [(formula, sheet)] → the calculator's value for each (None if it fails)."""
-    js = ("import('./excel/formula.js').then((f) => { const jobs = JSON.parse(process.argv[1]);"
+    # The jobs go in on standard input: with several cases they are too long for a command line.
+    js = ("import('./excel/formula.js').then((f) => { const jobs = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));"
           "console.log(JSON.stringify(jobs.map(([formula, sheet]) => { const r = f.evaluate(formula, sheet); return r.ok ? r.value : null; }))); })")
-    out = subprocess.run(['node', '-e', js, json.dumps(jobs)], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(['node', '-e', js], input=json.dumps(jobs), cwd=ROOT, capture_output=True, text=True, check=True).stdout
     return json.loads(out)
 
 
@@ -117,9 +133,10 @@ def main():
                 q['cards'] = bi(items(qk['cards']), items(qe['cards']))
                 q['decoys'] = bi(items(qk['decoys']), items(qe['decoys']))
                 q['result'] = {}
-                # Case builds grade by exact card order, plus these true rewrites (as the advanced lessons do).
+                # Case builds grade by exact card order, plus these true rewrites (as the advanced lessons do)
+                # and a top-level product written the other way round.
                 q['exact'] = True
-                q['alternatives'] = bi(rewrites(q['cards']['ko']), rewrites(q['cards']['en']))
+                q['alternatives'] = bi(*[rewrites(q['cards'][lang]) + product_swaps(q['cards'][lang]) for lang in ('ko', 'en')])
                 formulas = {lang: '=' + ' '.join(q['cards'][lang]) for lang in ('ko', 'en')}
             elif q['type'] == 'blank':
                 q['result'] = {}

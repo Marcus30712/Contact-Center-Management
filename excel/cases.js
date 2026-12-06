@@ -53,8 +53,8 @@ export const CASE_UI = {
     "en": "From here on it's the bonus. Look at the same table once more, this time for the whole project."
   },
   "caseDone": {
-    "ko": "사건 파일을 끝까지 풀었어요. 이제 실제 주간 실적 표에서 같은 순서로 찾아보세요.",
-    "en": "You've worked the case file through to the end. Now look through your real weekly results in the same order."
+    "ko": "사건 파일을 끝까지 풀었어요. 이제 실제 표에서 같은 순서로 찾아보세요.",
+    "en": "You've worked the case file through to the end. Now look through your real tables in the same order."
   },
   "levelScores": {
     "ko": "레벨별 점수",
@@ -291,6 +291,678 @@ export const CASE_SHEETS = {
         "E13": 81,
         "F13": 2,
         "G13": 3
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "case-2": {
+    "ko": {
+      "title": "월요일 시간대별 실적 (예시)",
+      "headers": [
+        "시간대",
+        "예측 콜",
+        "인입 콜",
+        "응답 콜",
+        "30초 내",
+        "근무 인원",
+        "필요 인원"
+      ],
+      "cells": {
+        "A1": "시간대",
+        "B1": "예측 콜",
+        "C1": "인입 콜",
+        "D1": "응답 콜",
+        "E1": "30초 내",
+        "F1": "근무 인원",
+        "G1": "필요 인원",
+        "A2": "9시",
+        "B2": 180,
+        "C2": 240,
+        "D2": 222,
+        "E2": 108,
+        "F2": 20,
+        "G2": 27,
+        "A3": "10시",
+        "B3": 200,
+        "C3": 260,
+        "D3": 236,
+        "E3": 117,
+        "F3": 21,
+        "G3": 29,
+        "A4": "11시",
+        "B4": 190,
+        "C4": 220,
+        "D4": 210,
+        "E4": 154,
+        "F4": 22,
+        "G4": 25,
+        "A5": "12시",
+        "B5": 150,
+        "C5": 150,
+        "D5": 138,
+        "E5": 96,
+        "F5": 14,
+        "G5": 17,
+        "A6": "13시",
+        "B6": 160,
+        "C6": 160,
+        "D6": 150,
+        "E6": 124,
+        "F6": 17,
+        "G6": 18,
+        "A7": "14시",
+        "B7": 170,
+        "C7": 165,
+        "D7": 162,
+        "E7": 147,
+        "F7": 20,
+        "G7": 19,
+        "A8": "15시",
+        "B8": 170,
+        "C8": 168,
+        "D8": 166,
+        "E8": 151,
+        "F8": 20,
+        "G8": 19,
+        "A9": "16시",
+        "B9": 160,
+        "C9": 158,
+        "D9": 156,
+        "E9": 142,
+        "F9": 20,
+        "G9": 18,
+        "A10": "17시",
+        "B10": 140,
+        "C10": 139,
+        "D10": 138,
+        "E10": 127,
+        "F10": 18,
+        "G10": 16
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "en": {
+      "title": "Monday results by hour (example)",
+      "headers": [
+        "Hour",
+        "Forecast",
+        "Offered",
+        "Answered",
+        "Within 30 s",
+        "Staffed",
+        "Required"
+      ],
+      "cells": {
+        "A1": "Hour",
+        "B1": "Forecast",
+        "C1": "Offered",
+        "D1": "Answered",
+        "E1": "Within 30 s",
+        "F1": "Staffed",
+        "G1": "Required",
+        "A2": "9:00",
+        "B2": 180,
+        "C2": 240,
+        "D2": 222,
+        "E2": 108,
+        "F2": 20,
+        "G2": 27,
+        "A3": "10:00",
+        "B3": 200,
+        "C3": 260,
+        "D3": 236,
+        "E3": 117,
+        "F3": 21,
+        "G3": 29,
+        "A4": "11:00",
+        "B4": 190,
+        "C4": 220,
+        "D4": 210,
+        "E4": 154,
+        "F4": 22,
+        "G4": 25,
+        "A5": "12:00",
+        "B5": 150,
+        "C5": 150,
+        "D5": 138,
+        "E5": 96,
+        "F5": 14,
+        "G5": 17,
+        "A6": "13:00",
+        "B6": 160,
+        "C6": 160,
+        "D6": 150,
+        "E6": 124,
+        "F6": 17,
+        "G6": 18,
+        "A7": "14:00",
+        "B7": 170,
+        "C7": 165,
+        "D7": 162,
+        "E7": 147,
+        "F7": 20,
+        "G7": 19,
+        "A8": "15:00",
+        "B8": 170,
+        "C8": 168,
+        "D8": 166,
+        "E8": 151,
+        "F8": 20,
+        "G8": 19,
+        "A9": "16:00",
+        "B9": 160,
+        "C9": 158,
+        "D9": 156,
+        "E9": 142,
+        "F9": 20,
+        "G9": 18,
+        "A10": "17:00",
+        "B10": 140,
+        "C10": 139,
+        "D10": 138,
+        "E10": 127,
+        "F10": 18,
+        "G10": 16
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "case-3": {
+    "ko": {
+      "title": "이번 달 QA 평가 기록 (예시)",
+      "headers": [
+        "상담사",
+        "팀",
+        "평가자",
+        "응대",
+        "정확성",
+        "절차",
+        "총점"
+      ],
+      "cells": {
+        "A1": "상담사",
+        "B1": "팀",
+        "C1": "평가자",
+        "D1": "응대",
+        "E1": "정확성",
+        "F1": "절차",
+        "G1": "총점",
+        "A2": "서준",
+        "B2": "A팀",
+        "C2": "한별",
+        "D2": 36,
+        "E2": 37,
+        "F2": 18,
+        "G2": 91,
+        "A3": "서준",
+        "B3": "A팀",
+        "C3": "한별",
+        "D3": 35,
+        "E3": 36,
+        "F3": 18,
+        "G3": 89,
+        "A4": "지아",
+        "B4": "A팀",
+        "C4": "한별",
+        "D4": 37,
+        "E4": 36,
+        "F4": 19,
+        "G4": 92,
+        "A5": "지아",
+        "B5": "A팀",
+        "C5": "한별",
+        "D5": 36,
+        "E5": 35,
+        "F5": 18,
+        "G5": 89,
+        "A6": "민호",
+        "B6": "A팀",
+        "C6": "한별",
+        "D6": 36,
+        "E6": 37,
+        "F6": 18,
+        "G6": 91,
+        "A7": "민호",
+        "B7": "A팀",
+        "C7": "정우",
+        "D7": 29,
+        "E7": 36,
+        "F7": 18,
+        "G7": 83,
+        "A8": "유나",
+        "B8": "B팀",
+        "C8": "정우",
+        "D8": 28,
+        "E8": 37,
+        "F8": 18,
+        "G8": 83,
+        "A9": "유나",
+        "B9": "B팀",
+        "C9": "정우",
+        "D9": 27,
+        "E9": 36,
+        "F9": 17,
+        "G9": 80,
+        "A10": "태윤",
+        "B10": "B팀",
+        "C10": "정우",
+        "D10": 29,
+        "E10": 37,
+        "F10": 18,
+        "G10": 84,
+        "A11": "태윤",
+        "B11": "B팀",
+        "C11": "정우",
+        "D11": 28,
+        "E11": 35,
+        "F11": 18,
+        "G11": 81,
+        "A12": "소희",
+        "B12": "B팀",
+        "C12": "정우",
+        "D12": 28,
+        "E12": 36,
+        "F12": 17,
+        "G12": 81,
+        "A13": "소희",
+        "B13": "B팀",
+        "C13": "한별",
+        "D13": 36,
+        "E13": 36,
+        "F13": 18,
+        "G13": 90
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "en": {
+      "title": "This month's QA evaluations (example)",
+      "headers": [
+        "Agent",
+        "Team",
+        "Evaluator",
+        "Soft skills",
+        "Accuracy",
+        "Process",
+        "Total"
+      ],
+      "cells": {
+        "A1": "Agent",
+        "B1": "Team",
+        "C1": "Evaluator",
+        "D1": "Soft skills",
+        "E1": "Accuracy",
+        "F1": "Process",
+        "G1": "Total",
+        "A2": "Seojun",
+        "B2": "Team A",
+        "C2": "Hanbyeol",
+        "D2": 36,
+        "E2": 37,
+        "F2": 18,
+        "G2": 91,
+        "A3": "Seojun",
+        "B3": "Team A",
+        "C3": "Hanbyeol",
+        "D3": 35,
+        "E3": 36,
+        "F3": 18,
+        "G3": 89,
+        "A4": "Jia",
+        "B4": "Team A",
+        "C4": "Hanbyeol",
+        "D4": 37,
+        "E4": 36,
+        "F4": 19,
+        "G4": 92,
+        "A5": "Jia",
+        "B5": "Team A",
+        "C5": "Hanbyeol",
+        "D5": 36,
+        "E5": 35,
+        "F5": 18,
+        "G5": 89,
+        "A6": "Minho",
+        "B6": "Team A",
+        "C6": "Hanbyeol",
+        "D6": 36,
+        "E6": 37,
+        "F6": 18,
+        "G6": 91,
+        "A7": "Minho",
+        "B7": "Team A",
+        "C7": "Jeongwu",
+        "D7": 29,
+        "E7": 36,
+        "F7": 18,
+        "G7": 83,
+        "A8": "Yuna",
+        "B8": "Team B",
+        "C8": "Jeongwu",
+        "D8": 28,
+        "E8": 37,
+        "F8": 18,
+        "G8": 83,
+        "A9": "Yuna",
+        "B9": "Team B",
+        "C9": "Jeongwu",
+        "D9": 27,
+        "E9": 36,
+        "F9": 17,
+        "G9": 80,
+        "A10": "Taeyun",
+        "B10": "Team B",
+        "C10": "Jeongwu",
+        "D10": 29,
+        "E10": 37,
+        "F10": 18,
+        "G10": 84,
+        "A11": "Taeyun",
+        "B11": "Team B",
+        "C11": "Jeongwu",
+        "D11": 28,
+        "E11": 35,
+        "F11": 18,
+        "G11": 81,
+        "A12": "Sohee",
+        "B12": "Team B",
+        "C12": "Jeongwu",
+        "D12": 28,
+        "E12": 36,
+        "F12": 17,
+        "G12": 81,
+        "A13": "Sohee",
+        "B13": "Team B",
+        "C13": "Hanbyeol",
+        "D13": 36,
+        "E13": 36,
+        "F13": 18,
+        "G13": 90
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "case-4": {
+    "ko": {
+      "title": "이번 달 근태 기록 (예시)",
+      "headers": [
+        "사번",
+        "팀",
+        "예정(일)",
+        "결근(일)",
+        "지각(회)",
+        "월·금 결근",
+        "근속(개월)"
+      ],
+      "cells": {
+        "A1": "사번",
+        "B1": "팀",
+        "C1": "예정(일)",
+        "D1": "결근(일)",
+        "E1": "지각(회)",
+        "F1": "월·금 결근",
+        "G1": "근속(개월)",
+        "A2": "S01",
+        "B2": "A팀",
+        "C2": 20,
+        "D2": 0,
+        "E2": 0,
+        "F2": 0,
+        "G2": 30,
+        "A3": "S02",
+        "B3": "A팀",
+        "C3": 20,
+        "D3": 1,
+        "E3": 0,
+        "F3": 0,
+        "G3": 18,
+        "A4": "S03",
+        "B4": "A팀",
+        "C4": 20,
+        "D4": 0,
+        "E4": 1,
+        "F4": 0,
+        "G4": 24,
+        "A5": "S04",
+        "B5": "A팀",
+        "C5": 20,
+        "D5": 1,
+        "E5": 0,
+        "F5": 1,
+        "G5": 12,
+        "A6": "S05",
+        "B6": "B팀",
+        "C6": 20,
+        "D6": 1,
+        "E6": 1,
+        "F6": 0,
+        "G6": 20,
+        "A7": "S06",
+        "B7": "B팀",
+        "C7": 20,
+        "D7": 0,
+        "E7": 0,
+        "F7": 0,
+        "G7": 36,
+        "A8": "S07",
+        "B8": "B팀",
+        "C8": 20,
+        "D8": 2,
+        "E8": 0,
+        "F8": 1,
+        "G8": 9,
+        "A9": "S08",
+        "B9": "B팀",
+        "C9": 20,
+        "D9": 0,
+        "E9": 2,
+        "F9": 0,
+        "G9": 15,
+        "A10": "S09",
+        "B10": "C팀",
+        "C10": 20,
+        "D10": 6,
+        "E10": 3,
+        "F10": 5,
+        "G10": 14,
+        "A11": "S10",
+        "B11": "C팀",
+        "C11": 20,
+        "D11": 0,
+        "E11": 0,
+        "F11": 0,
+        "G11": 28,
+        "A12": "S11",
+        "B12": "C팀",
+        "C12": 20,
+        "D12": 1,
+        "E12": 0,
+        "F12": 0,
+        "G12": 22,
+        "A13": "S12",
+        "B13": "C팀",
+        "C13": 10,
+        "D13": 1,
+        "E13": 1,
+        "F13": 0,
+        "G13": 1
+      },
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "en": {
+      "title": "This month's attendance record (example)",
+      "headers": [
+        "ID",
+        "Team",
+        "Scheduled (days)",
+        "Absent (days)",
+        "Late (times)",
+        "Mon/Fri absent",
+        "Tenure (months)"
+      ],
+      "cells": {
+        "A1": "ID",
+        "B1": "Team",
+        "C1": "Scheduled (days)",
+        "D1": "Absent (days)",
+        "E1": "Late (times)",
+        "F1": "Mon/Fri absent",
+        "G1": "Tenure (months)",
+        "A2": "S01",
+        "B2": "Team A",
+        "C2": 20,
+        "D2": 0,
+        "E2": 0,
+        "F2": 0,
+        "G2": 30,
+        "A3": "S02",
+        "B3": "Team A",
+        "C3": 20,
+        "D3": 1,
+        "E3": 0,
+        "F3": 0,
+        "G3": 18,
+        "A4": "S03",
+        "B4": "Team A",
+        "C4": 20,
+        "D4": 0,
+        "E4": 1,
+        "F4": 0,
+        "G4": 24,
+        "A5": "S04",
+        "B5": "Team A",
+        "C5": 20,
+        "D5": 1,
+        "E5": 0,
+        "F5": 1,
+        "G5": 12,
+        "A6": "S05",
+        "B6": "Team B",
+        "C6": 20,
+        "D6": 1,
+        "E6": 1,
+        "F6": 0,
+        "G6": 20,
+        "A7": "S06",
+        "B7": "Team B",
+        "C7": 20,
+        "D7": 0,
+        "E7": 0,
+        "F7": 0,
+        "G7": 36,
+        "A8": "S07",
+        "B8": "Team B",
+        "C8": 20,
+        "D8": 2,
+        "E8": 0,
+        "F8": 1,
+        "G8": 9,
+        "A9": "S08",
+        "B9": "Team B",
+        "C9": 20,
+        "D9": 0,
+        "E9": 2,
+        "F9": 0,
+        "G9": 15,
+        "A10": "S09",
+        "B10": "Team C",
+        "C10": 20,
+        "D10": 6,
+        "E10": 3,
+        "F10": 5,
+        "G10": 14,
+        "A11": "S10",
+        "B11": "Team C",
+        "C11": 20,
+        "D11": 0,
+        "E11": 0,
+        "F11": 0,
+        "G11": 28,
+        "A12": "S11",
+        "B12": "Team C",
+        "C12": 20,
+        "D12": 1,
+        "E12": 0,
+        "F12": 0,
+        "G12": 22,
+        "A13": "S12",
+        "B13": "Team C",
+        "C13": 10,
+        "D13": 1,
+        "E13": 1,
+        "F13": 0,
+        "G13": 1
       },
       "rows": [
         2,
@@ -669,9 +1341,9 @@ export const EXCEL_CASES = [
                   "/",
                   "C9",
                   ",",
-                  "E9",
-                  ">=",
                   "85",
+                  "<=",
+                  "E9",
                   ")",
                   ",",
                   "\"달성\"",
@@ -701,25 +1373,6 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "E9",
-                  ">=",
-                  "85",
-                  ",",
-                  "300",
-                  ">=",
-                  "D9",
-                  "/",
-                  "C9",
-                  ")",
-                  ",",
-                  "\"달성\"",
-                  ",",
-                  "\"미달\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
                   "85",
                   "<=",
                   "E9",
@@ -739,6 +1392,25 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
+                  "300",
+                  ">=",
+                  "D9",
+                  "/",
+                  "C9",
+                  ",",
+                  "E9",
+                  ">=",
+                  "85",
+                  ")",
+                  ",",
+                  "\"달성\"",
+                  ",",
+                  "\"미달\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
                   "85",
                   "<=",
                   "E9",
@@ -758,15 +1430,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
+                  "E9",
+                  ">=",
+                  "85",
+                  ",",
                   "300",
                   ">=",
                   "D9",
                   "/",
                   "C9",
-                  ",",
-                  "85",
-                  "<=",
-                  "E9",
                   ")",
                   ",",
                   "\"달성\"",
@@ -798,6 +1470,25 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
+                  "D9",
+                  "/",
+                  "C9",
+                  "<=",
+                  "300",
+                  ",",
+                  "85",
+                  "<=",
+                  "E9",
+                  ")",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
                   "85",
                   "<=",
                   "E9",
@@ -821,25 +1512,6 @@ export const EXCEL_CASES = [
                   ">=",
                   "85",
                   ",",
-                  "D9",
-                  "/",
-                  "C9",
-                  "<=",
-                  "300",
-                  ")",
-                  ",",
-                  "\"Met\"",
-                  ",",
-                  "\"Missed\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "E9",
-                  ">=",
-                  "85",
-                  ",",
                   "300",
                   ">=",
                   "D9",
@@ -874,15 +1546,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
+                  "E9",
+                  ">=",
+                  "85",
+                  ",",
                   "D9",
                   "/",
                   "C9",
                   "<=",
                   "300",
-                  ",",
-                  "85",
-                  "<=",
-                  "E9",
                   ")",
                   ",",
                   "\"Met\"",
@@ -1130,6 +1802,1790 @@ export const EXCEL_CASES = [
         }
       ]
     }
+  },
+  {
+    "id": "case-2",
+    "title": {
+      "ko": "월요일 아침 콜 폭주",
+      "en": "Monday morning call surge"
+    },
+    "briefing": [
+      {
+        "ko": "월요일 저녁이에요. 오늘 아침 대기 콜이 길게 밀렸고, 내일 아침 회의에서 무슨 일이 있었는지 설명해야 해요. 한 줄이 한 시간이에요.",
+        "en": "It's Monday evening. This morning the queue backed up badly, and at tomorrow morning's meeting you have to explain what happened. One row is one hour."
+      },
+      {
+        "ko": "이 센터의 서비스 레벨(예시)은 30초 내에 받은 콜을 인입 콜로 나눈 값이고, 목표는 80%예요. 필요 인원은 그 시간의 인입 콜을 목표대로 받는 데 필요했던 인원이에요.",
+        "en": "This center's service level (example) is the calls answered within 30 seconds divided by the calls offered, and the target is 80%. Required is the number of people it would have taken to answer that hour's offered calls on target."
+      },
+      {
+        "ko": "어느 시간에 무너졌는지, 예측이 빗나간 것인지 인원이 모자랐던 것인지 표에서 갈라 보세요.",
+        "en": "Work out from the table which hours broke down, and whether the forecast was off or the staffing was short."
+      }
+    ],
+    "levels": [
+      {
+        "n": 1,
+        "title": {
+          "ko": "표 읽기",
+          "en": "Reading the table"
+        },
+        "points": 40,
+        "questions": [
+          {
+            "id": "case-2/1-1",
+            "type": "cell",
+            "prompt": {
+              "ko": "10시에 실제로 들어온 콜 수(인입 콜)가 있는 칸을 누르세요.",
+              "en": "Tap the cell with the calls that actually came in (Offered) at 10:00."
+            },
+            "explanation": {
+              "ko": "10시는 3행이고 인입 콜은 C열이라 C3, 260건이에요. B3의 200건은 예측이에요.",
+              "en": "10:00 is row 3 and Offered is column C, so it's C3: 260 calls. The 200 in B3 is the forecast."
+            },
+            "answer": "C3"
+          },
+          {
+            "id": "case-2/1-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "받지 못하고 끊긴 콜(포기 콜)은 이 표에서 어떻게 구할까요?",
+              "en": "How do you get the calls that hung up unanswered (abandoned calls) from this table?"
+            },
+            "explanation": {
+              "ko": "들어온 콜에서 받은 콜을 빼면 받지 못한 콜이 남아요. 9시는 240−222, 18건이에요.",
+              "en": "Take the answered calls from the offered calls and the unanswered ones are left. At 9:00 that is 240 − 222, 18 calls."
+            },
+            "options": [
+              {
+                "ko": "인입 콜 − 응답 콜",
+                "en": "Offered − Answered"
+              },
+              {
+                "ko": "예측 콜 − 인입 콜",
+                "en": "Forecast − Offered"
+              },
+              {
+                "ko": "응답 콜 − 30초 내",
+                "en": "Answered − Within 30 s"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": {
+          "ko": "하루로 모으기",
+          "en": "Adding up the day"
+        },
+        "points": 60,
+        "questions": [
+          {
+            "id": "case-2/2-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "하루 동안 받지 못한 콜(포기 콜)을 모두 구하세요.",
+              "en": "Find all the calls that went unanswered over the day (abandoned calls)."
+            },
+            "explanation": {
+              "ko": "인입 1660건에서 응답 1578건을 빼면 82건이에요.",
+              "en": "1660 offered minus 1578 answered leaves 82 calls."
+            },
+            "template": {
+              "ko": "=SUM(C2:C10)-SUM(___)",
+              "en": "=SUM(C2:C10)-SUM(___)"
+            },
+            "chips": [
+              {
+                "ko": "D2:D10",
+                "en": "D2:D10"
+              },
+              {
+                "ko": "E2:E10",
+                "en": "E2:E10"
+              },
+              {
+                "ko": "B2:B10",
+                "en": "B2:B10"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 82,
+              "en": 82
+            }
+          },
+          {
+            "id": "case-2/2-2",
+            "type": "build",
+            "prompt": {
+              "ko": "인입 콜이 가장 많았던 시간대를 찾으세요.",
+              "en": "Find the hour with the most offered calls."
+            },
+            "explanation": {
+              "ko": "안쪽 MAX가 가장 큰 인입 콜 260을 찾고, XLOOKUP이 그 값이 있는 줄의 시간대를 가져와요.",
+              "en": "The inner MAX finds the largest offered count, 260, and XLOOKUP returns the hour from the row that holds it."
+            },
+            "cards": {
+              "ko": [
+                "XLOOKUP(",
+                "MAX(",
+                "C2:C10",
+                ")",
+                ",",
+                "C2:C10",
+                ",",
+                "A2:A10",
+                ")"
+              ],
+              "en": [
+                "XLOOKUP(",
+                "MAX(",
+                "C2:C10",
+                ")",
+                ",",
+                "C2:C10",
+                ",",
+                "A2:A10",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "B2:B10"
+              ],
+              "en": [
+                "B2:B10"
+              ]
+            },
+            "result": {
+              "ko": "10시",
+              "en": "10:00"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": {
+          "ko": "서비스 레벨",
+          "en": "Service level"
+        },
+        "points": 100,
+        "questions": [
+          {
+            "id": "case-2/3-1",
+            "type": "build",
+            "prompt": {
+              "ko": "하루 전체의 서비스 레벨을 퍼센트로 보여 주세요. TEXT(값, \"0%\")는 0.7을 70%로 보여 줘요.",
+              "en": "Show the service level for the whole day as a percentage. TEXT(value, \"0%\") shows 0.7 as 70%."
+            },
+            "explanation": {
+              "ko": "30초 내 1166건을 인입 1660건으로 나누면 0.702…, 70%예요. 목표 80%에 10%p 모자라요.",
+              "en": "1166 calls within 30 seconds divided by 1660 offered is 0.702…, 70%. That is 10 points under the 80% target."
+            },
+            "cards": {
+              "ko": [
+                "TEXT(",
+                "SUM(",
+                "E2:E10",
+                ")",
+                "/",
+                "SUM(",
+                "C2:C10",
+                ")",
+                ",",
+                "\"0%\"",
+                ")"
+              ],
+              "en": [
+                "TEXT(",
+                "SUM(",
+                "E2:E10",
+                ")",
+                "/",
+                "SUM(",
+                "C2:C10",
+                ")",
+                ",",
+                "\"0%\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "D2:D10"
+              ],
+              "en": [
+                "D2:D10"
+              ]
+            },
+            "result": {
+              "ko": "70%",
+              "en": "70%"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          },
+          {
+            "id": "case-2/3-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "같은 날을 30초 내 ÷ 응답 콜로 계산하면 74%가 나와요. 70%보다 높게 나오는 까닭은 무엇일까요?",
+              "en": "Work the same day out as Within 30 s ÷ Answered and you get 74%. Why does it come out higher than 70%?"
+            },
+            "explanation": {
+              "ko": "응답 콜로 나누면 받지 못한 82건이 계산에서 사라져요. 많이 놓친 날일수록 수치가 좋아 보이니, 어느 쪽으로 나눈 값인지 먼저 확인해요.",
+              "en": "Divide by answered calls and the 82 unanswered ones vanish from the sum. The more calls you miss, the better the figure looks, so check which one it was divided by first."
+            },
+            "options": [
+              {
+                "ko": "포기 콜이 분모에서 빠져서",
+                "en": "Abandoned calls leave the divisor"
+              },
+              {
+                "ko": "반올림하는 자리가 달라서",
+                "en": "It rounds at a different decimal place"
+              },
+              {
+                "ko": "점심 시간대가 계산에서 빠져서",
+                "en": "The lunch hour is left out of the sum"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": {
+          "ko": "시간대별로 판정하기",
+          "en": "Judging hour by hour"
+        },
+        "points": 120,
+        "questions": [
+          {
+            "id": "case-2/4-1",
+            "type": "build",
+            "prompt": {
+              "ko": "13시(6행)가 목표 80%를 달성했는지 판정하세요. 달성이면 \"달성\", 아니면 \"미달\"이에요.",
+              "en": "Judge whether 13:00 (row 6) met the 80% target. Show \"Met\" if it did and \"Missed\" if not."
+            },
+            "explanation": {
+              "ko": "124÷160은 0.775라 \"미달\"이에요. 응답 콜(D6)로 나누면 0.83으로 \"달성\"이 나오니, 나누는 칸을 잘못 고르면 판정이 뒤집혀요.",
+              "en": "124 ÷ 160 is 0.775, so it's \"Missed\". Divide by answered calls (D6) and you get 0.83 and \"Met\", so picking the wrong divisor flips the verdict."
+            },
+            "cards": {
+              "ko": [
+                "IF(",
+                "E6",
+                "/",
+                "C6",
+                ">=",
+                "0.8",
+                ",",
+                "\"달성\"",
+                ",",
+                "\"미달\"",
+                ")"
+              ],
+              "en": [
+                "IF(",
+                "E6",
+                "/",
+                "C6",
+                ">=",
+                "0.8",
+                ",",
+                "\"Met\"",
+                ",",
+                "\"Missed\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "D6"
+              ],
+              "en": [
+                "D6"
+              ]
+            },
+            "result": {
+              "ko": "미달",
+              "en": "Missed"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "IF(",
+                  "0.8",
+                  "<=",
+                  "E6",
+                  "/",
+                  "C6",
+                  ",",
+                  "\"달성\"",
+                  ",",
+                  "\"미달\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "IF(",
+                  "0.8",
+                  "<=",
+                  "E6",
+                  "/",
+                  "C6",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-2/4-2",
+            "type": "blank",
+            "prompt": {
+              "ko": "9시·10시·11시·12시 네 시간대에 모자랐던 인원을 모두 더하세요(필요 인원 − 근무 인원).",
+              "en": "Add up how many people short you were across the four rows 9:00, 10:00, 11:00 and 12:00 (Required − Staffed)."
+            },
+            "explanation": {
+              "ko": "필요 인원 27+29+25+17, 98명에서 근무 인원 20+21+22+14, 77명을 빼면 21이에요. 네 시간대를 합쳐 21명·시간(한 사람이 한 시간 일하는 양으로 21)이 모자랐어요.",
+              "en": "Required, 27 + 29 + 25 + 17 = 98, minus Staffed, 20 + 21 + 22 + 14 = 77, is 21. Across the four rows you were 21 person-hours short (21 times one person working one hour)."
+            },
+            "template": {
+              "ko": "=SUM(G2:G5)-SUM(___)",
+              "en": "=SUM(G2:G5)-SUM(___)"
+            },
+            "chips": [
+              {
+                "ko": "F2:F5",
+                "en": "F2:F5"
+              },
+              {
+                "ko": "F2:F10",
+                "en": "F2:F10"
+              },
+              {
+                "ko": "C2:C5",
+                "en": "C2:C5"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 21,
+              "en": 21
+            }
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": {
+          "ko": "원인 가르기",
+          "en": "Telling the causes apart"
+        },
+        "points": 180,
+        "questions": [
+          {
+            "id": "case-2/5-1",
+            "type": "choice",
+            "prompt": {
+              "ko": "9시부터 11시까지 인입 콜은 720건, 예측은 570건이에요. 오전에 서비스 레벨이 무너진 원인 가운데 이 표로 바로 확인되는 것은 무엇일까요?",
+              "en": "From 9:00 to 11:00, 720 calls were offered against a forecast of 570. Of the possible reasons the morning service level broke down, which one does this table confirm directly?"
+            },
+            "explanation": {
+              "ko": "오전 세 시간에 예측보다 150건, 26% 더 들어왔어요. 근무 인원이 계획대로였더라도 모자랐을 물량이라, 먼저 월요일 아침 예측을 다시 봐요.",
+              "en": "In the three morning hours, 150 more calls came in than forecast: 26% over. That volume would have been too much even with everyone planned on shift, so look again at the Monday morning forecast first."
+            },
+            "options": [
+              {
+                "ko": "예측보다 콜이 많이 들어왔다",
+                "en": "More calls came in than forecast"
+              },
+              {
+                "ko": "처리 시간이 평소보다 길었다",
+                "en": "Handle time ran longer than usual"
+              },
+              {
+                "ko": "오전에 결근한 사람이 많았다",
+                "en": "Many people were absent that morning"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "id": "case-2/5-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "12시에는 인입 콜이 예측과 같은 150건인데 서비스 레벨이 64%였어요. 근무 인원은 11시 22명에서 14명으로 줄었고, 필요 인원은 17명이에요. 다음 주 월요일을 위해 무엇을 먼저 바꿀까요?",
+              "en": "At 12:00 offered calls matched the forecast at 150, yet the service level was 64%. Staffed fell from 22 at 11:00 to 14, and Required is 17. What do you change first for next Monday?"
+            },
+            "explanation": {
+              "ko": "12시는 물량이 예측대로였는데도 8명이 한꺼번에 자리를 비워 3명이 모자랐어요. 오전은 예측, 12시는 점심 배치로 원인이 달라요. 같은 날이라도 시간대별로 갈라 봐야 고칠 곳이 보여요.",
+              "en": "At 12:00 the volume was as forecast, yet 8 people left their seats at once and you were 3 short. The morning's cause is the forecast and 12:00's is the lunch schedule. Even within one day, you only see what to fix by splitting it hour by hour."
+            },
+            "options": [
+              {
+                "ko": "점심 시간을 둘로 나눠 배치한다",
+                "en": "Split lunch into two sittings"
+              },
+              {
+                "ko": "12시의 예측 콜을 더 높게 잡는다",
+                "en": "Raise the 12:00 call forecast"
+              },
+              {
+                "ko": "12시의 서비스 레벨 목표를 낮춘다",
+                "en": "Lower the 12:00 service level target"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    ],
+    "bonus": {
+      "title": {
+        "ko": "매니저의 눈",
+        "en": "The manager's view"
+      },
+      "points": 125,
+      "questions": [
+        {
+          "id": "case-2/B-1",
+          "type": "blank",
+          "prompt": {
+            "ko": "오전 9시부터 11시까지 인입 콜은 예측의 몇 배였을까요? 소수 둘째 자리까지 구하세요.",
+            "en": "From 9:00 to 11:00, how many times the forecast were the offered calls? Give two decimals."
+          },
+          "explanation": {
+            "ko": "720÷570은 1.26배예요. 하루 전체로는 1660÷1520, 1.09배라 예측이 9%만 빗나간 것처럼 보여요. 예측 정확도는 하루 합계가 아니라 시간대별로 봐야 해요.",
+            "en": "720 ÷ 570 is 1.26 times. Over the whole day it is 1660 ÷ 1520, 1.09 times, which looks like a forecast only 9% off. Judge forecast accuracy hour by hour, not on the day's total."
+          },
+          "template": {
+            "ko": "=ROUND(SUM(C2:C4)/SUM(___), 2)",
+            "en": "=ROUND(SUM(C2:C4)/SUM(___), 2)"
+          },
+          "chips": [
+            {
+              "ko": "B2:B4",
+              "en": "B2:B4"
+            },
+            {
+              "ko": "B2:B10",
+              "en": "B2:B10"
+            },
+            {
+              "ko": "C2:C10",
+              "en": "C2:C10"
+            }
+          ],
+          "answer": 0,
+          "result": {
+            "ko": 1.26,
+            "en": 1.26
+          }
+        },
+        {
+          "id": "case-2/B-2",
+          "type": "build",
+          "prompt": {
+            "ko": "9시부터 12시까지 네 시간대에 모자랐던 21명·시간을 연장 근무로 채웠다면 비용이 얼마였을까요? 연장 근무 수당은 시간당 15,000원(예시)이에요.",
+            "en": "If overtime had covered the 21 person-hours you were short across the four rows from 9:00 to 12:00, what would it have cost? Overtime pay is 15,000 won an hour (example)."
+          },
+          "explanation": {
+            "ko": "21명·시간에 15,000원을 곱하면 315,000원이에요. 이 금액을 서비스 레벨 미달로 치르는 비용(고객 이탈, 계약의 벌금 조항)과 견주어 월요일 아침 증원을 정해요. 다만 12시의 3명·시간은 연장 근무보다 점심 배치를 고쳐서 푸는 쪽이 맞아요.",
+            "en": "21 person-hours times 15,000 won is 315,000 won. Weigh that against what missing the service level costs (customers lost, penalty clauses in the contract) when you decide on extra Monday morning staff. The 3 person-hours at 12:00, though, are better fixed by rescheduling lunch than by overtime."
+          },
+          "cards": {
+            "ko": [
+              "(",
+              "SUM(",
+              "G2:G5",
+              ")",
+              "-",
+              "SUM(",
+              "F2:F5",
+              ")",
+              ")",
+              "*",
+              "15000"
+            ],
+            "en": [
+              "(",
+              "SUM(",
+              "G2:G5",
+              ")",
+              "-",
+              "SUM(",
+              "F2:F5",
+              ")",
+              ")",
+              "*",
+              "15000"
+            ]
+          },
+          "decoys": {
+            "ko": [
+              "F2:F10"
+            ],
+            "en": [
+              "F2:F10"
+            ]
+          },
+          "result": {
+            "ko": 315000,
+            "en": 315000
+          },
+          "exact": true,
+          "alternatives": {
+            "ko": [
+              [
+                "15000",
+                "*",
+                "(",
+                "SUM(",
+                "G2:G5",
+                ")",
+                "-",
+                "SUM(",
+                "F2:F5",
+                ")",
+                ")"
+              ]
+            ],
+            "en": [
+              [
+                "15000",
+                "*",
+                "(",
+                "SUM(",
+                "G2:G5",
+                ")",
+                "-",
+                "SUM(",
+                "F2:F5",
+                ")",
+                ")"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-3",
+    "title": {
+      "ko": "이번 달 QA 점수표",
+      "en": "This month's QA scores"
+    },
+    "briefing": [
+      {
+        "ko": "월말 품질 회의를 앞두고 이번 달 QA 평가 12건이 정리돼 왔어요. 한 줄이 평가 한 건이에요.",
+        "en": "Ahead of the month-end quality meeting, this month's 12 QA evaluations have come in. One row is one evaluation."
+      },
+      {
+        "ko": "총점은 응대 40점, 정확성 40점, 절차 20점을 더한 100점 만점이고, 목표(예시)는 85점 이상이에요.",
+        "en": "The total is out of 100: Soft skills 40, Accuracy 40 and Process 20 added together. The target (example) is 85 or more."
+      },
+      {
+        "ko": "B팀 점수가 낮다는 보고가 올라왔어요. 팀의 차이인지, 다른 것이 섞여 있는지 표에서 확인해 보세요.",
+        "en": "It has been reported that Team B scores low. Check in the table whether it is a difference between the teams or whether something else is mixed in."
+      }
+    ],
+    "levels": [
+      {
+        "n": 1,
+        "title": {
+          "ko": "표 읽기",
+          "en": "Reading the table"
+        },
+        "points": 40,
+        "questions": [
+          {
+            "id": "case-3/1-1",
+            "type": "cell",
+            "prompt": {
+              "ko": "정우 평가자가 민호 상담사를 평가한 총점 칸을 누르세요.",
+              "en": "Tap the cell with the total Jeongwu gave Minho."
+            },
+            "explanation": {
+              "ko": "민호는 6행과 7행에 있고, 평가자가 정우인 줄은 7행이에요. 총점은 G열이라 G7, 83점이에요.",
+              "en": "Minho is in rows 6 and 7, and the row where the evaluator is Jeongwu is row 7. Total is column G, so it's G7: 83."
+            },
+            "answer": "G7"
+          },
+          {
+            "id": "case-3/1-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "총점(G열)은 어떻게 만들어진 값일까요?",
+              "en": "How is Total (column G) made?"
+            },
+            "explanation": {
+              "ko": "2행은 응대 36, 정확성 37, 절차 18을 더해 91점이에요. 어느 항목에서 점수가 갈리는지는 D·E·F열을 따로 봐야 알 수 있어요.",
+              "en": "Row 2 adds Soft skills 36, Accuracy 37 and Process 18 to make 91. To see which item the scores split on, you have to look at columns D, E and F separately."
+            },
+            "options": [
+              {
+                "ko": "세 항목 점수의 합",
+                "en": "The sum of the three items"
+              },
+              {
+                "ko": "세 항목 점수의 평균",
+                "en": "The average of the three items"
+              },
+              {
+                "ko": "가장 높은 항목 점수",
+                "en": "The highest of the three items"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": {
+          "ko": "팀별 평균",
+          "en": "Team averages"
+        },
+        "points": 60,
+        "questions": [
+          {
+            "id": "case-3/2-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "A팀의 평균 총점을 소수 첫째 자리까지 구하세요.",
+              "en": "Find Team A's average total to one decimal."
+            },
+            "explanation": {
+              "ko": "A팀 여섯 건의 합 535를 6으로 나누면 89.17, 반올림해 89.2점이에요.",
+              "en": "Team A's six totals add up to 535; divided by 6 that is 89.17, which rounds to 89.2."
+            },
+            "template": {
+              "ko": "=ROUND(AVERAGEIFS(G2:G13, ___, \"A팀\"), 1)",
+              "en": "=ROUND(AVERAGEIFS(G2:G13, ___, \"Team A\"), 1)"
+            },
+            "chips": [
+              {
+                "ko": "B2:B13",
+                "en": "B2:B13"
+              },
+              {
+                "ko": "C2:C13",
+                "en": "C2:C13"
+              },
+              {
+                "ko": "A2:A13",
+                "en": "A2:A13"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 89.2,
+              "en": 89.2
+            }
+          },
+          {
+            "id": "case-3/2-2",
+            "type": "build",
+            "prompt": {
+              "ko": "B팀의 평균 총점을 소수 첫째 자리까지 구하세요.",
+              "en": "Find Team B's average total to one decimal."
+            },
+            "explanation": {
+              "ko": "B팀 여섯 건의 합 499를 6으로 나누면 83.17, 83.2점이에요. A팀보다 6점 낮고 목표 85점에도 못 미쳐요.",
+              "en": "Team B's six totals add up to 499; divided by 6 that is 83.17, or 83.2. That is 6 points under Team A and short of the 85 target too."
+            },
+            "cards": {
+              "ko": [
+                "ROUND(",
+                "AVERAGEIFS(",
+                "G2:G13",
+                ",",
+                "B2:B13",
+                ",",
+                "\"B팀\"",
+                ")",
+                ",",
+                "1",
+                ")"
+              ],
+              "en": [
+                "ROUND(",
+                "AVERAGEIFS(",
+                "G2:G13",
+                ",",
+                "B2:B13",
+                ",",
+                "\"Team B\"",
+                ")",
+                ",",
+                "1",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "C2:C13"
+              ],
+              "en": [
+                "C2:C13"
+              ]
+            },
+            "result": {
+              "ko": 83.2,
+              "en": 83.2
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": {
+          "ko": "평가자별로 다시 보기",
+          "en": "Looking again by evaluator"
+        },
+        "points": 100,
+        "questions": [
+          {
+            "id": "case-3/3-1",
+            "type": "build",
+            "prompt": {
+              "ko": "정우 평가자가 준 총점의 평균을 소수 첫째 자리까지 구하세요.",
+              "en": "Find the average of the totals Jeongwu gave, to one decimal."
+            },
+            "explanation": {
+              "ko": "정우 평가자의 여섯 건은 평균 82점이에요. 같은 방법으로 구한 한별 평가자의 평균은 90.3점으로, 8점 넘게 차이 나요.",
+              "en": "Jeongwu's six evaluations average 82. Hanbyeol's, worked out the same way, average 90.3: more than 8 points apart."
+            },
+            "cards": {
+              "ko": [
+                "ROUND(",
+                "AVERAGEIFS(",
+                "G2:G13",
+                ",",
+                "C2:C13",
+                ",",
+                "\"정우\"",
+                ")",
+                ",",
+                "1",
+                ")"
+              ],
+              "en": [
+                "ROUND(",
+                "AVERAGEIFS(",
+                "G2:G13",
+                ",",
+                "C2:C13",
+                ",",
+                "\"Jeongwu\"",
+                ")",
+                ",",
+                "1",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "B2:B13"
+              ],
+              "en": [
+                "B2:B13"
+              ]
+            },
+            "result": {
+              "ko": 82,
+              "en": 82
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          },
+          {
+            "id": "case-3/3-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "B팀 평균(83.2)이 A팀(89.2)보다 낮아요. 그런데 B팀 평가 6건 중 5건은 정우 평가자가, A팀 평가 6건 중 5건은 한별 평가자가 했어요. 팀 점수 차이를 어떻게 읽어야 할까요?",
+              "en": "Team B's average (83.2) is lower than Team A's (89.2). But Jeongwu did 5 of Team B's 6 evaluations, and Hanbyeol did 5 of Team A's 6. How should you read the gap between the teams?"
+            },
+            "explanation": {
+              "ko": "팀과 평가자가 거의 겹쳐 있어서, 6점 차이가 팀 때문인지 평가자 때문인지 가를 수 없어요. 같은 상담사를 두 평가자가 모두 평가한 줄을 찾아봐야 해요.",
+              "en": "Team and evaluator overlap almost completely, so you can't separate whether the 6 points come from the team or the evaluator. Look for rows where both evaluators scored the same agent."
+            },
+            "options": [
+              {
+                "ko": "아직 팀 차이라고 단정할 수 없다",
+                "en": "You can't yet call it a team gap"
+              },
+              {
+                "ko": "B팀의 응대 품질이 A팀보다 낮다",
+                "en": "Team B's soft skills are weaker"
+              },
+              {
+                "ko": "정우 평가자의 채점이 잘못되었다",
+                "en": "Jeongwu's scoring is simply wrong"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": {
+          "ko": "같은 상담사로 견주기",
+          "en": "Comparing on the same agent"
+        },
+        "points": 120,
+        "questions": [
+          {
+            "id": "case-3/4-1",
+            "type": "build",
+            "prompt": {
+              "ko": "민호 상담사는 한별 평가자(6행)와 정우 평가자(7행)에게 모두 평가받았어요. 두 총점의 차이가 5점(예시) 이상이면 \"보정 필요\", 아니면 \"양호\"로 판정하세요.",
+              "en": "Minho was scored by both Hanbyeol (row 6) and Jeongwu (row 7). Show \"Calibrate\" if the two totals are 5 points (example) or more apart, and \"OK\" if not."
+            },
+            "explanation": {
+              "ko": "같은 상담사인데 91점과 83점으로 8점 차이예요. 소희 상담사(12·13행)도 81점과 90점으로 9점 차이라, 평가자 기준이 다르다는 쪽에 무게가 실려요. 같은 평가자가 한 상담사를 두 번 평가한 줄은 2~3점 차이에 그쳐요.",
+              "en": "It's the same agent, yet the totals are 91 and 83: 8 points apart. Sohee (rows 12 and 13) is 9 points apart too, at 81 and 90, which points to the evaluators working to different standards. Where the same evaluator scored one agent twice, the totals are only 2 to 3 points apart."
+            },
+            "cards": {
+              "ko": [
+                "IF(",
+                "G6",
+                "-",
+                "G7",
+                ">=",
+                "5",
+                ",",
+                "\"보정 필요\"",
+                ",",
+                "\"양호\"",
+                ")"
+              ],
+              "en": [
+                "IF(",
+                "G6",
+                "-",
+                "G7",
+                ">=",
+                "5",
+                ",",
+                "\"Calibrate\"",
+                ",",
+                "\"OK\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "G13"
+              ],
+              "en": [
+                "G13"
+              ]
+            },
+            "result": {
+              "ko": "보정 필요",
+              "en": "Calibrate"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "IF(",
+                  "5",
+                  "<=",
+                  "G6",
+                  "-",
+                  "G7",
+                  ",",
+                  "\"보정 필요\"",
+                  ",",
+                  "\"양호\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "IF(",
+                  "5",
+                  "<=",
+                  "G6",
+                  "-",
+                  "G7",
+                  ",",
+                  "\"Calibrate\"",
+                  ",",
+                  "\"OK\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-3/4-2",
+            "type": "blank",
+            "prompt": {
+              "ko": "정우 평가자가 준 응대 항목의 평균을 소수 첫째 자리까지 구하세요.",
+              "en": "Find the average Jeongwu gave for Soft skills, to one decimal."
+            },
+            "explanation": {
+              "ko": "응대 항목은 정우 28.2점, 한별 36.0점으로 8점 가까이 달라요. 정확성은 두 평가자 모두 36.2점으로 같아요. 차이는 응대 항목 하나에 몰려 있어요.",
+              "en": "For Soft skills Jeongwu averages 28.2 and Hanbyeol 36.0, nearly 8 points apart. For Accuracy both average 36.2. The gap sits in the Soft skills item alone."
+            },
+            "template": {
+              "ko": "=ROUND(AVERAGEIFS(___, C2:C13, \"정우\"), 1)",
+              "en": "=ROUND(AVERAGEIFS(___, C2:C13, \"Jeongwu\"), 1)"
+            },
+            "chips": [
+              {
+                "ko": "D2:D13",
+                "en": "D2:D13"
+              },
+              {
+                "ko": "E2:E13",
+                "en": "E2:E13"
+              },
+              {
+                "ko": "F2:F13",
+                "en": "F2:F13"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 28.2,
+              "en": 28.2
+            }
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": {
+          "ko": "보고하기 전에",
+          "en": "Before you report"
+        },
+        "points": 180,
+        "questions": [
+          {
+            "id": "case-3/5-1",
+            "type": "choice",
+            "prompt": {
+              "ko": "=COUNTIFS(G2:G13, \"<85\")는 6이에요. 이 6은 무엇의 수일까요?",
+              "en": "=COUNTIFS(G2:G13, \"<85\") gives 6. What is that 6 a count of?"
+            },
+            "explanation": {
+              "ko": "한 줄이 평가 한 건이라 COUNTIFS는 건수를 세요. \"목표 미달 상담사 6명\"이라고 보고하면 틀려요. 무엇을 세는 표인지 먼저 확인해요.",
+              "en": "One row is one evaluation, so COUNTIFS counts evaluations. Reporting \"6 agents under target\" would be wrong. Check what the table counts first."
+            },
+            "options": [
+              {
+                "ko": "85점 미만인 평가 건수",
+                "en": "Evaluations under 85"
+              },
+              {
+                "ko": "85점 미만인 상담사 수",
+                "en": "Agents scoring under 85"
+              },
+              {
+                "ko": "85점 미만인 평가자 수",
+                "en": "Evaluators under 85"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "id": "case-3/5-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "B팀 팀장에게 코칭 계획을 요청하기 전에 무엇을 먼저 할까요?",
+              "en": "What do you do first, before you ask Team B's TL for a coaching plan?"
+            },
+            "explanation": {
+              "ko": "점수 차이가 응대 항목에서, 평가자에 따라 갈려요. 두 평가자가 같은 콜을 함께 듣고 응대 항목의 기준을 맞추는 캘리브레이션이 먼저예요. 그 뒤에도 B팀이 낮으면 그때 코칭 계획을 세워요.",
+              "en": "The scores split on the Soft skills item, and by evaluator. Calibration comes first: both evaluators listen to the same calls together and agree the standard for Soft skills. If Team B is still low after that, plan the coaching then."
+            },
+            "options": [
+              {
+                "ko": "두 평가자가 같은 콜로 응대 기준을 맞춘다",
+                "en": "Have both evaluators align on the same calls"
+              },
+              {
+                "ko": "B팀 전원에게 응대 재교육을 진행한다",
+                "en": "Retrain everyone in Team B on soft skills"
+              },
+              {
+                "ko": "정우 평가자의 이번 달 평가를 무효로 한다",
+                "en": "Void all of Jeongwu's evaluations this month"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    ],
+    "bonus": {
+      "title": {
+        "ko": "매니저의 눈",
+        "en": "The manager's view"
+      },
+      "points": 125,
+      "questions": [
+        {
+          "id": "case-3/B-1",
+          "type": "blank",
+          "prompt": {
+            "ko": "프로젝트 전체의 평균 총점을 소수 첫째 자리까지 구하세요.",
+            "en": "Find the average total for the whole project, to one decimal."
+          },
+          "explanation": {
+            "ko": "전체 평균은 86.2점으로 목표 85점을 넘어요. 하지만 한별 평가자가 매긴 6건은 평균 90.3점, 정우 평가자가 매긴 6건은 82점이에요. 같은 상담사도 평가자에 따라 8~9점씩 갈렸으니, 고객사에 보고하는 숫자가 누가 평가했느냐에 따라 목표를 넘기도 하고 못 넘기도 해요.",
+            "en": "The overall average is 86.2, over the 85 target. But the 6 evaluations Hanbyeol scored average 90.3 and the 6 Jeongwu scored average 82. The same agent came out 8 to 9 points apart depending on the evaluator, so the number you report to the client clears the target or misses it depending on who did the scoring."
+          },
+          "template": {
+            "ko": "=ROUND(AVERAGE(___), 1)",
+            "en": "=ROUND(AVERAGE(___), 1)"
+          },
+          "chips": [
+            {
+              "ko": "G2:G13",
+              "en": "G2:G13"
+            },
+            {
+              "ko": "D2:D13",
+              "en": "D2:D13"
+            },
+            {
+              "ko": "E2:E13",
+              "en": "E2:E13"
+            }
+          ],
+          "answer": 0,
+          "result": {
+            "ko": 86.2,
+            "en": 86.2
+          }
+        },
+        {
+          "id": "case-3/B-2",
+          "type": "build",
+          "prompt": {
+            "ko": "A팀 평가 6건 가운데 한별 평가자가 한 건수를 세세요.",
+            "en": "Count how many of Team A's 6 evaluations Hanbyeol did."
+          },
+          "explanation": {
+            "ko": "A팀은 6건 중 5건을 한별 평가자가, B팀은 6건 중 5건을 정우 평가자가 했어요. 평가자를 팀에 붙여 두면 팀 점수와 평가자 기준이 섞여요. 다음 달부터 평가자를 팀에 엇갈려 배정하면 팀 점수와 평가자 기준이 섞이는 일은 막을 수 있어요. 기준 차이 자체는 정기 캘리브레이션으로 맞춰요.",
+            "en": "Hanbyeol did 5 of Team A's 6 evaluations, and Jeongwu did 5 of Team B's 6. Tie an evaluator to a team and team scores get mixed with the evaluator's standard. Cross-assign evaluators across teams from next month and team scores stop getting mixed with an evaluator's standard. The gap in standards itself is closed by regular calibration."
+          },
+          "cards": {
+            "ko": [
+              "COUNTIFS(",
+              "B2:B13",
+              ",",
+              "\"A팀\"",
+              ",",
+              "C2:C13",
+              ",",
+              "\"한별\"",
+              ")"
+            ],
+            "en": [
+              "COUNTIFS(",
+              "B2:B13",
+              ",",
+              "\"Team A\"",
+              ",",
+              "C2:C13",
+              ",",
+              "\"Hanbyeol\"",
+              ")"
+            ]
+          },
+          "decoys": {
+            "ko": [
+              "\"정우\""
+            ],
+            "en": [
+              "\"Jeongwu\""
+            ]
+          },
+          "result": {
+            "ko": 5,
+            "en": 5
+          },
+          "exact": true,
+          "alternatives": {
+            "ko": [
+              [
+                "COUNTIFS(",
+                "C2:C13",
+                ",",
+                "\"한별\"",
+                ",",
+                "B2:B13",
+                ",",
+                "\"A팀\"",
+                ")"
+              ]
+            ],
+            "en": [
+              [
+                "COUNTIFS(",
+                "C2:C13",
+                ",",
+                "\"Hanbyeol\"",
+                ",",
+                "B2:B13",
+                ",",
+                "\"Team A\"",
+                ")"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "case-4",
+    "title": {
+      "ko": "이번 달 근태·결근 표",
+      "en": "This month's attendance and absence"
+    },
+    "briefing": [
+      {
+        "ko": "월말이에요. 세 팀 상담사 12명의 이번 달 근태 기록이 정리돼 왔어요. 한 줄이 상담사 한 명이에요.",
+        "en": "It's the end of the month. This month's attendance record for the 12 agents in your three teams has come in. One row is one agent."
+      },
+      {
+        "ko": "결근율은 결근(일)을 예정(일)로 나눈 값이고, 이 센터의 관리 기준(예시)은 5% 이하예요. 결근(일)은 연차처럼 미리 정한 휴무를 뺀, 예정에 없던 결근이에요. 월·금 결근은 결근한 날 가운데 월요일이나 금요일이었던 날 수예요.",
+        "en": "The absence rate is Absent (days) divided by Scheduled (days), and this center's limit (example) is 5% or less. Absent (days) counts unplanned absence, not booked leave. Mon/Fri absent is how many of the days absent fell on a Monday or a Friday."
+      },
+      {
+        "ko": "C팀 결근이 많다는 이야기가 있어요. 팀 전체의 일인지, 누구의 일인지 표에서 확인해 보세요.",
+        "en": "Word is that Team C has a lot of absence. Check in the table whether it is the whole team's or someone's in particular."
+      }
+    ],
+    "levels": [
+      {
+        "n": 1,
+        "title": {
+          "ko": "표 읽기",
+          "en": "Reading the table"
+        },
+        "points": 40,
+        "questions": [
+          {
+            "id": "case-4/1-1",
+            "type": "cell",
+            "prompt": {
+              "ko": "사번 S09의 결근 일수 칸을 누르세요.",
+              "en": "Tap the cell with S09's days absent."
+            },
+            "explanation": {
+              "ko": "S09는 10행이고 결근(일)은 D열이라 D10, 6일이에요.",
+              "en": "S09 is in row 10 and Absent (days) is column D, so it's D10: 6 days."
+            },
+            "answer": "D10"
+          },
+          {
+            "id": "case-4/1-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "한 사람의 결근율은 어떻게 구할까요?",
+              "en": "How do you work out one person's absence rate?"
+            },
+            "explanation": {
+              "ko": "일하기로 한 날 가운데 빠진 날의 비율이에요. S09는 6÷20, 30%예요.",
+              "en": "It is the share of the days they were due to work that they missed. For S09 that is 6 ÷ 20, 30%."
+            },
+            "options": [
+              {
+                "ko": "결근(일) ÷ 예정(일)",
+                "en": "Absent (days) ÷ Scheduled (days)"
+              },
+              {
+                "ko": "결근(일) ÷ 지각(회)",
+                "en": "Absent (days) ÷ Late (times)"
+              },
+              {
+                "ko": "예정(일) ÷ 결근(일)",
+                "en": "Scheduled (days) ÷ Absent (days)"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": {
+          "ko": "팀별로 모으기",
+          "en": "Gathering by team"
+        },
+        "points": 60,
+        "questions": [
+          {
+            "id": "case-4/2-1",
+            "type": "blank",
+            "prompt": {
+              "ko": "C팀의 결근 일수를 모두 더하세요.",
+              "en": "Add up Team C's days absent."
+            },
+            "explanation": {
+              "ko": "C팀 네 명의 결근 6+0+1+1은 8일이에요.",
+              "en": "The four people in Team C were absent 6 + 0 + 1 + 1, 8 days."
+            },
+            "template": {
+              "ko": "=SUMIFS(___, B2:B13, \"C팀\")",
+              "en": "=SUMIFS(___, B2:B13, \"Team C\")"
+            },
+            "chips": [
+              {
+                "ko": "D2:D13",
+                "en": "D2:D13"
+              },
+              {
+                "ko": "E2:E13",
+                "en": "E2:E13"
+              },
+              {
+                "ko": "C2:C13",
+                "en": "C2:C13"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": 8,
+              "en": 8
+            }
+          },
+          {
+            "id": "case-4/2-2",
+            "type": "build",
+            "prompt": {
+              "ko": "C팀의 결근율을 소수 첫째 자리 퍼센트로 보여 주세요. TEXT(값, \"0.0%\")는 0.114를 11.4%로 보여 줘요.",
+              "en": "Show Team C's absence rate as a percentage with one decimal. TEXT(value, \"0.0%\") shows 0.114 as 11.4%."
+            },
+            "explanation": {
+              "ko": "C팀의 결근 8일을 예정 70일로 나누면 11.4%예요. A팀 2.5%, B팀 3.8%의 세 배가 넘고, 관리 기준 5%도 넘어요.",
+              "en": "Team C's 8 days absent divided by its 70 scheduled days is 11.4%. That is more than three times Team A's 2.5% and Team B's 3.8%, and over the 5% limit."
+            },
+            "cards": {
+              "ko": [
+                "TEXT(",
+                "SUMIFS(",
+                "D2:D13",
+                ",",
+                "B2:B13",
+                ",",
+                "\"C팀\"",
+                ")",
+                "/",
+                "SUMIFS(",
+                "C2:C13",
+                ",",
+                "B2:B13",
+                ",",
+                "\"C팀\"",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ],
+              "en": [
+                "TEXT(",
+                "SUMIFS(",
+                "D2:D13",
+                ",",
+                "B2:B13",
+                ",",
+                "\"Team C\"",
+                ")",
+                "/",
+                "SUMIFS(",
+                "C2:C13",
+                ",",
+                "B2:B13",
+                ",",
+                "\"Team C\"",
+                ")",
+                ",",
+                "\"0.0%\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "\"A팀\""
+              ],
+              "en": [
+                "\"Team A\""
+              ]
+            },
+            "result": {
+              "ko": "11.4%",
+              "en": "11.4%"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [],
+              "en": []
+            }
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": {
+          "ko": "누구의 결근인지 보기",
+          "en": "Seeing whose absence it is"
+        },
+        "points": 100,
+        "questions": [
+          {
+            "id": "case-4/3-1",
+            "type": "build",
+            "prompt": {
+              "ko": "C팀에서 결근이 2일 이상인 사람은 몇 명일까요?",
+              "en": "How many people in Team C were absent 2 days or more?"
+            },
+            "explanation": {
+              "ko": "C팀에서 2일 이상 결근한 사람은 S09 한 명이에요. C팀 결근 8일 가운데 6일이 이 한 사람의 것이에요.",
+              "en": "Only one person in Team C was absent 2 days or more: S09. Of Team C's 8 days absent, 6 are that one person's."
+            },
+            "cards": {
+              "ko": [
+                "COUNTIFS(",
+                "B2:B13",
+                ",",
+                "\"C팀\"",
+                ",",
+                "D2:D13",
+                ",",
+                "\">=2\"",
+                ")"
+              ],
+              "en": [
+                "COUNTIFS(",
+                "B2:B13",
+                ",",
+                "\"Team C\"",
+                ",",
+                "D2:D13",
+                ",",
+                "\">=2\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "\">=1\""
+              ],
+              "en": [
+                "\">=1\""
+              ]
+            },
+            "result": {
+              "ko": 1,
+              "en": 1
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "COUNTIFS(",
+                  "D2:D13",
+                  ",",
+                  "\">=2\"",
+                  ",",
+                  "B2:B13",
+                  ",",
+                  "\"C팀\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "COUNTIFS(",
+                  "D2:D13",
+                  ",",
+                  "\">=2\"",
+                  ",",
+                  "B2:B13",
+                  ",",
+                  "\"Team C\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-4/3-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "S09를 빼면 C팀의 결근율은 2÷50, 4%로 다른 팀과 비슷해요. C팀 결근율 11.4%를 어떻게 읽어야 할까요?",
+              "en": "Leave S09 out and Team C's absence rate is 2 ÷ 50, 4%, much like the other teams. How should you read Team C's 11.4%?"
+            },
+            "explanation": {
+              "ko": "평균은 한 사람의 큰 값에 끌려가요. 팀 평균이 높을 때는 누가 그 값을 만들었는지 먼저 봐요.",
+              "en": "An average gets pulled by one person's large value. When a team average is high, look first at who made it so."
+            },
+            "options": [
+              {
+                "ko": "팀이 아니라 한 사람의 일에 가깝다",
+                "en": "More one person's matter than the team's"
+              },
+              {
+                "ko": "C팀 팀장의 근태 관리가 느슨하다",
+                "en": "Team C's TL is too loose on attendance"
+              },
+              {
+                "ko": "C팀 전원에게 근태 교육이 필요하다",
+                "en": "Everyone in Team C needs attendance training"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": {
+          "ko": "결근이 몰린 요일",
+          "en": "The days absence falls on"
+        },
+        "points": 120,
+        "questions": [
+          {
+            "id": "case-4/4-1",
+            "type": "build",
+            "prompt": {
+              "ko": "S09(10행)의 결근 가운데 월·금 결근이 절반 이상이면 \"패턴 확인\", 아니면 \"양호\"로 판정하세요.",
+              "en": "Show \"Check pattern\" if half or more of S09's (row 10) days absent fell on a Monday or Friday, and \"OK\" if not."
+            },
+            "explanation": {
+              "ko": "결근 6일 가운데 5일이 월요일이나 금요일이에요. 5÷6은 0.83으로 절반을 넘어 \"패턴 확인\"이에요. 월·금은 근무일의 5분의 2라 우연이라면 40% 안팎이에요.",
+              "en": "5 of the 6 days absent fell on a Monday or a Friday. 5 ÷ 6 is 0.83, over half, so it's \"Check pattern\". Monday and Friday are two of five working days, so by chance it would be about 40%."
+            },
+            "cards": {
+              "ko": [
+                "IF(",
+                "F10",
+                "/",
+                "D10",
+                ">=",
+                "0.5",
+                ",",
+                "\"패턴 확인\"",
+                ",",
+                "\"양호\"",
+                ")"
+              ],
+              "en": [
+                "IF(",
+                "F10",
+                "/",
+                "D10",
+                ">=",
+                "0.5",
+                ",",
+                "\"Check pattern\"",
+                ",",
+                "\"OK\"",
+                ")"
+              ]
+            },
+            "decoys": {
+              "ko": [
+                "C10"
+              ],
+              "en": [
+                "C10"
+              ]
+            },
+            "result": {
+              "ko": "패턴 확인",
+              "en": "Check pattern"
+            },
+            "exact": true,
+            "alternatives": {
+              "ko": [
+                [
+                  "IF(",
+                  "0.5",
+                  "<=",
+                  "F10",
+                  "/",
+                  "D10",
+                  ",",
+                  "\"패턴 확인\"",
+                  ",",
+                  "\"양호\"",
+                  ")"
+                ]
+              ],
+              "en": [
+                [
+                  "IF(",
+                  "0.5",
+                  "<=",
+                  "F10",
+                  "/",
+                  "D10",
+                  ",",
+                  "\"Check pattern\"",
+                  ",",
+                  "\"OK\"",
+                  ")"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "case-4/4-2",
+            "type": "blank",
+            "prompt": {
+              "ko": "같은 수식을 결근이 0일인 S10(11행)에 넣으면 0으로 나누게 되어 오류가 나요. 오류 대신 \"양호\"가 나오게 감싸세요.",
+              "en": "Put the same formula on S10 (row 11), who had 0 days absent, and it divides by zero and gives an error. Wrap it so that it shows \"OK\" instead of the error."
+            },
+            "explanation": {
+              "ko": "0÷0은 #DIV/0! 오류예요. IFERROR는 오류가 났을 때 보여 줄 값을 정해 줘요. 결근이 없는 사람이 섞인 표에 비율 수식을 채울 때는 0으로 나누는 줄을 먼저 생각해요.",
+              "en": "0 ÷ 0 is a #DIV/0! error. IFERROR sets what to show when there is an error. When you fill a ratio formula down a table that includes people with no absence, think first about the rows that divide by zero."
+            },
+            "template": {
+              "ko": "=___(IF(F11/D11>=0.5, \"패턴 확인\", \"양호\"), \"양호\")",
+              "en": "=___(IF(F11/D11>=0.5, \"Check pattern\", \"OK\"), \"OK\")"
+            },
+            "chips": [
+              {
+                "ko": "IFERROR",
+                "en": "IFERROR"
+              },
+              {
+                "ko": "IF",
+                "en": "IF"
+              },
+              {
+                "ko": "AND",
+                "en": "AND"
+              }
+            ],
+            "answer": 0,
+            "result": {
+              "ko": "양호",
+              "en": "OK"
+            }
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": {
+          "ko": "다음 행동 정하기",
+          "en": "Deciding the next step"
+        },
+        "points": 180,
+        "questions": [
+          {
+            "id": "case-4/5-1",
+            "type": "choice",
+            "prompt": {
+              "ko": "신입 S12(13행)의 결근율은 1÷10, 10%로 S07(2÷20)과 함께 S09 다음으로 높아요. 어떻게 읽어야 할까요?",
+              "en": "New hire S12 (row 13) has an absence rate of 1 ÷ 10, 10%, level with S07 (2 ÷ 20) as the highest after S09. How should you read it?"
+            },
+            "explanation": {
+              "ko": "예정이 10일뿐이라 하루만 빠져도 10%가 돼요. S07도 10%지만 20일 중 2일이에요. 나누는 수가 작으면 비율이 크게 흔들리니, 비율과 함께 일수도 같이 봐요.",
+              "en": "With only 10 scheduled days, one day missed already makes 10%. S07 is at 10% too, but on 2 days out of 20. A small divisor makes a rate swing a lot, so look at the days alongside the rate."
+            },
+            "options": [
+              {
+                "ko": "예정 일수가 적어 비율이 크게 나온다",
+                "en": "Few scheduled days inflate the rate"
+              },
+              {
+                "ko": "신입이라 근태 태도에 문제가 있다",
+                "en": "A new hire with an attitude problem"
+              },
+              {
+                "ko": "S09와 같은 수준으로 관리해야 한다",
+                "en": "Manage it at the same level as S09's"
+              }
+            ],
+            "answer": 0
+          },
+          {
+            "id": "case-4/5-2",
+            "type": "choice",
+            "prompt": {
+              "ko": "S09는 결근 6일 중 5일이 월·금이고 지각도 3회예요. 무엇을 먼저 할까요?",
+              "en": "5 of S09's 6 days absent fell on a Monday or Friday, and S09 was late 3 times. What do you do first?"
+            },
+            "explanation": {
+              "ko": "숫자는 패턴까지만 알려 줘요. 건강이나 가족 사정일 수도 있으니, 팀장과 함께 일대일로 사정을 먼저 듣고 그다음에 일정 조정이나 근태 절차를 정해요.",
+              "en": "The numbers only show you a pattern. It may be health or family, so first hear S09 out one to one together with the TL, and then decide on a schedule change or the attendance procedure."
+            },
+            "options": [
+              {
+                "ko": "팀장과 S09의 사정부터 듣는다",
+                "en": "Hear S09 out first, with the TL"
+              },
+              {
+                "ko": "C팀 전원에게 근태 경고를 보낸다",
+                "en": "Send everyone in Team C a warning"
+              },
+              {
+                "ko": "S09를 월·금 근무에서 빼 준다",
+                "en": "Take S09 off Monday and Friday shifts"
+              }
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    ],
+    "bonus": {
+      "title": {
+        "ko": "매니저의 눈",
+        "en": "The manager's view"
+      },
+      "points": 125,
+      "questions": [
+        {
+          "id": "case-4/B-1",
+          "type": "blank",
+          "prompt": {
+            "ko": "세 팀 전체의 결근율을 소수 첫째 자리 퍼센트로 보여 주세요.",
+            "en": "Show the absence rate for all three teams together as a percentage with one decimal."
+          },
+          "explanation": {
+            "ko": "결근 13일을 예정 230일로 나누면 5.7%예요. 관리 기준 5%를 넘지만, 13일 가운데 6일이 한 사람이에요. 프로젝트 숫자를 움직이는 것이 팀인지 사람인지에 따라 대책이 달라져요.",
+            "en": "13 days absent divided by 230 scheduled days is 5.7%. That is over the 5% limit, but 6 of the 13 days are one person's. The answer is different depending on whether it is a team or a person that moves the project's number."
+          },
+          "template": {
+            "ko": "=TEXT(SUM(D2:D13)/SUM(___), \"0.0%\")",
+            "en": "=TEXT(SUM(D2:D13)/SUM(___), \"0.0%\")"
+          },
+          "chips": [
+            {
+              "ko": "C2:C13",
+              "en": "C2:C13"
+            },
+            {
+              "ko": "E2:E13",
+              "en": "E2:E13"
+            },
+            {
+              "ko": "F2:F13",
+              "en": "F2:F13"
+            }
+          ],
+          "answer": 0,
+          "result": {
+            "ko": "5.7%",
+            "en": "5.7%"
+          }
+        },
+        {
+          "id": "case-4/B-2",
+          "type": "build",
+          "prompt": {
+            "ko": "하루에 10명이 자리에 있어야 한다면, 이 결근율에서는 몇 명을 배치해야 할까요? 소수 첫째 자리까지 구하세요.",
+            "en": "If 10 people have to be in their seats each day, how many do you need to schedule at this absence rate? Give one decimal."
+          },
+          "explanation": {
+            "ko": "10명을 (1 − 결근율)로 나누면 10.6명, 올려서 11명이에요. 결근만으로도 한 명이 더 필요해요. 결근은 Shrinkage의 한 부분일 뿐이라, 휴가·교육·코칭·휴식까지 더한 Shrinkage 전체로 나눠야 실제 배치 인원이 나와요.",
+            "en": "10 people divided by (1 − the absence rate) is 10.6, so 11 once rounded up. Absence alone already takes one more person. Absence is only one part of shrinkage: divide by the whole shrinkage (leave, training, coaching and breaks too) to get the real number to schedule."
+          },
+          "cards": {
+            "ko": [
+              "ROUND(",
+              "10",
+              "/",
+              "(",
+              "1",
+              "-",
+              "SUM(",
+              "D2:D13",
+              ")",
+              "/",
+              "SUM(",
+              "C2:C13",
+              ")",
+              ")",
+              ",",
+              "1",
+              ")"
+            ],
+            "en": [
+              "ROUND(",
+              "10",
+              "/",
+              "(",
+              "1",
+              "-",
+              "SUM(",
+              "D2:D13",
+              ")",
+              "/",
+              "SUM(",
+              "C2:C13",
+              ")",
+              ")",
+              ",",
+              "1",
+              ")"
+            ]
+          },
+          "decoys": {
+            "ko": [
+              "E2:E13"
+            ],
+            "en": [
+              "E2:E13"
+            ]
+          },
+          "result": {
+            "ko": 10.6,
+            "en": 10.6
+          },
+          "exact": true,
+          "alternatives": {
+            "ko": [],
+            "en": []
+          }
+        }
+      ]
+    }
   }
 ];
 
@@ -1203,6 +3659,216 @@ export const CASE_FEEDBACK = {
     "2": {
       "ko": "C열은 더할 숫자가 있는 열이에요. \"4주\"라는 글자는 A열에 있어요.",
       "en": "Column C holds the numbers to add. The text \"Week 4\" is in column A."
+    }
+  },
+  "case-2/1-2": {
+    "1": {
+      "ko": "이 차이는 예측이 얼마나 빗나갔는지예요. 끊긴 콜과는 달라요.",
+      "en": "That difference is how far off the forecast was. It isn't the calls that hung up."
+    },
+    "2": {
+      "ko": "이 차이는 받기는 했지만 30초를 넘겨 받은 콜이에요.",
+      "en": "That difference is the calls that were answered, but after more than 30 seconds."
+    }
+  },
+  "case-2/2-1": {
+    "1": {
+      "ko": "E열은 30초 안에 받은 콜이에요. 늦게 받은 콜까지 포기 콜로 세게 돼요.",
+      "en": "Column E is calls answered within 30 seconds. This would count late answers as abandoned too."
+    },
+    "2": {
+      "ko": "B열은 예측이에요. 이 값은 예측보다 더 들어온 콜 수예요.",
+      "en": "Column B is the forecast. This gives the calls that came in over the forecast."
+    }
+  },
+  "case-2/3-2": {
+    "1": {
+      "ko": "둘 다 같은 자리에서 반올림했어요. 나누는 수가 1660과 1578로 달라요.",
+      "en": "Both were rounded at the same place. The divisors differ: 1660 and 1578."
+    },
+    "2": {
+      "ko": "두 계산 모두 9시부터 17시까지 아홉 줄을 다 썼어요.",
+      "en": "Both sums used all nine rows, 9:00 to 17:00."
+    }
+  },
+  "case-2/4-2": {
+    "1": {
+      "ko": "근무 인원을 17시까지 다 더했어요. 필요 인원과 같은 네 줄만 써야 해요.",
+      "en": "This adds Staffed all the way to 17:00. Use the same four rows as Required."
+    },
+    "2": {
+      "ko": "C열은 인입 콜이에요. 근무 인원은 F열에 있어요.",
+      "en": "Column C is Offered. Staffed is in column F."
+    }
+  },
+  "case-2/5-1": {
+    "1": {
+      "ko": "이 표에는 처리 시간이 없어요. 그럴 수도 있지만 다른 자료로 확인해야 해요.",
+      "en": "This table has no handle time. It may be so, but you'd need other data to check."
+    },
+    "2": {
+      "ko": "표에는 근무 인원만 있고 계획 인원이 없어서, 결근 때문인지는 알 수 없어요.",
+      "en": "The table has Staffed but no planned headcount, so it can't tell you whether absence was the cause."
+    }
+  },
+  "case-2/5-2": {
+    "1": {
+      "ko": "12시는 예측과 인입이 150건으로 같았어요. 빗나간 것은 예측이 아니라 인원이에요.",
+      "en": "At 12:00 the forecast and the offered calls were both 150. It wasn't the forecast that was off, it was the staffing."
+    },
+    "2": {
+      "ko": "목표를 낮춰도 고객이 기다리는 시간은 그대로예요. 인원 배치를 먼저 고쳐요.",
+      "en": "Lower the target and customers wait just as long. Fix the staffing first."
+    }
+  },
+  "case-2/B-1": {
+    "1": {
+      "ko": "예측을 하루 전체로 더했어요. 인입 콜과 같은 세 줄만 써야 해요.",
+      "en": "This adds the forecast for the whole day. Use the same three rows as Offered."
+    },
+    "2": {
+      "ko": "C열은 인입 콜이에요. 예측은 B열에 있어요.",
+      "en": "Column C is Offered. The forecast is in column B."
+    }
+  },
+  "case-3/1-2": {
+    "1": {
+      "ko": "2행의 세 항목 평균은 30.3점이에요. 총점 91은 36+37+18이에요.",
+      "en": "The three items in row 2 average 30.3. The total of 91 is 36 + 37 + 18."
+    },
+    "2": {
+      "ko": "2행에서 가장 높은 항목은 정확성 37점이에요. 총점은 91점이에요.",
+      "en": "The highest item in row 2 is Accuracy at 37. The total is 91."
+    }
+  },
+  "case-3/2-1": {
+    "1": {
+      "ko": "C열은 평가자예요. \"A팀\"이라는 글자는 B열에 있어요.",
+      "en": "Column C is the evaluator. The text \"Team A\" is in column B."
+    },
+    "2": {
+      "ko": "A열은 상담사 이름이에요. 팀은 B열에 있어요.",
+      "en": "Column A is the agent's name. The team is in column B."
+    }
+  },
+  "case-3/3-2": {
+    "1": {
+      "ko": "그럴 수도 있지만, 평가자가 달라서 생긴 차이와 구분되지 않아요.",
+      "en": "It may be so, but you can't tell it apart from a gap that comes from having different evaluators."
+    },
+    "2": {
+      "ko": "누가 맞는지는 이 표로 알 수 없어요. 두 사람의 기준이 다르다는 것까지만 보여요.",
+      "en": "This table can't tell you who is right. It shows only that the two score to different standards."
+    }
+  },
+  "case-3/4-2": {
+    "1": {
+      "ko": "E열은 정확성이에요. 응대 항목은 D열에 있어요.",
+      "en": "Column E is Accuracy. Soft skills is column D."
+    },
+    "2": {
+      "ko": "F열은 절차예요. 응대 항목은 D열에 있어요.",
+      "en": "Column F is Process. Soft skills is column D."
+    }
+  },
+  "case-3/5-1": {
+    "1": {
+      "ko": "유나와 태윤은 두 줄씩 들어 있어요. 상담사로 세면 민호, 유나, 태윤, 소희 네 명이에요.",
+      "en": "Yuna and Taeyun are each in two rows. Counted as agents it is four: Minho, Yuna, Taeyun and Sohee."
+    },
+    "2": {
+      "ko": "평가자는 한별과 정우 두 명뿐이에요. 6은 줄의 수예요.",
+      "en": "There are only two evaluators, Hanbyeol and Jeongwu. The 6 is a count of rows."
+    }
+  },
+  "case-3/5-2": {
+    "1": {
+      "ko": "평가 기준이 다른 채로 재교육하면, 다음 달에도 같은 차이가 다시 나와요.",
+      "en": "Retrain while the standards still differ and the same gap comes back next month."
+    },
+    "2": {
+      "ko": "어느 쪽 기준이 맞는지 아직 몰라요. 한쪽을 지우기 전에 기준부터 맞춰요.",
+      "en": "You don't know yet whose standard is right. Align the standard before you throw one side out."
+    }
+  },
+  "case-3/B-1": {
+    "1": {
+      "ko": "D열은 응대 항목 하나예요. 총점은 G열에 있어요.",
+      "en": "Column D is the Soft skills item alone. Total is column G."
+    },
+    "2": {
+      "ko": "E열은 정확성 항목 하나예요. 총점은 G열에 있어요.",
+      "en": "Column E is the Accuracy item alone. Total is column G."
+    }
+  },
+  "case-4/1-2": {
+    "1": {
+      "ko": "지각 횟수는 결근율과 상관없어요. 일하기로 한 날 수로 나눠요.",
+      "en": "The number of late arrivals has nothing to do with the absence rate. Divide by the days they were due to work."
+    },
+    "2": {
+      "ko": "거꾸로 나누면 며칠에 한 번 결근했는지가 돼요. 결근이 0일이면 계산도 안 돼요.",
+      "en": "Divide the other way round and you get one absence every so many days. With 0 days absent it can't even be worked out."
+    }
+  },
+  "case-4/2-1": {
+    "1": {
+      "ko": "E열은 지각(회)예요. 결근(일)은 D열에 있어요.",
+      "en": "Column E is Late (times). Absent (days) is column D."
+    },
+    "2": {
+      "ko": "C열은 예정(일)이에요. 결근(일)은 D열에 있어요.",
+      "en": "Column C is Scheduled (days). Absent (days) is column D."
+    }
+  },
+  "case-4/3-2": {
+    "1": {
+      "ko": "나머지 세 명의 결근율은 4%로 다른 팀과 비슷해요. 팀 관리의 문제로 보기 어려워요.",
+      "en": "The other three have an absence rate of 4%, much like the other teams. It's hard to call that a team management problem."
+    },
+    "2": {
+      "ko": "결근 8일 중 6일이 한 사람이에요. 전원 교육은 문제없는 세 명의 시간을 써요.",
+      "en": "6 of the 8 days absent are one person's. Training everyone spends the time of three people who are fine."
+    }
+  },
+  "case-4/4-2": {
+    "1": {
+      "ko": "IF는 오류를 잡지 못해요. 안쪽 수식의 오류가 그대로 나와요.",
+      "en": "IF doesn't catch errors. The inner formula's error comes straight through."
+    },
+    "2": {
+      "ko": "AND는 조건이 모두 참인지 볼 뿐이에요. 오류는 그대로 남아요.",
+      "en": "AND only checks whether every condition is true. The error stays."
+    }
+  },
+  "case-4/5-1": {
+    "1": {
+      "ko": "결근은 하루뿐이에요. 하루로 태도를 판단하기는 일러요.",
+      "en": "It was a single day absent. One day is too little to judge attitude on."
+    },
+    "2": {
+      "ko": "S09는 6일, S12는 1일이에요. 비율만 보면 비슷해 보여도 일수는 크게 달라요.",
+      "en": "S09 was absent 6 days and S12 1 day. The rates look alike, but the days are far apart."
+    }
+  },
+  "case-4/5-2": {
+    "1": {
+      "ko": "나머지 세 명은 문제가 없어요. 전원 경고는 엉뚱한 사람에게 가요.",
+      "en": "The other three have done nothing wrong. A warning to everyone lands on the wrong people."
+    },
+    "2": {
+      "ko": "까닭을 모른 채 일정부터 바꾸면 같은 일이 다른 요일로 옮겨 갈 수 있어요.",
+      "en": "Change the schedule without knowing the reason and the same thing may just move to other days."
+    }
+  },
+  "case-4/B-1": {
+    "1": {
+      "ko": "E열은 지각(회)예요. 예정(일)은 C열에 있어요.",
+      "en": "Column E is Late (times). Scheduled (days) is column C."
+    },
+    "2": {
+      "ko": "F열은 월·금 결근이에요. 예정(일)은 C열에 있어요.",
+      "en": "Column F is Mon/Fri absent. Scheduled (days) is column C."
     }
   }
 };
