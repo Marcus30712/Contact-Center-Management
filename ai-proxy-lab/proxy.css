@@ -1,0 +1,68 @@
+/* AI Proxy Lab. Builds on the Staffing Lab's sliders, tabs and folded note. */
+.px-body { display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.px-body h2 { font-size: 1.05rem; color: var(--accent); margin: 0 0 10px; }
+.px-card { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.px-card h2 { margin: 0; }
+
+/* channel switch */
+.px-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: var(--accent-soft); }
+.px-channel {
+  min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.px-channel[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.px-channel:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+/* the four steps: a real sequence, so they are numbered */
+.px-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 14px; }
+.px-steps > li { counter-increment: step; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; }
+.px-steps > li::before {
+  content: counter(step); grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; background: var(--accent-soft); color: var(--accent);
+}
+.px-steps > li:nth-child(3)::before { background: var(--accent); color: var(--on-accent); }
+.px-steps h3 { margin: 3px 0 2px; font-size: 0.98rem; }
+.px-steps p { margin: 0; line-height: 1.6; max-width: 62ch; }
+.px-field-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); font-size: 0.9rem; line-height: 1.6; }
+
+/* practice */
+.px-practice-intro, .px-progress { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.px-situation { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.6; max-width: 62ch; }
+.px-answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .px-answers { grid-template-columns: 1fr; } }
+.px-answers .btn { min-height: 48px; }
+.px-answers .btn[data-picked] { opacity: 1; }
+.px-answers .btn[data-picked="right"] { border-color: var(--good); background: var(--good-soft); color: var(--ink); }
+.px-answers .btn[data-picked="wrong"] { border-color: var(--bad); background: var(--bad-soft); color: var(--ink); }
+.px-feedback { margin: 0; line-height: 1.6; }
+.px-feedback:empty { display: none; }
+.px-feedback[data-result] { padding: 10px 12px; border-radius: 12px; border-left: 4px solid var(--good); background: var(--good-soft); }
+.px-feedback[data-result="wrong"] { border-left-color: var(--bad); background: var(--bad-soft); }
+.px-practice > .btn { align-self: flex-start; }
+.px-score { margin: 0; font-size: 1.15rem; font-weight: 800; }
+
+/* team leader screen */
+.px-verdict {
+  margin: 0; padding: 12px 14px; border-radius: 14px; font-weight: 700; line-height: 1.5;
+  background: var(--accent-soft); color: var(--ink); border-left: 4px solid var(--accent);
+}
+.px-example { margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+.px-table-note, .px-center-note { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+.px-table-wrap { overflow-x: auto; }
+.px-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.px-table th, .px-table td { padding: 8px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.px-table th:first-child { text-align: left; }
+.px-table thead th { white-space: normal; font-weight: 600; color: var(--muted); font-size: 0.82rem; vertical-align: bottom; }
+.px-table td[data-cell="verified"] { font-weight: 700; color: var(--accent); }
+.px-table tr[data-row="total"] th, .px-table tr[data-row="total"] td { border-bottom: 0; font-weight: 800; }
+/* narrow screens: each channel becomes a small block, with the column name beside each number */
+@media (max-width: 560px) {
+  .px-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .px-table, .px-table tbody, .px-table tr { display: block; }
+  .px-table tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .px-table tr[data-row="total"] { border-bottom: 0; }
+  .px-table th[scope="row"] { display: block; border: 0; padding: 0 0 4px; font-size: 0.98rem; }
+  .px-table td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 2px 0; }
+  .px-table td::before { content: attr(data-label); color: var(--muted); font-weight: 400; white-space: normal; text-align: left; }
+  .px-table td:empty { display: none; }
+}

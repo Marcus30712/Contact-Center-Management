@@ -83,6 +83,8 @@ export const BROWSE = [
     '문의량, 처리 시간, 인원, Shrinkage를 움직여 보며 필요한 인원을 익힙니다.', 'Move volume, handle time, headcount and Shrinkage to see how required staff is worked out.'),
   card('./recovery-lab/', '회복 시간 실험실', 'Recovery Lab',
     '힘든 콜 뒤 회복 시간을 줄 때와 안 줄 때의 서비스 레벨, 결근, 퇴사 비용을 비교해 봅니다.', 'Compare service level, absence and attrition cost with and without recovery time after hard calls.'),
+  card('./ai-proxy-lab/', 'AI 대리인 응대 실험실', 'AI Proxy Lab',
+    '고객 대신 AI 비서가 연락해 올 때의 채널별 응대 절차를 연습하고, 그 절차에 드는 인원을 확인합니다.', 'Practice how to handle AI assistants that contact you for a customer, by channel, and see the staff the procedure takes.'),
   card('./glossary/', '용어집', 'Glossary',
     'AHT, Shrinkage, 직무전문가 같은 운영 용어를 한국어와 영어로 찾아봅니다.', 'Look up operations terms in Korean and English.'),
   card('./references/', '참고 자료', 'References',

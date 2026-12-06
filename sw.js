@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = '94fdddacbc40';
+const VERSION = '7d5adb6281a5';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -79,6 +79,15 @@ const PRECACHE = [
   "agent/lessons/08-growth.js",
   "agent/lessons/index.js",
   "agent/ui.js",
+  "ai-proxy-lab/",
+  "ai-proxy-lab/index.html",
+  "ai-proxy-lab/lab.js",
+  "ai-proxy-lab/model.js",
+  "ai-proxy-lab/proxy.css",
+  "ai-proxy-lab/proxy.js",
+  "ai-proxy-lab/render-agent.js",
+  "ai-proxy-lab/render-manager.js",
+  "ai-proxy-lab/text.js",
   "am-guide/",
   "am-guide/app.js",
   "am-guide/data.js",

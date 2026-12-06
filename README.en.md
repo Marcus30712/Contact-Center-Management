@@ -37,6 +37,7 @@ A learning app for getting ready for your next contact center role, from agent t
 | TL SOP Library | [`sop-library/`](sop-library/) | Lessons that walk through the SOPs a team lead needs to know, step by step (Korean/English) |
 | Codex One-Pagers | [`codex/`](codex/) | The four chapters of the Codex (operations optimisation principles, the five core teams, the career matrix, daily work by role), one page each; tap for detail (Korean/English) |
 | Staffing Lab | [`staffing-calculator/`](staffing-calculator/) | A practice screen to learn staffing with sliders (one-hour interval), and a channel comparison tab that sets phone, chat and email side by side: staff needed, weekly/monthly hours and overtime. The maths is in `staffing-calculator/erlang.js` and `channels.js` |
+| AI Proxy Lab | [`ai-proxy-lab/`](ai-proxy-lab/) | An agent screen to practice handling AI assistants that contact you for a customer, by phone, chat and email, and a Team Leader screen showing the staff the procedure takes and the requests it checks. The maths is in `ai-proxy-lab/model.js` |
 | Glossary | [`glossary/`](glossary/) | 51 operations terms to search and browse by category. The terms are in `glossary/terms.js` |
 | References | [`references/`](references/) | The source material (BPO Contact Center Operation Codex 2.0) and the public sources consulted |
 | Privacy Policy | [`privacy/`](privacy/) | States that the app collects no personal data and keeps records on the device only. The address used for store listings (Korean/English) |

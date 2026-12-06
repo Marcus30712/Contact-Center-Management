@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script src="../shared/theme-boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI 대리인 응대 실험실</title>
+  <meta name="description" content="고객 대신 AI 비서가 연락해 올 때의 채널별 응대 절차를 연습하고, 그 절차의 운영 숫자를 확인하는 시연 화면. A demo for practicing how to handle AI assistants that contact you for a customer, by channel, and seeing what the procedure costs.">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../agent-lifecycle/css/styles.css">
+  <link rel="stylesheet" href="../glossary/glossary.css">
+  <link rel="stylesheet" href="../staffing-calculator/calculator.css">
+  <link rel="stylesheet" href="./proxy.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b6f6b">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <span class="role-slot" data-role-slot></span>
+      <div id="lang"></div>
+    </div>
+    <main id="app"></main>
+    <noscript><p class="noscript">이 페이지는 JavaScript가 필요합니다. / This page needs JavaScript.</p></noscript>
+  </div>
+  <script type="module" src="./proxy.js"></script>
+  <script type="module" src="../shared/appbar.js"></script>
+</body>
+</html>
