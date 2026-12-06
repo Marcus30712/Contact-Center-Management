@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { PROXY_TEXT as T, fill } from '../../ai-proxy-lab/text.js';
+
+const CH = ['phone', 'chat', 'email'];
+function leaves(node, path = 'T', out = []) {
+  if (node && typeof node === 'object' && typeof node.ko === 'string') out.push([path, node]);
+  else if (Array.isArray(node)) node.forEach((n, i) => leaves(n, `${path}[${i}]`, out));
+  else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) leaves(v, `${path}.${k}`, out);
+  return out;
+}
+
+test('every line has Korean and English', () => {
+  const all = leaves(T);
+  assert.ok(all.length > 60);
+  for (const [path, x] of all) {
+    assert.ok(x.ko.trim(), `${path} ko`);
+    assert.ok(typeof x.en === 'string' && x.en.trim(), `${path} en`);
+  }
+});
+
+test('Korean lines do not chain items with a middle dot', () => {
+  for (const [path, x] of leaves(T)) assert.ok(!x.ko.includes('·'), path);
+});
+
+test('four steps, each written for the three channels', () => {
+  assert.equal(T.steps.length, 4);
+  for (const s of T.steps) for (const k of ['title', ...CH]) assert.ok(s[k].ko, k);
+  assert.match(T.steps[2].phone.ko, /인증 문자/);
+  assert.match(T.steps[2].chat.ko, /다시 인증/);
+  assert.match(T.steps[2].email.ko, /확인 메일/);
+});
+
+test('three practice situations a channel, in a different answer order each', () => {
+  assert.deepEqual(T.practice.phone.map((p) => p.answer), ['inform', 'verify', 'close']);
+  assert.deepEqual(T.practice.chat.map((p) => p.answer), ['verify', 'close', 'inform']);
+  assert.deepEqual(T.practice.email.map((p) => p.answer), ['verify', 'inform', 'close']);
+  for (const k of CH) {
+    for (const p of T.practice[k]) { assert.ok(p.situation.ko); assert.ok(p.why.ko); }
+  }
+  for (const a of ['inform', 'verify', 'close']) assert.ok(T.answer[a].ko);
+});
+
+test('the verdicts follow the approved wording', () => {
+  assert.equal(T.verdict.none.ko, '지금 가정에서는 달라지는 것이 없습니다.');
+  assert.equal(fill(T.verdict.free.ko, { n: 108 }), '하루 108건의 계정 요청이 본인 동의 확인을 거칩니다. 필요 인원은 늘지 않습니다.');
+  assert.equal(fill(T.verdict.cost.ko, { n: 300, m: 4 }), '하루 300건의 계정 요청이 본인 동의 확인을 거칩니다. 그 비용은 필요 인원 4명입니다.');
+  assert.equal(fill(T.verdict.free.en, { n: 1 }), 'Account requests that go through the check each day: 1. You need no extra staff.');
+  assert.match(T.steps[2].phone.ko, /받은 인증번호/);
+  assert.equal(T.limits.length, 3);
+  assert.equal(T.title.ko, 'AI 대리인 응대 실험실');
+});
