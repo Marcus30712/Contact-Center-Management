@@ -5,7 +5,7 @@
 **👉 [서비스 바로가기 / Open the app](https://marcus30712.github.io/Contact-Center-Management/)**
 
 <p align="center"><img src="docs/img/card-ko-01.png" alt="카드 1: 그때 알았더라면 좋았을 고객센터 이야기 — 홈 화면과 김미소" width="100%"></p>
-<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 준비하는 직급 고르기 — 상담사부터 매니저까지, 강의와 SOP 레슨 112 · 상황별 길잡이 90 · 운영 용어 51" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 직접 해 보기 — 인력 산정 실험실, 회복 시간 실험실, 미소의 엑셀 연습" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 지금 상황에서 시작 — 상황별 길잡이, SOP 라이브러리, 오늘의 연습" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘 시작 — 주소와 홈 화면에 추가" width="49%"></p>
+<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 준비하는 직급 고르기 — 상담사부터 매니저까지, 강의와 SOP 레슨 112 · 상황별 길잡이 90 · 운영 용어 51" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 직접 해 보기 — 인력 산정 실험실, 회복 시간 실험실, AI 대리인 응대 실험실, 미소의 엑셀 연습" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 지금 상황에서 시작 — 상황별 길잡이, SOP 라이브러리, 오늘의 연습" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘 시작 — 주소와 홈 화면에 추가" width="49%"></p>
 
 상담사부터 매니저까지, 고객센터의 새 자리를 미리 배우는 학습 앱입니다. 처음 열 때 준비하는 직급(상담사·SME·팀장·부매니저·매니저)을 고르면 그 직급의 강의가 먼저 보이고, 설정에서 언제든 바꿀 수 있습니다. 고객센터 운영 관리를 주제별로 다루는 인터랙티브 학습 자료 모음입니다. 휴대폰 홈 화면에 추가하면 앱처럼 쓰고, 한 번 연 뒤에는 오프라인에서도 볼 수 있습니다. 선배 매니저 김미소가 첫 화면에서 내 학습을 이어 가도록 안내합니다.
 
