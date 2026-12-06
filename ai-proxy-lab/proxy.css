@@ -66,3 +66,5 @@
   .px-table td::before { content: attr(data-label); color: var(--muted); font-weight: 400; white-space: normal; text-align: left; }
   .px-table td:empty { display: none; }
 }
+.px-card > .lab-limits { margin-top: 0; }
+.px-law-link { margin: 0; padding: 0 14px 14px; font-size: 0.9rem; }

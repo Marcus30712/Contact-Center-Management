@@ -102,3 +102,11 @@ test('the pressed channel does nothing when pressed again', () => {
   click(m.q('[data-channel="phone"]'));
   assert.deepEqual(m.calls, []);
 });
+
+test('the legal basis is folded under the steps and links to the references page', () => {
+  const m = mount();
+  const box = m.q('details[data-laws]');
+  assert.equal(box.open, false);
+  assert.equal(box.querySelectorAll('li').length, 4);
+  assert.equal(box.querySelector('a[data-law-link]').getAttribute('href'), '../references/#laws');
+});

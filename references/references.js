@@ -2,7 +2,7 @@
 import { loadLang, saveLang, t } from '../agent-lifecycle/js/engine/i18n.js';
 import { renderLangToggle } from '../agent-lifecycle/js/render/langToggle.js';
 import { h } from '../agent-lifecycle/js/render/dom.js';
-import { REFERENCES_TEXT as T, PYWORKFORCE_URL } from './text.js';
+import { REFERENCES_TEXT as T, PYWORKFORCE_URL, REFERENCE_LAWS } from './text.js';
 
 function getStorage() {
   try {
@@ -41,6 +41,16 @@ function draw() {
       h('p', { text: tr(T.pyworkforce) }),
       h('p', {}, [h('a', { href: PYWORKFORCE_URL, rel: 'noopener', text: tr(T.pyworkforceLink) })]),
       h('p', {}, [h('a', { 'data-lab-link': true, href: '../staffing-calculator/', text: tr(T.labLink) })]),
+    ]),
+    h('section', { class: 'ref-section', id: 'laws', 'data-laws': true }, [
+      h('h2', { text: tr(T.lawHeading) }),
+      h('p', { text: tr(T.lawIntro) }),
+      ...REFERENCE_LAWS.map((law) => h('p', {}, [
+        tr(law.text), ' ',
+        h('a', { href: law.url, rel: 'noopener', text: tr(T.lawLink) }),
+      ])),
+      h('p', { text: tr(T.lawNote) }),
+      h('p', {}, [h('a', { 'data-proxy-lab-link': true, href: '../ai-proxy-lab/', text: tr(T.proxyLabLink) })]),
     ]),
     section(T.noteHeading, [
       h('p', { text: tr(T.countryNote) }),

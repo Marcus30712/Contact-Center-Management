@@ -50,3 +50,18 @@ test('the verdicts follow the approved wording', () => {
   assert.equal(T.limits.length, 3);
   assert.equal(T.title.ko, 'AI 대리인 응대 실험실');
 });
+
+test('legal basis: three request kinds, re-check each contact, no refusal for being an AI', () => {
+  for (const k of CH) {
+    assert.match(T.steps[0][k].ko, /이 기록은 이력용입니다\. 다음에 연락이 오면 확인을 처음부터 다시 합니다\.$/);
+    assert.match(T.steps[1][k].ko, /^요청을 세 가지로 나눕니다\./);
+    assert.match(T.steps[1][k].ko, /열람, 정정, 삭제, 처리정지 요청은 법이 정한 위임 증빙이 필요하므로 담당 부서의 절차로 넘깁니다\.$/);
+    assert.match(T.steps[3][k].ko, /^AI 비서라는 이유로 거절하지 않습니다\./);
+    assert.match(T.steps[3][k].ko, /위임 증빙을 내는 방법/);
+  }
+  assert.equal(T.lawSummary.ko, '법 기준 참고');
+  assert.equal(T.laws.length, 4);
+  assert.match(T.laws[0].ko, /^한국: 개인정보 보호법 제38조, 시행령 제45조\./);
+  assert.match(T.laws[2].ko, /위임장\(Power of Attorney\)을 필수로 요구할 수 없습니다/);
+  assert.ok(T.lawLink.ko && T.lawLink.en);
+});
