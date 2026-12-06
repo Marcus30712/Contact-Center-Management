@@ -91,3 +91,24 @@ test('the privacy laws the AI Proxy Lab leans on are listed with links and a che
   assert.match(js, /REFERENCE_LAWS\.map/);
   assert.match(js, /ai-proxy-lab/);
 });
+
+// 2026-12-06: the reports the AI Proxy Lab's market evidence comes from.
+test('the reports behind the AI Proxy Lab are listed with links and a checked date', () => {
+  const R = REFERENCES_TEXT;
+  assert.equal(R.reportHeading.ko, '참고한 보고서');
+  const reports = TEXT.REFERENCE_REPORTS;
+  assert.deepEqual(reports.map((r) => r.firm), ['Gartner', 'Deloitte Digital', 'Capgemini', 'Accenture']);
+  for (const r of reports) {
+    assert.ok(r.text.ko && r.text.en);
+    assert.ok(!/[가-힣]/.test(r.text.en), r.text.en);
+    assert.match(r.url, /^https:\/\/(www\.)?(gartner|deloittedigital|capgemini|accenture)\.com\//);
+    assert.ok(r.text.ko.startsWith(r.firm) && r.text.en.startsWith(r.firm), r.firm);
+  }
+  assert.match(R.reportNote.ko, /2026년 12월 6일/);
+  assert.match(R.reportNote.ko, /발표한 회사의 관점/);
+  const js = readFileSync(new URL('../../references/references.js', import.meta.url), 'utf8');
+  assert.match(js, /REFERENCE_REPORTS\.map/);
+  assert.match(js, /id: 'reports'/);
+  assert.match(js, /'data-report': true/);
+  assert.ok(js.indexOf("id: 'laws'") < js.indexOf("id: 'reports'"), 'reports come after the laws');
+});

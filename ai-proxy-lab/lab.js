@@ -13,6 +13,7 @@ export function mountProxyLab(app, langRoot, storage, loc) {
   let lang = loadLang(storage);
   let channel = 'phone';
   let values = proxyInitial();
+  let evidenceOpen = false;
 
   const tabOf = () => (loc.hash === '#manager' ? 'manager' : 'agent');
 
@@ -32,12 +33,23 @@ export function mountProxyLab(app, langRoot, storage, loc) {
       class: 'lab-tab', 'data-tab': id, href, 'aria-current': id === tab ? 'page' : null, text: tr(label),
     });
     const body = h('div', { class: 'px-body', 'data-tab-body': tab });
+    // Market evidence (2026-12-06): folded under the intro on both screens. The
+    // whole page redraws on a tab, channel or language change, so the box
+    // remembers whether the reader opened it.
+    const evidence = h('details', { class: 'lab-limits px-evidence', 'data-evidence': true, open: evidenceOpen }, [
+      h('summary', { text: tr(T.evidenceSummary) }),
+      h('ul', {}, T.evidence.map((line) => h('li', { text: tr(line) }))),
+      h('p', { class: 'px-law-link', 'data-evidence-note': true, text: tr(T.evidenceNote) }),
+      h('p', { class: 'px-law-link' }, [h('a', { 'data-evidence-link': true, href: '../references/#reports', text: tr(T.evidenceLink) })]),
+    ]);
+    evidence.addEventListener('toggle', () => { evidenceOpen = evidence.open; });
     app.replaceChildren(
       h('header', { class: 'glossary-head' }, [
         h('a', { class: 'home-link', 'data-back': true, href: '../', text: `← ${tr(T.back)}` }),
         h('h1', { text: tr(T.title) }),
         h('p', { class: 'tagline', text: tr(T.intro) }),
       ]),
+      evidence,
       h('nav', { class: 'lab-tabs', 'data-tabs': true, 'aria-label': tr(T.tabsLabel) }, [
         link('agent', '#agent', T.tabAgent),
         link('manager', '#manager', T.tabManager),

@@ -79,6 +79,19 @@ export const PROXY_TEXT = {
     tx('금융과 통신은 별도 법령으로 더 엄격합니다. 실제 기준은 회사 정책과 법무 검토를 따릅니다.', 'Finance and telecoms follow stricter rules of their own. Real standards follow company policy and legal review.'),
   ],
   lawLink: tx('참고 자료에서 원문 보기', 'See the sources in References'),
+  // Market evidence (2026-12-06): what consulting and research firms say about
+  // customers' AI assistants contacting service teams. Each report was read on
+  // that day; the links are on the References page (#reports). English says
+  // "AI assistant", never "AI agent": on this site an agent is a person.
+  evidenceSummary: tx('시장 근거', 'Market evidence'),
+  evidence: [
+    tx('Gartner (2025년 3월): 고객이 자기 AI에게 서비스 요청을 맡기게 되므로, 사람 고객과 \'기계 고객\'을 함께 응대하고 둘을 구분해 연결할 준비를 하라고 권했습니다.', 'Gartner (March 2025): customers will hand service requests to their own AI, so service teams should get ready to serve human customers and "machine customers" side by side and to route the two apart.'),
+    tx('Deloitte Digital (2026년 11월): 개인 AI 비서가 이미 고객 대신 전화, 문자, 채팅으로 연락하고 있다고 보고, AI가 건 연락을 따로 세고 현장 직원에게 응대 절차를 교육하라고 권했습니다.', 'Deloitte Digital (November 2026): personal AI assistants already call, text and chat on customers\' behalf. It advises counting AI-originated contacts separately and training frontline staff in a procedure for handling them.'),
+    tx('Capgemini (2026년): 기업은 AI가 누구를 대리하는지, 어떤 정보를 볼 수 있는지, 무엇을 할 수 있는지, 언제 사람의 확인이 필요한지를 정해야 한다고 했습니다.', 'Capgemini (2026): a business has to settle whom the AI represents, what information it may see, what it may do and when a person must confirm.'),
+    tx('Accenture (2026년, 16개국 소비자 25,590명): 74%가 불만 해결이나 구독 갱신 같은 일을 AI 비서에게 맡길 뜻이 있다고 답했습니다.', 'Accenture (2026, 25,590 consumers in 16 countries): 74% are open to having an AI assistant carry out tasks such as resolving a complaint or renewing a subscription.'),
+  ],
+  evidenceNote: tx('전망과 설문은 발표한 회사의 관점입니다. 정확한 수치보다 방향으로 읽으세요.', 'Forecasts and surveys reflect the view of the firm that published them. Read them for direction rather than exact figures.'),
+  evidenceLink: tx('참고 자료에서 원문 보기', 'See the sources in References'),
   fieldNoteLabel: tx('현장 경험', 'From the field'),
   fieldNote: tx(
     '가족이 대신 전화하면 등록된 성함, 이메일, 전화번호를 확인한 뒤 대리인 정보를 추가로 등록했습니다. AI 비서는 이 정보를 이미 알고 있어서, 본인 동의를 확인하는 단계가 하나 더 필요합니다.',

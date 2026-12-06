@@ -65,3 +65,26 @@ test('legal basis: three request kinds, re-check each contact, no refusal for be
   assert.match(T.laws[2].ko, /위임장\(Power of Attorney\)을 필수로 요구할 수 없습니다/);
   assert.ok(T.lawLink.ko && T.lawLink.en);
 });
+
+// 2026-12-06: market evidence from consulting and research firms, read on the day.
+test('market evidence: four reports named with their year, and a note on how to read them', () => {
+  assert.deepEqual(T.evidenceSummary, { ko: '시장 근거', en: 'Market evidence' });
+  assert.equal(T.evidence.length, 4);
+  const firms = [['Gartner', '2025'], ['Deloitte Digital', '2026'], ['Capgemini', '2026'], ['Accenture', '2026']];
+  T.evidence.forEach((line, i) => {
+    // "Gartner (2025년 3월): …" / "Gartner (March 2025): …"
+    for (const lang of ['ko', 'en']) {
+      const head = line[lang].slice(0, line[lang].indexOf('):'));
+      assert.ok(head.startsWith(`${firms[i][0]} (`) && head.includes(firms[i][1]), `${lang}: ${line[lang]}`);
+    }
+    assert.ok(!/[가-힣]/.test(line.en), line.en);
+  });
+  assert.match(T.evidence[0].ko, /기계 고객/);
+  assert.match(T.evidence[1].ko, /응대 절차를 교육/);
+  assert.match(T.evidence[2].ko, /누구를 대리하는지/);
+  assert.match(T.evidence[3].ko, /25,590명/);
+  assert.match(T.evidence[3].ko, /74%/);
+  assert.match(T.evidence[3].en, /25,590/);
+  assert.match(T.evidenceNote.ko, /수치보다 방향/);
+  assert.equal(T.evidenceLink.ko, '참고 자료에서 원문 보기');
+});

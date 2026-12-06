@@ -77,3 +77,33 @@ test('the page loads its script and styles', () => {
   assert.match(html, /href="\.\/proxy\.css"/);
   assert.match(html, /<title>AI 대리인 응대 실험실<\/title>/);
 });
+
+// 2026-12-06: the market evidence sits folded under the intro, on both screens.
+test('the market evidence is folded under the intro on both screens and links to the reports', () => {
+  const m = mount();
+  for (const hash of ['#agent', '#manager']) {
+    m.go(hash);
+    const box = m.q('details[data-evidence]');
+    assert.ok(box, hash);
+    assert.ok(!box.hasAttribute('open'), 'folded until asked for');
+    assert.equal(box.querySelector('summary').textContent, '시장 근거');
+    assert.equal(box.querySelectorAll('li').length, 4);
+    assert.equal(box.querySelector('a[data-evidence-link]').getAttribute('href'), '../references/#reports');
+    assert.ok(box.compareDocumentPosition(m.q('nav[data-tabs]')) & 4, 'above the tabs');
+  }
+  click(m.lang.querySelector('[data-lang="en"]'));
+  const en = m.q('details[data-evidence]');
+  assert.equal(en.querySelector('summary').textContent, 'Market evidence');
+  assert.ok(!/[가-힣]/.test(en.textContent), en.textContent);
+});
+
+test('an opened evidence box stays open when the page redraws', () => {
+  const m = mount();
+  const box = m.q('details[data-evidence]');
+  box.open = true;
+  box.dispatchEvent(new m.window.Event('toggle'));
+  click(m.q('[data-channel="chat"]'));
+  assert.ok(m.q('details[data-evidence]').open, 'still open after choosing a channel');
+  m.go('#manager');
+  assert.ok(m.q('details[data-evidence]').open, 'still open on the team leader screen');
+});
