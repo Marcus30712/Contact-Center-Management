@@ -2045,13 +2045,26 @@ def main():
             page.click("[data-lang='ko']")
             page.context.close()
 
-        # (x5) cases 2 to 4 (2026-12-06): a manager works each one through at 390px
+        # (x5) cases 2 to 7 (2026-12-06): a manager works each one through at 390px;
+        # cases 5 to 7 are for managers only.
+        page = new_page(browser, errors, init=excel_as("am", ALL16))
+        page.goto(HUB + "excel/")
+        page.wait_for_selector("[data-cases]")
+        check("(x5) an AM is shown four cases and no manager-only tag",
+              page.locator("[data-cases] li[data-case]").count() == 4 and page.locator("[data-manager-only]").count() == 0)
+        page.goto(HUB + "excel/#case-5")
+        page.wait_for_timeout(200)
+        check("(x5) an AM opening #case-5 gets the list", page.locator("[data-start]").count() == 0 and page.locator("[data-cases]").count() == 1)
+        page.context.close()
         page = new_page(browser, errors, init=excel_as("om", ALL16))
         page.goto(HUB + "excel/")
         page.wait_for_selector("[data-cases]")
-        check("(x5) four cases are listed and open", page.locator("[data-cases] li[data-case] a:not(.ex-go)").count() == 4)
+        check("(x5) a manager is shown seven open cases, three tagged managers only",
+              page.locator("[data-cases] li[data-case] a:not(.ex-go)").count() == 7 and page.locator("[data-manager-only]").count() == 3)
+        box = page.evaluate(GAP)
+        check("(x5) the list of seven cases fits the screen", box["w"] <= box["iw"] and box["gap"] >= 0, str(box))
         check("(x5) the button points at the first case", page.get_attribute("[data-cases] a.ex-go", "href") == "#case-1")
-        for n in (2, 3, 4):
+        for n in (2, 3, 4, 5, 6, 7):
             page.goto(HUB + f"excel/#case-{n}")
             page.wait_for_selector("[data-start]")
             info = page.evaluate("(i) => import('../excel/cases.js').then((m) => { const c = m.EXCEL_CASES[i]; return { rows: m.CASE_SHEETS[c.id].ko.rows.length, qs: [...c.levels.flatMap((l) => l.questions), ...c.bonus.questions].map((q) => ({ t: q.type, a: q.answer, c: q.cards ? q.cards.ko : null })) }; })", n - 1)
@@ -2084,12 +2097,37 @@ def main():
             check(f"(x5) case {n}: a manager's full score is 1,250", page.inner_text("[data-case-result]") == "1250점 / 1250점", page.inner_text("[data-case-result]"))
         page.goto(HUB + "excel/")
         page.wait_for_selector("[data-cases]")
-        check("(x5) after cases 2 to 4 the button goes back to case 1, the only one left", page.get_attribute("[data-cases] a.ex-go", "href") == "#case-1")
+        check("(x5) after cases 2 to 7 the button goes back to case 1, the only one left", page.get_attribute("[data-cases] a.ex-go", "href") == "#case-1")
         bests = page.evaluate("[...document.querySelectorAll('[data-cases] [data-case-best]')].map((e) => e.textContent)")
-        check("(x5) the three finished cases keep their best score after a reload", bests == ["✓ 내 최고 점수 1250점 / 1250점"] * 3, str(bests))
+        check("(x5) the six finished cases keep their best score after a reload", bests == ["✓ 내 최고 점수 1250점 / 1250점"] * 6, str(bests))
         page.evaluate("document.querySelector('[data-cases]').scrollIntoView()")
-        page.locator("[data-cases]").screenshot(path=str(OUT / "excel-case-list-4-390.png"))
+        page.locator("[data-cases]").screenshot(path=str(OUT / "excel-case-list-7-390.png"))
         page.context.close()
+
+        # (x6) case tables (final review 2026-12-06): Korean keeps short words whole, English wraps as before.
+        # English tables fit a 390px phone; where a table is wider than the screen (Korean at 320px),
+        # its box scrolls inside the page, takes keyboard focus and has a name.
+        TABLE = """(() => { const b = document.querySelector('figure.ex-sheet .ex-sheet-scroll'); const td = document.querySelector('td[data-cell="B2"]');
+            return { over: b.scrollWidth - b.clientWidth, region: b.getAttribute('role') === 'region' && b.getAttribute('tabindex') === '0' && !!b.getAttribute('aria-label'),
+                     oneLine: td.getBoundingClientRect().height < 26, pageOver: document.documentElement.scrollWidth - innerWidth }; })()"""
+        for width, lang in ((390, "en"), (320, "ko"), (390, "ko")):
+            page = new_page(browser, errors, width=width, init=excel_as("om", ALL16))
+            page.goto(HUB + "excel/")
+            page.wait_for_selector("[data-cases]")
+            if lang == "en":
+                page.click("[data-lang='en']")
+            for n in range(1, 8):
+                page.goto(HUB + f"excel/#case-{n}")
+                page.wait_for_selector("[data-start]")
+                t = page.evaluate(TABLE)
+                check(f"(x6) case {n} table {width}px {lang}: the page is not wider than the screen and the table box is a named region", t["pageOver"] <= 0 and t["region"], str(t))
+                if lang == "en" or width == 390:
+                    check(f"(x6) case {n} table {width}px {lang}: every column is in view", t["over"] <= 0, str(t))
+                if lang == "ko":
+                    check(f"(x6) case {n} table {width}px ko: short words stay on one line", t["oneLine"], str(t))
+            if (width, lang) == (390, "en"):
+                page.locator("figure.ex-sheet").screenshot(path=str(OUT / "excel-case-7-table-en-390.png"))
+            page.context.close()
 
         browser.close()
     server.shutdown()

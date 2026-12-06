@@ -9,9 +9,12 @@ import { renderExcel, newExcelView } from '../../excel/render.js';
 import { EXCEL_UI as UI, EXCEL_LESSONS } from '../../excel/data.js';
 import { EXCEL_ADVANCED } from '../../excel/advanced.js';
 import { CASE_UI, CASE_SHEETS, EXCEL_CASES, CASE_FEEDBACK } from '../../excel/cases.js';
-import { caseQuestions, loadProgress, saveProgress } from '../../excel/engine.js';
+import { caseQuestions, casesForRole, loadProgress, saveProgress } from '../../excel/engine.js';
 
 const CASE = EXCEL_CASES[0];
+// What each role is shown: an assistant manager four cases, a manager all seven.
+const AM_CASES = casesForRole('am');
+const OM_ONLY = EXCEL_CASES.filter((c) => !c.roles.includes('am'));
 const AM = { cases: true, bonus: false, role: 'am' };
 const OM = { cases: true, bonus: true, role: 'om' };
 const TL = { role: 'tl' };
@@ -338,20 +341,21 @@ test('the right option of a case question is never the single longest', () => {
 test('the list shows the four cases, all open once the advanced lessons are done', () => {
   const locked = page(AM, { lessonsDone: false });
   const items = (p) => [...p.root.querySelectorAll('[data-cases] li[data-case]')];
-  assert.deepEqual(items(locked).map((li) => li.getAttribute('data-case')), EXCEL_CASES.map((c) => c.id));
+  assert.equal(AM_CASES.length, 4);
+  assert.deepEqual(items(locked).map((li) => li.getAttribute('data-case')), AM_CASES.map((c) => c.id));
   assert.ok(items(locked).every((li) => !li.querySelector('a') && li.textContent.includes(CASE_UI.caseLocked.ko)));
   const open = page(AM);
-  assert.deepEqual(items(open).map((li) => li.querySelector('a').getAttribute('href')), EXCEL_CASES.map((c) => `#${c.id}`));
-  assert.deepEqual(items(open).map((li) => li.querySelector('a').textContent), EXCEL_CASES.map((c) => c.title.ko));
+  assert.deepEqual(items(open).map((li) => li.querySelector('a').getAttribute('href')), AM_CASES.map((c) => `#${c.id}`));
+  assert.deepEqual(items(open).map((li) => li.querySelector('a').textContent), AM_CASES.map((c) => c.title.ko));
   open.draw('', 'en');
-  assert.deepEqual(items(open).map((li) => li.querySelector('a').textContent), EXCEL_CASES.map((c) => c.title.en));
+  assert.deepEqual(items(open).map((li) => li.querySelector('a').textContent), AM_CASES.map((c) => c.title.en));
 });
 
 test('the pointer moves to the next case not yet worked, and goes away after the last', () => {
   const p = page(AM);
   const pointer = () => p.root.querySelector('[data-cases] a.ex-go')?.getAttribute('href') ?? null;
   const intro = () => text(p, '.ex-intro p');
-  EXCEL_CASES.forEach((c, i) => {
+  AM_CASES.forEach((c, i) => {
     p.draw('');
     assert.equal(pointer(), `#${c.id}`, `before ${c.id}`);
     assert.equal(p.root.querySelectorAll('[data-cases] a.ex-go').length, 1);
@@ -434,6 +438,100 @@ test('every case can be worked to a full score by a manager, in both languages',
       assert.equal(text(p, '[data-case-result]'), lang === 'ko' ? '1250점 / 1250점' : '1250 of 1250 points', `${lang} ${c.id}`);
       assert.match(text(p, '[data-level-score="bonus"]'), /250 \/ 250$/);
     }
-    assert.deepEqual(Object.values(loadProgress(p.storage).cases), Array(4).fill({ best: 1000, bonusBest: 250 }));
+    assert.deepEqual(Object.values(loadProgress(p.storage).cases), Array(EXCEL_CASES.length).fill({ best: 1000, bonusBest: 250 }));
   }
+});
+
+// 2026-12-06: cases 5 to 7 are for managers only.
+test('an assistant manager sees four cases and a manager seven, with a tag on the manager-only ones', () => {
+  const ids = (p) => [...p.root.querySelectorAll('[data-cases] li[data-case]')].map((li) => li.getAttribute('data-case'));
+  const am = page(AM);
+  assert.deepEqual(ids(am), ['case-1', 'case-2', 'case-3', 'case-4']);
+  assert.equal(am.root.querySelectorAll('[data-manager-only]').length, 0);
+  assert.ok(!am.root.textContent.includes(CASE_UI.caseManagerOnly.ko));
+  for (const c of OM_ONLY) assert.ok(!am.root.textContent.includes(c.title.ko), c.id);
+  const om = page(OM);
+  assert.deepEqual(ids(om), EXCEL_CASES.map((c) => c.id));
+  assert.equal(OM_ONLY.length, 3);
+  for (const c of EXCEL_CASES) {
+    const tag = om.root.querySelector(`li[data-case="${c.id}"] [data-manager-only]`);
+    assert.equal(tag?.textContent ?? null, OM_ONLY.includes(c) ? CASE_UI.caseManagerOnly.ko : null, c.id);
+  }
+  om.draw('', 'en');
+  assert.equal(text(om, 'li[data-case="case-5"] [data-manager-only]'), CASE_UI.caseManagerOnly.en);
+});
+
+test('an assistant manager who opens a manager-only case gets the list', () => {
+  for (const c of OM_ONLY) {
+    const p = page(AM, { route: c.id });
+    assert.equal(text(p, 'h1'), UI.title.ko, c.id);
+    assert.equal(has(p, '[data-start]'), false);
+  }
+  // A manager in the middle of case 5 whose role changes to assistant manager lands on the list too.
+  const p = page(OM);
+  start(p, OM_ONLY[0]);
+  run(p, { bonus: true, c: OM_ONLY[0], stopBefore: `${OM_ONLY[0].id}/3-1` });
+  assert.equal(text(p, '[data-level]'), '레벨 3 / 5 · 문제 5 / 12');
+  assert.doesNotThrow(() => p.draw(OM_ONLY[0].id, 'ko', AM));
+  assert.equal(text(p, 'h1'), UI.title.ko);
+  assert.equal(has(p, '[data-prompt]'), false);
+  // Back as a manager, the case starts again at its briefing.
+  p.draw(OM_ONLY[0].id, 'ko', OM);
+  assert.ok(has(p, '[data-start]'));
+});
+
+test('an assistant manager is never pointed at a manager-only case', () => {
+  const s = fakeStorage();
+  saveProgress(s, { completed: ALL_LESSONS, scores: {}, cases: Object.fromEntries(AM_CASES.map((c) => [c.id, { best: 1000, bonusBest: 0 }])) });
+  const am = page(AM, { storage: s, lessonsDone: false });
+  assert.equal(am.root.querySelector('[data-cases] a.ex-go'), null);
+  assert.notEqual(text(am, '.ex-intro p'), CASE_UI.caseNext.ko);
+  // The same record as a manager: the first manager-only case is next.
+  const om = page(OM, { storage: s, lessonsDone: false });
+  assert.equal(om.root.querySelector('[data-cases] a.ex-go').getAttribute('href'), '#case-5');
+  assert.equal(text(om, '.ex-intro p'), CASE_UI.caseNext.ko);
+  assert.ok(om.root.querySelector('li[data-case="case-5"]').classList.contains('is-next'));
+});
+
+test('manager-only records survive a spell as assistant manager', () => {
+  const s = fakeStorage();
+  const om = page(OM, { storage: s });
+  start(om, OM_ONLY[1]);
+  run(om, { bonus: true, c: OM_ONLY[1] });
+  assert.equal(text(om, '[data-case-result]'), '1250점 / 1250점');
+  const am = page(AM, { storage: s, lessonsDone: false });
+  assert.equal(am.root.querySelector(`li[data-case="${OM_ONLY[1].id}"]`), null);
+  assert.equal(am.root.querySelectorAll('[data-case-best]').length, 0);
+  start(am, CASE);
+  run(am, { bonus: false });
+  assert.deepEqual(loadProgress(s).cases, { [OM_ONLY[1].id]: { best: 1000, bonusBest: 250 }, [CASE.id]: { best: 1000, bonusBest: 0 } });
+  const back = page(OM, { storage: s, lessonsDone: false });
+  assert.equal(text(back, `li[data-case="${OM_ONLY[1].id}"] [data-case-best]`), '✓ 내 최고 점수 1250점 / 1250점');
+  assert.equal(text(back, `li[data-case="${CASE.id}"] [data-case-best]`), '✓ 내 최고 점수 1000점 / 1250점');
+});
+
+// Narrow columns must not split a short Korean word over two lines ("매/출", "예/상").
+test('a case table keeps its words whole, and lesson tables are left as they were', () => {
+  const p = page(OM, { route: 'case-5' });
+  assert.ok(p.root.querySelector('figure.ex-sheet').classList.contains('is-case'));
+  click(p.root.querySelector('[data-start]'));
+  assert.ok(p.root.querySelector('figure.ex-sheet').classList.contains('is-case'));
+  p.draw('lesson-12');
+  assert.equal(p.root.querySelector('figure.ex-sheet').classList.contains('is-case'), false);
+});
+
+// Final review (2026-12-06): a case table may be wider than a narrow phone, so its
+// scrolling box can be reached and scrolled from the keyboard and has a name.
+test('a case table sits in a named region that the keyboard can scroll', () => {
+  for (const lang of ['ko', 'en']) {
+    const p = page(OM, { route: 'case-5', lang });
+    const box = p.root.querySelector('figure.ex-sheet .ex-sheet-scroll');
+    assert.equal(box.getAttribute('tabindex'), '0', lang);
+    assert.equal(box.getAttribute('role'), 'region', lang);
+    assert.equal(box.getAttribute('aria-label'), CASE_SHEETS['case-5'][lang].title, lang);
+  }
+  const lesson = page(OM, { route: 'lesson-12' });
+  const plain = lesson.root.querySelector('figure.ex-sheet .ex-sheet-scroll');
+  assert.equal(plain.hasAttribute('tabindex'), false);
+  assert.equal(plain.hasAttribute('role'), false);
 });

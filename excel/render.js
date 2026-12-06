@@ -5,11 +5,11 @@ import { h } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { EXCEL_UI as UI, EXCEL_LESSONS, SHEETS } from './data.js';
 import { EXCEL_ADVANCED, ADVANCED_UI } from './advanced.js';
-import { EXCEL_CASES, CASE_UI, CASE_SHEETS } from './cases.js';
+import { CASE_UI, CASE_SHEETS } from './cases.js';
 import {
   grade, newBuild, displayOrder, tapBank, tapLine, lineTexts, pickCell, selectionText,
   applyAfter, loadProgress, saveProgress, finishLesson, isOpen, nextLessonAfter,
-  caseQuestions, caseScore, isCaseOpen, finishCase,
+  caseQuestions, caseScore, isCaseOpen, finishCase, casesForRole,
 } from './engine.js';
 import { EXCEL_ROLE_UI } from './role-copy.js';
 import { renderSheet, renderPivot } from './sheet.js';
@@ -55,8 +55,8 @@ function dropSecondTap(root, view) {
 
 // opts.advanced: false hides the advanced lessons (SMEs, agents); stored progress is kept.
 // opts.role: picks that role's intro and "all done" line (2026-11-26); none keeps EXCEL_UI's.
-// opts.cases: true shows the case files (assistant managers, managers); opts.bonus: true
-// adds their bonus questions (managers). A case runs through the lesson screens:
+// opts.cases: true shows the case files this role is given (assistant managers the shared
+// ones, managers the manager-only ones too); opts.bonus: true adds their bonus questions (managers). A case runs through the lesson screens:
 // its briefing as the cards, its questions level by level, then its result.
 export function renderExcel(root, lang, storage, route, view, opts = {}) {
   const advancedOn = opts.advanced !== false;
@@ -73,8 +73,10 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
     width: size, height: Math.round((size * 227) / 157), 'data-miso': name,
   });
   const progress = loadProgress(storage);
+  // Only this role's cases exist for the list, the address and the pointer to the next one.
+  const shown = casesOn ? casesForRole(opts.role) : [];
   // The first case that is open and not yet worked through (only for those who see cases).
-  const caseWaiting = (p) => (casesOn && isCaseOpen(p) ? EXCEL_CASES.find((c) => !p.cases[c.id]) ?? null : null);
+  const caseWaiting = (p) => (isCaseOpen(p) ? shown.find((c) => !p.cases[c.id]) ?? null : null);
   const show_ = (...parts) => root.replaceChildren(...parts.filter(Boolean));
   const redraw = (focus) => {
     renderExcel(root, lang, storage, route, view, opts);
@@ -92,7 +94,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
   if (status.textContent !== view.status) status.textContent = view.status;
 
   const m = /^lesson-(\d+)$/.exec(route || '');
-  const caseDef = (casesOn && isCaseOpen(progress) && EXCEL_CASES.find((c) => c.id === route)) || null;
+  const caseDef = (isCaseOpen(progress) && shown.find((c) => c.id === route)) || null;
   // level: 1–5 or 'bonus'; points: what a first-try right answer is worth.
   const asked = caseDef ? caseQuestions(caseDef, { bonus: bonusOn }) : null;
   const lesson = caseDef
@@ -101,7 +103,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
   const advanced = Boolean(lesson && EXCEL_ADVANCED.includes(lesson));
   // A case brings its own table; lessons share Miso's team table.
   const sheet = caseDef ? CASE_SHEETS[caseDef.id][lang] : SHEETS[lang];
-  const tableRows = caseDef ? { rows: sheet.rows } : {};
+  const tableRows = caseDef ? { rows: sheet.rows, keepWords: true } : {};
   if (!lesson || (!caseDef && !isOpen(progress, lesson.id))) {
     view.lessonId = null;
     list();
@@ -413,10 +415,10 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
           ]);
         })),
       ]),
-      !casesOn ? null : h('section', { class: 'ex-cases', 'data-cases': true }, [
+      shown.length === 0 ? null : h('section', { class: 'ex-cases', 'data-cases': true }, [
         h('h2', { text: tr(CASE_UI.caseHeading) }),
         h('p', { class: 'muted', text: tr(CASE_UI.caseNote) }),
-        h('ul', { class: 'ex-list' }, EXCEL_CASES.map((c) => {
+        h('ul', { class: 'ex-list' }, shown.map((c) => {
           const open = isCaseOpen(progress);
           const saved = progress.cases[c.id];
           // A manager's best includes the bonus; an assistant manager's is out of 1000.
@@ -424,6 +426,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
           const isNext = c === nextCase;
           return h('li', { class: `ex-item${saved ? ' is-done' : ''}${open ? '' : ' is-locked'}${isNext ? ' is-next' : ''}`, 'data-case': c.id }, [
             open ? h('a', { href: `#${c.id}`, text: tr(c.title) }) : h('span', { class: 'ex-name', text: tr(c.title) }),
+            c.roles.includes('am') ? null : h('span', { class: 'ex-tag', 'data-manager-only': true, text: tr(CASE_UI.caseManagerOnly) }),
             isNext ? h('a', { class: 'btn primary ex-go', href: `#${c.id}`, text: tr(CASE_UI.caseStart), 'aria-hidden': 'true', tabindex: '-1' }) : null,
             saved ? h('span', { class: 'ex-score', 'data-case-best': true, text: `✓ ${fill(tr(CASE_UI.caseBest), { score: best, max: 1000 + (bonusOn ? 250 : 0) })}` }) : null,
             open ? null : h('span', { class: 'ex-locked', text: tr(CASE_UI.caseLocked) }),

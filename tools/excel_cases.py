@@ -14,12 +14,12 @@ from excel_advanced import items, rewrites, unquote
 ROOT = Path(__file__).resolve().parent.parent
 SPECS = ROOT / 'docs' / 'superpowers' / 'specs'
 LANGS = {
-    'ko': dict(file='2026-12-06-excel-case-file-copy-ko.md', ui='## 화면 문구', case=r'^## 사건 (\d+) · (.+)$', table=r'^### 표: (.+)$', briefing='### 브리핑',
+    'ko': dict(file='2026-12-06-excel-case-file-copy-ko.md', ui='## 화면 문구', audience='대상: 매니저', case=r'^## 사건 (\d+) · (.+)$', table=r'^### 표: (.+)$', briefing='### 브리핑',
                level=r'^### 레벨 (\d) · (.+) \(문제당 (\d+)점\)$', bonus=r'^### 보너스 · (.+) \(문제당 (\d+)점, 매니저만\)$',
                types={'칸 누르기': 'cell', '객관식': 'choice', '빈칸': 'blank', '수식 조립': 'build'},
                keys={'질문': 'prompt', '보기': 'options', '정답': 'answer', '해설': 'explanation', '수식': 'template', '칩': 'chips',
                      '결과 값': 'result', '카드(정답 순서)': 'cards', '헷갈림 카드': 'decoys', '오답': 'wrong'}),
-    'en': dict(file='2026-12-06-excel-case-file-copy.en.md', ui='## Screen wording', case=r'^## Case (\d+) · (.+)$', table=r'^### Table: (.+)$', briefing='### Briefing',
+    'en': dict(file='2026-12-06-excel-case-file-copy.en.md', ui='## Screen wording', audience='Audience: managers', case=r'^## Case (\d+) · (.+)$', table=r'^### Table: (.+)$', briefing='### Briefing',
                level=r'^### Level (\d) · (.+) \((\d+) points each\)$', bonus=r'^### Bonus · (.+) \((\d+) points each, managers only\)$',
                types={'cell': 'cell', 'choice': 'choice', 'blank': 'blank', 'build': 'build'},
                keys={'Question': 'prompt', 'Options': 'options', 'Answer': 'answer', 'Explanation': 'explanation', 'Formula': 'template',
@@ -40,9 +40,12 @@ def parse(lang):
         if line == t['ui']:
             section = 'ui'
         elif m := re.match(t['case'], line):
-            case = dict(n=m[1], title=m[2], sheet=dict(title='', headers=[], cells={}, rows=[]), briefing=[], levels=[], bonus=None)
+            # roles: who sees the case. A line under the title ("대상: 매니저") keeps it to managers.
+            case = dict(n=m[1], title=m[2], roles=['am', 'om'], sheet=dict(title='', headers=[], cells={}, rows=[]), briefing=[], levels=[], bonus=None)
             cases.append(case)
             section = 'case'
+        elif section == 'case' and line == t['audience']:
+            case['roles'] = ['om']
         elif m := re.match(t['table'], line):
             case['sheet']['title'] = m[1]
             section = 'table'
@@ -97,6 +100,26 @@ def product_swaps(cards):
     return [] if at is None else [cards[at + 1:] + ['*'] + cards[:at]]
 
 
+def pair_swaps(cards):
+    """MAX(a, b) and MIN(a, b) are the same formula with their two arguments swapped."""
+    if not cards or cards[0] not in ('MAX(', 'MIN(') or cards[-1] != ')':
+        return []
+    depth, commas = 0, []
+    for i, c in enumerate(cards[1:-1], start=1):
+        if c.endswith('('):
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth < 0:  # the opening call closed early: the formula is more than this one call
+                return []
+        elif c == ',' and depth == 0:
+            commas.append(i)
+    if len(commas) != 1:
+        return []
+    k = commas[0]
+    return [[cards[0]] + cards[k + 1:-1] + [','] + cards[1:k] + [')']]
+
+
 def run_values(jobs):
     """jobs: [(formula, sheet)] → the calculator's value for each (None if it fails)."""
     # The jobs go in on standard input: with several cases they are too long for a command line.
@@ -134,9 +157,9 @@ def main():
                 q['decoys'] = bi(items(qk['decoys']), items(qe['decoys']))
                 q['result'] = {}
                 # Case builds grade by exact card order, plus these true rewrites (as the advanced lessons do)
-                # and a top-level product written the other way round.
+                # a top-level product written the other way round, and MAX/MIN with their two arguments swapped.
                 q['exact'] = True
-                q['alternatives'] = bi(*[rewrites(q['cards'][lang]) + product_swaps(q['cards'][lang]) for lang in ('ko', 'en')])
+                q['alternatives'] = bi(*[rewrites(q['cards'][lang]) + product_swaps(q['cards'][lang]) + pair_swaps(q['cards'][lang]) for lang in ('ko', 'en')])
                 formulas = {lang: '=' + ' '.join(q['cards'][lang]) for lang in ('ko', 'en')}
             elif q['type'] == 'blank':
                 q['result'] = {}
@@ -149,7 +172,7 @@ def main():
             return q
 
         out_cases.append(dict(
-            id=cid, title=bi(ck['title'], ce['title']),
+            id=cid, title=bi(ck['title'], ce['title']), roles=ck['roles'],
             briefing=[bi(a, b) for a, b in zip(ck['briefing'], ce['briefing'])],
             levels=[dict(n=lk['n'], title=bi(lk['title'], le['title']), points=lk['points'],
                          questions=[question(a, b) for a, b in zip(lk['questions'], le['questions'])])

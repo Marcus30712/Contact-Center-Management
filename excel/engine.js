@@ -270,6 +270,12 @@ export function nextLessonAfter(progress, id) {
 
 // ---- case files ---------------------------------------------------------------------
 
+// The cases a role is shown, in the copy's order: assistant managers the shared
+// ones, managers those plus the manager-only ones. Any other role gets none.
+export function casesForRole(role) {
+  return EXCEL_CASES.filter((c) => c.roles.includes(role));
+}
+
 // The questions of a case in the order they are asked, each with its level
 // (1–5, or 'bonus') and what a first-try right answer is worth.
 export function caseQuestions(c, { bonus = false } = {}) {
