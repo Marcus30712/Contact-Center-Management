@@ -12,12 +12,15 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 | caseStart | Open the case |
 | levelLabel | Level {n} of 5 |
 | bonusLabel | Bonus |
+| caseQuestionOf | Question {i} of {total} |
 | scoreNow | {score} points so far |
 | caseResult | {score} of {max} points |
-| caseBest | My best score: {score} points |
+| caseBest | My best score: {score} of {max} points |
 | scoreRule | Only questions you get right first time score points. You can still try again after a miss. |
 | bonusIntro | From here on it's the bonus. Look at the same table once more, this time for the whole project. |
 | caseDone | You've worked the case file through to the end. Now look through your real weekly results in the same order. |
+| levelScores | Score by level |
+| caseNext | You've finished the advanced lessons too. Now work one table from start to finish in the case file below. |
 
 ## Case 1 · Comparing three teams' weekly results
 
@@ -88,9 +91,9 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 - Explanation: Divide the team's total handle time by its total calls. 2192000 ÷ 6900 is 317.68…, which rounds to 318 seconds, over the 300-second target.
 
 #### 3-2 · choice
-- Question: Team C's weekly average handle times are 295, 300, 330 and 350 seconds. Add the four and divide by 4 and you get 318.75 seconds, not the 317.68 you just found. Why are they different?
-- Options: The calls differ from week to week · ROUND rounded the value · The days of absence were left out
-- Answer: The calls differ from week to week
+- Question: Team C's weekly average handle times are 295, 300, 330 and 350 seconds. Add the four and divide by 4 and you get 318.75 seconds, not the 317.68 from before rounding. Why are they different?
+- Options: Calls differ from week to week · ROUND rounded the value · The days of absence were left out
+- Answer: Calls differ from week to week
 - Wrong: ROUND rounded the value → Compare the values before rounding and they still differ: 317.68 and 318.75.
 - Wrong: The days of absence were left out → Absence isn't part of this sum. It uses only Calls and Handle (s).
 - Explanation: A plain average of the four values counts a 1600-call week the same as an 1800-call week. Divide total handle time by total calls and a busier week counts for more.
@@ -118,9 +121,9 @@ Written 2026-12-06. Follows the approved Korean (`2026-12-06-excel-case-file-cop
 
 #### 5-1 · choice
 - Question: To see Team C's QA in week 4 you entered =XLOOKUP("Team C", B2:B13, E2:E13), and it showed 87, not 81. Why?
-- Options: It returns only the first matching row · The QA column isn't numbers · The range is one row short
-- Answer: It returns only the first matching row
-- Wrong: The QA column isn't numbers → Column E is all numbers. 87 is a real value in column E.
+- Options: It stops at the first matching row · The QA column holds text, not numbers · The range is one row short
+- Answer: It stops at the first matching row
+- Wrong: The QA column holds text, not numbers → Column E is all numbers. 87 is a real value in column E.
 - Wrong: The range is one row short → The range runs all the way to row 13. The catch is that "Team C" is in four rows.
 - Explanation: XLOOKUP searches from the top and stops at the first match. "Team C" first appears in row 4 (week 1), so it returns 87. When the value you look for is in several rows, SUMIFS with the week as a second condition is safer.
 

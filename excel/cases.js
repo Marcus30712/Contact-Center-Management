@@ -28,6 +28,10 @@ export const CASE_UI = {
     "ko": "보너스",
     "en": "Bonus"
   },
+  "caseQuestionOf": {
+    "ko": "문제 {i} / {total}",
+    "en": "Question {i} of {total}"
+  },
   "scoreNow": {
     "ko": "지금까지 {score}점",
     "en": "{score} points so far"
@@ -37,8 +41,8 @@ export const CASE_UI = {
     "en": "{score} of {max} points"
   },
   "caseBest": {
-    "ko": "내 최고 점수 {score}점",
-    "en": "My best score: {score} points"
+    "ko": "내 최고 점수 {score}점 / {max}점",
+    "en": "My best score: {score} of {max} points"
   },
   "scoreRule": {
     "ko": "처음에 맞힌 문제만 점수를 받아요. 틀려도 다시 풀 수 있어요.",
@@ -51,6 +55,14 @@ export const CASE_UI = {
   "caseDone": {
     "ko": "사건 파일을 끝까지 풀었어요. 이제 실제 주간 실적 표에서 같은 순서로 찾아보세요.",
     "en": "You've worked the case file through to the end. Now look through your real weekly results in the same order."
+  },
+  "levelScores": {
+    "ko": "레벨별 점수",
+    "en": "Score by level"
+  },
+  "caseNext": {
+    "ko": "심화 레슨까지 모두 마쳤어요. 이제 아래 사건 파일에서 표 하나를 끝까지 풀어 보세요.",
+    "en": "You've finished the advanced lessons too. Now work one table from start to finish in the case file below."
   }
 };
 
@@ -549,8 +561,8 @@ export const EXCEL_CASES = [
             "id": "case-1/3-2",
             "type": "choice",
             "prompt": {
-              "ko": "C팀의 주별 평균 처리 시간은 295 · 300 · 330 · 350초예요. 네 값을 더해 4로 나누면 318.75초로, 방금 구한 317.68초와 달라요. 왜 다를까요?",
-              "en": "Team C's weekly average handle times are 295, 300, 330 and 350 seconds. Add the four and divide by 4 and you get 318.75 seconds, not the 317.68 you just found. Why are they different?"
+              "ko": "C팀의 주별 평균 처리 시간은 295 · 300 · 330 · 350초예요. 네 값을 더해 4로 나누면 318.75초로, 반올림하기 전 값 317.68초와 달라요. 왜 다를까요?",
+              "en": "Team C's weekly average handle times are 295, 300, 330 and 350 seconds. Add the four and divide by 4 and you get 318.75 seconds, not the 317.68 from before rounding. Why are they different?"
             },
             "explanation": {
               "ko": "네 값을 그냥 평균 내면 콜이 1600건인 주와 1800건인 주를 똑같이 쳐요. 총 처리 시간을 총 콜 수로 나눠야 콜이 많은 주가 그만큼 반영돼요.",
@@ -559,7 +571,7 @@ export const EXCEL_CASES = [
             "options": [
               {
                 "ko": "주마다 콜 수가 달라서",
-                "en": "The calls differ from week to week"
+                "en": "Calls differ from week to week"
               },
               {
                 "ko": "ROUND로 반올림해서",
@@ -651,15 +663,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "85",
-                  "<=",
-                  "E9",
-                  ",",
                   "300",
                   ">=",
                   "D9",
                   "/",
                   "C9",
+                  ",",
+                  "E9",
+                  ">=",
+                  "85",
                   ")",
                   ",",
                   "\"달성\"",
@@ -670,34 +682,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "D9",
-                  "/",
-                  "C9",
-                  "<=",
-                  "300",
-                  ",",
-                  "85",
-                  "<=",
                   "E9",
-                  ")",
-                  ",",
-                  "\"달성\"",
-                  ",",
-                  "\"미달\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "300",
                   ">=",
+                  "85",
+                  ",",
                   "D9",
                   "/",
                   "C9",
-                  ",",
-                  "85",
                   "<=",
-                  "E9",
+                  "300",
                   ")",
                   ",",
                   "\"달성\"",
@@ -727,15 +720,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "E9",
-                  ">=",
                   "85",
+                  "<=",
+                  "E9",
                   ",",
+                  "300",
+                  ">=",
                   "D9",
                   "/",
                   "C9",
-                  "<=",
-                  "300",
                   ")",
                   ",",
                   "\"달성\"",
@@ -771,9 +764,28 @@ export const EXCEL_CASES = [
                   "/",
                   "C9",
                   ",",
-                  "E9",
-                  ">=",
                   "85",
+                  "<=",
+                  "E9",
+                  ")",
+                  ",",
+                  "\"달성\"",
+                  ",",
+                  "\"미달\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
+                  "D9",
+                  "/",
+                  "C9",
+                  "<=",
+                  "300",
+                  ",",
+                  "85",
+                  "<=",
+                  "E9",
                   ")",
                   ",",
                   "\"달성\"",
@@ -786,47 +798,9 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "300",
-                  ">=",
-                  "D9",
-                  "/",
-                  "C9",
-                  ",",
-                  "E9",
-                  ">=",
-                  "85",
-                  ")",
-                  ",",
-                  "\"Met\"",
-                  ",",
-                  "\"Missed\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "300",
-                  ">=",
-                  "D9",
-                  "/",
-                  "C9",
-                  ",",
                   "85",
                   "<=",
                   "E9",
-                  ")",
-                  ",",
-                  "\"Met\"",
-                  ",",
-                  "\"Missed\"",
-                  ")"
-                ],
-                [
-                  "IF(",
-                  "AND(",
-                  "E9",
-                  ">=",
-                  "85",
                   ",",
                   "D9",
                   "/",
@@ -843,9 +817,9 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "85",
-                  "<=",
                   "E9",
+                  ">=",
+                  "85",
                   ",",
                   "D9",
                   "/",
@@ -881,15 +855,15 @@ export const EXCEL_CASES = [
                 [
                   "IF(",
                   "AND(",
-                  "85",
-                  "<=",
-                  "E9",
-                  ",",
                   "300",
                   ">=",
                   "D9",
                   "/",
                   "C9",
+                  ",",
+                  "85",
+                  "<=",
+                  "E9",
                   ")",
                   ",",
                   "\"Met\"",
@@ -909,6 +883,44 @@ export const EXCEL_CASES = [
                   "85",
                   "<=",
                   "E9",
+                  ")",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
+                  "300",
+                  ">=",
+                  "D9",
+                  "/",
+                  "C9",
+                  ",",
+                  "E9",
+                  ">=",
+                  "85",
+                  ")",
+                  ",",
+                  "\"Met\"",
+                  ",",
+                  "\"Missed\"",
+                  ")"
+                ],
+                [
+                  "IF(",
+                  "AND(",
+                  "85",
+                  "<=",
+                  "E9",
+                  ",",
+                  "300",
+                  ">=",
+                  "D9",
+                  "/",
+                  "C9",
                   ")",
                   ",",
                   "\"Met\"",
@@ -977,12 +989,12 @@ export const EXCEL_CASES = [
             },
             "options": [
               {
-                "ko": "처음 찾은 줄의 값만 가져와서",
-                "en": "It returns only the first matching row"
+                "ko": "처음 맞는 줄에서 멈춰서",
+                "en": "It stops at the first matching row"
               },
               {
                 "ko": "QA 열이 숫자가 아니라서",
-                "en": "The QA column isn't numbers"
+                "en": "The QA column holds text, not numbers"
               },
               {
                 "ko": "범위가 한 줄 모자라서",
@@ -1008,7 +1020,7 @@ export const EXCEL_CASES = [
                 "en": "Split out the new hires and look again"
               },
               {
-                "ko": "C팀 전원의 재교육 일정을 잡는다",
+                "ko": "C팀 전원의 재교육 일정부터 잡는다",
                 "en": "Book retraining for everyone in Team C"
               },
               {

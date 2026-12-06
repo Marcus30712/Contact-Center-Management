@@ -72,11 +72,10 @@ test('team leaders and people without a role see no case section', () => {
     const p = page(opts);
     assert.equal(has(p, '[data-cases]'), false, JSON.stringify(opts));
   }
-  // Apart from the case section, an assistant manager's list reads the same as a TL's.
-  const tl = page({ role: 'am' });
-  const am = page(AM);
-  am.root.querySelector('[data-cases]').remove();
-  assert.equal(am.root.textContent, tl.root.textContent);
+  // The lessons in an assistant manager's list read the same as without the case file.
+  const lessons = (p) => [...p.root.querySelectorAll('[data-lesson]')].map((li) => li.textContent);
+  assert.deepEqual(lessons(page(AM)), lessons(page({ role: 'am' })));
+  assert.equal(lessons(page(AM)).length, 16);
 });
 
 test('the case is locked until the advanced lessons are finished', () => {
@@ -133,14 +132,14 @@ test('an assistant manager works ten questions and sees 1,000 as the full score'
   assert.deepEqual(loadProgress(p.storage).cases, { [CASE.id]: { best: 1000, bonusBest: 0 } });
   // Back on the list, the best score shows.
   p.draw('');
-  assert.equal(text(p, '[data-case-best]'), `✓ ${CASE_UI.caseBest.ko.replace('{score}', '1000')}`);
+  assert.equal(text(p, '[data-case-best]'), '✓ 내 최고 점수 1000점 / 1000점');
 });
 
 test('a manager gets the bonus intro and two more questions, out of 1,250', () => {
   const p = page(OM);
   start(p);
   run(p, { bonus: true, stopBefore: `${CASE.id}/B-1` });
-  assert.equal(text(p, '[data-level]'), CASE_UI.bonusLabel.ko);
+  assert.equal(text(p, '[data-level]'), '보너스 · 문제 11 / 12');
   assert.equal(text(p, '[data-bonus-intro]'), CASE_UI.bonusIntro.ko);
   answerRight(p, Q('B-1'));
   next(p);
@@ -151,7 +150,7 @@ test('a manager gets the bonus intro and two more questions, out of 1,250', () =
   assert.match(text(p, '[data-level-score="bonus"]'), /250 \/ 250$/);
   assert.deepEqual(loadProgress(p.storage).cases, { [CASE.id]: { best: 1000, bonusBest: 250 } });
   p.draw('');
-  assert.ok(text(p, '[data-case-best]').includes('1250'));
+  assert.equal(text(p, '[data-case-best]'), '✓ 내 최고 점수 1250점 / 1250점');
 });
 
 test('a manager who leaves during the bonus still has the case finished', () => {
@@ -173,10 +172,10 @@ test('a first miss scores nothing for that question even after a retry', () => {
 test('the level label and running score follow the questions', () => {
   const p = page(AM);
   start(p);
-  assert.equal(text(p, '[data-level]'), CASE_UI.levelLabel.ko.replace('{n}', '1'));
+  assert.equal(text(p, '[data-level]'), '레벨 1 / 5 · 문제 1 / 10');
   assert.equal(text(p, '[data-score-now]'), CASE_UI.scoreNow.ko.replace('{score}', '0'));
   run(p, { bonus: false, stopBefore: `${CASE.id}/3-1` });
-  assert.equal(text(p, '[data-level]'), '레벨 3 / 5');
+  assert.equal(text(p, '[data-level]'), '레벨 3 / 5 · 문제 5 / 10');
   assert.equal(text(p, '[data-score-now]'), '지금까지 200점');
   assert.equal(text(p, '[data-prompt]'), Q('3-1').prompt.ko);
 });
@@ -187,7 +186,7 @@ test('switching to assistant manager after a manager run shows the best out of 1
   start(om);
   run(om, { bonus: true });
   const am = page(AM, { storage: s });
-  assert.equal(text(am, '[data-case-best]'), `✓ ${CASE_UI.caseBest.ko.replace('{score}', '1000')}`);
+  assert.equal(text(am, '[data-case-best]'), '✓ 내 최고 점수 1000점 / 1000점');
   // A weaker run as an assistant manager changes neither best.
   start(am);
   run(am, { bonus: false, miss: [`${CASE.id}/5-2`] });
@@ -207,7 +206,7 @@ test('a graded case answer is regraded on the case table after a language switch
   assert.ok(text(p, '[data-result]').includes('6900'));
   assert.equal(text(p, '[data-template]'), Q('2-1').template.en);
   assert.equal(text(p, 'td[data-cell="B4"]'), 'Team C');
-  assert.equal(text(p, '[data-level]'), CASE_UI.levelLabel.en.replace('{n}', '2'));
+  assert.equal(text(p, '[data-level]'), 'Level 2 of 5 · Question 3 of 10');
   // A build placed in Korean is regraded in English too.
   next(p);
   answerRight(p, Q('2-2'), 'en');
@@ -241,7 +240,7 @@ test('a role change in the middle of a case starts the case again instead of bre
   const p = page(OM);
   start(p);
   run(p, { bonus: true, stopBefore: `${CASE.id}/B-1` });
-  assert.equal(text(p, '[data-level]'), CASE_UI.bonusLabel.ko);
+  assert.equal(text(p, '[data-level]'), '보너스 · 문제 11 / 12');
   // Now an assistant manager: the bonus question no longer exists.
   assert.doesNotThrow(() => p.draw(CASE.id, 'ko', AM));
   assert.ok(has(p, '[data-start]'), 'back at the briefing');
@@ -257,5 +256,81 @@ test('a role change in the middle of a case starts the case again instead of bre
   click(p.root.querySelector('[data-start]'));
   run(p, { bonus: true, stopBefore: `${CASE.id}/3-1` });
   p.draw(CASE.id, 'en', OM);
-  assert.equal(text(p, '[data-level]'), CASE_UI.levelLabel.en.replace('{n}', '3'));
+  assert.equal(text(p, '[data-level]'), 'Level 3 of 5 · Question 5 of 12');
+});
+
+// Polish after the final review (2026-12-06).
+test('a manager who only finished as an assistant manager sees the best out of 1,250', () => {
+  const s = fakeStorage();
+  const am = page(AM, { storage: s });
+  start(am);
+  run(am, { bonus: false });
+  const om = page(OM, { storage: s });
+  assert.equal(text(om, '[data-case-best]'), '✓ 내 최고 점수 1000점 / 1250점');
+  om.draw('', 'en');
+  assert.equal(text(om, '[data-case-best]'), '✓ My best score: 1000 of 1250 points');
+});
+
+test('the two questions of a level read differently, so a screen reader can tell them apart', () => {
+  const p = page(AM);
+  start(p);
+  const first = text(p, '[data-level]');
+  answerRight(p, Q('1-1'));
+  next(p);
+  assert.equal(first, '레벨 1 / 5 · 문제 1 / 10');
+  assert.equal(text(p, '[data-level]'), '레벨 1 / 5 · 문제 2 / 10');
+});
+
+test('the result lists the level scores under a heading', () => {
+  const p = page(AM);
+  start(p);
+  run(p, { bonus: false });
+  assert.equal(text(p, '[data-summary] h2'), CASE_UI.levelScores.ko);
+  p.draw(CASE.id, 'en');
+  assert.equal(text(p, '[data-summary] h2'), CASE_UI.levelScores.en);
+});
+
+test('finishing the advanced lessons points an assistant manager at the case file', () => {
+  const intro = (p) => text(p, '.ex-intro p');
+  // Before the case is done: the intro and a button on the case lead there.
+  const p = page(AM);
+  assert.equal(intro(p), CASE_UI.caseNext.ko);
+  const go = p.root.querySelector(`li[data-case="${CASE.id}"] a.ex-go`);
+  assert.equal(go.getAttribute('href'), `#${CASE.id}`);
+  assert.equal(go.textContent, CASE_UI.caseStart.ko);
+  assert.ok(p.root.querySelector(`li[data-case="${CASE.id}"]`).classList.contains('is-next'));
+  // The last advanced lesson's summary says the same.
+  p.draw('lesson-16');
+  click(p.root.querySelector('[data-start]'));
+  for (const q of EXCEL_ADVANCED[4].questions) { answerRight(p, q); next(p); }
+  assert.ok(text(p, '[data-done]').includes(CASE_UI.caseNext.ko));
+  // A team leader's wording is unchanged, on the list and on the summary.
+  const tl = page(TL);
+  assert.notEqual(intro(tl), CASE_UI.caseNext.ko);
+  assert.ok(!tl.root.textContent.includes(CASE_UI.caseNext.ko));
+  tl.draw('lesson-16');
+  click(tl.root.querySelector('[data-start]'));
+  for (const q of EXCEL_ADVANCED[4].questions) { answerRight(tl, q); next(tl); }
+  assert.ok(!text(tl, '[data-done]').includes(CASE_UI.caseNext.ko));
+  // Once the case is done, the pointer goes away.
+  start(p);
+  run(p, { bonus: false });
+  p.draw('');
+  assert.notEqual(intro(p), CASE_UI.caseNext.ko);
+  assert.equal(p.root.querySelector(`li[data-case="${CASE.id}"] a.ex-go`), null);
+  // Still locked: no pointer either.
+  const locked = page(AM, { lessonsDone: false });
+  assert.notEqual(intro(locked), CASE_UI.caseNext.ko);
+  assert.equal(locked.root.querySelector('a.ex-go[href^="#case"]'), null);
+});
+
+test('the right option of a case question is never the single longest', () => {
+  for (const { q } of caseQuestions(CASE, { bonus: true })) {
+    if (q.type !== 'choice') continue;
+    for (const lang of ['ko', 'en']) {
+      const lengths = q.options.map((o) => o[lang].length);
+      const longest = Math.max(...lengths);
+      assert.ok(!(lengths[q.answer] === longest && lengths.filter((n) => n === longest).length === 1), `${lang} ${q.id}: ${q.options[q.answer][lang]}`);
+    }
+  }
 });

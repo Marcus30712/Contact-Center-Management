@@ -64,7 +64,7 @@ const allQuestions = (c) => [...c.levels.flatMap((l) => l.questions), ...c.bonus
 const num = (v) => (/^-?\d+(\.\d+)?$/.test(String(v)) ? Number(v) : v);
 
 test('case wording, table and questions match both copy files', () => {
-  assert.equal(Object.keys(CASE_UI).length, 12);
+  assert.equal(Object.keys(CASE_UI).length, 15);
   for (const lang of ['ko', 'en']) {
     const doc = DOC[lang];
     assert.deepEqual(Object.fromEntries(Object.entries(CASE_UI).map(([k, v]) => [k, v[lang]])), doc.ui, `${lang} screen wording`);

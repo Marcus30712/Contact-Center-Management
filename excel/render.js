@@ -73,6 +73,8 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
     width: size, height: Math.round((size * 227) / 157), 'data-miso': name,
   });
   const progress = loadProgress(storage);
+  // The first case that is open and not yet worked through (only for those who see cases).
+  const caseWaiting = (p) => (casesOn && isCaseOpen(p) ? EXCEL_CASES.find((c) => !p.cases[c.id]) ?? null : null);
   const show_ = (...parts) => root.replaceChildren(...parts.filter(Boolean));
   const redraw = (focus) => {
     renderExcel(root, lang, storage, route, view, opts);
@@ -140,6 +142,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
         h('p', { text: tr(CASE_UI.caseDone) }),
       ]),
     ]), h('section', { class: 'ex-summary', 'data-summary': true }, [
+      h('h2', { text: tr(CASE_UI.levelScores) }),
       h('ul', { class: 'ex-levels' }, [
         ...caseDef.levels.map((l, i) => line(l.n, `${l.n}. ${tr(l.title)}`, s.levels[i], l.points * l.questions.length)),
         bonusOn ? line('bonus', `${tr(CASE_UI.bonusLabel)}. ${tr(caseDef.bonus.title)}`, s.bonus, caseDef.bonus.points * caseDef.bonus.questions.length) : null,
@@ -161,7 +164,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
       h('div', {}, [
         h('h2', { tabindex: '-1', text: fill(tr(UI.lessonDone), { i: lesson.id }) }),
         h('p', { 'data-score': true, text: fill(tr(UI.score), { n: right }) }),
-        advancedOn && advancedDone ? h('p', { text: tr(ADVANCED_UI.advancedDone) }) : allDone ? h('p', { text: tr(UI.allDone) }) : null,
+        advancedOn && advancedDone ? h('p', { text: tr(caseWaiting(progress) ? CASE_UI.caseNext : ADVANCED_UI.advancedDone) }) : allDone ? h('p', { text: tr(UI.allDone) }) : null,
       ]),
     ]), h('section', { class: 'ex-summary', 'data-summary': true }, [
       h('h2', { text: tr(UI.summaryTitle) }),
@@ -349,7 +352,7 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
       answered ? null : miso('think', 56),
       caseDef
         ? h('div', {}, [
-          h('p', { class: 'ex-count', 'data-count': true, 'data-level': true, tabindex: '-1', text: at.level === 'bonus' ? tr(CASE_UI.bonusLabel) : fill(tr(CASE_UI.levelLabel), { n: at.level }) }),
+          h('p', { class: 'ex-count', 'data-count': true, 'data-level': true, tabindex: '-1', text: `${at.level === 'bonus' ? tr(CASE_UI.bonusLabel) : fill(tr(CASE_UI.levelLabel), { n: at.level })} · ${fill(tr(CASE_UI.caseQuestionOf), { i: view.qi + 1, total: asked.length })}` }),
           h('p', { class: 'ex-note', 'data-score-now': true, text: fill(tr(CASE_UI.scoreNow), { score: asked.reduce((sum, x) => sum + (view.firstTry[x.q.id] === true ? x.points : 0), 0) }) }),
         ])
         : h('p', { class: 'ex-count', 'data-count': true, tabindex: '-1', text: fill(tr(UI.questionOf), { i: view.qi + 1, n: lesson.questions.length }) }),
@@ -373,13 +376,15 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
     const advancedDone = allDone && EXCEL_ADVANCED.every((l) => progress.completed.includes(l.id));
     // Once the basic lessons are done, Continue points at the first open advanced lesson left.
     const nextAdvanced = allDone ? EXCEL_ADVANCED.find((l) => !progress.completed.includes(l.id) && isOpen(progress, l.id))?.id : undefined;
+    // Once the advanced lessons are done too, the intro and a button lead to the case not yet worked.
+    const nextCase = caseWaiting(progress);
     // "4·6" in Korean; "lessons 4 and 6" / "lesson 7" in English.
     const needs = (l) => (lang === 'en' ? `${l.requires.length > 1 ? 'lessons' : 'lesson'} ${l.requires.join(' and ')}` : l.requires.join('·'));
     show_(
       h('header', { class: 'ex-head' }, [
         h('h1', { tabindex: '-1', text: tr(UI.title) }),
       ]),
-      h('section', { class: 'ex-intro' }, [miso('smile', 72), h('p', { text: tr(!advancedOn ? (allDone ? roleAllDone : roleIntro) : advancedDone ? ADVANCED_UI.advancedDone : allDone ? ADVANCED_UI.advancedNext : roleIntro) })]),
+      h('section', { class: 'ex-intro' }, [miso('smile', 72), h('p', { text: tr(!advancedOn ? (allDone ? roleAllDone : roleIntro) : advancedDone ? (nextCase ? CASE_UI.caseNext : ADVANCED_UI.advancedDone) : allDone ? ADVANCED_UI.advancedNext : roleIntro) })]),
       h('ol', { class: 'ex-list' }, EXCEL_LESSONS.map((l) => {
         const open = isOpen(progress, l.id);
         const done = progress.completed.includes(l.id);
@@ -416,9 +421,11 @@ export function renderExcel(root, lang, storage, route, view, opts = {}) {
           const saved = progress.cases[c.id];
           // A manager's best includes the bonus; an assistant manager's is out of 1000.
           const best = saved ? saved.best + (bonusOn ? saved.bonusBest : 0) : 0;
-          return h('li', { class: `ex-item${saved ? ' is-done' : ''}${open ? '' : ' is-locked'}`, 'data-case': c.id }, [
+          const isNext = c === nextCase;
+          return h('li', { class: `ex-item${saved ? ' is-done' : ''}${open ? '' : ' is-locked'}${isNext ? ' is-next' : ''}`, 'data-case': c.id }, [
             open ? h('a', { href: `#${c.id}`, text: tr(c.title) }) : h('span', { class: 'ex-name', text: tr(c.title) }),
-            saved ? h('span', { class: 'ex-score', 'data-case-best': true, text: `✓ ${fill(tr(CASE_UI.caseBest), { score: best })}` }) : null,
+            isNext ? h('a', { class: 'btn primary ex-go', href: `#${c.id}`, text: tr(CASE_UI.caseStart), 'aria-hidden': 'true', tabindex: '-1' }) : null,
+            saved ? h('span', { class: 'ex-score', 'data-case-best': true, text: `✓ ${fill(tr(CASE_UI.caseBest), { score: best, max: 1000 + (bonusOn ? 250 : 0) })}` }) : null,
             open ? null : h('span', { class: 'ex-locked', text: tr(CASE_UI.caseLocked) }),
           ]);
         })),
