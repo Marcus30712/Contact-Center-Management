@@ -105,9 +105,6 @@ export function renderAgent(root, { channel }, lang, { onChannel = () => {} } = 
         h('ul', {}, T.laws.map((line) => h('li', { text: tr(line) }))),
         h('p', { class: 'px-law-link' }, [h('a', { 'data-law-link': true, href: '../references/#laws', text: tr(T.lawLink) })]),
       ]),
-      h('p', { class: 'px-field-note', 'data-field-note': true }, [
-        h('strong', { text: tr(T.fieldNoteLabel) }), ' ', tr(T.fieldNote),
-      ]),
     ]),
     h('section', { class: 'px-card px-practice', 'data-practice': true }, [
       h('h2', { text: tr(T.practiceHeading) }),
