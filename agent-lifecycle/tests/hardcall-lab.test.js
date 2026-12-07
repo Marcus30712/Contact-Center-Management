@@ -98,8 +98,8 @@ test('the lab is on the browse page, in References and in both READMEs', async (
   const card = BROWSE.find((c) => c.href === './hard-call-lab/');
   assert.deepEqual([card.title.ko, card.title.en], ['어려운 콜 실험실', 'Hard Call Lab']);
   assert.equal(BROWSE[BROWSE.indexOf(card) - 1].href, './ai-handoff-lab/');
-  assert.match(BROWSE_UI.intro.ko, /AI 인계 실험실, 어려운 콜 실험실, 용어집/);
-  assert.match(BROWSE_UI.intro.en, /AI Handoff Lab, Hard Call Lab, Glossary/);
+  assert.equal(card.group, 'ai'); // the intro no longer lists names (2026-12-07); the group heading does the job
+  assert.ok(BROWSE_UI.intro.ko.length > 10);
   const R = await import('../../references/text.js');
   assert.deepEqual(R.REFERENCE_HARDCALL_REPORTS.map((r) => r.firm), ['CX Dive', 'Verint', 'Gartner']);
   for (const r of R.REFERENCE_HARDCALL_REPORTS) {

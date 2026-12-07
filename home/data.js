@@ -48,7 +48,7 @@ import { BRAND } from '../shared/brand.js';
 
 // A course card can name the role it is written for; home puts that role's cards first.
 const forRole = (role, c) => ({ ...c, role });
-const card = (href, ko, en, textKo, textEn) => ({ href, title: { ko, en }, text: { ko: textKo, en: textEn } });
+const card = (href, ko, en, textKo, textEn, group) => ({ href, title: { ko, en }, text: { ko: textKo, en: textEn }, ...(group ? { group } : {}) });
 
 export const GUIDE_CARD = card('./guide/', '어디서부터 볼까요? · 팀장 상황별 길잡이', 'Where to start? · TL Situation Guide',
   '지금 겪는 상황을 고르면 먼저 볼 곳을 알려 드립니다.', "Pick the situation you're in and see where to look first.");
@@ -76,21 +76,29 @@ export const LEARN = [
   forRole(roleOf('sme-sop'), { href: './sme-sop/', title: SS_UI.courseTitle, text: SS_UI.homeCard }),
 ];
 
+// Browse cards in display order, each under one group (2026-12-07: eight cards,
+// so the page shows three group headings on one screen; tabs would hide groups).
+export const BROWSE_GROUPS = [
+  { id: 'ai', title: { ko: 'AI 시대 응대', en: 'Service in the AI era' } },
+  { id: 'numbers', title: { ko: '운영 숫자', en: 'Operations numbers' } },
+  { id: 'reading', title: { ko: '찾아 읽기', en: 'Reading' } },
+];
+
 export const BROWSE = [
-  card('./codex/', 'Codex 원페이저', 'Codex One-Pagers',
-    '운영 최적화 원칙, 5대 핵심팀, 커리어 매트릭스, 직무별 하루를 한 장씩 봅니다.', 'The optimization principles, five core teams, career matrix and a day in each role, one page each.'),
-  card('./staffing-calculator/', '인력 산정 실험실', 'Staffing Lab',
-    '문의량, 처리 시간, 인원, Shrinkage를 움직여 보며 필요한 인원을 익힙니다.', 'Move volume, handle time, headcount and Shrinkage to see how required staff is worked out.'),
-  card('./recovery-lab/', '회복 시간 실험실', 'Recovery Lab',
-    '힘든 콜 뒤 회복 시간을 줄 때와 안 줄 때의 서비스 레벨, 결근, 퇴사 비용을 비교해 봅니다.', 'Compare service level, absence and attrition cost with and without recovery time after hard calls.'),
   card('./ai-proxy-lab/', 'AI 대리인 응대 실험실', 'AI Proxy Lab',
-    '고객 대신 AI 비서가 연락해 올 때의 채널별 응대 절차를 연습하고, 그 절차에 드는 인원을 확인합니다.', 'Practice how to handle AI assistants that contact you for a customer, by channel, and see the staff the procedure takes.'),
+    '고객 대신 AI 비서가 연락해 올 때의 채널별 응대 절차를 연습하고, 그 절차에 드는 인원을 확인합니다.', 'Practice how to handle AI assistants that contact you for a customer, by channel, and see the staff the procedure takes.', 'ai'),
   card('./ai-handoff-lab/', 'AI 인계 실험실', 'AI Handoff Lab',
-    '보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 연습을 하고, 다시 설명하는 시간이 필요 인원에 주는 영향을 확인합니다.', 'Practice taking over a contact handed on by a voicebot or chatbot so the customer need not explain again, and see what repeated explanations do to the staff you need.'),
+    '보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 연습을 하고, 다시 설명하는 시간이 필요 인원에 주는 영향을 확인합니다.', 'Practice taking over a contact handed on by a voicebot or chatbot so the customer need not explain again, and see what repeated explanations do to the staff you need.', 'ai'),
   card('./hard-call-lab/', '어려운 콜 실험실', 'Hard Call Lab',
-    'AI가 쉬운 문의를 가져간 뒤 남는 어려운 콜 네 가지를 첫 콜 전에 모의 상담으로 겪어 보고, 팀장이 결과를 코칭에 씁니다.', 'Go through four hard calls that are left once AI takes the easy questions, as practice conversations before your first call, and let Team Leaders use the results for coaching.'),
+    'AI가 쉬운 문의를 가져간 뒤 남는 어려운 콜 네 가지를 첫 콜 전에 모의 상담으로 겪어 보고, 팀장이 결과를 코칭에 씁니다.', 'Go through four hard calls that are left once AI takes the easy questions, as practice conversations before your first call, and let Team Leaders use the results for coaching.', 'ai'),
+  card('./staffing-calculator/', '인력 산정 실험실', 'Staffing Lab',
+    '문의량, 처리 시간, 인원, Shrinkage를 움직여 보며 필요한 인원을 익힙니다.', 'Move volume, handle time, headcount and Shrinkage to see how required staff is worked out.', 'numbers'),
+  card('./recovery-lab/', '회복 시간 실험실', 'Recovery Lab',
+    '힘든 콜 뒤 회복 시간을 줄 때와 안 줄 때의 서비스 레벨, 결근, 퇴사 비용을 비교해 봅니다.', 'Compare service level, absence and attrition cost with and without recovery time after hard calls.', 'numbers'),
+  card('./codex/', 'Codex 원페이저', 'Codex One-Pagers',
+    '운영 최적화 원칙, 5대 핵심팀, 커리어 매트릭스, 직무별 하루를 한 장씩 봅니다.', 'The optimization principles, five core teams, career matrix and a day in each role, one page each.', 'reading'),
   card('./glossary/', '용어집', 'Glossary',
-    'AHT, Shrinkage, 직무전문가 같은 운영 용어를 한국어와 영어로 찾아봅니다.', 'Look up operations terms in Korean and English.'),
+    'AHT, Shrinkage, 직무전문가 같은 운영 용어를 한국어와 영어로 찾아봅니다.', 'Look up operations terms in Korean and English.', 'reading'),
   card('./references/', '참고 자료', 'References',
-    'CX 2회차의 바탕 자료와 참고한 공개 자료.', 'What CX Replay is built on.'),
+    'CX 2회차의 바탕 자료와 참고한 공개 자료.', 'What CX Replay is built on.', 'reading'),
 ];

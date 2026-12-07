@@ -18,7 +18,7 @@ test('the page shows the title, intro and the four cards', () => {
     renderBrowse(root, lang);
     assert.equal(root.querySelector('h1').textContent, BROWSE_UI.title[lang]);
     assert.equal(root.querySelector('[data-intro]').textContent, BROWSE_UI.intro[lang]);
-    assert.deepEqual([...root.querySelectorAll('a.card')].map((a) => a.getAttribute('href')), BROWSE.map((c) => `.${c.href}`));
+    assert.deepEqual([...root.querySelectorAll('a.card')].map((a) => a.getAttribute('href')), BROWSE.map((c) => `.${c.href}`), 'cards in BROWSE order, which is group order');
     assert.deepEqual([...root.querySelectorAll('a.card strong')].map((x) => x.textContent), BROWSE.map((c) => c.title[lang]));
     if (lang === 'en') assert.ok(!/[가-힣]/.test(root.textContent));
   }
@@ -31,7 +31,28 @@ test('the old browse address opens the browse page', () => {
   assert.equal(browseRedirect('https://x.test/kb/'), null);
 });
 
-// 2026-12-06: the intro names every card on the page, the two newer labs included.
-test('the intro names every card on the page', () => {
-  for (const lang of ['ko', 'en']) for (const c of BROWSE) assert.ok(BROWSE_UI.intro[lang].includes(c.title[lang]), `${lang}: ${c.title[lang]}`);
+// 2026-12-07: eight cards, so the page is split under three group headings on one screen.
+test('three groups that fold, each with a heading, every card in exactly one', async () => {
+  const { BROWSE_GROUPS } = await import('../../home/data.js');
+  assert.deepEqual(BROWSE_GROUPS.map((g) => g.id), ['ai', 'numbers', 'reading']);
+  for (const g of BROWSE_GROUPS) assert.deepEqual(g.title, { ko: row(`묶음 ${g.id}`)[1], en: row(`묶음 ${g.id}`)[2] });
+  assert.deepEqual(BROWSE.map((c) => [c.href, c.group]), [
+    ['./ai-proxy-lab/', 'ai'], ['./ai-handoff-lab/', 'ai'], ['./hard-call-lab/', 'ai'],
+    ['./staffing-calculator/', 'numbers'], ['./recovery-lab/', 'numbers'],
+    ['./codex/', 'reading'], ['./glossary/', 'reading'], ['./references/', 'reading'],
+  ]);
+  for (const lang of ['ko', 'en']) {
+    const { root } = setupDom();
+    renderBrowse(root, lang);
+    const sections = [...root.querySelectorAll('details[data-group]')];
+    assert.deepEqual(sections.map((s) => s.getAttribute('data-group')), ['ai', 'numbers', 'reading']);
+    sections.forEach((sec, i) => {
+      const h2 = sec.querySelector(':scope > summary > h2');
+      assert.equal(h2.textContent, BROWSE_GROUPS[i].title[lang]);
+      assert.ok(sec.open, 'every group starts open, so all labs show at first');
+      assert.deepEqual([...sec.querySelectorAll('a.card')].map((x) => x.getAttribute('href')),
+        BROWSE.filter((c) => c.group === BROWSE_GROUPS[i].id).map((c) => `.${c.href}`));
+    });
+    assert.equal(root.querySelectorAll('h1').length, 1);
+  }
 });
