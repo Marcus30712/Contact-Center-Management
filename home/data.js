@@ -87,6 +87,8 @@ export const BROWSE = [
     '고객 대신 AI 비서가 연락해 올 때의 채널별 응대 절차를 연습하고, 그 절차에 드는 인원을 확인합니다.', 'Practice how to handle AI assistants that contact you for a customer, by channel, and see the staff the procedure takes.'),
   card('./ai-handoff-lab/', 'AI 인계 실험실', 'AI Handoff Lab',
     '보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 연습을 하고, 다시 설명하는 시간이 필요 인원에 주는 영향을 확인합니다.', 'Practice taking over a contact handed on by a voicebot or chatbot so the customer need not explain again, and see what repeated explanations do to the staff you need.'),
+  card('./hard-call-lab/', '어려운 콜 실험실', 'Hard Call Lab',
+    'AI가 쉬운 문의를 가져간 뒤 남는 어려운 콜 네 가지를 첫 콜 전에 모의 상담으로 겪어 보고, 팀장이 결과를 코칭에 씁니다.', 'Go through four hard calls that are left once AI takes the easy questions, as practice conversations before your first call, and let Team Leaders use the results for coaching.'),
   card('./glossary/', '용어집', 'Glossary',
     'AHT, Shrinkage, 직무전문가 같은 운영 용어를 한국어와 영어로 찾아봅니다.', 'Look up operations terms in Korean and English.'),
   card('./references/', '참고 자료', 'References',

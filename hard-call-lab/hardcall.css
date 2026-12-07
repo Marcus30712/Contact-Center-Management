@@ -1,0 +1,55 @@
+/* Hard Call Lab. The page also loads ../ai-proxy-lab/proxy.css for the shared
+   px-* pieces (cards, verdict, table, notes); only what is new here lives in
+   this file: situation cards, the conversation and the mood meter. */
+
+/* situation cards: one a row on phones, two side by side when there is room */
+.hc-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 640px) { .hc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hc-card { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; text-align: left; font: inherit; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.hc-card:hover { border-color: var(--accent); }
+.hc-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hc-card-title { font-size: 1.02rem; }
+.hc-card-text { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.hc-card-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--muted); margin-top: auto; }
+.hc-tag { padding: 2px 8px; border-radius: 999px; font-weight: 700; color: var(--ink); background: var(--accent-soft); }
+.hc-tag[data-end="good"] { background: var(--good-soft); }
+.hc-tag[data-end="bad"] { background: var(--bad-soft); }
+
+/* the example company rule: a quiet box above the conversation */
+.hc-rule { margin: 0 0 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; font-size: 0.9rem; line-height: 1.6; }
+
+/* customer mood: five cells and the name in words (never colour alone) */
+.hc-meter { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 600; }
+.hc-meter-bar { display: inline-grid; grid-template-columns: repeat(5, 18px); gap: 3px; }
+.hc-meter-cell { height: 10px; border-radius: 3px; background: var(--line); }
+.hc-meter[data-mood="0"] .hc-meter-cell[data-on], .hc-meter[data-mood="1"] .hc-meter-cell[data-on] { background: var(--bad); }
+.hc-meter[data-mood="2"] .hc-meter-cell[data-on] { background: var(--warn, var(--accent)); }
+.hc-meter[data-mood="3"] .hc-meter-cell[data-on], .hc-meter[data-mood="4"] .hc-meter-cell[data-on] { background: var(--good); }
+
+/* the conversation: turns stack top to bottom */
+.hc-turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.hc-turn { display: flex; flex-direction: column; gap: 8px; }
+.hc-turn + .hc-turn { padding-top: 14px; border-top: 1px solid var(--line); }
+.hc-turn-head { margin: 0; font-size: 0.9rem; color: var(--accent); }
+.hc-turn-head:focus { outline: none; }
+.hc-turn-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hc-bubble { margin: 0; padding: 10px 14px; border-radius: 16px; line-height: 1.6; max-width: 92%; overflow-wrap: anywhere; }
+.hc-customer { align-self: flex-start; background: var(--accent-soft); border-bottom-left-radius: 4px; }
+.hc-agent { align-self: flex-end; background: var(--bg); border: 1px solid var(--accent); border-bottom-right-radius: 4px; }
+.hc-note { align-self: flex-start; padding: 8px 12px; border-left: 4px solid var(--bad); background: var(--bad-soft); border-radius: 8px; margin: 0; overflow-wrap: anywhere; }
+/* the situation's narration is not a speech bubble */
+.hc-turn .hc-bubble[data-speaker="note"] { align-self: stretch; max-width: none; background: transparent; border: 1px solid var(--line); border-radius: 10px; font-size: 0.92rem; color: var(--muted); }
+.hc-note { line-height: 1.5; font-size: 0.92rem; }
+.hc-note[data-grade="best"] { border-left-color: var(--good); background: var(--good-soft); }
+.hc-better { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+
+/* options: full sentences, one a row, left-aligned */
+.hc-options { display: flex; flex-direction: column; gap: 8px; }
+.hc-option { min-height: 48px; padding: 10px 14px; border-radius: 14px; justify-content: flex-start; text-align: left; line-height: 1.5; white-space: normal; font-weight: 500; }
+
+.hc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hc-ending { font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
+.hc-ending:focus { outline: none; }
+.hc-result h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+.hc-coach p { font-size: 1.02rem; font-weight: 600; line-height: 1.6; }

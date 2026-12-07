@@ -57,7 +57,7 @@
 | 위치 | 한국어 | English |
 |---|---|---|
 | 페이지 제목 | 찾아보기 | Browse |
-| 페이지 소개 | 필요할 때 꺼내 보는 자료입니다: Codex 원페이저, 인력 산정 실험실, 회복 시간 실험실, AI 대리인 응대 실험실, AI 인계 실험실, 용어집, 참고 자료. | Material to pull up when you need it: the Codex One-Pagers, Staffing Lab, Recovery Lab, AI Proxy Lab, AI Handoff Lab, Glossary and References. |
+| 페이지 소개 | 필요할 때 꺼내 보는 자료입니다: Codex 원페이저, 인력 산정 실험실, 회복 시간 실험실, AI 대리인 응대 실험실, AI 인계 실험실, 어려운 콜 실험실, 용어집, 참고 자료. | Material to pull up when you need it: the Codex One-Pagers, Staffing Lab, Recovery Lab, AI Proxy Lab, AI Handoff Lab, Hard Call Lab, Glossary and References. |
 | 카드 4장 | 지금 홈의 찾아보기 카드 그대로 | as now |
 
 ## 6. 튜토리얼

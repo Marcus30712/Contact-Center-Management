@@ -2,7 +2,7 @@
 import { loadLang, saveLang, t } from '../agent-lifecycle/js/engine/i18n.js';
 import { renderLangToggle } from '../agent-lifecycle/js/render/langToggle.js';
 import { h } from '../agent-lifecycle/js/render/dom.js';
-import { REFERENCES_TEXT as T, PYWORKFORCE_URL, REFERENCE_LAWS, REFERENCE_REPORTS, REFERENCE_HANDOFF_REPORTS, REFERENCE_AI_MIX_REPORTS } from './text.js';
+import { REFERENCES_TEXT as T, PYWORKFORCE_URL, REFERENCE_LAWS, REFERENCE_REPORTS, REFERENCE_HANDOFF_REPORTS, REFERENCE_AI_MIX_REPORTS, REFERENCE_HARDCALL_REPORTS } from './text.js';
 
 function getStorage() {
   try {
@@ -72,6 +72,12 @@ function draw() {
         h('a', { 'data-report': true, href: report.url, rel: 'noopener', text: tr(T.reportLink) }),
       ])),
       h('p', {}, [h('a', { 'data-ai-mix-link': true, href: '../staffing-calculator/#ai', text: tr(T.aiMixLink) })]),
+      h('p', { 'data-hard-call-intro': true, text: tr(T.hardCallReportIntro) }),
+      ...REFERENCE_HARDCALL_REPORTS.map((report) => h('p', {}, [
+        tr(report.text), ' ',
+        h('a', { 'data-report': true, href: report.url, rel: 'noopener', text: tr(T.reportLink) }),
+      ])),
+      h('p', {}, [h('a', { 'data-hard-call-lab-link': true, href: '../hard-call-lab/', text: tr(T.hardCallLabLink) })]),
       h('p', { text: tr(T.reportNote) }),
     ]),
     section(T.noteHeading, [

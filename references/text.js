@@ -48,6 +48,11 @@ export const REFERENCES_TEXT = {
     en: 'The Staffing Lab\'s "With AI" tab is about the agents needed when AI resolves part of the contacts. We checked the two Gartner reports below; the McKinsey report is above.',
   },
   aiMixLink: { ko: '"AI와 함께" 탭 열기', en: 'Open the "With AI" tab' },
+  hardCallReportIntro: {
+    ko: '어려운 콜 실험실이 다루는 상황, 곧 AI가 쉬운 문의를 가져간 뒤 사람에게 남는 어려운 콜은 아래 자료에서 확인했습니다.',
+    en: 'The Hard Call Lab is about the hard calls left for people once AI takes the easy questions. We checked how the sources below see that.',
+  },
+  hardCallLabLink: { ko: '어려운 콜 실험실 열기', en: 'Open the Hard Call Lab' },
   reportNote: {
     ko: '2026년 12월 6일과 7일에 원문을 확인했습니다. 전망과 설문은 발표한 회사의 관점이므로, 정확한 수치보다 방향으로 읽으세요. 보고서의 문장은 옮겨 적지 않고 요지만 정리했습니다.',
     en: 'Sources checked on December 6 and 7, 2026. Forecasts and surveys reflect the view of the firm that published them, so read them for direction rather than exact figures. The reports are summarized here, not quoted.',
@@ -155,6 +160,34 @@ export const REFERENCE_HANDOFF_REPORTS = [
     text: {
       ko: 'McKinsey (2026년 2월 23일): 고객센터 리더와 임원 440명을 조사했습니다. 사람과 AI가 함께 일하는 환경에서 사람은 복잡하고 중요한 상담에 집중하게 된다고 봤고, 응답자의 70% 가까이가 공감과 신뢰에는 늘 사람이 필요하다고 답했습니다. AI가 처리 대상이 되는 문의의 최대 60%를 맡을 수 있다는 전망도 실었습니다.',
       en: 'McKinsey (February 23, 2026): a survey of 440 customer care leaders and executives. In a setting where people and AI work together, it expects people to focus on complex, high-stakes contacts, and nearly 70% of respondents agree that empathy and trust will always need a person. It also projects that AI could unlock up to 60% of addressable care volume.',
+    },
+  },
+];
+
+// The three sources behind the Hard Call Lab's market evidence (2026-12-07).
+export const REFERENCE_HARDCALL_REPORTS = [
+  {
+    firm: 'CX Dive',
+    url: 'https://www.customerexperiencedive.com/news/agents-are-overloaded-ai-often-makes-it-worse-experts-say/819123/',
+    text: {
+      ko: 'CX Dive (2026년 5월 기사): 기업이 단순 문의를 자동화하면서 상담사는 더 복잡하고 감정 소모가 큰 일을 맡게 됐다고 전했습니다. 판단과 사람의 손길이 필요한 예외 건이 늘었고, 가트너 조사에서 직원의 60%는 더 복잡한 업무를 원하지 않았습니다.',
+      en: 'CX Dive (article, May 2026): as companies automate simpler inquiries, agents are handling more complex, emotionally charged work, more often edge cases that need judgment or a human touch. A Gartner survey it cites found that 60% of employees do not want more complex tasks.',
+    },
+  },
+  {
+    firm: 'Verint',
+    url: 'https://www.verint.com/press-room/2026-press-releases/nearly-one-third-of-contact-center-agents-plan-to-quit-as-agent-experience-falls-short/',
+    text: {
+      ko: 'Verint (The State of Agent Experience 2026, 2026년 4월): 상담사 1,000명을 조사했습니다. 31%가 6개월 안에 지금 일을 그만둘 가능성이 높다고 답했고, 61%는 AI 때문에 더 복잡하고 기술적인 일을 맡게 될 것으로 봤습니다.',
+      en: 'Verint (The State of Agent Experience 2026, April 2026): a survey of 1,000 contact center agents. 31% say they are likely to leave their current role within six months, and 61% expect AI to leave them with more complex and technical work.',
+    },
+  },
+  {
+    firm: 'Gartner',
+    url: 'https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience',
+    text: {
+      ko: 'Gartner (2026년 9월 2일): 2026년 2~3월에 고객 3,566명을 조사했습니다. 챗봇에서 나쁜 경험을 한 뒤 다시 써 보겠다는 고객은 27%였습니다. 챗봇이 확실히 풀지 못하면 사람으로 가는 길을 보여 주고, 이미 모은 정보와 맥락을 함께 넘기라고 권했습니다.',
+      en: 'Gartner (September 2, 2026): a survey of 3,566 customers in February and March 2026. Only 27% would try a chatbot again after a negative experience. It advises that when a chatbot cannot resolve an issue with confidence, it should show a path to a person and pass along the information and context already collected.',
     },
   },
 ];
