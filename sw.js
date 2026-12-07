@@ -4,7 +4,7 @@
 // On install it keeps every page file; afterwards it answers from that copy
 // and refreshes it in the background. A new version (any file changed)
 // replaces the old copy as soon as it is installed.
-const VERSION = 'e4cd760dc041';
+const VERSION = '07864cf339b8';
 // A name only this site uses: other projects can share the github.io address.
 const PREFIX = 'cckb-';
 const CACHE = `${PREFIX}${VERSION}`;
@@ -204,6 +204,15 @@ const PRECACHE = [
   "guide/index.html",
   "guide/link.js",
   "guide/render.js",
+  "hard-call-lab/",
+  "hard-call-lab/hardcall.css",
+  "hard-call-lab/hardcall.js",
+  "hard-call-lab/index.html",
+  "hard-call-lab/lab.js",
+  "hard-call-lab/model.js",
+  "hard-call-lab/render-agent.js",
+  "hard-call-lab/render-manager.js",
+  "hard-call-lab/text.js",
   "home/app.js",
   "home/data.js",
   "home/home.css",

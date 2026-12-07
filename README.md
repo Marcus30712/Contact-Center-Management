@@ -40,6 +40,7 @@
 | 회복 시간 실험실 / Recovery Lab | [`recovery-lab/`](recovery-lab/) | 힘든 콜 뒤 회복 시간을 타이머로 써 보는 상담사 화면과, 회복 시간을 줄 때와 안 줄 때의 서비스 레벨·결근·퇴사 비용을 비교하는 운영 대시보드. 모든 값은 예시 가정입니다. 계산은 `recovery-lab/model.js`에 있습니다 |
 | AI 대리인 응대 실험실 / AI Proxy Lab | [`ai-proxy-lab/`](ai-proxy-lab/) | 고객 대신 AI 비서가 연락해 올 때의 응대 절차를 전화, 채팅, 이메일별로 연습하는 상담사 화면과, 그 절차에 드는 인원과 확인을 거치는 건수를 보는 팀장 화면. 계산은 `ai-proxy-lab/model.js`에 있습니다 |
 | AI 인계 실험실 / AI Handoff Lab | [`ai-handoff-lab/`](ai-handoff-lab/) | 보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 상담사 화면(절차 4단계와 인계 메모를 읽고 첫 마디를 고르는 30초 연습)과, 다시 설명하는 시간이 처리 시간과 필요 인원에 주는 영향을 보는 팀장 화면. 모든 값은 예시 가정입니다. 계산은 `ai-handoff-lab/model.js`에 있습니다 |
+| 어려운 콜 실험실 / Hard Call Lab | [`hard-call-lab/`](hard-call-lab/) | AI가 쉬운 문의를 가져간 뒤 남는 어려운 콜 네 가지(챗봇에서 지친 고객, AI가 약속했다는 고객, 정책 예외 요청, 상급자 요청)를 4턴짜리 모의 상담으로 겪는 상담사 화면(고른 말에 따라 고객의 대답과 감정이 바뀜)과, 끝낸 연습을 준비도, 상황별·할 일별 결과, 다시 볼 것, 1:1 코칭 질문으로 요약하는 팀장 화면. 모든 상황과 회사 기준은 예시이고 결과는 저장하지 않습니다. 계산은 `hard-call-lab/model.js`에 있습니다 |
 | 용어집 / Glossary | [`glossary/`](glossary/) | 운영 용어 51개를 검색·분류해 보는 페이지. 용어는 `glossary/terms.js`에 있습니다 |
 | 참고 자료 / References | [`references/`](references/) | 바탕 자료(BPO Contact Center Operation Codex 2.0)와 참고한 공개 자료 |
 | 개인정보처리방침 / Privacy Policy | [`privacy/`](privacy/) | 앱이 개인정보를 수집하지 않고 기록은 기기에만 둔다는 안내. 스토어 등록용 주소 (한국어/영어) |

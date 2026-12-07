@@ -34,7 +34,7 @@ test('home wording is the approved wording', () => {
 
 test('cards keep every topic and are split into learn and browse', () => {
   assert.deepEqual(LEARN.map((c) => c.href), ['./agent/', './agent-career/', './agent-sop/', './am/', './am-lifecycle/', './am-sop/', './om/', './om-lifecycle/', './om-sop/', './tl/', './agent-lifecycle/', './tl-support/', './sop-library/', './excel/', './sme/', './sme-lifecycle/', './sme-sop/']);
-  assert.deepEqual(BROWSE.map((c) => c.href), ['./codex/', './staffing-calculator/', './recovery-lab/', './ai-proxy-lab/', './ai-handoff-lab/', './glossary/', './references/']);
+  assert.deepEqual(BROWSE.map((c) => c.href), ['./codex/', './staffing-calculator/', './recovery-lab/', './ai-proxy-lab/', './ai-handoff-lab/', './hard-call-lab/', './glossary/', './references/']);
   assert.equal(GUIDE_CARD.href, './guide/');
   for (const c of [GUIDE_CARD, ...LEARN, ...BROWSE]) {
     assert.ok(c.title.ko && c.title.en && c.text.ko && c.text.en, c.href);

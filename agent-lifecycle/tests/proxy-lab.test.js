@@ -68,7 +68,7 @@ test('the language change keeps the channel', () => {
 });
 
 test('the home screen lists the lab after the Recovery Lab', () => {
-  assert.deepEqual(BROWSE.map((c) => c.href), ['./codex/', './staffing-calculator/', './recovery-lab/', './ai-proxy-lab/', './ai-handoff-lab/', './glossary/', './references/']);
+  assert.deepEqual(BROWSE.map((c) => c.href), ['./codex/', './staffing-calculator/', './recovery-lab/', './ai-proxy-lab/', './ai-handoff-lab/', './hard-call-lab/', './glossary/', './references/']);
 });
 
 test('the page loads its script and styles', () => {

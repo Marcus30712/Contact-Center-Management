@@ -1,0 +1,71 @@
+// The Hard Call Lab page: one header and two tabs over one state.
+// "#manager" opens the Team Leader screen; anything else the agent screen.
+// The practice state and whether the evidence box is open live here, so they
+// survive tab and language changes (each redraws the page). Nothing is saved.
+import { loadLang, saveLang, t } from '../agent-lifecycle/js/engine/i18n.js';
+import { renderLangToggle } from '../agent-lifecycle/js/render/langToggle.js';
+import { h } from '../agent-lifecycle/js/render/dom.js';
+import { HARDCALL_TEXT as T } from './text.js';
+import { renderAgent, newState } from './render-agent.js';
+import { renderManager } from './render-manager.js';
+
+export function mountHardCallLab(app, langRoot, storage, loc) {
+  let lang = loadLang(storage);
+  const state = newState();
+  let evidenceOpen = false;
+
+  const tabOf = () => (loc.hash === '#manager' ? 'manager' : 'agent');
+
+  function draw({ focusTab = false } = {}) {
+    const tab = tabOf();
+    const tr = (x) => t(x, lang).text;
+    document.documentElement.lang = lang;
+    document.title = `${tr(tab === 'manager' ? T.tabManager : T.tabAgent)} · ${tr(T.title)}`;
+
+    renderLangToggle(langRoot, lang, (next) => {
+      lang = next;
+      saveLang(storage, lang);
+      draw();
+      langRoot.querySelector(`[data-lang="${lang}"]`)?.focus();
+    });
+
+    const link = (id, href, label) => h('a', {
+      class: 'lab-tab', 'data-tab': id, href, 'aria-current': id === tab ? 'page' : null, text: tr(label),
+    });
+    const body = h('div', { class: 'px-body', 'data-tab-body': tab });
+    const evidence = h('details', { class: 'lab-limits px-evidence', 'data-evidence': true, open: evidenceOpen }, [
+      h('summary', { text: tr(T.evidenceSummary) }),
+      h('ul', {}, T.evidence.map((line) => h('li', { text: tr(line) }))),
+      h('p', { class: 'px-law-link', 'data-evidence-note': true, text: tr(T.evidenceNote) }),
+      h('p', { class: 'px-law-link' }, [h('a', { 'data-evidence-link': true, href: '../references/#reports', text: tr(T.evidenceLink) })]),
+    ]);
+    evidence.addEventListener('toggle', () => { evidenceOpen = evidence.open; });
+
+    app.replaceChildren(
+      h('header', { class: 'glossary-head' }, [
+        h('a', { class: 'home-link', 'data-back': true, href: '../', text: `← ${tr(T.back)}` }),
+        h('h1', { text: tr(T.title) }),
+        h('p', { class: 'tagline', text: tr(T.intro) }),
+      ]),
+      evidence,
+      h('nav', { class: 'lab-tabs', 'data-tabs': true, 'aria-label': tr(T.tabsLabel) }, [
+        link('agent', '#agent', T.tabAgent),
+        link('manager', '#manager', T.tabManager),
+      ]),
+      body,
+    );
+
+    if (tab === 'manager') {
+      renderManager(body, state.runs, lang, {
+        // The page's hashchange listener redraws on the agent tab.
+        onGoAgent: () => { loc.hash = '#agent'; },
+      });
+    } else {
+      renderAgent(body, state, lang);
+    }
+    if (focusTab) app.querySelector(`a[data-tab="${tab}"]`)?.focus({ preventScroll: true });
+  }
+
+  draw();
+  return { draw };
+}
