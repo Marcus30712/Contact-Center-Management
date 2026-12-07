@@ -92,11 +92,6 @@ export const PROXY_TEXT = {
   ],
   evidenceNote: tx('전망과 설문은 발표한 회사의 관점입니다. 정확한 수치보다 방향으로 읽으세요.', 'Forecasts and surveys reflect the view of the firm that published them. Read them for direction rather than exact figures.'),
   evidenceLink: tx('참고 자료에서 원문 보기', 'See the sources in References'),
-  fieldNoteLabel: tx('현장 경험', 'From the field'),
-  fieldNote: tx(
-    '가족이 대신 전화하면 등록된 성함, 이메일, 전화번호를 확인한 뒤 대리인 정보를 추가로 등록했습니다. AI 비서는 이 정보를 이미 알고 있어서, 본인 동의를 확인하는 단계가 하나 더 필요합니다.',
-    'When a family member called for a customer, we checked the registered name, email and phone number, then added the proxy\'s details. An AI assistant already knows those details, so one more step is needed: checking that the customer agrees.',
-  ),
 
   practiceHeading: tx('30초 연습', '30-second practice'),
   practiceIntro: tx('상황을 읽고 어떻게 응대할지 고르세요.', 'Read the situation and choose what to do.'),

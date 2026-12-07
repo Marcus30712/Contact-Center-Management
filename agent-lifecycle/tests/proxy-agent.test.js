@@ -18,7 +18,7 @@ test('phone is pressed and the four phone steps show', () => {
   const steps = m.root.querySelectorAll('ol[data-steps] > li');
   assert.equal(steps.length, 4);
   assert.match(steps[2].textContent, /인증 문자/);
-  assert.match(m.q('[data-field-note]').textContent, /현장 경험/);
+  assert.equal(m.q('[data-field-note]'), null);
 });
 
 test('the email channel shows the email check', () => {
