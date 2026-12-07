@@ -90,7 +90,7 @@ test('next opens turn 2 with its narration; earlier turns stay as a transcript',
   assert.ok(m.q('[data-turn="0"] [data-said]'));
   assert.equal(m.all('[data-option]').length, 3);
   assert.equal(m.document.activeElement, m.q('[data-turn="1"] [data-turn-head]'));
-  assert.equal(m.q('[data-live]').textContent, `2/4 확인. ${S[0].turns[1].prompt.ko}`);
+  assert.equal(m.q('[data-live]').textContent, S[0].turns[1].prompt.ko);
 });
 
 test('the last turn offers the result; the result lists what went well and what to look at', () => {
@@ -104,7 +104,7 @@ test('the last turn offers the result; the result lists what went well and what 
   assert.equal(m.q('[data-ending]').getAttribute('data-end'), 'good');
   assert.deepEqual(m.all('[data-well] li').map((li) => li.textContent), ['확인', '해결·판단', '마무리']);
   assert.deepEqual(m.all('[data-again] li').map((li) => li.textContent), [S[3].turns[0].options.find((o) => o.grade === 'bad').note.ko]);
-  assert.equal(m.q('[data-live]').textContent, T.ending.good.ko);
+  assert.equal(m.q('[data-live]').textContent, '', 'the focused ending is read once, not announced again');
   assert.deepEqual(m.state.runs[S[3].id].length, 4);
   assert.equal(m.document.activeElement, m.q('[data-ending]'));
 });
@@ -148,4 +148,34 @@ test('English wording', () => {
   m.choose(0);
   assert.equal(m.q('[data-turn-head]').textContent, '1 of 4: First reaction');
   assert.match(m.q('[role="meter"]').textContent, /Customer mood: Angry/);
+});
+
+test('starting a situation announces the opening words only (the focused heading is read by itself)', () => {
+  const m = mount();
+  m.choose(0);
+  assert.equal(m.q('[data-live]').textContent, S[0].turns[0].prompt.ko);
+});
+
+test('choose another situation returns focus to the card just left', () => {
+  const m = mount();
+  m.choose(2);
+  click(m.q('[data-action="other"]'));
+  assert.equal(m.document.activeElement, m.q(`[data-scenario="${S[2].id}"]`));
+});
+
+test('a bad pick at the lowest mood says the mood could not drop further', () => {
+  const m = mount();
+  m.choose(3); // starts very angry
+  const bad = S[3].turns[0].options.find((o) => o.grade === 'bad');
+  m.pick(bad.id);
+  assert.equal(m.q('[data-floor]').textContent, '고객은 이미 가장 화난 상태라 감정이 더 내려가지 않았어요.');
+  assert.match(m.q('[data-live]').textContent, /더 내려가지 않았어요/);
+  const n = mount();
+  n.choose(3);
+  n.pick(S[3].turns[0].options.find((o) => o.grade === 'ok').id);
+  assert.equal(n.q('[data-floor]'), null, 'an ok pick at the floor is not a drop');
+  const k = mount();
+  k.choose(0);
+  k.pick(S[0].turns[0].options.find((o) => o.grade === 'bad').id);
+  assert.equal(k.q('[data-floor]'), null, 'a bad pick that does lower the mood needs no line');
 });

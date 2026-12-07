@@ -63,7 +63,7 @@ export function renderManager(root, runs, lang, { onGoAgent = () => {} } = {}) {
     ]) : null,
     h('section', { class: 'px-card hc-coach', 'data-coach': true }, [
       h('h2', { text: tr(T.coachHeading) }),
-      h('p', { text: tr(T.coach[sum.coachSkill]) }),
+      h('p', { text: tr(sum.percent === 100 ? T.coachAll : T.coach[sum.coachSkill]) }),
     ]),
     h('p', { class: 'px-field-note', 'data-save-note': true, text: tr(T.saveNote) }),
     limits,

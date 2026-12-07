@@ -52,6 +52,7 @@ export const HARDCALL_TEXT = {
   wellNone: tx('이번에는 없었어요. 다시 해 보세요.', 'Nothing this time. Try again.'),
   againNone: tx('네 턴 모두 좋았어요.', 'All four turns went well.'),
   moodNow: tx('고객 감정: {mood}', 'Customer mood: {mood}'),
+  floor: tx('고객은 이미 가장 화난 상태라 감정이 더 내려가지 않았어요.', 'The customer is already as angry as can be, so the mood could not drop further.'),
 
   // --- Team Leader screen ---
   empty: tx('상담사 화면에서 상황을 하나 이상 끝내면 여기에 결과가 보입니다.', 'Finish at least one situation on the agent screen and the results show here.'),
@@ -78,6 +79,7 @@ export const HARDCALL_TEXT = {
     solve: tx('내가 정할 수 없는 일을 고객이 요구하면 어떻게 말하나요?', 'When the customer asks for something you cannot decide, what do you say?'),
     close: tx('통화를 끝낼 때 고객이 "다음에 무슨 일이 생기는지" 알고 있나요?', 'When the call ends, does the customer know what happens next?'),
   },
+  coachAll: tx('오늘 고른 말 가운데 실제 콜에서 가장 쓰기 어려울 것 같은 말은 무엇이고, 왜 그런가요?', 'Of the lines you chose today, which would be hardest to use on a real call, and why?'),
   saveNote: tx('이 결과는 이 화면에만 있고 저장되지 않습니다.', 'These results stay on this screen only and are not saved.'),
   limitsSummary: tx('이 실험실이 보지 않는 것', 'What this lab leaves out'),
   limits: [
