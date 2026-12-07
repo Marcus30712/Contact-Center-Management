@@ -62,6 +62,11 @@ ROLE_ASKED = "try { if (!localStorage.getItem('queuecraft:role')) localStorage.s
 IN_APP = "Object.defineProperty(Document.prototype, 'referrer', { get() { return location.origin + '/'; } });"
 
 
+# How many reports References lists (each has one "firm:" line). Counted from the
+# source so a new lab's reports do not break the link-count checks (2026-12-07).
+REPORT_COUNT = (pathlib.Path(__file__).resolve().parents[2] / "references" / "text.js").read_text(encoding="utf-8").count("    firm: ")
+
+
 def new_page(browser, errors, width=390, height=780, locale="ko-KR", init=None, scheme="light", tour=False, start=False, role=False):
     ctx = browser.new_context(viewport={"width": width, "height": height}, locale=locale, color_scheme=scheme)
     ctx.add_init_script(("" if tour else TOUR_DONE + "\n") + ("" if start else IN_APP + "\n") + ("" if role else ROLE_ASKED + "\n") + (init or ""))
@@ -2196,7 +2201,7 @@ def main():
             top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
             check(f"(z) {lang}: the link lands on the reports section", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
             links = page.evaluate("[...document.querySelectorAll('section#reports a[data-report]')].map((a) => a.href)")
-            check(f"(z) {lang}: nine report links (four Proxy Lab, three Handoff Lab, two Staffing Lab AI tab), each to the firm's own site", len(links) == 9 and all(l.startswith("https://") for l in links), str(links))
+            check(f"(z) {lang}: one report link per report listed in references/text.js ({REPORT_COUNT}), each to the firm's own site", len(links) == REPORT_COUNT and all(l.startswith("https://") for l in links), str(links))
             check(f"(z) {lang}: the references page fits the phone", page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
             if lang == "ko":
                 page.locator("section#reports").screenshot(path=str(OUT / "references-reports-390.png"))
@@ -2251,7 +2256,7 @@ def main():
             page.wait_for_timeout(300)
             top = page.evaluate("document.querySelector('section#reports').getBoundingClientRect().top")
             check(f"(aa) {lang}: the evidence link lands on the reports", page.url.endswith("references/#reports") and -5 <= top <= 400, f"{page.url} top={top}")
-            check(f"(aa) {lang}: nine report links in all, and the page fits", page.locator("section#reports a[data-report]").count() == 9 and page.evaluate(fits) <= 0)
+            check(f"(aa) {lang}: {REPORT_COUNT} report links in all, and the page fits", page.locator("section#reports a[data-report]").count() == REPORT_COUNT and page.evaluate(fits) <= 0)
             page.click("a[data-handoff-lab-link]")
             page.wait_for_selector("[data-practice]")
             check(f"(aa) {lang}: the references link opens the lab", "/ai-handoff-lab/" in page.url)
@@ -2317,6 +2322,27 @@ def main():
             page.wait_for_selector("[data-verdict]")
             ratios = page.evaluate(CONTRAST, "[data-verdict], [data-ai-intro], table[data-ai-mix] th, table[data-ai-mix] td, .field-hint, .ai-note, .ai-example, .field-value")
             check(f"(ab) {scheme}: the tab's text is readable", ratios and min(ratios) >= 4.5, str(sorted(ratios)[:4]))
+            page.context.close()
+
+        # (ac) Browse in three groups (2026-12-07): headings in order, every card under one,
+        # fits a phone, English has no Hangul.
+        for lang in ("ko", "en"):
+            page = new_page(browser, errors, width=390, init=f"try {{ localStorage.setItem('agent-lifecycle-course:lang', '{lang}'); }} catch (e) {{}}")
+            page.goto(HUB + "browse/")
+            page.wait_for_selector("details[data-group]")
+            groups = page.evaluate("[...document.querySelectorAll('details[data-group]')].map((s) => [s.dataset.group, s.querySelectorAll('a.card').length])")
+            check(f"(ac) {lang}: three groups with 3, 2 and 3 cards", groups == [["ai", 3], ["numbers", 2], ["reading", 3]], str(groups))
+            check(f"(ac) {lang}: Browse fits the phone", page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
+            visible = lambda: page.evaluate("[...document.querySelectorAll('a.card')].filter((a) => a.checkVisibility()).length")
+            check(f"(ac) {lang}: every group starts open", visible() == 8)
+            page.click("details[data-group='ai'] > summary")
+            check(f"(ac) {lang}: tapping a heading folds that group only", visible() == 5)
+            page.keyboard.press("Enter")
+            check(f"(ac) {lang}: Enter on the heading opens it again", visible() == 8)
+            if lang == "ko":
+                page.screenshot(path=str(OUT / "browse-groups-390.png"), full_page=True)
+            else:
+                check("(ac) en: Browse is in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('#app').innerText)"))
             page.context.close()
 
         browser.close()

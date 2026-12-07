@@ -47,3 +47,14 @@
 .hm-cards .card .hm-soon-mark { display: inline-block; margin-top: 4px; font-size: 0.8rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .hm-cards .card .hm-soon-links { display: block; margin-top: 6px; }
 .hm-soon-links a { font-weight: 700; }
+
+/* Browse groups (2026-12-07): a folding heading per group, cards close under it */
+.hm-group .hm-cards { margin-top: 8px; }
+.hm-group-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.hm-group-head::-webkit-details-marker { display: none; }
+.hm-group-head::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform 0.15s; }
+.hm-group:not([open]) > .hm-group-head::after { transform: rotate(-45deg); }
+.hm-group-head:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 8px; }
+#app .hm-group-head h2 { margin: 0; }
+.hm-group + .hm-group { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .hm-group-head::after { transition: none; } }
