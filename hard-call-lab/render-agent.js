@@ -5,6 +5,9 @@
 import { h } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { SKILLS, MOOD_MAX, scoreRun } from './model.js';
+
+// True when a bad pick met a mood that was already at its lowest.
+const atFloor = (s, picks, i, grade) => grade === 'bad' && (i === 0 ? s.start : scoreRun(s, picks.slice(0, i)).mood) === 0;
 import { HARDCALL_TEXT as T, fill } from './text.js';
 
 // view: 'choose' | 'talk' | 'result'. picks: option ids of the run in progress.
@@ -81,6 +84,7 @@ export function renderAgent(root, state, lang, { onChange = () => {} } = {}) {
           h('strong', { text: tr(o.grade === 'best' ? T.good : T.review) }), ` ${tr(o.note)}`,
         ]),
       );
+      if (atFloor(s, state.picks, i, o.grade)) parts.push(h('p', { class: 'hc-better', 'data-floor': true, text: tr(T.floor) }));
       if (o.grade !== 'best') parts.push(h('p', { class: 'hc-better', 'data-better': true, text: `${tr(T.better)}: ${tr(best.say)}` }));
     }
     return h('li', { class: 'hc-turn', 'data-turn': String(i) }, parts);
@@ -142,7 +146,8 @@ export function renderAgent(root, state, lang, { onChange = () => {} } = {}) {
     draw();
     lastHead();
     const s = scenario();
-    say(`${tr(s.title)}. ${tr(s.turns[0].prompt)}`);
+    // The focused heading is read on its own; the live region adds only the opening words.
+    say(tr(s.turns[0].prompt));
     onChange();
   }
 
@@ -155,7 +160,8 @@ export function renderAgent(root, state, lang, { onChange = () => {} } = {}) {
     const o = turn.options.find((x) => x.id === id);
     // Focus goes to "Next", so the reply, the note and the better line are all read here.
     const better = o.grade === 'best' ? '' : ` ${tr(T.better)}: ${tr(turn.options.find((x) => x.grade === 'best').say)}`;
-    say(`${tr(o.reply)} ${fill(tr(T.moodNow), { mood: moodName(scoreRun(s, state.picks).mood) })}. ${tr(o.grade === 'best' ? T.good : T.review)} ${tr(o.note)}${better}`);
+    const floor = atFloor(s, state.picks, state.picks.length - 1, o.grade) ? ` ${tr(T.floor)}` : '';
+    say(`${tr(o.reply)} ${fill(tr(T.moodNow), { mood: moodName(scoreRun(s, state.picks).mood) })}. ${tr(o.grade === 'best' ? T.good : T.review)} ${tr(o.note)}${floor}${better}`);
     focus('[data-action="next"]');
     onChange();
   }
@@ -166,22 +172,22 @@ export function renderAgent(root, state, lang, { onChange = () => {} } = {}) {
       state.shown += 1;
       draw();
       lastHead();
-      const i = state.shown - 1;
-      say(`${fill(tr(T.turnHead), { i: i + 1, skill: tr(T.skill[SKILLS[i]]) })}. ${tr(s.turns[i].prompt)}`);
+      say(tr(s.turns[state.shown - 1].prompt));
     } else {
       state.runs = { ...state.runs, [s.id]: state.picks };
       state.view = 'result';
       draw();
-      focus('[data-ending]');
-      say(tr(T.ending[scoreRun(s, state.picks).end]));
+      say('');
+      focus('[data-ending]'); // read once by focus
     }
     onChange();
   }
 
   function back() {
+    const left = state.current;
     Object.assign(state, { view: 'choose', current: null, picks: [], shown: 0 });
     draw();
-    focus('[data-scenario]');
+    focus(`[data-scenario="${left}"]`);
     onChange();
   }
 

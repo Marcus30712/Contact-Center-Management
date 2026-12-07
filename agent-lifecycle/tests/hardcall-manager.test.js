@@ -66,6 +66,8 @@ test('all best: ready, and no review list', () => {
   assert.equal(m.q('[data-review]'), null);
   assert.equal(m.q('[data-done-count]').textContent, '네 상황 중 1개를 끝냈습니다. 남은 상황도 해 보세요.');
   assert.ok(!m.root.textContent.includes('null'));
+  assert.equal(m.q('[data-coach] p').textContent, T.coachAll.ko);
+  assert.equal(T.coachAll.ko, '오늘 고른 말 가운데 실제 콜에서 가장 쓰기 어려울 것 같은 말은 무엇이고, 왜 그런가요?');
 });
 
 test('English', () => {
