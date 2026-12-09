@@ -33,7 +33,7 @@ export default {
     step(tx("직접 처리할 때는 고객에게 이전 내용을 알고 있다고 먼저 말합니다. 넘겨받은 사람이 처음부터 다시 묻는 것을 고객은 가장 싫어합니다.", "When you take it over, first tell the customer you know what happened so far. Customers hate nothing more than being asked everything again by the next person."), flow, ["decide"], null),
     step(tx("셋째 단계는 답 돌려주기입니다. 처리가 끝나면 결과와 이유를 지민에게 알려 줍니다. 다음에 비슷한 건이 오면 지민이 혼자 풀 수 있습니다.", "The third stage is reporting back. When it is done, tell Jimin the outcome and the reason. Next time a similar contact comes, she can handle it herself."), flow, ["answer"], null),
     step(tx("넷째 단계는 팀에 나누기입니다. 같은 질문이 여러 상담사에게서 오면, 허들이나 팀 채팅방에 한 번에 정리해 공유합니다.", "The fourth stage is sharing with the team. When several agents ask the same question, sum it up once in the huddle or the team chat."), flow, ["share"], null),
-    step(tx("기존 상담사는 답을 빨리 원합니다. 판단이 길어지면 \"5분 안에 답 드릴게요\"(예시)처럼 언제 답할지 먼저 알려 줍니다.", "Experienced agents want answers fast. If deciding takes time, say first when you will answer, as in \"I'll get back to you within 5 minutes\" (Example)."), flow, ["answer"], null),
+    step(tx("기존 상담사는 답을 빨리 원합니다. 판단이 길어지면 \"5분 안에 답 드릴게요\"(예시)처럼 언제 답할지 먼저 알려 줍니다.", "Experienced agents want answers fast. If deciding takes time, say first when you will answer, as in \"I'll get back to you within 5 minutes\" (example)."), flow, ["answer"], null),
   ],
   checkpoint: [
     {

@@ -385,7 +385,7 @@ test('role cards carry the short name, and TL finds the team lead', async () => 
   const { readFileSync } = await import('node:fs');
   const doc = readFileSync(new URL('../../docs/superpowers/specs/2026-11-25-role-home-copy.md', import.meta.url), 'utf8').split(/^## 8\. /m)[1];
   const row = (label) => doc.split('\n').find((l) => l.startsWith(`| ${label} |`)).slice(1, -1).split(' | ').map((c) => c.trim());
-  for (const [id, label] of [['team-lead', 'Team Leader'], ['assistant-manager', 'Assistant Manager'], ['operation-manager', 'Operation Manager']]) {
+  for (const [id, label] of [['team-lead', 'Team Leader'], ['assistant-manager', 'Assistant Manager'], ['operation-manager', 'Operations Manager']]) {
     const t = TERMS.find((x) => x.id === id);
     assert.deepEqual(t.name, { ko: row(label)[1], en: row(label)[2] }, id);
   }
@@ -396,7 +396,7 @@ test('role cards carry the short name, and TL finds the team lead', async () => 
 test('Erlang C explains what it answers, its formulas and its limits, in both languages', () => {
   const e = term('erlang-c');
   assert.equal(e.term, 'Erlang C');
-  assert.deepEqual(e.name, { ko: '얼랑 C', en: 'Erlang C' });
+  assert.deepEqual(e.name, { ko: '얼랭 C', en: 'Erlang C' });
   for (const w of ['기다리게 될 확률', 'P_w', 'SL = 1 − P_w', '무작위', '끊지 않는다', '인력 산정 실험실', '회복 시간 실험실']) assert.ok(e.definition.ko.includes(w), w);
   for (const w of ['probability', 'P_w', 'SL = 1 − P_w', 'random', 'hang up', 'Staffing Lab', 'Recovery Lab']) assert.ok(e.definition.en.includes(w), w);
 });

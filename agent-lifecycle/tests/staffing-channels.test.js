@@ -220,8 +220,8 @@ test('each number row names its unit once, so the table stays narrow', () => {
   assert.equal(head('needed'), '필요 인원 (명)');
   assert.equal(head('weekly'), '주간 근무 시간', 'the name already says hours');
   assert.equal(head('monthly'), '월간 근무 시간');
-  assert.equal(head('otWeekly'), '추가근무 예상 (주간, 시간)', 'the unit joins the bracket');
-  assert.equal(head('otPerPerson'), '1인당 추가근무 (주간, 시간)');
+  assert.equal(head('otWeekly'), '초과 근무 예상 (주간, 시간)', 'the unit joins the bracket');
+  assert.equal(head('otPerPerson'), '1인당 초과 근무 (주간, 시간)');
   assert.equal(head('seats'), '동시 자리 인원 (명)');
   assert.equal(head('diff'), '차이', 'the difference row says its unit in words');
   const en = mountChannels('en');
@@ -319,7 +319,7 @@ test('one status sentence after the sliders settle', async () => {
   assert.equal($('[data-ch-status]').textContent, '', 'nothing for the first draw');
   s.on.email = false; view.update(s);
   await new Promise((r) => setTimeout(r, 20));
-  assert.equal($('[data-ch-status]').textContent, '켠 채널 2개 합계: 필요 인원 63명, 주간 2,486시간, 주간 추가근무 166시간입니다.');
+  assert.equal($('[data-ch-status]').textContent, '켠 채널 2개 합계: 필요 인원 63명, 주간 2,486시간, 주간 초과 근무 166시간입니다.');
 });
 
 test('row hints and glossary links sit under the table', () => {

@@ -32,10 +32,10 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson looks at how a TL supports agents in four stages: handing over, getting back, helping and stepping in. One agent's growth over time is covered by The Agent Lifecycle, so this lesson is about the support you give every week.
 2. The first stage is handing over. Tell Jimin clearly what goals and role you expect of her. Without knowing what good looks like, an agent can't find their own way.
-3. The second stage is getting back. What you get from agents isn't only numbers. Hear the floor's stories, such as what customers often ask and what makes work awkward, in regular one-on-ones (Example: at the weekly score review).
+3. The second stage is getting back. What you get from agents isn't only numbers. Hear the floor's stories, such as what customers often ask and what makes work awkward, in regular one-on-ones (example: at the weekly score review).
 4. The third stage is helping. Give coaching, praise, and the tools and materials they need. For someone new like Seojun, stay closer together with the SME.
 5. Strong performers need support too. Give long-serving people like Jimin chances to grow, such as new work or a buddy role.
-6. The fourth stage is stepping in. When the same problem keeps coming back, or there is an attendance or conduct issue, the TL steps in directly. If coaching doesn't fix a performance problem, follow the performance improvement plan (PIP); for attendance or conduct, follow the center's attendance rules and HR procedure.
+6. The fourth stage is stepping in. When the same problem keeps coming back, or there is an attendance or conduct issue, the TL steps in directly. If coaching doesn't fix a performance problem, move to a performance improvement plan (PIP); for attendance or conduct, follow the center's attendance rules and HR procedure.
 7. The sooner you step in, the smaller it stays. Put it off for a few weeks and a small habit becomes a big problem.
 8. You don't help every agent the same way. The personal notes you made in TL First Steps tell you who needs what.
 
@@ -75,7 +75,7 @@ Same sections and order as the Korean file. US English.
 3. The second stage is getting back. Get the weekly trend summary, attendance results and each member's stage from Harin on agreed days. Use the summary straight away in that week's coaching plan.
 4. The third stage is helping. SMEs tend to try to hold out alone when requests pile up. At busy times, the TL helps support the floor or adjusts staffing with the RTA.
 5. Help the SME grow too. If Harin wants to become a TL, give her a little of that work at a time, such as running a meeting or planning for new hires.
-6. The fourth stage is stepping in. Matters the SME passes up, such as attendance, performance actions and approvals outside policy, are decided by the TL. Tell Harin the outcome of approval calls so she knows what to do if it happens again, and keep attendance or performance actions between you, the agent and only those who must know, such as your assistant manager or HR.
+6. The fourth stage is stepping in. Matters the SME passes up, such as attendance, performance actions and approvals outside policy, are decided by the TL. Tell Harin the outcome of approval calls so she knows what to do if it happens again, and keep attendance or performance actions between you, the agent and only those who must know, such as your AM or HR.
 7. Don't use the SME as a mini TL. Handing over evaluation and action breaks the relationship between the SME and the agents.
 
 체크포인트:
@@ -111,7 +111,7 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson looks at how a TL works with QA to turn quality scoring into the team's growth.
 2. The first stage is handing over. Ask Dohyun from QA to look closely at what matters for your team. For example, in the week a new policy starts, ask for more of those contacts to be scored.
-3. The second stage is getting back. Get each member's quality score and the items that lose points most often on a set cycle (Example: weekly). To use it for coaching, get the reasons and recorded examples, not just the scores.
+3. The second stage is getting back. Get each member's quality score and the items that lose points most often on a set cycle (example: weekly). To use it for coaching, get the reasons and recorded examples, not just the scores.
 4. The third stage is helping. Join calibration and bring the floor's reality and the TL's view. When a standard changes, tell the team first so no agent is scored on a standard they don't know.
 5. If an agent disputes a score, the TL first listens to the recording with them and asks for a re-review through the agreed process only when there are grounds. Don't leave QA and the agent to argue it out directly.
 6. The fourth stage is stepping in. If the team's quality keeps falling, or people say scoring varies by evaluator, meet QA separately and look at the cause together.
@@ -149,7 +149,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson looks at how a TL works with trainers to shape new-hire and refresher training to fit the floor.
-2. The first stage is handing over. Ask Yuna the trainer for the training your team needs, with evidence. Attaching cases, such as "12 wrong explanations on refund contacts this month (Example)," makes the training goal clear.
+2. The first stage is handing over. Ask Yuna the trainer for the training your team needs, with evidence. Attaching cases, such as "12 wrong explanations on refund contacts this month (example)," makes the training goal clear.
 3. The second stage is getting back. Get new hires' training records, the types to watch in Nesting and graduation assessments from Yuna, and share them with the SME.
 4. The third stage is helping. Tell her when training material and the floor's way differ, and find real cases and recordings for training. Cases from the floor keep training alive.
 5. What happens after training matters more. Check with the SME whether what was learned is used on the floor, and tell Yuna the results.
@@ -163,7 +163,7 @@ Same sections and order as the Korean file. US English.
 | 1번 질문 | What fits when you ask a trainer for extra training? |
 | 보기 a (오답) | "The team seems weak across the board lately. Could you run the basics again?" |
 | a 피드백 | Without knowing what is weak, the trainer can't set a training goal. |
-| 보기 b (정답) | "There were 12 wrong refund explanations this month (Example). Cases are attached." |
+| 보기 b (정답) | "There were 12 wrong refund explanations this month (example). Cases are attached." |
 | 보기 c (오답) | "Please add more to the next class's training, so new hires don't hit the same problem." |
 | c 피드백 | Training the next class won't fix the problems of the people on your team now. |
 | 해설 | Ask for training with cases that show what needs learning and why. |
@@ -189,11 +189,11 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson looks at how a TL connects agents, the SME, QA and trainers so they work as one team toward the same goal instead of separately.
 2. The first stage is handing over. Set the team goal in words everyone understands, and show how each role contributes to it.
-3. The second stage is getting back. At regular team meetings (Example: once a week), have the SME, QA and the trainer share what they've seen. Connections you miss when you hear them separately show up in one room.
+3. The second stage is getting back. At regular team meetings (example: once a week), have the SME, QA and the trainer share what they've seen. Connections you miss when you hear them separately show up in one room.
 4. For example, Harin says refund contacts are up, Dohyun says points lost on refund explanations are up, and Yuna says the refund training is based on the old policy. The three stories point to one cause.
 5. The third stage is helping. At the daily huddle, briefly share today's priorities and policy changes, and praise specific people for specific work.
 6. The fourth stage is stepping in. When roles clash, for example an agent and QA disagreeing over a score, the TL hears both sides and brings everyone back to one standard through calibration with QA.
-7. Report the team's results to your assistant manager on a set cycle, and turn the direction you get back into team goals. The TL is the link between above and below.
+7. Report the team's results to your AM on a set cycle, and turn the direction you get back into team goals. The TL is the link between above and below.
 8. After one round like this, it's time to look at one person at a time again. What you saw across the team is where the next round of agent support begins.
 
 체크포인트:

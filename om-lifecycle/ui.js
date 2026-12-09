@@ -9,9 +9,9 @@ export const OML_FIGURE = OM_FIGURE;
 
 export const OML_UI = {
   courseTitle: { ko: "프로젝트 라이프사이클", en: "Project Lifecycle" },
-  courseTagline: { ko: "매니저를 위한 6단계 강의입니다. 프로젝트 하나를 넘겨받아 론칭하고, 안정시키고, 재계약에 이르기까지 단계마다 무엇을 보고 결정하는지 따라갑니다.", en: "A six-stage course for operation managers. Follow one project from taking it over through launch and steady state to renewal, and see what you look at and decide at each stage." },
+  courseTagline: { ko: "매니저를 위한 6단계 강의입니다. 프로젝트 하나를 넘겨받아 론칭하고, 안정시키고, 재계약에 이르기까지 단계마다 무엇을 보고 결정하는지 따라갑니다.", en: "A six-stage course for operations managers. Follow one project from taking it over through launch and steady state to renewal, and see what you look at and decide at each stage." },
   listNote: { ko: "레슨에 나오는 기간, 인원, 지표는 예시이며 센터와 계약마다 다를 수 있습니다.", en: "Periods, headcounts and metrics in the lessons are examples and may differ by center and contract." },
-  homeCard: { ko: "매니저를 위한 6단계 강의: 킥오프부터 재계약 또는 종료까지.", en: "A six-stage course for operation managers: from kickoff to renewal or close." },
+  homeCard: { ko: "매니저를 위한 6단계 강의: 킥오프부터 재계약 또는 종료까지.", en: "A six-stage course for operations managers: from kickoff to renewal or close." },
   // Lesson-screen labels: as OM First Steps, but each lesson is a stage.
   home: { ko: '목록', en: 'All stages' },
   checkpoint: OM_UI.checkpoint,

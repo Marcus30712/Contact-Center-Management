@@ -457,7 +457,7 @@ export const DAILY = {
           "task": 1,
           "text": {
             "ko": "팀원 1:1 코칭 세션 (예시: 2~3명)",
-            "en": "1:1 coaching sessions (Example: 2–3 people)"
+            "en": "1:1 coaching sessions (example: 2–3 people)"
           }
         },
         {
@@ -522,7 +522,7 @@ export const DAILY = {
           },
           "name": {
             "ko": "팀장들과 주간 성과 미팅 및 프로세스 개선 계획",
-            "en": "Weekly performance meetings with team leads and process improvement planning"
+            "en": "Weekly performance meetings with Team Leaders and process improvement planning"
           },
           "freq": {
             "ko": "주간",
@@ -567,8 +567,8 @@ export const DAILY = {
             "en": "Reporting"
           },
           "name": {
-            "ko": "클라이언트 보고서 준비 및 운영 매니저와 1:1 미팅",
-            "en": "Client reports and 1:1 with the Operation Manager"
+            "ko": "고객사 보고서 준비 및 매니저와 1:1 미팅",
+            "en": "Client reports and 1:1 with the Operations Manager"
           },
           "freq": {
             "ko": "주간 / 월간 (보고서) / 주간 (1:1)",
@@ -579,7 +579,7 @@ export const DAILY = {
             "en": "about 25%"
           },
           "outputs": {
-            "ko": "클라이언트 비즈니스 리뷰(WBR/MBR) 보고서 초안, 매니저 주간 보고 자료",
+            "ko": "고객사 비즈니스 리뷰(WBR/MBR) 보고서 초안, 매니저 주간 보고 자료",
             "en": "Draft client business review (WBR/MBR) reports, weekly briefing for the manager"
           }
         },
@@ -590,7 +590,7 @@ export const DAILY = {
             "en": "Support"
           },
           "name": {
-            "ko": "클라이언트 에스컬레이션 처리",
+            "ko": "고객사 에스컬레이션 처리",
             "en": "Handling client escalations"
           },
           "freq": {
@@ -602,7 +602,7 @@ export const DAILY = {
             "en": "about 10%"
           },
           "outputs": {
-            "ko": "중요 클라이언트 이슈 해결 보고서, 근본 원인 분석(RCA) 및 재발 방지 대책",
+            "ko": "중요 고객사 이슈 해결 보고서, 근본 원인 분석(RCA) 및 재발 방지 대책",
             "en": "Report on major client issues resolved, root cause analysis (RCA) and prevention"
           }
         }
@@ -623,7 +623,7 @@ export const DAILY = {
           "task": 1,
           "text": {
             "ko": "팀장들과 주간 성과 미팅",
-            "en": "Weekly performance meeting with team leads"
+            "en": "Weekly performance meeting with Team Leaders"
           }
         },
         {
@@ -631,7 +631,7 @@ export const DAILY = {
           "to": "12:30",
           "task": 3,
           "text": {
-            "ko": "클라이언트 주간 보고서(WBR) 초안 작성",
+            "ko": "고객사 주간 보고서(WBR) 초안 작성",
             "en": "Draft the weekly client report (WBR)"
           }
         },
@@ -649,8 +649,8 @@ export const DAILY = {
           "to": "14:30",
           "task": 3,
           "text": {
-            "ko": "운영 매니저와 1:1 미팅 (현황 보고)",
-            "en": "1:1 with the Operation Manager (status update)"
+            "ko": "매니저와 1:1 미팅 (현황 보고)",
+            "en": "1:1 with the Operations Manager (status update)"
           }
         },
         {
@@ -667,7 +667,7 @@ export const DAILY = {
           "to": "17:30",
           "task": 4,
           "text": {
-            "ko": "클라이언트 에스컬레이션 처리 (비정기)",
+            "ko": "고객사 에스컬레이션 처리 (비정기)",
             "en": "Handle client escalations (as needed)"
           }
         },
@@ -686,7 +686,7 @@ export const DAILY = {
       "id": "om",
       "name": {
         "ko": "매니저 (OM)",
-        "en": "Operation Manager (OM)"
+        "en": "Operations Manager (OM)"
       },
       "tasks": [
         {
@@ -696,7 +696,7 @@ export const DAILY = {
             "en": "Core"
           },
           "name": {
-            "ko": "클라이언트 전략 미팅 및 비즈니스 현황 리뷰",
+            "ko": "고객사 전략 미팅 및 비즈니스 현황 리뷰",
             "en": "Client strategy meetings and business review"
           },
           "freq": {
@@ -708,7 +708,7 @@ export const DAILY = {
             "en": "about 40%"
           },
           "outputs": {
-            "ko": "클라이언트 미팅 회의록(전략적 실행 과제 포함), 프로젝트 손익(P&L) 분석 보고서",
+            "ko": "고객사 미팅 회의록(전략적 실행 과제 포함), 프로젝트 손익(P&L) 분석 보고서",
             "en": "Client meeting minutes (with strategic actions), project P&L analysis"
           }
         },
@@ -797,7 +797,7 @@ export const DAILY = {
           "to": "11:00",
           "task": 1,
           "text": {
-            "ko": "클라이언트와 주간 전략 미팅",
+            "ko": "고객사와 주간 전략 미팅",
             "en": "Weekly strategy meeting with the client"
           }
         },

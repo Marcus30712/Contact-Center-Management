@@ -28,7 +28,7 @@ export default {
   steps: [
     step(tx("이 절차의 목적은 고객사가 요청한 정보를 팀장들에게서 모아, 매니저의 확인을 거쳐 정해진 경로로 전달하는 것입니다.", "This procedure exists to gather the information the client requests from TLs and send it through the agreed channel after the manager signs off."), flow, procedure, null),
     step(tx("첫 단계는 요청 정리입니다. 무엇을, 어느 기간으로, 어떤 형식으로, 언제까지 원하는지 적습니다. 모호하면 추측하지 않고 매니저를 통해 고객사에 먼저 묻습니다.", "The first step is pinning down the request. Write down what they want, for what period, in what form and by when. If it's unclear, don't guess; ask the client first through the manager."), flow, ["pin"], null),
-    step(tx("둘째 단계는 양식과 마감입니다. 민석은 세 마켓 팀장에게 같은 양식을 보내고, 마감은 고객사 기한보다 하루(예시) 앞으로 같은 날에 둡니다.", "The second step is the template and deadline. Minseok sends the same template to all three market TLs, with one shared deadline a day (Example) before the client's."), flow, ["template"], null),
+    step(tx("둘째 단계는 양식과 마감입니다. 민석은 세 마켓 팀장에게 같은 양식을 보내고, 마감은 고객사 기한보다 하루(예시) 앞으로 같은 날에 둡니다.", "The second step is the template and deadline. Minseok sends the same template to all three market TLs, with one shared deadline a day (example) before the client's."), flow, ["template"], null),
     step(tx("셋째 단계는 검토입니다. 숫자의 기간과 기준이 같은지, 사례에 정해진 범위를 넘는 개인정보가 없는지 봅니다. 유키 팀장의 사례에 고객 이름이 남아 있어 지워서 다시 보내 달라고 합니다.", "The third step is reviewing. Check that the numbers share the same range and basis, and that the examples carry no personal data beyond the set scope. A customer's name is left in one of Yuki's examples, so he asks Yuki to remove it and send it again."), flow, ["review"], null),
     step(tx("넷째 단계는 확인 뒤 전달입니다. 하나로 묶은 자료를 정은 매니저에게 보내 확인을 받습니다. 매니저가 자리에 없으면 메신저나 메일로 요점을 보내 확인을 받습니다.", "The fourth step is sending after sign-off. Send the combined materials to Jeongeun for sign-off. If the manager is away, send the key points by messenger or email and get sign-off that way."), flow, ["send"], null),
     step(tx("확인을 받은 자료는 고객사와 정한 경로로 보내고, 보낸 내용과 시각을 요청 기록에 남깁니다.", "Send the signed-off materials through the channel agreed with the client, and note what was sent and when in the request record."), flow, ["send"], null),
@@ -38,7 +38,7 @@ export default {
   checkpoint: [
     {
       id: "requests-q1",
-      prompt: tx("고객사가 \"지난달 환불 문의 자료\"를 요청했는데, 건수인지 사례인지 분명하지 않습니다. 어떻게 할까요?", "The client asked for \"last month's refund inquiry data\", and it's not clear whether they mean counts or examples. What do you do?"),
+      prompt: tx("고객사가 \"지난달 환불 문의 자료\"를 요청했는데, 건수인지 사례인지 분명하지 않습니다. 어떻게 할까요?", "The client asked for \"last month's refund inquiry data\", and it's not clear whether they mean counts or examples. What does Minseok do?"),
       options: [
         option("a", tx("둘 다 필요할 것이므로 세 마켓에서 건수와 사례를 모두 모아 보낸다.", "They'll probably need both, so gather counts and examples from all three markets and send them."), tx("필요 없는 자료까지 모으면 팀장들의 시간을 쓰고, 개인정보가 섞일 위험도 커집니다.", "Gathering what isn't needed takes TLs' time and raises the chance of personal data slipping in.")),
         option("b", tx("매니저를 통해 고객사에 먼저 묻고, 정해진 형식으로 요청한다.", "Ask the client first through the manager, and request it in the agreed form.")),

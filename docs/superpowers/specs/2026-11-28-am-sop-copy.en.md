@@ -2,7 +2,7 @@
 
 Written: 2026-11-28 · Status: approved (2026-11-28) · Korean: `2026-11-28-am-sop-copy-ko.md` (approved 2026-11-28)
 
-Same sections and order as the Korean file. US English. "AM" is the assistant manager; the Korean 부매니저. Terms follow AM First Steps and the other SOP Libraries (team leader, SME, escalation, huddle, business review, WFM, answer rate).
+Same sections and order as the Korean file. US English. "AM" is the AM; the Korean 부매니저. Terms follow AM First Steps and the other SOP Libraries (team leader, SME, escalation, huddle, business review, WFM, answer rate).
 
 ## 1. Course screen
 
@@ -30,10 +30,10 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 스텝:
 
 1. This procedure exists to look at the three markets' metrics in the same order every week and record who will do what by when.
-2. The first step is collecting the data. Minseok gets a metrics summary in the same template from each market by the afternoon before the meeting (Example). Answer rate, average handle time, quality score, attendance and the results of last week's actions fit on one page.
-3. The second step is running the meeting. Each TL takes 5 minutes (Example) for last week's results, this week's plan and where they need help. Minseok asks only about the numbers that are off target.
+2. The first step is collecting the data. Minseok gets a metrics summary in the same template from each market by the afternoon before the meeting (example). Answer rate, average handle time, quality score, attendance and the results of last week's actions fit on one page.
+3. The second step is running the meeting. Each TL takes 5 minutes (example) for last week's results, this week's plan and where they need help. Minseok asks only about the numbers that are off target.
 4. The third step is setting actions. For each problem, set one task, one owner and one deadline, and write them in the meeting notes. An action with no owner is still sitting there next week.
-5. When Taeo, the new TL, only says he'll "keep an eye on quality", Minseok asks again in terms of what and by when. He writes it so it can be checked, such as "1:1 coaching with 3 agents (Example) this week".
+5. When Taeo, the new TL, only says he'll "keep an eye on quality", Minseok asks again in terms of what and by when. He writes it so it can be checked, such as "1:1 coaching with 3 agents (example) this week".
 6. The fourth step is reporting to the manager. On the day of the meeting, send Jeongeun a summary by market, the new actions and anything that needs the manager's decision.
 7. The next meeting starts by checking last week's action list. Look first at what's done, what's late and why, then move on to the new numbers.
 8. A word from Miso: I once thought a meeting went well, and the next week nobody had moved. An action without an owner and a deadline isn't an action.
@@ -75,7 +75,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 1. This procedure exists to confirm that instructions from the client, the manager and the company have reached agents in every market, and to report the result to the manager.
 2. The first step is writing the summary. On one page, write what changes, from when, who it applies to and how to explain it to customers. Check anything unclear with Jeongeun before sending.
 3. The second step is sending it. Send the same summary to all three market TLs at the same time, and mark separately what differs by market. TLs pass it on to agents in huddles and team chat.
-4. The third step is getting the confirmation list. From each TL, get a list of agent names, whether they've confirmed and how, by one day before it takes effect (Example). For agents on days off or leave, also get the plan for telling them before their first shift back.
+4. The third step is getting the confirmation list. From each TL, get a list of agent names, whether they've confirmed and how, by one day before it takes effect (example). For agents on days off or leave, also get the plan for telling them before their first shift back.
 5. Taeo sent only "notice done", with no list. Minseok asks again for the list in the same template, and if anyone is missing, has him decide who tells them and when.
 6. The fourth step is reporting the result. Report to Jeongeun the confirmation rate by market, the people who haven't got it yet and the plan for them. The manager uses this report to tell the client how ready the floor is.
 7. On the first day it takes effect, get a short note from the SMEs on any questions or mistakes about the change, and fix and resend the summary if needed.
@@ -85,7 +85,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | Taeo sent only "notice done", with no confirmation list. It takes effect tomorrow. What do you do? |
+| 1번 질문 | Taeo sent only "notice done", with no confirmation list. It takes effect tomorrow. What does Minseok do? |
 | 보기 a (오답) | Trust that the notice went out and report that the US market is done too. |
 | a 피드백 | A notice is not a confirmation. Report without a list, and no one knows who's missing. |
 | 보기 b (오답) | Minseok messages the US market agents himself and checks them one by one. |
@@ -116,7 +116,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 스텝:
 
 1. This procedure exists to check that the escalation reports TLs send to the client are correctly categorized and complete.
-2. SMEs gather agents' escalations and customer complaints and report them to the TL, who reports to the client by email or at the interval agreed with the client. Minseok sees those reports every evening (Example) before they go to the client.
+2. SMEs gather agents' escalations and customer complaints and report them to the TL, who reports to the client by email or at the interval agreed with the client. Minseok sees those reports every evening (example) before they go to the client.
 3. The first step is checking the category. See whether cases solved in-house and cases reported to the client were split by the criteria agreed with the client. Policy exceptions, system errors and personal data cases usually go to the client.
 4. The second step is checking the content. See whether the customer details, what happened, what's been done so far and what's being asked of the client are all there. If anything is missing, Minseok doesn't fix it but sends it back to the TL.
 5. The third step is deciding on combining. When the same problem comes up in two or more markets, have it reported as one case with its scale rather than separately. Big cases such as system errors also go straight to Jeongeun.
@@ -128,7 +128,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | Sujin's report is missing "what's being asked of the client". The report is due in an hour (Example). What do you do? |
+| 1번 질문 | Sujin's report is missing "what's being asked of the client". The report is due in an hour (example). What does Minseok do? |
 | 보기 a (오답) | Time is short, so Minseok writes in the request himself and sends it on before the deadline. |
 | a 피드백 | Fix it for her, and the TL writes the same report next time without knowing what was missing. |
 | 보기 b (정답) | Point out the missing part, send it back to Sujin and get it again before it's due. |
@@ -159,19 +159,19 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 스텝:
 
 1. This procedure exists to write down risks before they become problems and to assign owners and responses, so the manager can make the call.
-2. The first step is finding them. Look for risks in the weekly meeting, the escalation record, attendance and planned resignations, and the client's announced changes. Yuki reports that 2 Japanese market agents (Example) plan to leave next month.
+2. The first step is finding them. Look for risks in the weekly meeting, the escalation record, attendance and planned resignations, and the client's announced changes. Yuki reports that 2 Japanese market agents (example) plan to leave next month.
 3. The second step is rating them. Write the likelihood and the impact if it happens, each as high, medium or low. If both are high, tell the manager right away.
 4. The third step is assigning an owner. For each risk, write the owner, how to reduce it and the date to check. Yuki owns the Japan case and checks the hiring request and how many people other markets could lend.
 5. Day to day, Minseok doesn't decide responses that involve hiring or cost. He lays out the options and numbers for Jeongeun, and the manager decides.
 6. The fourth step is updating it weekly. After the weekly meeting, open the register, add new risks, close finished ones and change any whose rating has moved.
-7. Minseok goes through the register with Jeongeun in their weekly 1:1 (Example). For high-rated risks, the manager decides whether to tell the client before the business review.
+7. Minseok goes through the register with Jeongeun in their weekly 1:1 (example). For high-rated risks, the manager decides whether to tell the client before the business review.
 8. A word from Miso: I once knew about planned resignations and didn't write them down, and reported only after the answer rate collapsed a month later. Just writing it down would have let the manager move early.
 
 체크포인트:
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | Yuki reports that 2 Japanese market agents (Example) plan to leave next month. What do you do? |
+| 1번 질문 | Yuki reports that 2 Japanese market agents (example) plan to leave next month. What does Minseok do? |
 | 보기 a (오답) | They haven't left yet, so report it once the answer rate actually drops. |
 | a 피드백 | Report after it happens, and there's no time to prepare hiring and support. |
 | 보기 b (정답) | Log it with a rating, owner and response, and raise the staffing call to the manager. |
@@ -202,7 +202,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 스텝:
 
 1. This procedure exists to prepare the materials the manager presents at the WBR, MBR and QBR on a set schedule, with numbers on the same basis.
-2. The first step is scheduling backward. Count back from the meeting date to set the request date, the due date, the review date and the date to hand it to the manager. For an MBR, keep it the same every month, such as materials due three days before (Example) and handed over the day before.
+2. The first step is scheduling backward. Count back from the meeting date to set the request date, the due date, the review date and the date to hand it to the manager. For an MBR, keep it the same every month, such as materials due three days before (example) and handed over the day before.
 3. Minseok asks TLs and the WFM analyst for the same template and the same date range as last time. Change the template, and you can't compare with last month.
 4. The second step is verifying the numbers. Check that the range and basis are the same, that they follow on from the last report and that they match the system data. Recalculate any number that doesn't fit, together with that market's TL.
 5. The third step is likely questions. For each number off target, write the question the client may ask and who will answer. The market's TL answers detailed market questions, and for anything hard to answer on the spot, you agree in advance to answer after the meeting.
@@ -214,7 +214,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | It's the MBR materials due date, and Yuki's data came in a different template from last month. What do you do? |
+| 1번 질문 | It's the MBR materials due date, and Yuki's data came in a different template from last month. What does Minseok do? |
 | 보기 a (오답) | The numbers are there even if the template differs, so merge it as it is and hand it over. |
 | a 피드백 | A different template and basis can't be compared with last month, and the numbers won't match in front of the client. |
 | 보기 b (정답) | Send last time's template and basis again, get it on the same basis and verify it. |
@@ -246,7 +246,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 
 1. This procedure exists to gather the information the client requests from TLs and send it through the agreed channel after the manager signs off.
 2. The first step is pinning down the request. Write down what they want, for what period, in what form and by when. If it's unclear, don't guess; ask the client first through the manager.
-3. The second step is the template and deadline. Minseok sends the same template to all three market TLs, with one shared deadline a day (Example) before the client's.
+3. The second step is the template and deadline. Minseok sends the same template to all three market TLs, with one shared deadline a day (example) before the client's.
 4. The third step is reviewing. Check that the numbers share the same range and basis, and that the examples carry no personal data beyond the set scope. A customer's name is left in one of Yuki's examples, so he asks Yuki to remove it and send it again.
 5. The fourth step is sending after sign-off. Send the combined materials to Jeongeun for sign-off. If the manager is away, send the key points by messenger or email and get sign-off that way.
 6. Send the signed-off materials through the channel agreed with the client, and note what was sent and when in the request record.
@@ -257,7 +257,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | The client asked for "last month's refund inquiry data", and it's not clear whether they mean counts or examples. What do you do? |
+| 1번 질문 | The client asked for "last month's refund inquiry data", and it's not clear whether they mean counts or examples. What does Minseok do? |
 | 보기 a (오답) | They'll probably need both, so gather counts and examples from all three markets and send them. |
 | a 피드백 | Gathering what isn't needed takes TLs' time and raises the chance of personal data slipping in. |
 | 보기 b (정답) | Ask the client first through the manager, and request it in the agreed form. |
@@ -288,10 +288,10 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 스텝:
 
 1. This procedure exists to name a backup while a TL is away on leave or training, so the team stays steady, and to check the handover.
-2. The first step is requesting early. TLs request leave from Minseok by the set deadline (Example: 2 weeks before). Minseok checks that it doesn't overlap with other TLs' leave or client dates.
+2. The first step is requesting early. TLs request leave from Minseok by the set deadline (example: 2 weeks before). Minseok checks that it doesn't overlap with other TLs' leave or client dates.
 3. The second step is naming a backup. While Sujin is on leave, Harin the SME covers the floor work: huddles, real-time queue management and agents' questions. Minseok covers gathering team and market information, submitting reports and reporting to the client.
 4. The third step is handing over. Sujin hands floor work to Harin and the report schedule and templates to Minseok. The three of them go through ongoing coaching, escalations and the list of agents to watch together.
-5. When new TL Taeo goes on leave, having experienced TL Yuki give floor advice to the US market's backup SME is one option. Gathering and reporting stay with Minseok, and he checks in once a day (Example) with anyone backing up for the first time.
+5. When new TL Taeo goes on leave, having experienced TL Yuki give floor advice to the US market's backup SME is one option. Gathering and reporting stay with Minseok, and he checks in once a day (example) with anyone backing up for the first time.
 6. The fourth step is checking the return. When the TL is back, Harin hands over what happened on the floor and what's left, and Minseok hands over the reports he sent and the client's answers.
 7. Harin's time as backup becomes part of her record as she prepares to become a TL. Minseok notes what she did well and what to give her next time.
 8. A word from Miso: I once left the reports to the SME too, and the client's weekly report was missed while the TL was on leave. After that, the backup took the floor and I took the reports.
@@ -343,7 +343,7 @@ Same sections and order as the Korean file. US English. "AM" is the assistant ma
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | During the cover, the client asks whether next quarter's contract rate can be adjusted. What do you do? |
+| 1번 질문 | During the cover, the client asks whether next quarter's contract rate can be adjusted. What does Minseok do? |
 | 보기 a (오답) | With the client relationship in mind, answer first that it can be adjusted. |
 | a 피드백 | Contracts and rates are the manager's decision, with P&L at stake. Promise it while covering, and it's hard to take back. |
 | 보기 b (정답) | It's outside the scope of cover, so check with the manager and answer by a set date. |

@@ -45,7 +45,7 @@ export const PRINCIPLES = {
         "en": "Build one integrated dashboard where every key performance indicator (FTE, SLA, quality, CSAT and more) updates in real time."
       },
       "example": {
-        "ko": "모든 이해관계자가 동일한 대시보드를 본다면, 불필요한 보고나 회의가 획기적으로 줄어듭니다. 클라이언트에게 정기적으로 비즈니스 리뷰를 보고했던 경험을 내부 시스템으로 가져오는 것과 같습니다.",
+        "ko": "모든 이해관계자가 동일한 대시보드를 본다면, 불필요한 보고나 회의가 획기적으로 줄어듭니다. 고객사에게 정기적으로 비즈니스 리뷰를 보고했던 경험을 내부 시스템으로 가져오는 것과 같습니다.",
         "en": "When every stakeholder looks at the same dashboard, unnecessary reports and meetings drop sharply. It is like bringing the experience of regular business reviews with clients into the internal system."
       }
     },

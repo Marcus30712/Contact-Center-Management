@@ -36,7 +36,7 @@
 | 복습 퀴즈 / Review Quiz | [`review/`](review/) | 직급 강의(팀장: 라이프사이클·팀장 SOP, 직무전문가: 직무전문가 첫걸음, 상담사: 상담사 첫걸음·상담사 SOP, 부매니저: 부매니저 첫걸음·부매니저 SOP, 매니저: 매니저 첫걸음·매니저 SOP)를 모두 마치면 열리는 상황형 6문제. 5개 이상 맞히면 통과하고 배지를 받습니다 (한국어/영어) |
 | 팀장 SOP 라이브러리 / TL SOP Library | [`sop-library/`](sop-library/) | 팀장이 알아야 할 SOP를 순서대로 배우는 강의 (한국어/영어) |
 | Codex 원페이저 / Codex One-Pagers | [`codex/`](codex/) | Codex의 네 장(운영 최적화 원칙, 5대 핵심팀, 커리어 매트릭스, 직무별 일일 업무)을 한 장씩, 누르면 자세히 (한국어/영어) |
-| 인력 산정 실험실 / Staffing Lab | [`staffing-calculator/`](staffing-calculator/) | 슬라이더로 필요한 인원을 익히는 연습 화면(1시간 연습)과, 전화·채팅·이메일의 필요 인원·주간/월간 근무 시간·추가근무를 나란히 비교하는 채널 비교 탭, 그리고 AI가 문의 일부를 해결할 때 필요 인원이 해결률만큼 줄지 않는 까닭을 보는 "AI와 함께" 탭. 계산은 `staffing-calculator/erlang.js`, `channels.js`, `ai-mix.js`에 있습니다 |
+| 인력 산정 실험실 / Staffing Lab | [`staffing-calculator/`](staffing-calculator/) | 슬라이더로 필요한 인원을 익히는 연습 화면(1시간 연습)과, 전화·채팅·이메일의 필요 인원·주간/월간 근무 시간·초과 근무를 나란히 비교하는 채널 비교 탭, 그리고 AI가 문의 일부를 해결할 때 필요 인원이 해결률만큼 줄지 않는 까닭을 보는 "AI와 함께" 탭. 계산은 `staffing-calculator/erlang.js`, `channels.js`, `ai-mix.js`에 있습니다 |
 | 회복 시간 실험실 / Recovery Lab | [`recovery-lab/`](recovery-lab/) | 힘든 콜 뒤 회복 시간을 타이머로 써 보는 상담사 화면과, 회복 시간을 줄 때와 안 줄 때의 서비스 레벨·결근·퇴사 비용을 비교하는 운영 대시보드. 모든 값은 예시 가정입니다. 계산은 `recovery-lab/model.js`에 있습니다 |
 | AI 대리인 응대 실험실 / AI Proxy Lab | [`ai-proxy-lab/`](ai-proxy-lab/) | 고객 대신 AI 비서가 연락해 올 때의 응대 절차를 전화, 채팅, 이메일별로 연습하는 상담사 화면과, 그 절차에 드는 인원과 확인을 거치는 건수를 보는 팀장 화면. 계산은 `ai-proxy-lab/model.js`에 있습니다 |
 | AI 인계 실험실 / AI Handoff Lab | [`ai-handoff-lab/`](ai-handoff-lab/) | 보이스봇이나 챗봇이 넘긴 문의를 고객이 다시 설명하지 않게 이어받는 상담사 화면(절차 4단계와 인계 메모를 읽고 첫 마디를 고르는 30초 연습)과, 다시 설명하는 시간이 처리 시간과 필요 인원에 주는 영향을 보는 팀장 화면. 모든 값은 예시 가정입니다. 계산은 `ai-handoff-lab/model.js`에 있습니다 |

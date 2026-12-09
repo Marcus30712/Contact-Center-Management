@@ -2767,11 +2767,11 @@ export const EXCEL_CASES = [
           "id": "case-2/B-2",
           "type": "build",
           "prompt": {
-            "ko": "9시부터 12시까지 네 시간대에 모자랐던 21명·시간을 연장 근무로 채웠다면 비용이 얼마였을까요? 연장 근무 수당은 시간당 15,000원(예시)이에요.",
+            "ko": "9시부터 12시까지 네 시간대에 모자랐던 21명·시간을 초과 근무로 채웠다면 비용이 얼마였을까요? 초과 근무 수당은 시간당 15,000원(예시)이에요.",
             "en": "If overtime had covered the 21 person-hours you were short across the four rows from 9:00 to 12:00, what would it have cost? Overtime pay is 15,000 won an hour (example)."
           },
           "explanation": {
-            "ko": "21명·시간에 15,000원을 곱하면 315,000원이에요. 이 금액을 서비스 레벨 미달로 치르는 비용(고객 이탈, 계약의 페널티 조항)과 견주어 월요일 아침 증원을 정해요. 다만 12시의 3명·시간은 연장 근무보다 점심 배치를 고쳐서 푸는 쪽이 맞아요.",
+            "ko": "21명·시간에 15,000원을 곱하면 315,000원이에요. 이 금액을 서비스 레벨 미달로 치르는 비용(고객 이탈, 계약의 페널티 조항)과 견주어 월요일 아침 증원을 정해요. 다만 12시의 3명·시간은 초과 근무보다 점심 배치를 고쳐서 푸는 쪽이 맞아요.",
             "en": "21 person-hours times 15,000 won is 315,000 won. Weigh that against what missing the service level costs (customers lost, penalty clauses in the contract) when you decide on extra Monday morning staff. The 3 person-hours at 12:00, though, are better fixed by rescheduling lunch than by overtime."
           },
           "cards": {
@@ -3367,7 +3367,7 @@ export const EXCEL_CASES = [
             "en": "Count how many of Team A's 6 evaluations Hanbyeol did."
           },
           "explanation": {
-            "ko": "A팀은 6건 중 5건을 한별 평가자가, B팀은 6건 중 5건을 정우 평가자가 했어요. 평가자를 팀에 붙여 두면 팀 점수와 평가자 기준이 섞여요. 다음 달부터 평가자를 팀에 엇갈려 배정하면 팀 점수와 평가자 기준이 섞이는 일은 막을 수 있어요. 기준 차이 자체는 정기 캘리브레이션으로 맞춰요.",
+            "ko": "A팀은 6건 중 5건을 한별 평가자가, B팀은 6건 중 5건을 정우 평가자가 했어요. 평가자를 팀에 붙여 두면 팀 점수와 평가자 기준이 섞여요. 다음 달부터 평가자를 팀에 엇갈려 배정하면 그 일은 막을 수 있어요. 기준 차이 자체는 정기 캘리브레이션으로 맞춰요.",
             "en": "Hanbyeol did 5 of Team A's 6 evaluations, and Jeongwu did 5 of Team B's 6. Tie an evaluator to a team and team scores get mixed with the evaluator's standard. Cross-assign evaluators across teams from next month and team scores stop getting mixed with an evaluator's standard. The gap in standards itself is closed by regular calibration."
           },
           "cards": {

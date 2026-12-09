@@ -60,7 +60,7 @@ test('moving a slider rewrites the numbers in the formulas and keeps the box ope
   view.update(v({ volume: 600 }));
   assert.match(line(root, 'recovery-sl'), /과부하/);
   view.update(v({ hardShare: 0 }));
-  assert.match(line(root, 'breakeven'), /고난도 콜이 없/);
+  assert.match(line(root, 'breakeven'), /어려운 콜이 없/);
 });
 
 test('slider values and results are marked so they stand out', () => {
@@ -75,7 +75,7 @@ test('the formula box opens with what Erlang C is, its general formulas and a gl
   renderDashboard(root, recoveryInitial(), 'ko', { onInput() {} });
   const intro = root.querySelector('[data-formula-erlang]');
   const text = intro.textContent.replace(/\s+/g, ' ');
-  assert.match(text, /얼랑 C란/);
+  assert.match(text, /얼랭 C란/);
   assert.match(text, /A = λ ÷ 60 × T/);
   assert.match(text, /SL = 1 − Pw × e/);
   assert.match(text, /기다리다 끊는 고객이 없다고/);

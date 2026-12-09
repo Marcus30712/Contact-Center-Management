@@ -40,7 +40,7 @@ export default {
     ],
   },
   steps: [
-    step(tx('이 절차의 목적은 신규 입사자가 첫 2주(예시) 동안 소속감과 자신감을 느끼고 팀에 성공적으로 안착하도록 모든 부서가 유기적으로 지원하는 것입니다. HR, 교육팀(T&D), 운영, WFM 등 온보딩에 관여하는 모든 팀이 따릅니다.', 'This procedure exists so that every department works together to help a new hire feel they belong, gain confidence, and settle into the team in their first two weeks (Example). Every team involved in onboarding follows it, including HR, Training and Development (T&D), Operations, and WFM.'),
+    step(tx('이 절차의 목적은 신규 입사자가 첫 2주(예시) 동안 소속감과 자신감을 느끼고 팀에 성공적으로 안착하도록 모든 부서가 유기적으로 지원하는 것입니다. HR, 교육개발팀(T&D), 운영, WFM 등 온보딩에 관여하는 모든 팀이 따릅니다.', 'This procedure exists so that every department works together to help a new hire feel they belong, gain confidence, and settle into the team in their first two weeks (example). Every team involved in onboarding follows it, including HR, Training and Development (T&D), Operations, and WFM.'),
       flow, procedure, null),
     step(tx('당신 팀에 신입 상담사 최서아가 들어옵니다. 서아의 첫 2주를 따라가며 어느 팀이 무엇을 맡는지 봅니다.', 'Seoa Choi, a new agent, is joining your team. Follow her first two weeks and see which team takes care of what.'),
       flow, [], null),

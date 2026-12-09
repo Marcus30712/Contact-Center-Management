@@ -11,7 +11,7 @@ export const RECOVERY_TEXT = {
   title: tx('회복 시간 실험실', 'Recovery Lab'),
   back: BRAND,
   intro: tx(
-    '힘든 콜 뒤 2분 이석은 비용일까요, 투자일까요? 상담사 화면에서 회복 타이머를 눌러 보고, 운영 대시보드에서 회복 시간을 줄 때와 안 줄 때의 운영 숫자를 비교해 보세요.',
+    '어려운 콜 뒤 2분 이석은 비용일까요, 투자일까요? 상담사 화면에서 회복 타이머를 눌러 보고, 운영 대시보드에서 회복 시간을 줄 때와 안 줄 때의 운영 숫자를 비교해 보세요.',
     'Are two minutes off the phone after a hard call a cost or an investment? Try the recovery timer on the agent screen, then compare the operations numbers with and without recovery time on the operations dashboard.',
   ),
   exampleNote: tx(
@@ -39,8 +39,8 @@ export const RECOVERY_TEXT = {
     planned: tx('계획된 Shrinkage', 'Planned Shrinkage'),
     unplanned: tx('계획되지 않은 Shrinkage', 'Unplanned Shrinkage'),
     target: tx('목표 응답 시간', 'Target answer time'),
-    hardShare: tx('고난도 콜 비율', 'Share of hard calls'),
-    recoveryMin: tx('고난도 콜 뒤 회복 시간', 'Recovery time after a hard call'),
+    hardShare: tx('어려운 콜 비율', 'Share of hard calls'),
+    recoveryMin: tx('어려운 콜 뒤 회복 시간', 'Recovery time after a hard call'),
     affectedCalls: tx('지친 뒤 영향을 받는 콜 수', 'Calls affected by fatigue'),
     ahtIncrease: tx('그 콜들의 처리 시간 증가', 'Handle time increase on those calls'),
     repeatRate: tx('그 콜들의 재문의율', 'Repeat contact rate on those calls'),
@@ -60,7 +60,7 @@ export const RECOVERY_TEXT = {
       'The share of emotionally draining calls, such as abusive callers, strong complaints and long disputes.',
     ),
     recoveryMin: tx(
-      '고난도 콜이 끝난 뒤 다음 콜을 받기 전에 쉬는 시간입니다. 후처리 시간(ACW)처럼 상담사를 붙잡아 둡니다.',
+      '어려운 콜이 끝난 뒤 다음 콜을 받기 전에 쉬는 시간입니다. 후처리 시간(ACW)처럼 상담사를 붙잡아 둡니다.',
       'A short break after a hard call, before the next call. Like after-call work (ACW), it keeps the agent off the queue.',
     ),
     affectedCalls: tx(
@@ -101,7 +101,7 @@ export const RECOVERY_TEXT = {
     long: tx('안 줄 때 (단기 + 장기)', 'Without it (short + long term)'),
   },
   columnNote: {
-    recovery: tx('고난도 콜 뒤 회복 시간만큼 이석이 늘어납니다.', 'Time off the queue grows by the recovery time after each hard call.'),
+    recovery: tx('어려운 콜 뒤 회복 시간만큼 이석이 늘어납니다.', 'Time off the queue grows by the recovery time after each hard call.'),
     short: tx('지친 채 받은 콜의 처리 시간과 재문의가 늘어납니다.', 'Calls taken while worn out take longer and bring more repeat contacts.'),
     long: tx('단기 영향에 조퇴·결근 증가까지 더합니다.', 'The short-term effects plus more early leave and absence.'),
   },
@@ -133,7 +133,7 @@ export const RECOVERY_TEXT = {
       'Under these assumptions, the queue overloads with or without recovery time. Adjust contact volume or rostered staff first.',
     ),
     noneOverload: tx(
-      '이 가정에서는 회복 시간을 주면 과부하가 되고, 안 주는 쪽은 버틸 수 있습니다. 회복 시간이나 고난도 콜 비율을 우리 센터 값으로 다시 확인해 보세요.',
+      '이 가정에서는 회복 시간을 주면 과부하가 되고, 안 주는 쪽은 버틸 수 있습니다. 회복 시간이나 어려운 콜 비율을 우리 센터 값으로 다시 확인해 보세요.',
       'Under these assumptions, the queue overloads with recovery time but holds without it. Check the recovery time and the share of hard calls against your own center.',
     ),
     tie: tx(
@@ -147,7 +147,7 @@ export const RECOVERY_TEXT = {
   ),
   retrainHeading: tx('장기 비용', 'Long-term cost'),
   assumptions: tx(
-    '이 숫자는 연구 결과가 아니라 예시 가정입니다. 고난도 콜 뒤 처리 시간, 재문의, 결근 기록처럼 우리 센터의 데이터로 바꿔 보는 것이 이 화면의 목적입니다. 회복 시간을 주면 지친 채 받는 콜의 영향(처리 시간 증가, 재문의, 조퇴·결근, 퇴사)이 생기지 않는다고 가정합니다. 서비스 레벨은 인력 산정 실험실과 같은 계산(얼랑 C, 1시간 한 구간)입니다. 상담사 한 명씩 실제 흐름대로 시뮬레이션하면 결론은 같지만, 안 줄 때의 손실은 이보다 조금 작게(예시 값에서 약 1%p) 나옵니다.',
+    '이 숫자는 연구 결과가 아니라 예시 가정입니다. 어려운 콜 뒤 처리 시간, 재문의, 결근 기록처럼 우리 센터의 데이터로 바꿔 보는 것이 이 화면의 목적입니다. 회복 시간을 주면 지친 채 받는 콜의 영향(처리 시간 증가, 재문의, 조퇴·결근, 퇴사)이 생기지 않는다고 가정합니다. 서비스 레벨은 인력 산정 실험실과 같은 계산(얼랭 C, 1시간 한 구간)입니다. 상담사 한 명씩 실제 흐름대로 시뮬레이션하면 결론은 같지만, 안 줄 때의 손실은 이보다 조금 작게(예시 값에서 약 1%p) 나옵니다.',
     'These numbers are example assumptions, not research findings. The point of this screen is to replace them with your own center\'s data, such as handle time after hard calls, repeat contacts and absence records. With recovery time, the effects of taking calls while worn out (longer handle time, repeat contacts, early leave and absence, leavers) are assumed not to happen. Service level uses the same calculation as the Staffing Lab (Erlang C, one 1-hour interval). Simulated call by call, agent by agent, the conclusion is the same, but the loss without recovery time comes out slightly smaller (about 1 point with the example values).',
   ),
   glossaryLink: tx('용어집', 'Glossary'),
@@ -161,15 +161,15 @@ export const RECOVERY_TEXT = {
   onCall: tx('통화 중', 'On a call'),
   onCallLine: tx('고객과 통화하고 있어요.', 'You are talking with a customer.'),
   endCall: tx('통화 종료', 'End call'),
-  hardCall: tx('힘든 콜이었어요', 'That was a hard call'),
+  hardCall: tx('어려운 콜이었어요', 'That was a hard call'),
   recovering: tx('회복 중', 'Recovering'),
   breathe: tx('4초 들이쉬고, 4초 내쉬어요.', 'Breathe in for 4 seconds, out for 4 seconds.'),
   remaining: tx('남은 시간', 'Time left'),
   ready: tx('준비됐어요', 'I\'m ready'),
   fastDemo: tx('시연용 빠르게 (10초)', 'Fast demo (10 seconds)'),
-  todayHard: tx('오늘 고난도 콜 {n}건', 'Hard calls today: {n}'),
+  todayHard: tx('오늘 어려운 콜 {n}건', 'Hard calls today: {n}'),
   alert: tx(
-    '팀장에게 알림이 갔어요 (시연): 오늘 고난도 콜 {n}건',
+    '팀장에게 알림이 갔어요 (시연): 오늘 어려운 콜 {n}건',
     'Your Team Leader has been notified (demo): {n} hard calls today',
   ),
   reset: tx('처음부터', 'Start over'),
@@ -184,7 +184,7 @@ export const FORMULA_TEXT = {
     'These are the formulas with your current slider values put in. Highlighted numbers are values you can change and the results. They change as you move the sliders.',
   ),
   // ⓪ Erlang C
-  erlangHead: tx('⓪ 얼랑 C란?', '⓪ What is Erlang C?'),
+  erlangHead: tx('⓪ 얼랭 C란?', '⓪ What is Erlang C?'),
   erlangWhat: tx(
     '문의가 무작위로 들어올 때, 상담사 S명이 트래픽 A를 받으면 고객이 기다리게 될 확률을 구하는 공식입니다. 이 확률로 서비스 레벨을 계산합니다.',
     'A formula for the chance that a customer has to wait when contacts arrive at random and S agents take traffic A. Service level is worked out from that chance.',
@@ -196,7 +196,7 @@ export const FORMULA_TEXT = {
     '가정: 문의가 무작위로 들어오고, 기다리다 끊는 고객이 없다고 봅니다. 그래서 실제보다 대기를 길게 볼 수 있습니다. 아래 ①~④는 이 식에 지금 값을 넣은 것입니다.',
     'Assumptions: contacts arrive at random and no waiting customer hangs up, so it can show longer waits than real life. ① to ④ below put your current values into these formulas.',
   ),
-  erlangLink: tx('용어집: 얼랑 C', 'Glossary: Erlang C'),
+  erlangLink: tx('용어집: 얼랭 C', 'Glossary: Erlang C'),
   seated: tx('① 착석 인원', '① Agents seated'),
   seatedLong: tx('(안 줄 때 장기)', '(without it, long term)'),
   recovery: tx('② 회복 시간을 줄 때', '② With recovery time'),
@@ -210,12 +210,12 @@ export const FORMULA_TEXT = {
   pw: tx('대기 확률', 'Waiting probability'),
   sl: tx('서비스 레벨', 'Service level'),
   unplanned: tx('계획되지 않은 Shrinkage', 'Unplanned Shrinkage'),
-  erlang: tx('얼랑', 'Erlangs'),
+  erlang: tx('얼랭', 'Erlangs'),
   sameAsShort: tx('처리 시간과 문의량은 단기와 같습니다.', 'Handle time and contacts are the same as the short term.'),
   zeroRecovery: tx('회복 시간이 0분이면 안 줄 때 (단기 + 장기)와 같습니다.', 'With 0 minutes of recovery, this is the same as without it (short + long term).'),
   overload: tx('과부하 (S ≤ A): 대기열이 계속 늘어납니다', 'Overloaded (S ≤ A): the queue keeps growing'),
   erlangNote: tx(
-    'P_w는 얼랑 C로 구한 대기 확률이고, t는 목표 응답 시간(분)입니다. 식은 인력 산정 실험실과 같습니다.',
+    'P_w는 얼랭 C로 구한 대기 확률이고, t는 목표 응답 시간(분)입니다. 식은 인력 산정 실험실과 같습니다.',
     'P_w is the waiting probability from Erlang C, and t is the target answer time in minutes. The formulas are the same as the Staffing Lab.',
   ),
   beWin: tx('지금 회복 {r}분 → 단기만으로도 이득', 'Recovery now {r} min → it pays off even in the short term'),
@@ -224,7 +224,7 @@ export const FORMULA_TEXT = {
     'Recovery now {r} min → a loss in the short term; it pays off only with the long-term effects (early leave and absence, leavers)',
   ),
   beEqual: tx('지금 회복 {r}분 → 단기로는 비슷', 'Recovery now {r} min → about even in the short term'),
-  beNoHard: tx('고난도 콜이 없으면 회복 시간의 효과도 없습니다.', 'With no hard calls, recovery time has no effect.'),
+  beNoHard: tx('어려운 콜이 없으면 회복 시간의 효과도 없습니다.', 'With no hard calls, recovery time has no effect.'),
   beNote: tx('아주 작은 곱셈 항을 뺀 근사입니다.', 'An approximation that leaves out a very small cross term.'),
   units: {
     min: tx('분', ' min'), count: tx('건', ' contacts'), people: tx('명', ' people'), weeks: tx('주', ' weeks'), percent: tx('%', '%'),

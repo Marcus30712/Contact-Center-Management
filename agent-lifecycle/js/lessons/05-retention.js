@@ -75,7 +75,7 @@ export default {
     id: 'retention-general-2',
     prompt: tx('악성 민원 콜이 이어진 날, 일반 고객지원 팀원 여럿이 지쳐 보입니다. 어떻게 할까요?', 'After a day of abusive calls, several people on the general support team look worn out. What do you do?'),
     options: [
-      option('a', tx('근무 중 짧게 모여 힘든 콜을 나누고, 심리 상담(EAP)을 안내한다.', 'Gather briefly during work to talk through the hard calls, and point people to the EAP.')),
+      option('a', tx('근무 중 짧게 모여 어려운 콜을 나누고, 심리 상담(EAP)을 안내한다.', 'Gather briefly during work to talk through the hard calls, and point people to the EAP.')),
       option('b', tx('따로 이야기 없이, 내일 새로 시작하자고 한다.', 'Skip any talk and say you will start fresh tomorrow.'), tx('다들 겪는 일이라며 넘기면 그날의 피로가 다음 날로 쌓입니다.', 'Brushing it off as something everyone goes through lets the day’s fatigue pile into the next.')),
       option('c', tx('가장 지친 사람을 따로 불러, 오늘 실적이 떨어진 이유를 함께 짚어 본다.', 'Call in the most exhausted person and go over why their numbers dropped today.'), tx('지친 날 실적 이야기를 꺼내면 케어가 아니라 압박으로 받아들여집니다.', 'Raising performance on an exhausting day lands as pressure, not care.')),
     ],

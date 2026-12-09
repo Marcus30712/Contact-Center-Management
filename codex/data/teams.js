@@ -173,7 +173,7 @@ export const TEAMS = {
         "Subject Matter Expert (SME)",
         "Team Leader (TL)",
         "Assistant Manager (AM)",
-        "Operation Manager (OM)"
+        "Operations Manager (OM)"
       ],
       "kpis": [
         {
@@ -243,7 +243,7 @@ export const TEAMS = {
           "en": "Performance analysis and review"
         },
         {
-          "ko": "클라이언트 보고",
+          "ko": "고객사 보고",
           "en": "Client reporting"
         }
       ]

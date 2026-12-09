@@ -29,7 +29,7 @@ export const TERMS = [
       en: 'It varies by center and work, but agents with 6 months or more on the job usually took about 1 to 2 minutes, and newer agents about 2 to 3.',
     },
   },
-  term('fcr', 'metric', 'FCR', ['최초 통화 해결률', 'First Contact Resolution'],
+  term('fcr', 'metric', 'FCR', ['첫 문의 해결률', 'First Contact Resolution'],
     ['고객의 문의가 첫 번째 응대에서 해결된 비율입니다. 높을수록 고객이 같은 문제로 다시 연락하지 않았다는 뜻입니다.',
      'The share of customer issues resolved in the first contact. The higher it is, the fewer customers had to come back about the same problem.'],
     ['coaching']),
@@ -47,7 +47,7 @@ export const TERMS = [
     ['QA 평가에서 상담 한 건이 받은 점수입니다. 절차를 지켰는지, 응대 태도가 어땠는지, 문제를 정확히 해결했는지를 평가 기준표에 따라 매깁니다.',
      'The score one contact receives in a QA evaluation. It is marked against a scorecard: whether the process was followed, how the customer was treated, and whether the problem was solved correctly.']),
   term('sla', 'metric', 'SLA', ['서비스 수준 협약', 'Service Level Agreement'],
-    ['얼마나 빨리 응답하고 처리할지를 정한 약속입니다. BPO에서는 클라이언트와 합의한 기준이며, 달성 여부를 계속 점검합니다.',
+    ['얼마나 빨리 응답하고 처리할지를 정한 약속입니다. BPO에서는 고객사와 합의한 기준이며, 달성 여부를 계속 점검합니다.',
      'The commitment on how quickly contacts are answered and handled. In BPO it is the standard agreed with the client, and attainment is tracked continuously.']),
   term('service-level', 'metric', 'Service Level', ['서비스 레벨', 'Service Level'],
     ['목표 시간 안에 응답한 문의의 비율입니다. 목표 시간과 비율은 센터마다 정합니다.',
@@ -99,12 +99,12 @@ export const TERMS = [
      'The frontline manager responsible for a team’s performance and growth. A Team Leader reviews performance data, runs one-on-one coaching, and helps team members reach their goals.'],
     ['coaching', 'retention']),
   term('assistant-manager', 'role', 'Assistant Manager', ['부매니저 (AM)', 'Assistant Manager (AM)'],
-    ['프로젝트가 안정적으로 운영되도록 책임지는 중간 관리자입니다. 여러 팀장과 일하며 프로세스를 개선하고 클라이언트와 소통합니다.',
+    ['프로젝트가 안정적으로 운영되도록 책임지는 중간 관리자입니다. 여러 팀장과 일하며 프로세스를 개선하고 고객사와 소통합니다.',
      'The middle manager responsible for keeping a project running stably. An assistant manager works with several Team Leaders, improves processes, and communicates with the client.']),
-  term('operation-manager', 'role', 'Operation Manager', ['매니저 (OM)', 'Operation Manager (OM)'],
+  term('operation-manager', 'role', 'Operations Manager', ['매니저 (OM)', 'Operations Manager (OM)'],
     ['프로젝트의 비즈니스 오너입니다. 손익과 지속적인 성장을 책임지고 운영 전략을 세웁니다.',
-     'The business owner of a project. An operation manager is responsible for profit and loss and continued growth, and sets the operating strategy.']),
-  term('qa', 'role', 'QA', ['품질 평가 담당', 'Quality Analyst'],
+     'The business owner of a project. An operations manager is responsible for profit and loss and continued growth, and sets the operating strategy.']),
+  term('qa', 'role', 'QA', ['품질전문가', 'Quality Analyst'],
     ['상담 품질을 평가하고 분석하는 직무입니다. 녹취나 티켓을 평가 기준표에 따라 채점하고, 결과를 코칭과 교육에 연결합니다. 품질 보증(Quality Assurance) 활동 자체를 QA라고 부르기도 합니다.',
      'The role that evaluates and analyzes contact quality. A QA scores call recordings or tickets against a scorecard and feeds the results into coaching and training. The activity itself, quality assurance, is also called QA.'],
     ['coaching', 'career']),
@@ -207,7 +207,7 @@ export const TERMS = [
     ['이메일 응대에서 주고받은 내용을 남긴 기록입니다. 전화의 녹취처럼 품질 평가와 코칭의 근거로 씁니다.',
      'The record of what was exchanged in an email contact. Like a call recording for phone, it is used as evidence for quality evaluation and coaching.'],
     ['coaching']),
-  term('erlang-c', 'tool', 'Erlang C', ['얼랑 C', 'Erlang C'],
+  term('erlang-c', 'tool', 'Erlang C', ['얼랭 C', 'Erlang C'],
     ['문의가 무작위로 들어올 때 상담사 S명이 트래픽 A(= 문의량 ÷ 구간(분) × 평균 처리 시간)를 받으면 고객이 기다리게 될 확률 P_w를 구하는 공식으로, 인력 산정 실험실과 회복 시간 실험실이 이 공식으로 필요한 인원과 서비스 레벨을 계산합니다. '
       + '서비스 레벨은 SL = 1 − P_w × e^(−(S − A) × 목표 응답 시간 ÷ 평균 처리 시간)이고, S가 A보다 커야 계산됩니다. '
       + '기다리던 고객이 중간에 끊지 않는다고 가정하므로 실제보다 대기를 길게 볼 수 있습니다.',
@@ -229,3 +229,6 @@ const SOP_LESSON = {
 for (const t of TERMS) {
   if (SOP_LESSON[t.id]) t.sop = SOP_LESSON[t.id];
 }
+
+// Older spellings a reader may still type into the search box.
+TERMS.find((t) => t.id === 'erlang-c').aliases = ['얼랑 C'];

@@ -63,7 +63,7 @@
 | coaching-tech-2.answer | b | b |
 | coaching-tech-2.explanation | 숫자는 무엇이 문제인지가 아니라 어디를 봐야 하는지를 알려 줍니다. 실제 티켓으로 진단 과정을 짚어야 구체적인 개선 방법이 나옵니다. | A number tells you where to look, not what the problem is. Walking through real tickets is what turns up a specific way to improve. |
 | retention-general-2.prompt | 악성 민원 콜이 이어진 날, 일반 고객지원 팀원 여럿이 지쳐 보입니다. 어떻게 할까요? | After a day of abusive calls, several people on the general support team look worn out. What do you do? |
-| retention-general-2.a | 근무 중 짧게 모여 힘든 콜을 나누고, 심리 상담(EAP)을 안내한다. | Gather briefly during work to talk through the hard calls, and point people to the EAP. |
+| retention-general-2.a | 근무 중 짧게 모여 어려운 콜을 나누고, 심리 상담(EAP)을 안내한다. | Gather briefly during work to talk through the hard calls, and point people to the EAP. |
 | retention-general-2.b | 따로 이야기 없이, 내일 새로 시작하자고 한다. | Skip any talk and say you will start fresh tomorrow. |
 | retention-general-2.c | 가장 지친 사람을 따로 불러, 오늘 실적이 떨어진 이유를 함께 짚어 본다. | Call in the most exhausted person and go over why their numbers dropped today. |
 | retention-general-2.answer | a | a |

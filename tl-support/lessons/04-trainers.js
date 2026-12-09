@@ -26,7 +26,7 @@ export default {
   },
   steps: [
     step(tx("이 레슨의 목적은 팀장이 트레이너와 함께 신입 교육과 추가 교육을 현장에 맞게 만들어 가는 절차를 보는 것입니다.", "This lesson looks at how a TL works with trainers to shape new-hire and refresher training to fit the floor."), flow, procedure, null),
-    step(tx("첫 단계는 맡기기입니다. 트레이너 유나에게 팀에 필요한 교육을 근거와 함께 요청합니다. 예를 들어 \"환불 문의 오안내가 이번 달 12건(예시)\"처럼 사례를 붙이면 교육의 목표가 분명해집니다.", "The first stage is handing over. Ask Yuna the trainer for the training your team needs, with evidence. Attaching cases, such as \"12 wrong explanations on refund contacts this month (Example),\" makes the training goal clear."), flow, ["handover"], null),
+    step(tx("첫 단계는 맡기기입니다. 트레이너 유나에게 팀에 필요한 교육을 근거와 함께 요청합니다. 예를 들어 \"환불 문의 오안내가 이번 달 12건(예시)\"처럼 사례를 붙이면 교육의 목표가 분명해집니다.", "The first stage is handing over. Ask Yuna the trainer for the training your team needs, with evidence. Attaching cases, such as \"12 wrong explanations on refund contacts this month (example),\" makes the training goal clear."), flow, ["handover"], null),
     step(tx("둘째 단계는 받기입니다. 신입의 교육 기록, 실무 체험에서 더 볼 유형, 수료 평가를 유나에게 받아 직무전문가와 함께 나눕니다.", "The second stage is getting back. Get new hires' training records, the types to watch in Nesting and graduation assessments from Yuna, and share them with the SME."), flow, ["getback"], null),
     step(tx("셋째 단계는 돕기입니다. 교육 자료와 현장 방식이 다르면 알려 주고, 교육에 쓸 실제 사례와 녹취를 찾아 줍니다. 현장에서 온 사례가 교육을 살아 있게 합니다.", "The third stage is helping. Tell her when training material and the floor's way differ, and find real cases and recordings for training. Cases from the floor keep training alive."), flow, ["help"], null),
     step(tx("교육이 끝난 뒤가 더 중요합니다. 배운 것이 현장에서 쓰이는지 직무전문가와 함께 확인하고, 결과를 유나에게 다시 알려 줍니다.", "What happens after training matters more. Check with the SME whether what was learned is used on the floor, and tell Yuna the results."), flow, ["help"], null),
@@ -39,7 +39,7 @@ export default {
       prompt: tx("트레이너에게 추가 교육을 요청할 때 알맞은 것은 무엇일까요?", "What fits when you ask a trainer for extra training?"),
       options: [
         option("a", tx("\"요즘 팀이 전반적으로 약해요. 기본 교육을 한 번 더 부탁드려요.\"", "\"The team seems weak across the board lately. Could you run the basics again?\""), tx("무엇이 약한지 모르면 트레이너는 교육의 목표를 정할 수 없습니다.", "Without knowing what is weak, the trainer can't set a training goal.")),
-        option("b", tx("\"환불 오안내가 이번 달 12건(예시)이에요. 사례를 첨부합니다.\"", "\"There were 12 wrong refund explanations this month (Example). Cases are attached.\"")),
+        option("b", tx("\"환불 오안내가 이번 달 12건(예시)이에요. 사례를 첨부합니다.\"", "\"There were 12 wrong refund explanations this month (example). Cases are attached.\"")),
         option("c", tx("\"다음 기수 교육을 늘려 주세요. 신입이 같은 문제를 겪지 않게요.\"", "\"Please add more to the next class's training, so new hires don't hit the same problem.\""), tx("지금 팀원의 문제를 다음 기수 교육으로는 풀 수 없습니다.", "Training the next class won't fix the problems of the people on your team now.")),
       ],
       answer: "b",

@@ -28,7 +28,7 @@ export default {
     step(tx("이 절차의 목적은 욕설과 폭언이 계속될 때 상담사가 혼자 참지 않고, 센터가 정한 순서대로 통화를 끝내고 기록을 남기는 것입니다.", "This procedure exists so that when abuse and swearing go on, the agent doesn't endure it alone but ends the call in the order the center sets and leaves a record."), flow, procedure, null),
     step(tx("지민의 통화에서 고객이 욕설을 시작합니다. 화가 난 것과 욕설은 다릅니다. 화가 난 고객은 끝까지 듣지만, 욕설은 정해진 절차를 따릅니다.", "A customer on Jimin's call starts swearing. Being angry and swearing are different. Listen to an angry customer to the end, but follow the set procedure for swearing."), flow, [], null),
     step(tx("첫 단계는 경고입니다. 센터가 정한 문구로, 욕설이 계속되면 더 안내할 수 없다고 차분하게 알립니다.", "The first step is warning. Using the center's set wording, calmly say you can't continue helping if the swearing goes on."), flow, ["warn"], null),
-    step(tx("정한 횟수(예시: 3회)를 넘으면 다음 단계로 갑니다. 횟수와 문구는 센터마다 다르니, 내 센터의 기준을 미리 알아 둡니다.", "Past the set number of times (Example: 3), move to the next step. The count and the wording differ by center, so know your center's rules ahead of time."), flow, ["warn"], null),
+    step(tx("정한 횟수(예시: 3회)를 넘으면 다음 단계로 갑니다. 횟수와 문구는 센터마다 다르니, 내 센터의 기준을 미리 알아 둡니다.", "Past the set number of times (example: 3), move to the next step. The count and the wording differ by center, so know your center's rules ahead of time."), flow, ["warn"], null),
     step(tx("둘째 단계는 승인 받기입니다. 상급자의 승인이 필요한 센터라면, 종료하기 전에 하린이나 수진 팀장에게 말이나 메시지로 승인을 받습니다.", "The second step is getting approval. If your center requires a supervisor's approval, get it from Harin or Sujin by voice or message before ending the call."), flow, ["approve"], null),
     step(tx("셋째 단계는 종료 안내입니다. 욕설로 더 안내할 수 없어 통화를 종료한다고 알린 뒤 끊습니다. 아무 말 없이 끊지 않습니다.", "The third step is announcing the end. Say you are ending the call because you can't continue due to the swearing, then hang up. Don't hang up without a word."), flow, ["close"], null),
     step(tx("넷째 단계는 기록입니다. 상담 기록에 경고한 횟수, 승인한 사람, 욕설로 인한 종료를 남깁니다. 끝난 뒤 힘들면 하린이나 수진 팀장에게 잠시 쉬겠다고 말해도 됩니다.", "The fourth step is recording. In the contact record, note how many warnings you gave, who approved it, and that the call ended due to abuse. If it was hard on you afterward, it's fine to tell Harin or Sujin you need a short break."), flow, ["record"], null),
@@ -44,7 +44,7 @@ export default {
         option("c", tx("고객이 진정할 때까지 아무 말 없이 듣고만 있는다.", "Listen in silence until the customer calms down."), tx("참고 듣기만 하면 욕설이 이어집니다. 정한 문구로 경고하는 것이 첫 단계입니다.", "Just listening lets the swearing go on. Warning with the set wording is the first step.")),
       ],
       answer: "b",
-      explanation: tx("욕설은 경고부터 시작합니다. 횟수와 문구는 센터가 정한 기준을 따릅니다.", "Swearing starts with a warning. The count and the wording follow your center's rules."),
+      explanation: tx("욕설은 경고부터 시작합니다. 횟수와 문구는 센터가 정한 기준을 따릅니다.", "For swearing, start with a warning. The count and the wording follow your center's rules."),
     },
     {
       id: "abuse-q2",

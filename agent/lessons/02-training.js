@@ -25,7 +25,7 @@ export default {
   },
   steps: [
     step(tx("이 레슨의 목적은 기본 교육 기간에 쏟아지는 내용을 무엇부터, 어떻게 잡을지 정하는 것입니다.", "This lesson is about deciding what to grasp first, and how, when training pours so much at you."), flow, procedure, null),
-    step(tx("지민의 기본 교육은 몇 주(예시) 동안 이어집니다. 매일 새로운 제품, 화면, 규칙이 나와서 어제 배운 것이 벌써 헷갈립니다.", "Jimin's training runs for a few weeks (Example). Every day brings new products, screens and rules, and yesterday's lesson already feels blurry."), flow, [], null),
+    step(tx("지민의 기본 교육은 몇 주(예시) 동안 이어집니다. 매일 새로운 제품, 화면, 규칙이 나와서 어제 배운 것이 벌써 헷갈립니다.", "Jimin's training runs for a few weeks (example). Every day brings new products, screens and rules, and yesterday's lesson already feels blurry."), flow, [], null),
     step(tx("첫 단계는 제품·서비스입니다. 고객이 무엇을 사고 무엇을 쓰는지 알아야 문의를 이해할 수 있습니다. 고객 입장에서 직접 써 보면 빨리 익힙니다.", "The first stage is products and services. You can only understand a contact if you know what customers buy and use. Trying them yourself as a customer helps you learn fast."), flow, ["products"], null),
     step(tx("둘째 단계는 시스템입니다. CRM과 여러 도구의 화면을 익힙니다. 버튼 위치를 외우기보다, 문의 하나를 처음부터 끝까지 처리하는 순서로 연습합니다.", "The second stage is systems. You learn the screens of the CRM and other tools. Rather than memorizing where buttons are, practice handling one contact from start to finish."), flow, ["systems"], null),
     step(tx("셋째 단계는 정책입니다. 본인 확인과 개인정보 규칙은 모든 문의에서 쓰니 확실히 익힙니다. 환불 같은 세부 정책은 모두 외우려 하지 말고, 지식 베이스 어디에 있는지를 익힙니다.", "The third stage is policies. Identity checks and personal-data rules come up on every contact, so learn them by heart. For detailed policies such as refunds, don't try to memorize them all; learn where each one sits in the knowledge base."), flow, ["policies"], null),

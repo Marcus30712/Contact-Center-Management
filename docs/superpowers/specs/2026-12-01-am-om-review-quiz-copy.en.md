@@ -17,9 +17,9 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 위치 | English |
 |---|---|
-| 부매니저 배지 이름 | AM course complete |
+| 부매니저 배지 이름 | AM review quiz passed |
 | 부매니저 배지 조건 | Pass the AM review quiz (5 or more of 6) |
-| 매니저 배지 이름 | OM course complete |
+| 매니저 배지 이름 | OM review quiz passed |
 | 매니저 배지 조건 | Pass the OM review quiz (5 or more of 6) |
 
 ---
@@ -30,7 +30,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | At the weekly meeting the Japanese market's quality score has fallen two weeks in a row (Example). Yuki only says, "I'm keeping an eye on it." What does Minseok do? |
+| 질문 | At the weekly meeting the Japanese market's quality score has fallen two weeks in a row (example). Yuki only says, "I'm keeping an eye on it." What does Minseok do? |
 | 보기 a (오답) | Leave it to an experienced TL and look at next month's numbers. |
 | a 피드백 | Whatever the tenure, a number off target needs its cause and action checked. |
 | 보기 b (정답) | Ask for the cause against target, and write down the task and date. |
@@ -43,7 +43,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | The client's refund policy changes in two days (Example). Minseok sent the summary, and Taeo replied only, "Announced." What does he do? |
+| 질문 | The client's refund policy changes in two days (example). Minseok sent the summary, and Taeo replied only, "Announced." What does he do? |
 | 보기 a (정답) | Get the confirmation list, and plan for the people it misses. |
 | 보기 b (오답) | Trust the reply and report to the manager that it has been passed on. |
 | b 피드백 | Announcing is not the same as reaching people. Without knowing who confirmed, the wrong answer goes out on day one. |
@@ -56,7 +56,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | Checking Sujin's escalation report, Minseok sees the same payment error has come up for three weeks (Example). What does he do? |
+| 질문 | Checking Sujin's escalation report, Minseok sees the same payment error has come up for three weeks (example). What does he do? |
 | 보기 a (오답) | Send this one to the client like last week's and close it. |
 | a 피드백 | If each case is only sent on, nobody solves the cause that keeps repeating. |
 | 보기 b (오답) | Write the Korean market's report himself until it stops repeating. |
@@ -69,7 +69,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | Two days before the business review (Example), the Japanese market's answer rate differs from the client's dashboard. How does Minseok hand over the material? |
+| 질문 | Two days before the business review (example), the Japanese market's answer rate differs from the client's dashboard. How does Minseok hand over the material? |
 | 보기 a (오답) | Short of time, hand over the material with our own number as it is. |
 | a 피드백 | If the manager meets a different number in the meeting, trust in the whole deck falls. |
 | 보기 b (정답) | Pull it again on the same period and basis, and note the reason for the gap. |
@@ -82,7 +82,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | Jeongeun is on leave and Minseok is covering. On a call the client asks him to confirm five more agents (Example) for next month today. What does he do? |
+| 질문 | Jeongeun is on leave and Minseok is covering. On a call the client asks him to confirm five more agents (example) for next month today. What does he do? |
 | 보기 a (정답) | Write up the request for the manager, and give the client a date for the answer. |
 | 보기 b (오답) | He is covering, so promise the extra agents on the call. |
 | b 피드백 | Promising headcount touches the contract and cost, which is beyond the agreed cover. |
@@ -110,7 +110,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | Profit has missed plan two months running (Example), and attrition has risen meanwhile. To cut cost, the company suggests shortening new-hire training. What does Minseok do? |
+| 질문 | Profit has missed plan two months running (example), and attrition has risen meanwhile. To cut cost, the company suggests shortening new-hire training. What does Minseok do? |
 | 보기 a (오답) | Shorten training as the company suggests to bring cost into line. |
 | a 피드백 | Shorter training shakes quality and the SLA, and comes back as penalties and more attrition. |
 | 보기 b (정답) | Show the cost attrition created, and the impact of shorter training. |
@@ -123,7 +123,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | In week two a client system outage held up contacts for half a day (Example), and at this rate the month-end SLA looks likely to be missed. What does Minseok do? |
+| 질문 | In week two a client system outage held up contacts for half a day (example), and at this rate the month-end SLA looks likely to be missed. What does Minseok do? |
 | 보기 a (정답) | Record that day's numbers, and report the risk and evidence first. |
 | 보기 b (오답) | Call it an exclusion himself and calculate the month without that day. |
 | b 피드백 | An exclusion isn't decided alone. Give the evidence and agree it with the client. |
@@ -149,7 +149,7 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | An hour (Example) into a surge from a payment error, the promised report time has come and the cause is still unknown. Taeo is using different wording in the US market alone. What does Minseok do? |
+| 질문 | An hour (example) into a surge from a payment error, the promised report time has come and the cause is still unknown. Taeo is using different wording in the US market alone. What does Minseok do? |
 | 보기 a (오답) | Hold the report until the cause is confirmed and focus on the response. |
 | a 피드백 | With no word at the promised time, the client assumes the response has stopped. |
 | 보기 b (정답) | Report no change, and have the wording brought into line. |
@@ -162,11 +162,11 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | Twenty people (Example) are to be hired for a product release, but Training says half can only start two weeks late (Example) because of room space. What does Minseok do? |
+| 질문 | Twenty people (example) are to be hired for a product release, but Training & Development says half can only start two weeks late (example) because of room space. What does Minseok do? |
 | 보기 a (정답) | Split the intake to fit the dates, and tell the client the impact. |
 | 보기 b (오답) | Have training cut to half its length to keep the original date. |
 | b 피드백 | Putting unready new hires on the floor shakes quality and the SLA, and raises attrition. |
-| 보기 c (오답) | Go with Training's dates, deploy two weeks late and watch. |
+| 보기 c (오답) | Go with Training & Development's dates, deploy two weeks late and watch. |
 | c 피드백 | If the delay isn't shared, the client meets an unready operation on release day. |
 | 해설 | Lay the departments' dates side by side and find an answer together, and tell the client and the company right away what differs from the plan. |
 | 관련 레슨 | OM First Steps lesson 7 · Working with Other Department Heads (../om/#departments-0) · OM First Steps lesson 3 · Staffing Plan and Budget (../om/#staffing-0) · OM SOP · Regular Department Meeting (../om-sop/#departments-0) |
@@ -175,11 +175,11 @@ Six scenario questions per role, each drawing on more than one lesson. Five or m
 
 | 항목 | English |
 |---|---|
-| 질문 | Sujin has been offered a manager seat on another project. The assistant manager box in the succession chart is empty. What does Minseok do? |
+| 질문 | Sujin has been offered a manager seat on another project. The AM box in the succession chart is empty. What does Minseok do? |
 | 보기 a (오답) | Ask her to put the move off so the project stays steady. |
 | a 피드백 | Blocking growth ends in a resignation. The empty box was Minseok's homework to do earlier. |
-| 보기 b (오답) | Promote the longest-serving TL to assistant manager straight away. |
+| 보기 b (오답) | Promote the longest-serving TL to AM straight away. |
 | b 피드백 | Promoting on tenure alone seats someone who isn't ready. Hand over work first, then judge. |
 | 보기 c (정답) | Support the move, and share a plan to develop a successor. |
 | 해설 | Helping people grow is the manager's job. For an empty box, write whom to develop and how, and hand the candidate real work. |
-| 관련 레슨 | OM First Steps lesson 8 · Developing Your AM and Team Leaders (../om/#succession-0) · OM SOP · Leader 1:1s and Succession Check (../om-sop/#succession-0) |
+| 관련 레슨 | OM First Steps lesson 8 · AM and Team Leader Development and Succession (../om/#succession-0) · OM SOP · Leader 1:1s and Succession Check (../om-sop/#succession-0) |

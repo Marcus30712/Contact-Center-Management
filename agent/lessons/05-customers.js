@@ -25,7 +25,7 @@ export default {
   },
   steps: [
     step(tx("이 레슨의 목적은 화난 고객과, 내 말을 알아듣기 어려워하는 고객을 응대하는 순서를 익히는 것입니다.", "This lesson is about learning the order for handling angry customers and customers who struggle to understand you."), flow, procedure, null),
-    step(tx("지민은 오늘 배송이 늦어 화가 난 고객(예시)과, 안내를 여러 번 되묻는 고객을 연달아 만났습니다. 통화가 끝나고도 가슴이 두근거립니다.", "Today Jimin had an angry customer whose delivery was late (Example), then one who kept asking her to repeat herself. Her heart is still racing after the calls."), flow, [], null),
+    step(tx("지민은 오늘 배송이 늦어 화가 난 고객(예시)과, 안내를 여러 번 되묻는 고객을 연달아 만났습니다. 통화가 끝나고도 가슴이 두근거립니다.", "Today Jimin had an angry customer whose delivery was late (example), then one who kept asking her to repeat herself. Her heart is still racing after the calls."), flow, [], null),
     step(tx("첫 단계는 듣기입니다. 고객의 화는 대부분 상담사가 아니라 상황을 향합니다. 말을 끊지 않고 끝까지 듣고, 핵심을 메모합니다.", "The first stage is listening. A customer's anger is usually aimed at the situation, not at the agent. Listen to the end without cutting in, and note the key points."), flow, ["listen"], null),
     step(tx("둘째 단계는 인정하기입니다. \"많이 불편하셨겠습니다\"처럼 마음을 먼저 인정합니다. 할 수 없는 약속은 하지 않습니다.", "The second stage is acknowledging. Acknowledge their feelings first, with something like \"That must have been really frustrating.\" Don't promise what you can't do."), flow, ["acknowledge"], null),
     step(tx("셋째 단계는 쉽게 말하기입니다. 문장을 짧게, 한 번에 하나씩 말하고, 회사 안에서만 쓰는 말은 풀어서 씁니다. 중간중간 이해했는지 확인합니다.", "The third stage is saying it simply. Use short sentences, one point at a time, and explain in-house terms in plain words. Check along the way that they've understood."), flow, ["simple"], null),

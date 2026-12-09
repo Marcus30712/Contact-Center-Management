@@ -70,7 +70,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about deciding what to grasp first, and how, when training pours so much at you.
-2. Jimin's training runs for a few weeks (Example). Every day brings new products, screens and rules, and yesterday's lesson already feels blurry.
+2. Jimin's training runs for a few weeks (example). Every day brings new products, screens and rules, and yesterday's lesson already feels blurry.
 3. The first stage is products and services. You can only understand a contact if you know what customers buy and use. Trying them yourself as a customer helps you learn fast.
 4. The second stage is systems. You learn the screens of the CRM and other tools. Rather than memorizing where buttons are, practice handling one contact from start to finish.
 5. The third stage is policies. Identity checks and personal-data rules come up on every contact, so learn them by heart. For detailed policies such as refunds, don't try to memorize them all; learn where each one sits in the knowledge base.
@@ -134,7 +134,7 @@ Same sections and order as the Korean file. US English.
 | 2번 질문 | Which is the best question to send Harin the SME in chat? |
 | 보기 a (오답) | "The customer wants a refund. How do I do this? I'm on the call, so it's urgent." |
 | a 피드백 | It leaves out what you checked and what you need, so Harin has to ask back and the answer comes later. |
-| 보기 b (정답) | "Refund request (Example), past the purchase window. Can we approve an exception?" |
+| 보기 b (정답) | "Refund request (example), past the purchase window. Can we approve an exception?" |
 | 보기 c (오답) | "The customer is really angry. I can't handle this. Please come quickly." |
 | c 피드백 | The urgency is understandable, but Harin needs to know what you need to help right away. |
 | 해설 | Say the situation, what you checked and what you need, all at once. |
@@ -193,7 +193,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about learning the order for handling angry customers and customers who struggle to understand you.
-2. Today Jimin had an angry customer whose delivery was late (Example), then one who kept asking her to repeat herself. Her heart is still racing after the calls.
+2. Today Jimin had an angry customer whose delivery was late (example), then one who kept asking her to repeat herself. Her heart is still racing after the calls.
 3. The first stage is listening. A customer's anger is usually aimed at the situation, not at the agent. Listen to the end without cutting in, and note the key points.
 4. The second stage is acknowledging. Acknowledge their feelings first, with something like "That must have been really frustrating." Don't promise what you can't do.
 5. The third stage is saying it simply. Use short sentences, one point at a time, and explain in-house terms in plain words. Check along the way that they've understood.
@@ -235,7 +235,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about reading the quality scores you get each week and using the review with your TL to grow.
-2. Dohyun from QA scores a few of Jimin's contacts each week (Example). Sujin, her TL, reviews those scores with her every week.
+2. Dohyun from QA scores a few of Jimin's contacts each week (example). Sujin, her TL, reviews those scores with her every week.
 3. The first stage is reading the score. Look at each item's score rather than the total. What matters is where you lost points, such as the greeting, the identity check or accurate information.
 4. The second stage is listening back. Before the review, go back over the recording or chat log that was scored, or, if your center doesn't let agents open them, ask your TL or QA to listen with you. You'll hear what the score alone doesn't show.
 5. The third stage is picking one or two goals. Even with several things to fix, pick just the one or two most important as goals with your TL, and give each goal at least two weeks. With too many goals in a short time, it's hard to reach any of them.
@@ -279,7 +279,7 @@ Same sections and order as the Korean file. US English.
 2. A contact center builds its schedule to match the people needed in each time slot. If Jimin is out, that slot's calls, chats and emails fall on everyone else.
 3. The first stage is checking the schedule. Check next week's shifts, breaks and training times ahead, and keep to them. This is what schedule adherence measures.
 4. The second stage is telling them early. Request leave or schedule changes as early as you can, using the method and deadline your center sets.
-5. The third stage is sick days. If you're ill or something unavoidable keeps you from work, tell Sujin, your TL, directly at least 1–2 hours before your shift (Example), the way your team or center sets. If Sujin is on leave or off sick, tell Harin the SME, and bring any documents that are needed.
+5. The third stage is sick days. If you're ill or something unavoidable keeps you from work, tell Sujin, your TL, directly at least 1–2 hours before your shift (example), the way your team or center sets. If Sujin is on leave or off sick, tell Harin the SME, and bring any documents that are needed.
 6. The fourth stage is days a colleague is out. Even when contacts pile up, keep your scheduled breaks and handle one contact at a time, accurately.
 7. Sick days are recorded too and can affect your evaluation. Knowing your center's attendance rules ahead of time helps you avoid needless penalties.
 8. Coming in when you're ill can keep you out for longer. Resting by the process when you need to is also a way of helping the team.
@@ -292,7 +292,7 @@ Same sections and order as the Korean file. US English.
 | 1번 질문 | Jimin wakes up with a fever and can't come in. What should she do? |
 | 보기 a (오답) | See how she feels and get in touch after her shift starts. |
 | a 피드백 | Telling them late leaves no time to rearrange the schedule and can go down as an unexcused absence. |
-| 보기 b (정답) | Tell her TL directly 1–2 hours before her shift (Example), so the schedule can be rearranged. |
+| 보기 b (정답) | Tell her TL directly 1–2 hours before her shift (example), so the schedule can be rearranged. |
 | 보기 c (오답) | Only ask a colleague to pass it on. |
 | c 피드백 | Going through a colleague can delay or lose the message. Tell them directly the agreed way. |
 | 해설 | On a sick day, tell your TL directly, well before your shift and the agreed way. If your TL is away, tell the SME. |
@@ -318,10 +318,10 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson is about seeing ahead how weekly coaching and monthly performance reviews get you comfortable in the job.
 2. Weeks after Go Live, Jimin is still slow and still meets contacts she doesn't know. Everyone else seems to be doing fine.
-3. The first stage is three months (Example). By then you handle most common contacts on your own, and your numbers start to settle.
+3. The first stage is three months (example). By then you handle most common contacts on your own, and your numbers start to settle.
 4. The second stage is coaching. Each week, you and Sujin pick one thing to practice together. Use what you got from coaching on your calls the very next day.
 5. The third stage is the performance review. Each month, look back at the month's numbers and scores, and set next month's goal together.
-6. The fourth stage is half a year (Example). Most contacts feel familiar, and now new hires start coming to Jimin with questions.
+6. The fourth stage is half a year (example). Most contacts feel familiar, and now new hires start coming to Jimin with questions.
 7. Compare yourself with last month's you, not with others. Next to your first day, you've already come a long way.
 8. Jot down what you tried and what changed. It gives you things to talk about in reviews, and helps later when you prepare to become a senior or an SME.
 9. A word from Miso: It took me about half a year to feel at home too. What I wish I'd known: I wasn't slow, I was learning.

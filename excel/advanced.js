@@ -26,7 +26,7 @@ export const ADVANCED_UI = {
   },
   "orderHint": {
     "ko": "결과 값은 맞지만, 이번 문제에서 연습하는 수식 모양과 달라요. 카드 순서를 다시 확인해 보세요.",
-    "en": "The result is right, but the formula isn't in the shape this question practises. Check the order of the cards."
+    "en": "The result is right, but the formula isn't in the shape this question practices. Check the order of the cards."
   }
 };
 
@@ -957,7 +957,7 @@ export const EXCEL_ADVANCED = [
         "en": "AND(condition1, condition2) is TRUE only when both are true; OR(condition1, condition2) is TRUE when at least one is."
       },
       {
-        "ko": "=IF(AND(D4>=G4, F4/D4>=0.85), \"우수\", \"\")는 박서연이 콜 목표(61건, 목표 55건)와 응답률(0.90)을 둘 다 넘어서 \"우수\"예요(기준 85%는 예시).",
+        "ko": "=IF(AND(D4>=G4, F4/D4>=0.85), \"우수\", \"\")는 박서연이 콜 목표(61건, 목표 55건)와 30초 안 응답률(0.90)을 둘 다 넘어서 \"우수\"예요(기준 85%는 예시).",
         "en": "=IF(AND(D4>=G4, F4/D4>=0.85), \"Excellent\", \"\") shows \"Excellent\" because Park Seoyeon cleared both the call target (61 calls against 55) and the 85% bar for answering within 30 seconds (0.90) (the 85% target is an example)."
       }
     ],
@@ -984,7 +984,7 @@ export const EXCEL_ADVANCED = [
           "en": "What does =IF(AND(D2>=G2, F2/D2>=0.8), \"Excellent\", \"Average\") return?"
         },
         "explanation": {
-          "ko": "응답률 0.846…은 0.8을 넘지만 콜이 목표에 못 미쳐, AND가 FALSE라 \"보통\"이에요.",
+          "ko": "30초 안 응답률 0.846…은 0.8을 넘지만 콜이 목표에 못 미쳐, AND가 FALSE라 \"보통\"이에요.",
           "en": "The share answered within 30 seconds, 0.846…, is above 0.8, but the calls fall short of the target, so AND is FALSE and it shows \"Average\"."
         },
         "options": [
@@ -1034,7 +1034,7 @@ export const EXCEL_ADVANCED = [
         "id": "14-3",
         "type": "blank",
         "prompt": {
-          "ko": "김하늘(2행)이 콜 목표에 못 미치거나 응답률이 80% 미만이면 \"점검\"을 보여 주세요.",
+          "ko": "김하늘(2행)이 콜 목표에 못 미치거나 30초 안 응답률이 80% 미만이면 \"점검\"을 보여 주세요.",
           "en": "Show \"Check\" if Kim Haneul (row 2) fell short of the call target or answered less than 80% within 30 seconds."
         },
         "explanation": {
@@ -1069,7 +1069,7 @@ export const EXCEL_ADVANCED = [
         "id": "14-4",
         "type": "blank",
         "prompt": {
-          "ko": "조수아(8행)가 콜 목표를 채우고 응답률도 85% 이상이면 \"우수\"를 보여 주세요.",
+          "ko": "조수아(8행)가 콜 목표를 채우고 30초 안 응답률도 85% 이상이면 \"우수\"를 보여 주세요.",
           "en": "Show \"Excellent\" if Jo Sua (row 8) reached the call target and answered 85% or more within 30 seconds."
         },
         "explanation": {
@@ -1441,7 +1441,7 @@ export const EXCEL_ADVANCED = [
         "id": "14-6",
         "type": "build",
         "prompt": {
-          "ko": "최지호(5행)가 콜 목표에 못 미치거나 응답률이 80% 미만이면 \"점검\", 아니면 빈칸을 보여 주세요.",
+          "ko": "최지호(5행)가 콜 목표에 못 미치거나 30초 안 응답률이 80% 미만이면 \"점검\", 아니면 빈칸을 보여 주세요.",
           "en": "Show \"Check\" if Choi Jiho (row 5) fell short of the call target or answered less than 80% within 30 seconds, otherwise nothing."
         },
         "explanation": {
@@ -2449,7 +2449,7 @@ export const ADVANCED_FEEDBACK = {
   },
   "14-2": {
     "1": {
-      "ko": "OR는 하나만 맞아도 TRUE예요. 응답률 조건이 맞아요.",
+      "ko": "OR는 하나만 맞아도 TRUE예요. 30초 안 응답률 조건이 맞아요.",
       "en": "OR is TRUE when just one is true. The within-30-seconds condition is true."
     },
     "2": {

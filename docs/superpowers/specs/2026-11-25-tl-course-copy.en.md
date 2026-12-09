@@ -29,11 +29,11 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about deciding, on your first day as a TL, what to learn about the team and in what order before you start running it. The whole course follows this order.
-2. From today you lead a team of 15 people (Example). The team doesn't know you, and you don't know how they have been working.
+2. From today you lead a team of 15 people (example). The team doesn't know you, and you don't know how they have been working.
 3. The first stage is getting to know the people. You need to know who is on the team, what skills each person has and what work they have done. The roster in lesson 2 is the starting point.
 4. The second stage is individual results. Look at what numbers Jimin, Seojun and Junho have delivered and how they have actually worked. Lessons 3 and 4 cover this.
 5. The third stage is the team's contribution. Look at what share this team has carried in the whole project, where it excelled and where it fell short. Lesson 5 covers this.
-6. The fourth stage is the first plan. Decide how to help each team member, get the operating direction from your assistant manager, and plan for the whole team. Lessons 6 and 7 cover this.
+6. The fourth stage is the first plan. Decide how to help each team member, get the operating direction from your AM, and plan for the whole team. Lessons 6 and 7 cover this.
 7. You don't do this alone. The records and observations of Harin the SME, Dohyun from QA and Yuna the trainer, who have watched the team most closely, help a great deal.
 8. Don't rush big changes in the first few weeks. Changing things before you understand them can shake what was working well.
 9. On day one, greet the team briefly and tell them you will talk with each person over the next few weeks. They are also curious about what the new TL will do.
@@ -110,8 +110,8 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about gathering each team member's recent records and seeing how their numbers have moved. A few months of trend tell you more than one month's score.
-2. The first stage is gathering records. Collect each person's ticket volume, average handle time (AHT), customer satisfaction (CSAT) and quality scores for the last 6 months (Example).
-3. The second stage is reading the trend. See whether the numbers are steady, rising or falling. If Jimin's CSAT has been dropping for three months (Example), what happened when it started is a clue.
+2. The first stage is gathering records. Collect each person's ticket volume, average handle time (AHT), customer satisfaction (CSAT) and quality scores for the last 6 months (example).
+3. The second stage is reading the trend. See whether the numbers are steady, rising or falling. If Jimin's CSAT has been dropping for three months (example), what happened when it started is a clue.
 4. Don't look at one number alone. High volume with low quality may mean rushing, and long handling time with high CSAT may mean careful service.
 5. The third stage is reading it together. Ask Dohyun from QA why the quality scores came out as they did and which items lose points most often. The person who gave the scores knows best why they are what they are.
 6. From Harin the SME, get the per-agent trends she has seen in scrubbing. You can see who repeats the same mistakes and who is good at helping others.
@@ -132,7 +132,7 @@ Same sections and order as the Korean file. US English.
 | 2번 질문 | What period fits for reviewing team members' results? |
 | 보기 a (오답) | Last week only |
 | a 피드백 | A single week can be good or bad by chance, so no trend shows. |
-| 보기 b (정답) | The last few months (Example: 6 months) |
+| 보기 b (정답) | The last few months (example: 6 months) |
 | 보기 c (오답) | Their whole time since joining (the longer, the more accurate) |
 | c 피드백 | Mixing in old records blurs how they are doing now. |
 | 해설 | Looking at the last few months shows both where people are now and how they are changing. |
@@ -150,7 +150,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about listening to call recordings and reading tickets yourself to see how each team member actually works.
-2. The first stage is picking contacts. Pick a few per person (Example: 3 to 5), mixing ones that ended well with ones that ended in complaints. Start with contacts related to the questions in your lesson 3 notes.
+2. The first stage is picking contacts. Pick a few per person (example: 3 to 5), mixing ones that ended well with ones that ended in complaints. Start with contacts related to the questions in your lesson 3 notes.
 3. The second stage is listening and reading. Follow the flow of greeting, understanding the problem, explaining and closing, and note what went well and where it wobbled.
 4. Listening to Junho's calls, you hear him solve problems quickly but end without checking that the customer understood. That explains his high volume and low quality score.
 5. The third stage is finding habits. Look for what repeats across several contacts, not a single mistake. Note good habits the same way.
@@ -193,10 +193,10 @@ Same sections and order as the Korean file. US English.
 2. The first stage is goals and results. Put the goals the project set for this team (schedule adherence, quality, volume) next to the actual results of the last few months.
 3. The second stage is comparing with other teams. Comparing with other teams on the same project shows whether a problem is just yours or the whole project's.
 4. Comparing isn't for ranking. It's for finding what you can learn from how other teams do well.
-5. The third stage is strengths and gaps. Write them specifically, for example "chat quality first in the project (Example), schedule adherence below target."
+5. The third stage is strengths and gaps. Write them specifically, for example "chat quality first in the project (example), schedule adherence below target."
 6. Look at the causes too. Check customer complaint topics in Harin's scrubbing and VOC records, and team-wide point losses in Dohyun's QA records.
 7. Separate what the team can change from what it can't. If the cause is a policy or a system, it isn't the team's weakness but an issue to raise.
-8. The fourth stage is the one-page summary. Put the team's goals, results, strengths, gaps and causes on one page. You take this summary to your assistant manager in lesson 7.
+8. The fourth stage is the one-page summary. Put the team's goals, results, strengths, gaps and causes on one page. You take this summary to your AM in lesson 7.
 
 체크포인트:
 
@@ -213,7 +213,7 @@ Same sections and order as the Korean file. US English.
 | 보기 a (오답) | A ranking of team members |
 | a 피드백 | A ranking shows only who is lowest, not what the team has done. |
 | 보기 b (정답) | Goals and results, strengths and gaps, and their causes |
-| 보기 c (오답) | Raw data for every metric over the last 6 months (Example), with nothing left out |
+| 보기 c (오답) | Raw data for every metric over the last 6 months (example), with nothing left out |
 | c 피드백 | With only raw data, readers have to work out again what matters. |
 | 해설 | A summary should show results against goals, and why, at a glance. |
 | 다음 레슨 연결 | You can see the whole team now. Next, go back to one person at a time and decide how to help each. |
@@ -230,7 +230,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This lesson is about holding a short first one-on-one with each team member and combining it with what you've learned to decide how to help each person.
-2. The first stage is the first one-on-one. Set aside about 15 minutes (Example) with each person. Say first that this is a chance to get to know each other, not an evaluation.
+2. The first stage is the first one-on-one. Set aside about 15 minutes (example) with each person. Say first that this is a chance to get to know each other, not an evaluation.
 3. The second stage is listening. Ask about their strengths as they see them, what is hard, and what they would like to try. This is where you hear what the records can't tell you.
 4. Jimin says that family matters have made night shifts hard lately. It lines up with when her CSAT started to drop. The reason behind the number comes from the person.
 5. Hear personal matters only as far as needed, and don't share them without Jimin's permission. If her shifts need changing, follow the agreed process.
@@ -256,41 +256,41 @@ Same sections and order as the Korean file. US English.
 | 보기 c (오답) | Leave it out of your notes as personal and unrelated to performance. |
 | c 피드백 | Personal matters may be affecting performance. Keep what you need in mind. |
 | 해설 | Protect personal matters, and take any needed action through the process. |
-| 다음 레슨 연결 | You've decided how to help each person. Last, take all of this to your assistant manager and set the direction for the whole team. |
+| 다음 레슨 연결 | You've decided how to help each person. Last, take all of this to your AM and set the direction for the whole team. |
 
-## 레슨 7. Getting Direction from Your Assistant Manager or Operation Manager
+## 레슨 7. Getting Direction from Your Assistant Manager or Operations Manager
 
 | 항목 | English |
 |---|---|
-| 제목 | Getting Direction from Your Assistant Manager or Operation Manager |
+| 제목 | Getting Direction from Your Assistant Manager or Operations Manager |
 | 짧은 이름 | Direction |
 | 부제 | Take what you've learned, get the operating direction and make your first plan. |
 | 노드 | Prepare the report · Hear the direction · First plan · Tell the team |
 
 스텝:
 
-1. This lesson is about reporting what you've learned to your assistant manager (AM) or operation manager (OM), getting the operating direction and making the team's first plan.
+1. This lesson is about reporting what you've learned to your AM or OM, getting the operating direction and making the team's first plan.
 2. The first stage is preparing the report. From the team summary in lesson 5 and the personal notes in lesson 6, pick only what you must pass on. Leave team members' personal matters out of the report.
-3. Your first meeting with Minseok, your assistant manager, is 30 minutes (Example). Briefly share how the team is now, why, and what you see as the priorities.
+3. Your first meeting with Minseok, your AM, is 30 minutes (example). Briefly share how the team is now, why, and what you see as the priorities.
 4. The second stage is hearing the direction. Confirm which metrics the project cares about most this quarter, what it expects from the team and what the TL may decide alone.
 5. If your priorities differ from the direction, give your view with evidence. If the direction is still set, follow it and keep a record of your view.
-6. The third stage is the first plan. In line with the direction, decide what to do over the next month (Example). Write down whom to coach and how, what to change first across the team, and what to ask of the SME, QA and the trainer.
+6. The third stage is the first plan. In line with the direction, decide what to do over the next month (example). Write down whom to coach and how, what to change first across the team, and what to ask of the SME, QA and the trainer.
 7. Start the plan small. Trying to change everything at once wears out both the team and you. Start with the one or two biggest problems.
 8. The fourth stage is telling the team. At the team huddle, briefly share the direction ahead and the first goals. Don't single anyone out; just say where the team is heading together.
-9. A month later (Example), meet Minseok again with the results. Understanding and planning, doing and checking keep turning in this order.
+9. A month later (example), meet Minseok again with the results. Understanding and planning, doing and checking keep turning in this order.
 
 체크포인트:
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | What should you take to your first meeting with your assistant manager? |
-| 보기 a (오답) | All the raw records for 15 team members (Example) |
+| 1번 질문 | What should you take to your first meeting with your AM? |
+| 보기 a (오답) | All the raw records for 15 team members (example) |
 | a 피드백 | With only raw records, you can't get across what matters in a short meeting. |
 | 보기 b (정답) | The one-page team summary and the priorities you see |
 | 보기 c (오답) | Nothing; just hear the direction first |
 | c 피드백 | If you don't share how the team is now, the direction may not fit the team's reality. |
 | 해설 | Share what you've learned briefly, so you get direction that fits the team. |
-| 2번 질문 | Your priorities differ from your assistant manager's direction. What do you do? |
+| 2번 질문 | Your priorities differ from your AM's direction. What do you do? |
 | 보기 a (오답) | Follow your own priorities, as the one who knows the team better. |
 | a 피드백 | Running the team against the direction puts you out of step with the project's plan and costs trust. |
 | 보기 b (정답) | Give your view with evidence; once it's set, follow it and keep a record of your view. |

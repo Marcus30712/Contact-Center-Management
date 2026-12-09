@@ -33,7 +33,7 @@ export default {
     step(tx("셋째 단계는 승인 또는 처리입니다. 권한 안이면 승인하고, 상담사가 풀기 어려운 건은 직무전문가가 이어받아 직접 응대합니다. 이어받을 때는 고객에게 이전 내용을 알고 있다고 먼저 말합니다.", "The third step is approving or handling. Approve it if it's in scope; if the agent is stuck, take the case over and handle the customer yourself. When you take over, first tell the customer you already know what happened so far."), flow, ["decide"], null),
     step(tx("넷째 단계는 팀장 인계입니다. 권한 밖이거나 정책에 없는 요청은 팀장에게 넘깁니다. 그동안 고객에게 기다림을 안내하도록 지민에게 부탁합니다.", "The fourth step is handing it to the TL. Requests outside your scope or outside policy go to the TL. Meanwhile, ask Jimin to tell the customer about the wait."), flow, ["handoff"], null),
     step(tx("다섯째 단계는 기록 남기기입니다. 승인했든 넘겼든 티켓에 결정과 이유를 적고, 승인 기록에도 남깁니다. 같은 요청이 다시 오면 누구든 같은 기준으로 판단할 수 있습니다.", "The fifth step is keeping a record. Whether you approved it or passed it on, write the decision and the reason in the ticket and in the approval log. When the same request comes again, anyone can judge it by the same rule."), flow, ["record"], null),
-    step(tx("답하는 데 시간이 걸리면 언제 답할지 먼저 알립니다(예시: 5분 안에). 상담사가 기다리는 동안 고객도 기다리고 있습니다.", "If an answer will take time, say first when you will answer (Example: within 5 minutes). While the agent waits, the customer is waiting too."), flow, ["record"], null),
+    step(tx("답하는 데 시간이 걸리면 언제 답할지 먼저 알립니다(예시: 5분 안에). 상담사가 기다리는 동안 고객도 기다리고 있습니다.", "If an answer will take time, say first when you will answer (example: within 5 minutes). While the agent waits, the customer is waiting too."), flow, ["record"], null),
   ],
   checkpoint: [
     {

@@ -12,7 +12,7 @@ export default {
   order: 7,
   title: tx("고객의 소리(VOC) 리포팅", "VOC Reporting"),
   short: tx("VOC", "VOC"),
-  subtitle: tx("상담사 선에서 풀 수 없는 고객의 목소리를, 고객사가 쓸 수 있게 정리합니다.", "Organize the customer voice agents can't act on, so the client can use it."),
+  subtitle: tx("상담사 선에서 풀 수 없는 고객의 목소리를, 고객사가 쓸 수 있게 정리합니다.", "Organize the customer feedback that agents can't act on, so the client can use it."),
   roles: tx("직무전문가 → 팀장 → 고객사", "SME → TL → Client"),
   procedure,
   diagram: {
@@ -29,7 +29,7 @@ export default {
     step(tx("첫 단계는 모으기입니다. 스크러빙에서 통제할 수 없다고 분류한 원인, 에스컬레이션, 상담사들이 전한 고객의 말을 한곳에 모읍니다.", "The first step is gathering. Put causes classified as uncontrollable in scrubbing, escalations, and customer comments passed on by agents in one place."), flow, ["gather"], null),
     step(tx("둘째 단계는 묶고 세기입니다. 같은 주제끼리 묶고, 기간 동안 몇 건이었는지 셉니다. 고객의 실제 표현 한두 개를 그대로 붙여 둡니다.", "The second step is grouping and counting. Group by topic, and count how many came in over the period. Attach one or two of the customers' actual words as they were."), flow, ["count"], null),
     step(tx("셋째 단계는 리포트 쓰기입니다. 주제마다 건수, 고객이 겪는 영향, 대표 사례, 제안을 적습니다.", "The third step is writing the report. For each topic, write the count, how it affects customers, a typical case, and a suggestion."), flow, ["write"], null),
-    step(tx("예를 들어 \"배송 지연 안내 문자 없음: 주 40건(예시), 재문의로 이어짐, 출고 지연 시 문자 발송 제안\"처럼 씁니다. 지민이 전한 고객의 말이 대표 사례가 될 수 있습니다.", "For example, write \"No text alert for delivery delays: 40 a week (Example), leads to repeat contacts, suggest a text when dispatch is delayed.\" What a customer told Jimin can be the typical case."), flow, ["write"], null),
+    step(tx("예를 들어 \"배송 지연 안내 문자 없음: 주 40건(예시), 재문의로 이어짐, 출고 지연 시 문자 발송 제안\"처럼 씁니다. 지민이 전한 고객의 말이 대표 사례가 될 수 있습니다.", "For example, write \"No text alert for delivery delays: 40 a week (example), leads to repeat contacts, suggest a text when dispatch is delayed.\" What a customer told Jimin can be the typical case."), flow, ["write"], null),
     step(tx("리포트에는 고객의 개인 정보와 상담사 이름을 넣지 않습니다. 고객사가 볼 것은 사람이 아니라 문제입니다.", "Leave customers' personal data and agents' names out of the report. The client should see the problem, not the people."), flow, ["write"], null),
     step(tx("넷째 단계는 전달과 추적입니다. 리포트는 수진 팀장을 거쳐 고객사에 갑니다. 전달한 주제는 목록에 남기고, 바뀌었는지 다음 리포트에서 확인합니다.", "The fourth step is sending and tracking. The report goes to the client through Sujin. Keep a list of topics sent, and check in the next report whether they changed."), flow, ["track"], null),
     step(tx("고객사가 고친 것이 생기면 팀에도 알립니다. 상담사는 자기가 들은 고객의 말이 무언가를 바꿨다는 것을 알 때 고객의 목소리를 더 잘 모읍니다.", "When the client fixes something, tell the team too. Agents gather the customer's voice better when they know what they heard changed something."), flow, ["track"], null),
@@ -40,7 +40,7 @@ export default {
       prompt: tx("이번 주 \"비밀번호 재설정 메일이 안 온다\"는 문의가 많았습니다. 리포트 항목으로 알맞은 것은 무엇일까요?", "This week many customers said \"the password reset email never arrives.\" Which fits as a report item?"),
       options: [
         option("a", tx("\"비밀번호 재설정 관련 불만이 매우 많고 고객들이 화가 많이 남, 빠른 조치 바람\"", "\"Very many complaints about password resets; customers are very angry; please act quickly\""), tx("건수와 사례, 제안이 없으면 고객사는 얼마나 큰 문제인지, 무엇을 고칠지 알 수 없습니다.", "Without counts, cases and a suggestion, the client can't tell how big the problem is or what to fix.")),
-        option("b", tx("\"재설정 메일 미수신: 주 25건(예시), 사례 2건, 발송 지연 확인 제안\"", "\"Reset email not received: 25 a week (Example), 2 cases, suggest checking for send delays\"")),
+        option("b", tx("\"재설정 메일 미수신: 주 25건(예시), 사례 2건, 발송 지연 확인 제안\"", "\"Reset email not received: 25 a week (example), 2 cases, suggest checking for send delays\"")),
         option("c", tx("\"지민이 이번 주 받은 관련 문의 전체 목록(고객 이름·연락처 포함)\"", "\"The full list of related contacts Jimin took this week (with customer names and contact details)\""), tx("상담사 이름과 정리되지 않은 목록은 고객사가 쓰기 어렵고, 고객 이름·연락처 같은 개인 정보를 그대로 넘기게 됩니다.", "Agent names and a raw list are hard for the client to use, and it hands over personal data such as customer names and contact details.")),
       ],
       answer: "b",

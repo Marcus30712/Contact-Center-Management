@@ -94,11 +94,11 @@ export const BROWSE = [
   card('./staffing-calculator/', '인력 산정 실험실', 'Staffing Lab',
     '문의량, 처리 시간, 인원, Shrinkage를 움직여 보며 필요한 인원을 익힙니다.', 'Move volume, handle time, headcount and Shrinkage to see how required staff is worked out.', 'numbers'),
   card('./recovery-lab/', '회복 시간 실험실', 'Recovery Lab',
-    '힘든 콜 뒤 회복 시간을 줄 때와 안 줄 때의 서비스 레벨, 결근, 퇴사 비용을 비교해 봅니다.', 'Compare service level, absence and attrition cost with and without recovery time after hard calls.', 'numbers'),
+    '어려운 콜 뒤 회복 시간을 줄 때와 안 줄 때의 서비스 레벨, 결근, 퇴사 비용을 비교해 봅니다.', 'Compare service level, absence and attrition cost with and without recovery time after hard calls.', 'numbers'),
   card('./codex/', 'Codex 원페이저', 'Codex One-Pagers',
     '운영 최적화 원칙, 5대 핵심팀, 커리어 매트릭스, 직무별 하루를 한 장씩 봅니다.', 'The optimization principles, five core teams, career matrix and a day in each role, one page each.', 'reading'),
   card('./glossary/', '용어집', 'Glossary',
-    'AHT, Shrinkage, 직무전문가 같은 운영 용어를 한국어와 영어로 찾아봅니다.', 'Look up operations terms in Korean and English.', 'reading'),
+    'AHT, Shrinkage, 직무전문가 같은 운영 용어를 한국어와 영어로 찾아봅니다.', 'Look up operations terms such as AHT, Shrinkage and SME in Korean and English.', 'reading'),
   card('./references/', '참고 자료', 'References',
     'CX 2회차의 바탕 자료와 참고한 공개 자료.', 'What CX Replay is built on.', 'reading'),
 ];

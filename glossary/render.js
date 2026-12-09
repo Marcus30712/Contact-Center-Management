@@ -10,7 +10,7 @@ export const GLOSSARY_UI = {
   title: { ko: '용어집', en: 'Glossary' },
   intro: {
     ko: '강의와 운영 지침서에 나오는 용어를 찾아보세요.',
-    en: 'Look up the terms used in the course and the operations guide.',
+    en: 'Look up the terms used in the courses and guides.',
   },
   back: BRAND,
   searchLabel: { ko: '용어 검색', en: 'Search terms' },

@@ -25,9 +25,9 @@ export default {
     edges: [edge("role", "split"), edge("split", "relations"), edge("relations", "lines")],
   },
   steps: [
-    step(tx("이 레슨의 목적은 부매니저가 된 첫 주에 무엇이 달라지는지 알고, 팀장들과 새 관계를 세우는 것입니다. 이 강의는 민석의 처음 몇 달을 따라갑니다.", "This lesson is about what changes in your first week as an assistant manager, and how to build new relationships with the TLs. The course follows Minseok through his first few months."), flow, procedure, null),
-    step(tx("민석은 한국 마켓의 시니어 팀장이었고, 이번 주부터 한국·일본·미국 세 마켓을 함께 보는 부매니저가 되었습니다. 어제까지 옆자리 동료였던 수진 팀장이 오늘부터 민석에게 보고합니다.", "Minseok was a senior TL in the Korean market, and this week he became the assistant manager over the Korean, Japanese and US markets. Sujin, his peer at the next desk until yesterday, now reports to him."), flow, [], null),
-    step(tx("첫 단계는 자리 알기입니다. 팀장은 팀원을 이끌었지만, 부매니저는 팀장들을 이끌고 매니저의 일을 나눠 맡습니다. 내 팀의 숫자가 아니라 프로젝트 전체의 숫자를 봅니다.", "The first stage is knowing the role. A TL leads agents, but an assistant manager leads TLs and takes on part of the manager's work. You look at the whole project's numbers, not just your own team's."), flow, ["role"], null),
+    step(tx("이 레슨의 목적은 부매니저가 된 첫 주에 무엇이 달라지는지 알고, 팀장들과 새 관계를 세우는 것입니다. 이 강의는 민석의 처음 몇 달을 따라갑니다.", "This lesson is about what changes in your first week as an AM, and how to build new relationships with the TLs. The course follows Minseok through his first few months."), flow, procedure, null),
+    step(tx("민석은 한국 마켓의 시니어 팀장이었고, 이번 주부터 한국·일본·미국 세 마켓을 함께 보는 부매니저가 되었습니다. 어제까지 옆자리 동료였던 수진 팀장이 오늘부터 민석에게 보고합니다.", "Minseok was a senior TL in the Korean market, and this week he became the AM over the Korean, Japanese and US markets. Sujin, his peer at the next desk until yesterday, now reports to him."), flow, [], null),
+    step(tx("첫 단계는 자리 알기입니다. 팀장은 팀원을 이끌었지만, 부매니저는 팀장들을 이끌고 매니저의 일을 나눠 맡습니다. 내 팀의 숫자가 아니라 프로젝트 전체의 숫자를 봅니다.", "The first stage is knowing the role. A TL leads agents, but an AM leads TLs and takes on part of the manager's work. You look at the whole project's numbers, not just your own team's."), flow, ["role"], null),
     step(tx("둘째 단계는 일 나누기입니다. 정은 매니저와 첫 1:1에서 민석이 맡을 일과 매니저가 맡을 일을 적어 둡니다. 마켓 팀장 관리, 비즈니스 리뷰 숫자 준비, 에스컬레이션 보고 점검, 매니저 부재 때 대행이 민석의 몫입니다.", "The second stage is splitting the work. In his first 1:1 with Jeongeun, the manager, Minseok writes down what he owns and what she owns. Managing the market TLs, preparing business review numbers, checking escalation reports and covering for the manager are his."), flow, ["split"], null),
     step(tx("셋째 단계는 관계 세우기입니다. 팀장마다 따로 1:1을 잡고, 지금 팀의 사정과 민석에게 바라는 것을 먼저 듣습니다. 연차가 쌓인 팀장에게는 잘하는 일을 그대로 맡기고, 신임 팀장에게는 더 자주 곁에 있겠다고 말합니다.", "The third stage is building relationships. He sets a separate 1:1 with each TL and first listens to how their team is doing and what they want from him. He leaves experienced TLs to what they do well, and tells the new one he'll be around more often."), flow, ["relations"], null),
     step(tx("오래 함께한 수진 팀장과는 어색할 수 있습니다. 민석은 바뀐 역할을 솔직하게 말하고, 일은 예전처럼 같이 고민하되 결정과 보고는 이제 민석이 맡는다고 분명히 합니다.", "Things may feel awkward with Sujin after so many years together. Minseok is open about the new role, and makes clear that they'll still think problems through together, but decisions and reporting are now his."), flow, ["relations"], null),
@@ -48,7 +48,7 @@ export default {
     },
     {
       id: "firstweek-q2",
-      prompt: tx("부매니저가 되면서 민석의 일에서 가장 크게 달라지는 것은 무엇일까요?", "What changes most in Minseok's work when he becomes an assistant manager?"),
+      prompt: tx("부매니저가 되면서 민석의 일에서 가장 크게 달라지는 것은 무엇일까요?", "What changes most in Minseok's work when he becomes an AM?"),
       options: [
         option("a", tx("상담사를 직접 코칭하는 시간이 늘어난다.", "He spends more time coaching agents directly."), tx("상담사 코칭은 여전히 팀장의 일입니다. 부매니저는 팀장들이 코칭을 잘하도록 돕습니다.", "Coaching agents is still the TL's job. The AM helps TLs coach well.")),
         option("b", tx("손익과 계약을 혼자 맡아 고객사에 보고한다.", "He takes on P&L and contracts alone and reports them to the client."), tx("손익과 계약은 매니저가 맡습니다. 부매니저는 필요한 숫자를 준비해 돕습니다.", "P&L and contracts belong to the manager. The AM helps by preparing the numbers they need.")),

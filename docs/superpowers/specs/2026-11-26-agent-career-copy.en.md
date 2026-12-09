@@ -9,7 +9,7 @@ Same sections and order as the Korean file. US English.
 | Place | English |
 |---|---|
 | Course title | Agent Career Lifecycle |
-| Course intro | With Jimin, about a year after Go Live (Example), look at the path up the operations team, one step at a time. An SME and a Team Leader do different work, and each role takes different preparation to reach. |
+| Course intro | With Jimin, about a year after Go Live (example), look at the path up the operations team, one step at a time. An SME and a Team Leader do different work, and each role takes different preparation to reach. |
 | Home card | Agent → SME → Team Leader: the path up the operations team, with different preparation at each step. |
 | Figures note | Periods, headcounts and score windows in the lessons are examples and may differ from center to center. |
 | Top of the ladder | Operations team |
@@ -34,9 +34,9 @@ Same sections and order as the Korean file. US English.
 2. Jimin saw a posting for an SME opening next month. Not sure whether she should apply, she asked Miso.
 3. The first stage is attendance, and it matters above all. SMEs work with many agents and other departments, so when you're often absent, the flow breaks when the team or project needs you.
 4. However high your quality and contribution, low attendance makes it hard to be chosen. When you're sick, rest. But cutting the gaps you can avoid, like lateness and no-shows, builds the most trust.
-5. The second stage is a clean record. They check for complaints from customers or the client that were your fault, and for disciplinary action for breaking company rules, in the last 6 months (Example). A complaint that an internal review found was not the agent's fault doesn't count against you.
-6. Escalation and disciplinary records usually have a grace period of 6 months to a year (Example), depending on the center. After it passes, they no longer count for promotions or transfers, but the record isn't erased. If you have a time in mind to apply, start preparing that grace period before.
-7. The third stage is quality and test scores. You need to know the current project's products, services and systems better than the other applicants. The objective measures are QA quality scores and the trainer's training and test scores from the last 3 to 6 months (Example).
+5. The second stage is a clean record. They check for complaints from customers or the client that were your fault, and for disciplinary action for breaking company rules, in the last 6 months (example). A complaint that an internal review found was not the agent's fault doesn't count against you.
+6. Escalation and disciplinary records usually have a grace period of 6 months to a year (example), depending on the center. After it passes, they no longer count for promotions or transfers, but the record isn't erased. If you have a time in mind to apply, take care from the start so that no such record is created.
+7. The third stage is quality and test scores. You need to know the current project's products, services and systems better than the other applicants. The objective measures are QA quality scores and the trainer's training and test scores from the last 3 to 6 months (example).
 8. Steady scores over several months beat one high month. The habit of picking one thing to fix in each weekly score review shows up here as numbers.
 9. The fourth stage is team contribution. Having helped the agents around you is something extra you can show in the interview.
 10. It's even better if you've found why customers often complain in VOC and proposed fixes logically, using a method like root cause analysis (RCA). Keep a record so you can say in the interview when, what, why, and what came of it.
@@ -119,8 +119,8 @@ Same sections and order as the Korean file. US English.
 1. This lesson is about knowing the five things checked when an SME moves up to TL. The criteria differ by center, but this is the usual order.
 2. These days Harin covers for Sujin as TL backup when Sujin is away. Jimin asked how Harin is getting ready to apply for a TL opening.
 3. The first stage is attendance and attitude. A TL looks after the team's attendance, so your own attendance and attitude must set the example first.
-4. The second stage is a clean record. They check for complaints from customers, agents or the client that were your fault, and for disciplinary action for breaking company rules, in the last 6 months (Example). A complaint an internal review found wasn't your fault doesn't count against you.
-5. Escalation and disciplinary records usually have a grace period of 6 months to a year (Example), depending on the center. After it passes, they no longer count for promotions or transfers, but the record isn't erased. If you're thinking of applying for TL, start preparing that grace period before.
+4. The second stage is a clean record. They check for complaints from customers, agents or the client that were your fault, and for disciplinary action for breaking company rules, in the last 6 months (example). A complaint an internal review found wasn't your fault doesn't count against you.
+5. Escalation and disciplinary records usually have a grace period of 6 months to a year (example), depending on the center. After it passes, they no longer count for promotions or transfers, but the record isn't erased. If you're thinking of applying for TL, take care from the start so that no such record is created.
 6. The third stage is people management. You need to know the process for problems like conflict between team members, dissatisfaction with the work, and thoughts of quitting.
 7. Serious problems like harassment aren't handled alone: write down exactly what the person told you and pass it to the TL and HR, following the company process. It's even better if you can suggest improvements to the current process.
 8. The fourth stage is coaching. You need to know how to prepare for coaching a team member and what steps it follows, and be able to suggest better ways.
@@ -163,8 +163,8 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson is about knowing what a TL does and what skills the role needs.
 2. Jimin has a score review with Sujin every week. Today, after the review, she asks how a TL spends the day.
-3. The first stage is the work. A TL manages the results of 10 to 15 team members (Example) and leads the team to its goals through coaching and feedback. Looking after schedules and attendance, and hearing team members' concerns, are part of it too.
-4. They check the team's metrics every day, hold score reviews every week and performance reviews every month. Upward, they report the team's results and problems to the assistant manager and the operation manager.
+3. The first stage is the work. A TL manages the results of 10 to 15 team members (example) and leads the team to its goals through coaching and feedback. Looking after schedules and attendance, and hearing team members' concerns, are part of it too.
+4. They check the team's metrics every day, hold score reviews every week and performance reviews every month. Upward, they report the team's results and problems to the AM and the operations manager.
 5. The second stage is the skills needed. You need to read performance data and to manage people. Above all, you need the leadership and feedback that make team members want to try again.
 6. It varies by center, but rather than going straight from agent to TL, many work as an SME and serve as TL backup first.
 7. A word from Miso: I thought leadership would just appear once I became a TL. The people who listened to their peers and looked for answers with them as agents were the ones who became good TLs.
@@ -181,7 +181,7 @@ Same sections and order as the Korean file. US English.
 | 보기 c (정답) | Agent → SME (TL backup) → TL |
 | 해설 | Helping peers as an SME and covering for the TL is the bridge to TL. It may differ by center. |
 | 2번 질문 | The team's metrics dropped sharply this week. What fits best for Sujin, the TL? |
-| 보기 a (정답) | Check the cause and report the results and a plan to the assistant manager. |
+| 보기 a (정답) | Check the cause and report the results and a plan to the AM. |
 | 보기 b (오답) | Hold off on reporting until next week and see if it recovers. |
 | b 피드백 | If they hear late, the people above can't help. Report the cause and the plan together, right away. |
 | 보기 c (오답) | Call in the team members with low metrics and warn them right away. |
@@ -254,7 +254,7 @@ Same sections and order as the Korean file. US English.
 5. The second stage is the skills needed. You need to explain hard things in plain words and to speak in front of a group. Basic data analysis, to read from test results where trainees get stuck, matters too.
 6. The third stage is preparing now. Steadily high training and test scores are the first step. You can't teach what you don't know.
 7. When new hires join, explain in plain words the parts that confused you at first. When there's a chance to explain a policy change briefly at a team meeting, raise your hand.
-8. The fourth stage is what else they look for. When choosing a trainer, they look at your recent training and test scores and whether you can explain clearly in front of people. Some centers ask for a short demo lesson (Example: 5 minutes) in the interview.
+8. The fourth stage is what else they look for. When choosing a trainer, they look at your recent training and test scores and whether you can explain clearly in front of people. Some centers ask for a short demo lesson (example: 5 minutes) in the interview.
 9. A word from Miso: In training, when I didn't understand something, I just memorized it. If I'd kept asking why until I could explain it in my own words, teaching someone later would have been much easier.
 
 체크포인트:

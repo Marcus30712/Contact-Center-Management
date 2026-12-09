@@ -46,7 +46,7 @@
 | 1/5 | 홈 | 홈이에요. 이어서 할 레슨과 내 학습을 여기서 볼 수 있어요. |
 | 2/5 | 배우기 | 배우기에는 라이프사이클, SOP, 오늘의 연습, 엑셀 레슨이 있어요. |
 | 3/5 | 길잡이 | 길잡이에서 지금 상황을 고르면 먼저 볼 곳을 알려 드려요. |
-| 4/5 | 찾아보기 | 찾아보기에는 Codex 원페이저, 인력 산정 실험실, 용어집, 참고 자료가 있어요. |
+| 4/5 | 찾아보기 | 찾아보기에는 실험실 5개와 Codex 원페이저, 용어집, 참고 자료가 있어요. |
 | 5/5 | 설정 | 설정에서 언어, 화면 모드, 기록 백업을 바꿀 수 있어요. |
 
 | 쓰임 | 문구 |
@@ -64,7 +64,7 @@
 | 1/5 | This is Home. See the lesson to pick up next and your learning here. |
 | 2/5 | Learn has the Lifecycle, SOP, Today's Practice and Excel lessons. |
 | 3/5 | In Guide, choose your situation and I'll show you where to look first. |
-| 4/5 | Browse has the Codex One-Pagers, Staffing Lab, Glossary and References. |
+| 4/5 | Browse has five labs, the Codex One-Pagers, Glossary and References. |
 | 5/5 | In Settings you can change the language, display mode and progress backup. |
 
 버튼: Skip / Next / Get started · 설정 버튼: Replay the tutorial · s2.item1: "Your chosen language, job track, display mode (light or dark), and whether you've seen the tutorial"

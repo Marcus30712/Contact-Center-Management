@@ -38,7 +38,7 @@ test('the role names read Korean / short form, and English on English pages', ()
     sme: ['직무전문가 / SME', 'Subject Matter Expert / SME'],
     tl: ['팀장 / TL', 'Team Leader / TL'],
     am: ['부매니저 / AM', 'Assistant Manager / AM'],
-    om: ['매니저 / OM', 'Operation Manager / OM'],
+    om: ['매니저 / OM', 'Operations Manager / OM'],
   });
   assert.deepEqual(Object.values(ROLE_SHORT).map((v) => v.ko), ['상담사', '직무전문가', '팀장', '부매니저', '매니저']);
 });

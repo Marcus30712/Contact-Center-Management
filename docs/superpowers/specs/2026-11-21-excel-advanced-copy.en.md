@@ -11,7 +11,7 @@ Written 2026-11-21. Follows the approved Korean (`2026-11-21-excel-advanced-copy
 | lockedAfter | Opens when you finish {list} |
 | advancedDone | You've finished the advanced lessons too. |
 | advancedNext | You've finished all 11 basic lessons. Now mix functions in the advanced lessons below. |
-| orderHint | The result is right, but the formula isn't in the shape this question practises. Check the order of the cards. |
+| orderHint | The result is right, but the formula isn't in the shape this question practices. Check the order of the cards. |
 
 ## Lesson 12 · Judging from a conditional count
 

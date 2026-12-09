@@ -32,7 +32,7 @@
 | s2.body | 학습을 이어 갈 수 있도록 아래 내용을 사용하는 기기의 브라우저 저장공간에만 저장합니다. 이 정보는 어디로도 보내지 않으며 운영자도 볼 수 없습니다. | So you can pick up where you left off, the items below are stored only in your browser's storage on the device you use. They are never sent anywhere, and the operator cannot see them. |
 | s2.item1 | 고른 언어, 직군, 화면 모드(밝게·어둡게), 튜토리얼을 봤는지 여부 | Your chosen language, job track, display mode (light or dark), and whether you've seen the tutorial |
 | s2.item2 | 레슨 진도 (라이프사이클, SOP, 엑셀) | Lesson progress (Lifecycle, SOP, Excel) |
-| s2.item3 | 오늘의 연습 기록(연습한 날짜, 푼 문제와 카드)과 배지 | Today's Practice records (days practised, questions and cards) and badges |
+| s2.item3 | 오늘의 연습 기록(연습한 날짜, 푼 문제와 카드)과 배지 | Today's Practice records (days practiced, questions and cards) and badges |
 | s2.item4 | 오프라인에서 보기 위한 화면 파일 | Page files for offline use |
 | s2.backup | 설정에서 기록을 내보내면 그 파일은 사용하는 기기에 저장되며, 이 역시 어디로도 보내지 않습니다. | If you export your progress in Settings, the file is saved on the device you use; it is not sent anywhere either. |
 | s3.heading | 3. 지우는 방법 | 3. How to delete it |
@@ -43,7 +43,7 @@
 | s5.heading | 5. 다른 사이트로 가는 링크 | 5. Links to other sites |
 | s5.body | 참고 자료의 링크처럼 다른 사이트로 가는 링크를 누르면, 그 사이트의 방침을 따릅니다. | When you follow a link to another site, such as the links in References, that site's policy applies. |
 | s6.heading | 6. 이용 대상 | 6. Who it is for |
-| s6.body | CX 2회차는 고객센터 팀장을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for contact center team leads and is not directed at children. |
+| s6.body | CX 2회차는 고객센터에서 일하는 사람을 위한 학습 자료이며 어린이를 대상으로 하지 않습니다. | CX Replay is learning material for people who work in contact centers and is not directed at children. |
 | s7.heading | 7. 방침이 바뀔 때 | 7. Changes to this policy |
 | s7.body | 이 방침이 바뀌면 이 페이지에 바뀐 날짜와 함께 알립니다. | If this policy changes, this page will show the change along with its date. |
 | s8.heading | 8. 문의 | 8. Contact |

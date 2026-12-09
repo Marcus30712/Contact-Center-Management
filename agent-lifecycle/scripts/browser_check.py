@@ -1479,7 +1479,7 @@ def main():
             page.click(f"[data-option='{a}']")
             page.click("[data-next]")
         page.wait_for_selector("[data-score]")
-        check("(qa1) a full agent run scores 6 of 6 and shows the badge", "6" in page.inner_text("[data-score]") and "상담사 과정 완주" in page.inner_text("[data-new-badge]"))
+        check("(qa1) a full agent run scores 6 of 6 and shows the badge", "6" in page.inner_text("[data-score]") and "상담사 복습 퀴즈 통과" in page.inner_text("[data-new-badge]"))
         page.goto(HUB + "review/")
         page.wait_for_selector("[data-quiz]")
         check("(qa2) the agent sees the agent quiz first", page.get_attribute("[data-quiz]", "data-quiz") == "agent")
@@ -1487,7 +1487,7 @@ def main():
         page.context.close()
 
         # (qm) AM and OM review quizzes (2026-12-01): finishing both of the role's courses opens the quiz; a full run earns the badge
-        for role, badge in (("am", "부매니저 과정 완주"), ("om", "매니저 과정 완주")):
+        for role, badge in (("am", "부매니저 복습 퀴즈 통과"), ("om", "매니저 복습 퀴즈 통과")):
             page = new_page(browser, errors, init=f"try {{ localStorage.setItem('queuecraft:role', '{role}'); }} catch (e) {{}}")
             page.goto(HUB)
             page.wait_for_selector("#learn a.card")

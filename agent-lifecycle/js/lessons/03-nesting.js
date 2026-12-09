@@ -28,7 +28,7 @@ export default {
       ['verified'], ['verified'], 'verified'),
     step(tx('첫 단계는 실무 교육입니다. 트레이너와 직무전문가가 참관하는 가운데 실제 문의를 채널별로 경험해 봅니다.', 'The first step is OJT (on-the-job training). With a trainer and an SME observing, she handles real contacts in each channel.'),
       ojt, ['ojt', 'verified-ojt'], 'ojt'),
-    step(tx('실무 교육을 마쳐도 곧바로 정식 팀에 넣지 않습니다. 별도의 집중 케어 그룹에서 먼저 문의를 받게 하는데, 이것이 실무 체험입니다. 운영 기간은 센터마다 다릅니다(예시: 1~2주).', 'Even after OJT, she does not go straight into a regular team. She first takes contacts in a separate, closely supported group, which is called Nesting. How long it runs varies by center (Example: 1 to 2 weeks).'),
+    step(tx('실무 교육을 마쳐도 곧바로 정식 팀에 넣지 않습니다. 별도의 집중 케어 그룹에서 먼저 문의를 받게 하는데, 이것이 실무 체험입니다. 운영 기간은 센터마다 다릅니다(예시: 1~2주).', 'Even after OJT, she does not go straight into a regular team. She first takes contacts in a separate, closely supported group, which is called Nesting. How long it runs varies by center (example: 1 to 2 weeks).'),
       base, ['nest', 'ojt-nest'], 'nest'),
     step(tx('실무 체험에서 받은 콜입니다. 고객이 기본 교육에서 다루지 않은 것을 묻습니다. 지민의 말이 멈춥니다.', 'A call during Nesting. The customer asks about something training did not cover. Jimin goes silent.'),
       base, ['nest'], 'nest'),

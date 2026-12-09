@@ -72,7 +72,7 @@ export const HARDCALL_TEXT = {
   skillCol: { skill: tx('할 일', 'Task'), best: tx('좋은 선택', 'Best choices') },
   reviewHeading: tx('첫 콜 전에 다시 볼 것', 'Look at again before the first call'),
   reviewLine: tx('{scenario}: {note}', '{scenario}: {note}'),
-  coachHeading: tx('1:1 코칭 질문', 'One-to-one coaching question'),
+  coachHeading: tx('1:1 코칭 질문', 'One-on-one coaching question'),
   coach: {
     open: tx('고객이 화가 나 있을 때, 처리보다 먼저 꺼낼 첫 문장은 무엇인가요?', 'When the customer is angry, what is your first sentence, before handling anything?'),
     check: tx('기록에 이미 있는 것과, 지금 꼭 물어야 하는 것을 어떻게 구분하나요?', 'How do you tell what the record already has from what you really must ask now?'),
@@ -147,13 +147,13 @@ export const HARDCALL_TEXT = {
     card: tx("외부 AI에게 들은 환불 기준을 들고 온 고객입니다.", "They come with a refund rule they got from an outside AI."),
     rule: tx("이어폰은 위생 상품이라 개봉하면 단순 변심 환불이 안 됩니다. 불량이면 개봉했어도 환불이나 교환이 됩니다. 불량 환불은 회수한 다음 날 검사해 3영업일 안에 됩니다.", "Earphones are a hygiene product, so once opened they cannot be refunded for a change of mind. If faulty, they can be refunded or exchanged even when opened. A faulty refund is made within 3 working days, after the item is collected and tested."),
     turns: [
-    { prompt: tx("챗GPT한테 물어보니까 개봉해도 7일 안이면 무조건 환불된다던데요. 바로 해 주세요.", "ChatGPT says anything opened can be refunded within 7 days, no questions asked. Refund it now."), options: [
+    { prompt: tx("AI 챗봇한테 물어보니까 개봉해도 7일 안이면 무조건 환불된다던데요. 바로 해 주세요.", "An AI chatbot says anything opened can be refunded within 7 days, no questions asked. Refund it now."), options: [
       opt("a", "ok", tx("네, 환불 요청이시군요. 바로 주문 내역부터 확인해 보고 환불이 되는지 말씀드리겠습니다.", "Right, you'd like a refund. Let me look up the order details first and then tell you whether a refund is possible."), tx("7일 안 됐어요. 빨리 해 주세요.", "It hasn't been 7 days. Hurry up."), tx("무난하지만, 고객이 들고 온 정보를 넘겨 버려 뒤에 부딪힐 수 있습니다.", "Fine, but you skipped past what they brought, and it can clash later.")),
-      opt("b", "bad", tx("고객님, 챗GPT는 저희와 상관없는 서비스라 그 답변은 틀린 정보입니다.", "ChatGPT isn't connected to us, so that answer is simply wrong information."), tx("틀렸다고요? 제가 거짓말한다는 거예요?", "Wrong? So you're saying I'm lying?"), tx("고객이 알아 온 내용을 바로 틀렸다고 해서 방어하게 만들었습니다.", "Calling what they found wrong right away puts them on the defensive.")),
+      opt("b", "bad", tx("고객님, 그 AI 챗봇은 저희와 상관없는 서비스라 그 답변은 틀린 정보입니다.", "That AI chatbot isn't connected to us, so that answer is simply wrong information."), tx("틀렸다고요? 제가 거짓말한다는 거예요?", "Wrong? So you're saying I'm lying?"), tx("고객이 알아 온 내용을 바로 틀렸다고 해서 방어하게 만들었습니다.", "Calling what they found wrong right away puts them on the defensive.")),
       opt("c", "best", tx("미리 알아보고 연락 주셨군요. 주문하신 상품 기준으로 정확하게 확인해 드릴게요.", "You looked into it before calling. I'll check exactly what applies to the item you ordered."), tx("네, 확인해 주세요.", "Okay, please check."), tx("알아 온 수고를 인정하고, 회사 기준으로 확인하겠다고 했습니다.", "You credited their effort and said you'd check against the company's rule.")),
     ] },
     { prompt: tx("주문: 5일 전 무선 이어폰, 개봉함.", "Order: wireless earphones, 5 days ago, opened."), options: [
-      opt("a", "bad", tx("개봉하신 이어폰은 위생 상품이라서 환불이 안 됩니다.", "Opened earphones are a hygiene product, so they can't be refunded."), tx("7일 안이면 된다면서요!", "You said within 7 days!"), tx("확인 없이 결론부터 말했습니다. 불량이면 환불 대상일 수 있었습니다.", "You gave the answer before checking. If faulty, they could be refunded.")),
+      opt("a", "bad", tx("개봉하신 이어폰은 위생 상품이라서 환불이 안 됩니다.", "Opened earphones are a hygiene product, so they can't be refunded."), tx("7일 안이면 된다면서요!", "I was told it's fine within 7 days!"), tx("확인 없이 결론부터 말했습니다. 불량이면 환불 대상일 수 있었습니다.", "You gave the answer before checking. If faulty, they could be refunded.")),
       opt("b", "best", tx("혹시 제품에 문제가 있으셨나요, 아니면 써 보시고 마음에 안 드신 건가요?", "Was something wrong with the product, or did you try them and not like them?"), tx("음질이 이상하긴 해요. 한쪽 소리가 작아요.", "The sound is odd, actually. One side is quiet."), tx("결과를 가르는 사실(불량인지)을 먼저 확인했습니다.", "You checked first the fact that decides the outcome: is it faulty?")),
       opt("c", "ok", tx("환불 기준을 확인해 볼게요. 혹시 이어폰을 며칠 정도 써 보셨는지 말씀해 주시겠어요?", "To check the refund rule, could you tell me roughly how many days you have been using the earphones?"), tx("이틀 정도요. 그게 왜요?", "About two days. Why does that matter?"), tx("물을 수 있는 질문이지만, 불량인지 묻지 않으면 고객에게 맞는 길을 놓칩니다.", "A fair question, but without asking about a fault you miss their best path.")),
     ] },
@@ -165,7 +165,7 @@ export const HARDCALL_TEXT = {
     { prompt: tx("불량 회수와 환불을 접수했습니다. 회수 기사는 내일 갑니다.", "The faulty return and the refund are booked. The courier collects tomorrow."), options: [
       opt("a", "best", tx("내일 회수 기사님이 가고, 불량이 확인되면 3영업일 안에 환불됩니다. 기준은 문자로도 보내 드릴게요.", "A courier collects them tomorrow. If the fault is confirmed, you're refunded in 3 working days. I'll text the rule too."), tx("알겠어요. 감사합니다.", "Got it. Thank you."), tx("기간과 다음 단계를 말하고, 다음에 헷갈리지 않게 기준을 남겼습니다.", "You gave the timing and next step, and left the rule so it's clear next time.")),
       opt("b", "ok", tx("회수 신청이 완료됐습니다. 다른 문의가 있으시면 언제든지 고객센터로 연락 주세요.", "The pickup is booked. If you have any other questions, please contact customer service any time."), tx("네.", "Okay."), tx("기간과 다음 연락이 빠졌습니다.", "The timing and the next contact are missing.")),
-      opt("c", "bad", tx("접수됐습니다. 그리고 다음부터는 챗GPT 말고 저희 고객센터에 먼저 물어봐 주시면 훨씬 정확합니다.", "It's booked. And next time, please ask our customer service first instead of ChatGPT; you'll get a much more accurate answer."), tx("…알겠어요.", "…Fine."), tx("끝에 고객을 가르치려 했습니다. 기준을 알려 주는 것과 다릅니다.", "You ended by lecturing the customer. That isn't the same as telling them the rule.")),
+      opt("c", "bad", tx("접수됐습니다. 그리고 다음부터는 AI 챗봇 말고 저희 고객센터에 먼저 물어봐 주시면 훨씬 정확합니다.", "It's booked. And next time, please ask our customer service first instead of an AI chatbot; you'll get a much more accurate answer."), tx("…알겠어요.", "…Fine."), tx("끝에 고객을 가르치려 했습니다. 기준을 알려 주는 것과 다릅니다.", "You ended by lecturing the customer. That isn't the same as telling them the rule.")),
     ] },
     ],
   },

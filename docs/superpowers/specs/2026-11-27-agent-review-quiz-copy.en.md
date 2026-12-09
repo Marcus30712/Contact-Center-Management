@@ -15,7 +15,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 위치 | English |
 |---|---|
-| 상담사 배지 이름 | Agent course complete |
+| 상담사 배지 이름 | Agent review quiz passed |
 | 상담사 배지 조건 | Pass the agent review quiz (5 or more of 6) |
 
 ---
@@ -26,7 +26,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 항목 | English |
 |---|---|
-| 질문 | During Nesting, a customer asks Jimin for a refund over the refund limit (Example). She has checked the limit in the knowledge base, and the colleague next to her says, "Just give it to them, it's not that much." What does she do? |
+| 질문 | During Nesting, a customer asks Jimin for a refund over the refund limit (example). She has checked the limit in the knowledge base, and the colleague next to her says, "Just give it to them, it's not that much." What does she do? |
 | 보기 a (정답) | Sum up the limit she checked and the customer's situation, and ask Harin for the approval it needs. |
 | 보기 b (오답) | Process the refund as is, as the colleague said. |
 | b 피드백 | A call that needs approval goes to the SME, not the next seat. |
@@ -52,7 +52,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 항목 | English |
 |---|---|
-| 질문 | Jimin ran a fever all night and doesn't think she can make it in this morning. Her shift starts in three hours (Example), and her colleagues are in the team group chat. What does she do? |
+| 질문 | Jimin ran a fever all night and doesn't think she can make it in this morning. Her shift starts in three hours (example), and her colleagues are in the team group chat. What does she do? |
 | 보기 a (오답) | Just post "Can't make it today" in the group chat and go back to sleep. |
 | a 피드백 | A message with no set recipient may reach the TL late, or not at all. |
 | 보기 b (오답) | Contacts pile up on the others when someone is out, so take medicine and push through to work. |
@@ -95,7 +95,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 | 보기 a (정답) | If the set first fix doesn't help, tell Harin or the TL right away and let the customer know. |
 | 보기 b (오답) | It's her first week and probably her mistake, so quietly reboot on her own without telling the customer. |
 | b 피드백 | If the set first fix doesn't help, don't blame yourself; report it right away. Telling the customer what's happening keeps the wait from dragging on. |
-| 보기 c (오답) | Promise the customer it will be fixed within 10 minutes (Example) and ask them to wait. |
+| 보기 c (오답) | Promise the customer it will be fixed within 10 minutes (example) and ask them to wait. |
 | c 피드백 | An agent can't know the recovery time, so don't make a promise you can't keep. |
 | 해설 | If you suspect an outage, tell the SME or the TL right away. Give the customer the set wording and don't promise a recovery time. |
 | 관련 레슨 | Agent First Steps lesson 4 · Go Live and the First Call (../agent/#golive-0) · Agent SOP · Responding to a System Outage (../agent-sop/#outage-0) |

@@ -44,7 +44,7 @@ export const QUIZZES = {
     questions: [
       {
         id: "tl-q1",
-        prompt: tx("정식 팀에 온 지민의 평균 처리 시간(AHT)이 팀 평균보다 깁니다. FCR과 QA 정확도는 높습니다. 부매니저가 AHT를 줄이라고 합니다. 먼저 할 일은 무엇일까요?", "Jimin, now on the regular team, has an average handle time (AHT) longer than the team average. Her FCR and QA accuracy are high. Your assistant manager tells you to bring the AHT down. What do you do first?"),
+        prompt: tx("정식 팀에 온 지민의 평균 처리 시간(AHT)이 팀 평균보다 깁니다. FCR과 QA 정확도는 높습니다. 부매니저가 AHT를 줄이라고 합니다. 먼저 할 일은 무엇일까요?", "Jimin, now on the regular team, has an average handle time (AHT) longer than the team average. Her FCR and QA accuracy are high. Your AM tells you to bring the AHT down. What do you do first?"),
         options: [
           option("a", tx("AHT를 팀 평균까지 줄이는 목표로 바로 성과 개선 계획(PIP)을 시작한다.", "Start a performance improvement plan (PIP) right away, with the team-average AHT as the goal."), tx("PIP는 코칭으로 부족할 때 쓰는 공식 절차입니다. 숫자 하나로 시작하면 지민이 잘하는 한 번에 해결하는 힘까지 흔들립니다.", "A PIP is the formal procedure for when coaching is not enough. Starting it over one number also shakes what Jimin does well: solving things in one go.")),
           option("b", tx("녹취와 지표를 함께 보고, 1:1에서 잘한 점과 줄일 구간을 찾는다.", "Review recordings with the metrics, and in a one-on-one find what she does well and which parts can be shorter.")),
@@ -76,12 +76,12 @@ export const QUIZZES = {
         id: "tl-q3",
         prompt: tx("프로모션 오류로 같은 불만 전화가 쏟아지고, 폭언 콜을 끊은 상담사가 자리에서 굳어 있습니다. 먼저 할 일로 알맞은 것은 무엇일까요?", "A promotion error sets off a flood of identical complaint calls, and an agent who just ended an abusive call sits frozen at the desk. What fits best as the first thing to do?"),
         options: [
-          option("a", tx("상담사를 잠시 쉬게 하고, 불만 급증을 부매니저나 매니저에게 바로 보고한다.", "Let the agent take a short break, and report the surge to your assistant manager or operation manager right away.")),
+          option("a", tx("상담사를 잠시 쉬게 하고, 불만 급증을 부매니저나 매니저에게 바로 보고한다.", "Let the agent take a short break, and report the surge to your AM or operations manager right away.")),
           option("b", tx("대기 고객이 걱정되어, 상담사를 다독여 바로 다음 콜로 돌려보내고 근무 뒤에 면담한다.", "Worried about the waiting customers, reassure the agent, send them straight back to calls and talk after the shift."), tx("충격이 그대로 다음 고객에게 이어지고, 상담사는 보호받지 못했다고 느낍니다.", "The shock carries straight into the next customer, and the agent feels unprotected.")),
           option("c", tx("불만이 가라앉을 때까지 팀 안에서 응대 문구를 맞춰 처리한다.", "Agree on a response script within the team and handle it there until the complaints calm down."), tx("대규모 이슈의 첫 단계는 감지하고 공유하는 것입니다. 혼자 막으면 원인 분석과 인력 계획이 늦어집니다.", "The first step in a large-scale issue is spotting and sharing it. Holding it alone delays cause analysis and staffing plans.")),
         ],
         answer: "a",
-        explanation: tx("사람을 먼저 보호하고, 몰리는 불만은 부매니저나 매니저에게 바로 알려 여러 팀이 함께 움직이게 합니다.", "Protect the person first, and report the surge to your assistant manager or operation manager right away so several teams can move together."),
+        explanation: tx("사람을 먼저 보호하고, 몰리는 불만은 부매니저나 매니저에게 바로 알려 여러 팀이 함께 움직이게 합니다.", "Protect the person first, and report the surge to your AM or operations manager right away so several teams can move together."),
         lessons: [
           { title: tx("라이프사이클 레슨 5 · 동기부여 및 유지", "Lifecycle lesson 5 · Engagement and Retention"), href: "../agent-lifecycle/#retention-0" },
           { title: tx("팀장 SOP · 대규모 이슈 대응", "TL SOP · Large-Scale Issue Response"), href: "../sop-library/#incident-0" },
@@ -89,7 +89,7 @@ export const QUIZZES = {
       },
       {
         id: "tl-q4",
-        prompt: tx("퇴사 면담에서 \"교대 근무가 이렇게 잦은 줄 몰랐다\"는 말이 벌써 두 번째로 나왔습니다. 다음 주에는 채용 면접관으로 들어갑니다. 어떻게 할까요?", "For the second time, an exit interview brings up \"I didn't know shifts would change this often.\" Next week you sit in on hiring interviews. What do you do?"),
+        prompt: tx("퇴사 면담에서 \"교대 근무가 이렇게 잦은 줄 몰랐다\"는 말이 벌써 두 번째로 나왔습니다. 다음 주에는 채용 면접관으로 들어갑니다. 어떻게 할까요?", "For the second time, an exit interview brings up \"I didn't know the shifts would rotate this often.\" Next week you join a hiring interview panel. What do you do?"),
         options: [
           option("a", tx("지원자가 줄지 않도록, 교대 근무는 묻는 지원자에게만 짧게 설명한다.", "Explain shift work briefly, and only to applicants who ask, so applicant numbers don't drop."), tx("좋은 점만 듣고 들어온 사람은 근무표를 처음 받는 날 퇴사를 고민합니다.", "People who heard only the good parts start thinking of leaving the day they get their first schedule.")),
           option("b", tx("채용 담당에게 공유하고, 면접에서 교대 근무를 솔직히 안내한다.", "Share it with the recruiter, and explain shift work honestly in the interviews.")),
@@ -104,7 +104,7 @@ export const QUIZZES = {
       },
       {
         id: "tl-q5",
-        prompt: tx("팀장이 된 지 2주째(예시), 가장 친했던 하은이 QA 점수가 평가자마다 다르다고 불만을 말합니다. 알맞은 것은 무엇일까요?", "Two weeks (Example) into being TL, Haeun, your closest colleague, complains that QA scores differ by evaluator. What fits best?"),
+        prompt: tx("팀장이 된 지 2주째(예시), 가장 친했던 하은이 QA 점수가 평가자마다 다르다고 불만을 말합니다. 알맞은 것은 무엇일까요?", "Two weeks (example) into being TL, Haeun, your closest colleague, complains that QA scores differ by evaluator. What fits best?"),
         options: [
           option("a", tx("하은의 말을 믿고, QA에 하은의 점수만 다시 봐 달라고 조용히 부탁한다.", "Believe Haeun and quietly ask QA to look at only her scores again."), tx("한 사람만 챙기면 팀은 기준이 친분에 따라 다르다고 느낍니다.", "Looking after one person makes the team feel the standard depends on friendship.")),
           option("b", tx("평가는 QA의 일이니 관여하지 않는다.", "Stay out of it and leave evaluation to QA."), tx("팀장도 캘리브레이션에 참여합니다. 기준이 흔들리면 코칭의 근거도 흔들립니다.", "TLs take part in calibration too. If the standard wobbles, so does the basis for coaching.")),
@@ -155,7 +155,7 @@ export const QUIZZES = {
       },
       {
         id: "sme-q2",
-        prompt: tx("스크러빙에서 준호가 승인 없이 처리한 보상 건이 이번 주에만 세 번(예시) 나왔습니다. 어떻게 할까요?", "Scrubbing turns up three (Example) compensations Junho gave without approval this week alone. What do you do?"),
+        prompt: tx("스크러빙에서 준호가 승인 없이 처리한 보상 건이 이번 주에만 세 번(예시) 나왔습니다. 어떻게 할까요?", "Scrubbing turns up three (example) compensations Junho gave without approval this week alone. What do you do?"),
         options: [
           option("a", tx("같은 일이 없도록 팀 채팅방에 준호의 건이라고 밝히고 절차를 다시 안내한다.", "So it doesn't happen again, say in the team chat these were Junho's and explain the procedure again."), tx("이름을 밝히면 준호는 창피를 당하고, 팀은 실수를 숨기기 시작합니다.", "Naming him embarrasses Junho, and the team starts hiding mistakes.")),
           option("b", tx("동기인 준호의 체면을 생각해, 이번에도 모른 척 넘어간다.", "Think of your peer Junho's pride and look the other way again."), tx("한 사람에게만 느슨하면 승인 기준이 친분에 따라 달라집니다.", "When it is looser for one person, the approval standard depends on friendship.")),
@@ -215,7 +215,7 @@ export const QUIZZES = {
       },
       {
         id: "sme-q6",
-        prompt: tx("직무전문가가 된 첫 주, 동기 준호가 정책에 없는 큰 보상을 승인해 달라고 합니다. 고객은 통화 중에 기다리고 있습니다. 어떻게 할까요?", "In your first week as SME, your peer Junho asks you to approve a large compensation that policy does not cover. The customer is waiting on the call. What do you do?"),
+        prompt: tx("직무전문가가 된 첫 주, 동기 준호가 정책에 없는 큰 보상을 승인해 달라고 합니다. 고객은 통화 중에 기다리고 있습니다. 어떻게 할까요?", "In your first week as SME, your peer Junho asks you to approve a large amount of compensation that policy does not cover. The customer is waiting on the call. What do you do?"),
         options: [
           option("a", tx("준호가 경력이 더 많으니, 그 판단을 믿고 이번 한 번은 승인한다.", "Junho has more experience, so trust his call and approve it this once."), tx("승인 권한 밖의 결정은 되돌리기 어렵고, 경험이 기준을 대신하지 않습니다.", "A decision beyond your limits is hard to undo, and experience does not replace the standard.")),
           option("b", tx("정책에 없는 보상이니 거절하고, 준호에게 그대로 응대를 이어 가게 한다.", "Policy does not cover it, so turn it down and let Junho carry on with the call."), tx("거절로 끝내면 고객의 문제가 남습니다. 내가 정할 수 없는 건은 정할 수 있는 사람에게 넘깁니다.", "Turning it down leaves the customer's problem where it was. What you cannot decide goes to someone who can.")),
@@ -236,7 +236,7 @@ export const QUIZZES = {
     questions: [
       {
         id: "agent-q1",
-        prompt: tx("실무 체험 중인 지민에게 고객이 환불 한도(예시)를 넘는 환불을 요구합니다. 지민은 지식 베이스에서 한도를 확인했고, 옆자리 동료는 \"그 정도는 그냥 해 줘도 돼\"라고 말합니다. 어떻게 할까요?", "During Nesting, a customer asks Jimin for a refund over the refund limit (Example). She has checked the limit in the knowledge base, and the colleague next to her says, \"Just give it to them, it's not that much.\" What does she do?"),
+        prompt: tx("실무 체험 중인 지민에게 고객이 환불 한도(예시)를 넘는 환불을 요구합니다. 지민은 지식 베이스에서 한도를 확인했고, 옆자리 동료는 \"그 정도는 그냥 해 줘도 돼\"라고 말합니다. 어떻게 할까요?", "During Nesting, a customer asks Jimin for a refund over the refund limit (example). She has checked the limit in the knowledge base, and the colleague next to her says, \"Just give it to them, it's not that much.\" What does she do?"),
         options: [
           option("a", tx("확인한 한도와 고객 상황을 정리해, 승인이 필요하다고 하린에게 묻는다.", "Sum up the limit she checked and the customer's situation, and ask Harin for the approval it needs.")),
           option("b", tx("옆자리 동료의 말대로, 그대로 환불을 처리한다.", "Process the refund as is, as the colleague said."), tx("승인이 필요한 판단은 옆자리가 아니라 직무전문가에게 묻습니다.", "A call that needs approval goes to the SME, not the next seat.")),
@@ -266,7 +266,7 @@ export const QUIZZES = {
       },
       {
         id: "agent-q3",
-        prompt: tx("밤새 열이 난 지민은 아침에 출근하기 어렵다고 느낍니다. 근무 시작까지 세 시간(예시) 남았고, 팀 단체 채팅방에는 동료들이 있습니다. 어떻게 할까요?", "Jimin ran a fever all night and doesn't think she can make it in this morning. Her shift starts in three hours (Example), and her colleagues are in the team group chat. What does she do?"),
+        prompt: tx("밤새 열이 난 지민은 아침에 출근하기 어렵다고 느낍니다. 근무 시작까지 세 시간(예시) 남았고, 팀 단체 채팅방에는 동료들이 있습니다. 어떻게 할까요?", "Jimin ran a fever all night and doesn't think she can make it in this morning. Her shift starts in three hours (example), and her colleagues are in the team group chat. What does she do?"),
         options: [
           option("a", tx("단체 채팅방에 \"오늘 못 나가요\"라고만 남기고 다시 잔다.", "Just post \"Can't make it today\" in the group chat and go back to sleep."), tx("받을 사람이 정해지지 않은 곳에 남기면, 팀장이 늦게 보거나 못 볼 수 있습니다.", "A message with no set recipient may reach the TL late, or not at all.")),
           option("b", tx("동료가 빠지면 남은 사람에게 문의가 몰리니, 약을 먹고 무리해서 출근한다.", "Contacts pile up on the others when someone is out, so take medicine and push through to work."), tx("아픈데 무리하면 더 길게 빠질 수 있습니다. 절차대로 쉬는 것도 팀을 돕는 일입니다.", "Pushing through while sick can keep you out longer. Resting by the procedure helps the team too.")),
@@ -315,7 +315,7 @@ export const QUIZZES = {
         options: [
           option("a", tx("정해진 조치로도 안 되면, 바로 하린이나 팀장에게 알리고 고객에게 안내한다.", "If the set first fix doesn't help, tell Harin or the TL right away and let the customer know.")),
           option("b", tx("첫 주라 내 실수 같아, 고객 몰래 혼자 재부팅해 본다.", "It's her first week and probably her mistake, so quietly reboot on her own without telling the customer."), tx("정해진 조치로도 안 되면 내 탓으로 여기지 말고 바로 알립니다. 고객에게도 상황을 안내해야 기다림이 길어지지 않습니다.", "If the set first fix doesn't help, don't blame yourself; report it right away. Telling the customer what's happening keeps the wait from dragging on.")),
-          option("c", tx("고객에게 10분(예시) 안에 고쳐진다고 약속하고 기다리게 한다.", "Promise the customer it will be fixed within 10 minutes (Example) and ask them to wait."), tx("복구 시간은 상담사가 알 수 없으니, 지킬 수 없는 약속은 하지 않습니다.", "An agent can't know the recovery time, so don't make a promise you can't keep.")),
+          option("c", tx("고객에게 10분(예시) 안에 고쳐진다고 약속하고 기다리게 한다.", "Promise the customer it will be fixed within 10 minutes (example) and ask them to wait."), tx("복구 시간은 상담사가 알 수 없으니, 지킬 수 없는 약속은 하지 않습니다.", "An agent can't know the recovery time, so don't make a promise you can't keep.")),
         ],
         answer: "a",
         explanation: tx("장애가 의심되면 바로 직무전문가나 팀장에게 알립니다. 고객에게는 정해 준 문장으로 안내하고 복구 시간은 약속하지 않습니다.", "If you suspect an outage, tell the SME or the TL right away. Give the customer the set wording and don't promise a recovery time."),
@@ -332,7 +332,7 @@ export const QUIZZES = {
     questions: [
       {
         id: "am-q1",
-        prompt: tx("주간 미팅에서 일본 마켓의 품질 점수가 2주(예시) 연속 내려갔습니다. 유키 팀장은 \"신경 쓰고 있습니다\"라고만 말합니다. 민석은 어떻게 할까요?", "At the weekly meeting the Japanese market's quality score has fallen two weeks in a row (Example). Yuki only says, \"I'm keeping an eye on it.\" What does Minseok do?"),
+        prompt: tx("주간 미팅에서 일본 마켓의 품질 점수가 2주(예시) 연속 내려갔습니다. 유키 팀장은 \"신경 쓰고 있습니다\"라고만 말합니다. 민석은 어떻게 할까요?", "At the weekly meeting the Japanese market's quality score has fallen two weeks in a row (example). Yuki only says, \"I'm keeping an eye on it.\" What does Minseok do?"),
         options: [
           option("a", tx("연차가 쌓인 팀장이므로 맡겨 두고 다음 달 숫자를 본다.", "Leave it to an experienced TL and look at next month's numbers."), tx("연차와 상관없이 목표에서 벗어난 숫자는 원인과 조치를 확인해야 합니다.", "Whatever the tenure, a number off target needs its cause and action checked.")),
           option("b", tx("목표 대비 숫자로 원인을 묻고, 할 일과 기한을 적는다.", "Ask for the cause against target, and write down the task and date.")),
@@ -347,7 +347,7 @@ export const QUIZZES = {
       },
       {
         id: "am-q2",
-        prompt: tx("고객사의 환불 정책이 이틀 뒤(예시)부터 바뀝니다. 민석이 정리본을 보냈고, 태오 팀장은 \"공지 완료\"라고만 답했습니다. 어떻게 할까요?", "The client's refund policy changes in two days (Example). Minseok sent the summary, and Taeo replied only, \"Announced.\" What does he do?"),
+        prompt: tx("고객사의 환불 정책이 이틀 뒤(예시)부터 바뀝니다. 민석이 정리본을 보냈고, 태오 팀장은 \"공지 완료\"라고만 답했습니다. 어떻게 할까요?", "The client's refund policy changes in two days (example). Minseok sent the summary, and Taeo replied only, \"Announced.\" What does he do?"),
         options: [
           option("a", tx("확인 명단을 받고, 빠진 인원의 전달 계획을 정한다.", "Get the confirmation list, and plan for the people it misses.")),
           option("b", tx("공지했다는 답을 믿고 매니저에게 전달 완료로 보고한다.", "Trust the reply and report to the manager that it has been passed on."), tx("공지와 전달은 다릅니다. 누가 확인했는지 모르면 시행 첫날 다른 안내가 나갑니다.", "Announcing is not the same as reaching people. Without knowing who confirmed, the wrong answer goes out on day one.")),
@@ -362,7 +362,7 @@ export const QUIZZES = {
       },
       {
         id: "am-q3",
-        prompt: tx("수진 팀장의 에스컬레이션 보고를 점검하다 보니, 같은 결제 오류가 3주(예시)째 올라와 있습니다. 민석은 어떻게 할까요?", "Checking Sujin's escalation report, Minseok sees the same payment error has come up for three weeks (Example). What does he do?"),
+        prompt: tx("수진 팀장의 에스컬레이션 보고를 점검하다 보니, 같은 결제 오류가 3주(예시)째 올라와 있습니다. 민석은 어떻게 할까요?", "Checking Sujin's escalation report, Minseok sees the same payment error has come up for three weeks (example). What does he do?"),
         options: [
           option("a", tx("이번 건도 지난주처럼 고객사에 보내고 마무리한다.", "Send this one to the client like last week's and close it."), tx("건마다 보내기만 하면 반복되는 원인은 아무도 풀지 않습니다.", "If each case is only sent on, nobody solves the cause that keeps repeating.")),
           option("b", tx("반복이 멈출 때까지 한국 마켓 보고를 직접 쓴다.", "Write the Korean market's report himself until it stops repeating."), tx("보고를 대신 써도 원인은 그대로입니다. 점검은 하되 보고는 팀장의 일입니다.", "Writing the report for her leaves the cause in place. He checks it, but reporting stays the TL's job.")),
@@ -377,7 +377,7 @@ export const QUIZZES = {
       },
       {
         id: "am-q4",
-        prompt: tx("비즈니스 리뷰 이틀 전(예시), 일본 마켓의 응대율이 고객사 대시보드의 숫자와 다릅니다. 민석은 자료를 어떻게 넘길까요?", "Two days before the business review (Example), the Japanese market's answer rate differs from the client's dashboard. How does Minseok hand over the material?"),
+        prompt: tx("비즈니스 리뷰 이틀 전(예시), 일본 마켓의 응대율이 고객사 대시보드의 숫자와 다릅니다. 민석은 자료를 어떻게 넘길까요?", "Two days before the business review (example), the Japanese market's answer rate differs from the client's dashboard. How does Minseok hand over the material?"),
         options: [
           option("a", tx("시간이 부족해 우리 쪽 숫자 그대로 자료를 넘긴다.", "Short of time, hand over the material with our own number as it is."), tx("매니저가 미팅에서 다른 숫자를 마주하면 자료 전체의 신뢰가 떨어집니다.", "If the manager meets a different number in the meeting, trust in the whole deck falls.")),
           option("b", tx("기간과 기준을 맞춰 다시 뽑고, 차이의 이유를 적는다.", "Pull it again on the same period and basis, and note the reason for the gap.")),
@@ -392,7 +392,7 @@ export const QUIZZES = {
       },
       {
         id: "am-q5",
-        prompt: tx("정은 매니저가 휴가 중이라 민석이 대행합니다. 고객사가 통화에서 다음 달 상담사 5명(예시) 증원을 오늘 확정해 달라고 합니다. 어떻게 할까요?", "Jeongeun is on leave and Minseok is covering. On a call the client asks him to confirm five more agents (Example) for next month today. What does he do?"),
+        prompt: tx("정은 매니저가 휴가 중이라 민석이 대행합니다. 고객사가 통화에서 다음 달 상담사 5명(예시) 증원을 오늘 확정해 달라고 합니다. 어떻게 할까요?", "Jeongeun is on leave and Minseok is covering. On a call the client asks him to confirm five more agents (example) for next month today. What does he do?"),
         options: [
           option("a", tx("요청을 정리해 매니저에게 알리고, 답할 날을 말한다.", "Write up the request for the manager, and give the client a date for the answer.")),
           option("b", tx("대행 중이므로 그 자리에서 요청한 증원을 바로 약속한다.", "He is covering, so promise the extra agents on the call."), tx("증원 약속은 계약과 비용이 걸린 일이라 미리 정한 대행 범위를 넘습니다.", "Promising headcount touches the contract and cost, which is beyond the agreed cover.")),
@@ -428,7 +428,7 @@ export const QUIZZES = {
     questions: [
       {
         id: "om-q1",
-        prompt: tx("이익이 두 달(예시) 연속 계획에 못 미쳤고, 그사이 퇴사가 늘었습니다. 회사는 비용을 줄이려면 신입 교육 기간을 줄이자고 합니다. 민석은 어떻게 할까요?", "Profit has missed plan two months running (Example), and attrition has risen meanwhile. To cut cost, the company suggests shortening new-hire training. What does Minseok do?"),
+        prompt: tx("이익이 두 달(예시) 연속 계획에 못 미쳤고, 그사이 퇴사가 늘었습니다. 회사는 비용을 줄이려면 신입 교육 기간을 줄이자고 합니다. 민석은 어떻게 할까요?", "Profit has missed plan two months running (example), and attrition has risen meanwhile. To cut cost, the company suggests shortening new-hire training. What does Minseok do?"),
         options: [
           option("a", tx("회사의 제안대로 교육 기간을 줄여 비용을 맞춘다.", "Shorten training as the company suggests to bring cost into line."), tx("교육을 줄이면 품질과 SLA가 흔들려 페널티와 더 많은 퇴사로 돌아옵니다.", "Shorter training shakes quality and the SLA, and comes back as penalties and more attrition.")),
           option("b", tx("퇴사가 만든 비용과 교육 단축의 영향을 함께 보인다.", "Show the cost attrition created, and the impact of shorter training.")),
@@ -444,7 +444,7 @@ export const QUIZZES = {
       },
       {
         id: "om-q2",
-        prompt: tx("둘째 주에 고객사 시스템 장애로 반나절(예시) 응대가 밀렸고, 이대로면 월말 SLA를 놓칠 것으로 보입니다. 민석은 어떻게 할까요?", "In week two a client system outage held up contacts for half a day (Example), and at this rate the month-end SLA looks likely to be missed. What does Minseok do?"),
+        prompt: tx("둘째 주에 고객사 시스템 장애로 반나절(예시) 응대가 밀렸고, 이대로면 월말 SLA를 놓칠 것으로 보입니다. 민석은 어떻게 할까요?", "In week two a client system outage held up contacts for half a day (example), and at this rate the month-end SLA looks likely to be missed. What does Minseok do?"),
         options: [
           option("a", tx("그날의 숫자를 남기고, 위험과 근거를 먼저 알린다.", "Record that day's numbers, and report the risk and evidence first.")),
           option("b", tx("예외에 해당한다고 판단해 그날을 빼고 계산해 둔다.", "Call it an exclusion himself and calculate the month without that day."), tx("예외는 혼자 정하지 않습니다. 근거를 내고 고객사와 합의해야 합니다.", "An exclusion isn't decided alone. Give the evidence and agree it with the client.")),
@@ -475,7 +475,7 @@ export const QUIZZES = {
       },
       {
         id: "om-q4",
-        prompt: tx("결제 오류로 문의가 몰린 지 한 시간(예시), 약속한 보고 시각인데 원인은 아직 모릅니다. 태오 팀장은 미국 마켓만 다른 안내를 쓰고 있습니다. 민석은 어떻게 할까요?", "An hour (Example) into a surge from a payment error, the promised report time has come and the cause is still unknown. Taeo is using different wording in the US market alone. What does Minseok do?"),
+        prompt: tx("결제 오류로 문의가 몰린 지 한 시간(예시), 약속한 보고 시각인데 원인은 아직 모릅니다. 태오 팀장은 미국 마켓만 다른 안내를 쓰고 있습니다. 민석은 어떻게 할까요?", "An hour (example) into a surge from a payment error, the promised report time has come and the cause is still unknown. Taeo is using different wording in the US market alone. What does Minseok do?"),
         options: [
           option("a", tx("원인이 확인될 때까지 보고를 미루고 대응에 집중한다.", "Hold the report until the cause is confirmed and focus on the response."), tx("약속한 시각에 소식이 없으면 고객사는 대응이 멈춘 줄 압니다.", "With no word at the promised time, the client assumes the response has stopped.")),
           option("b", tx("변화 없음을 알리고, 안내 문구를 하나로 맞추게 한다.", "Report no change, and have the wording brought into line.")),
@@ -490,11 +490,11 @@ export const QUIZZES = {
       },
       {
         id: "om-q5",
-        prompt: tx("신제품 출시에 맞춰 20명(예시)을 뽑기로 했는데, 교육팀이 강의실 사정으로 절반은 2주(예시) 늦게 시작할 수 있다고 합니다. 민석은 어떻게 할까요?", "Twenty people (Example) are to be hired for a product release, but Training says half can only start two weeks late (Example) because of room space. What does Minseok do?"),
+        prompt: tx("신제품 출시에 맞춰 20명(예시)을 뽑기로 했는데, 교육개발팀이 강의실 사정으로 절반은 2주(예시) 늦게 시작할 수 있다고 합니다. 민석은 어떻게 할까요?", "Twenty people (example) are to be hired for a product release, but Training & Development says half can only start two weeks late (example) because of room space. What does Minseok do?"),
         options: [
           option("a", tx("차수를 나눠 일정을 맞추고, 영향을 고객사에 알린다.", "Split the intake to fit the dates, and tell the client the impact.")),
           option("b", tx("교육 기간을 절반으로 줄여 원래 날짜에 맞추게 한다.", "Have training cut to half its length to keep the original date."), tx("준비되지 않은 신입을 배치하면 품질과 SLA가 흔들리고 퇴사가 늘어납니다.", "Putting unready new hires on the floor shakes quality and the SLA, and raises attrition.")),
-          option("c", tx("교육팀 일정에 맞춰 2주 늦게 배치하고 지켜본다.", "Go with Training's dates, deploy two weeks late and watch."), tx("늦어지는 것을 알리지 않으면 고객사는 출시 날 준비되지 않은 운영을 만납니다.", "If the delay isn't shared, the client meets an unready operation on release day.")),
+          option("c", tx("교육개발팀 일정에 맞춰 2주 늦게 배치하고 지켜본다.", "Go with Training & Development's dates, deploy two weeks late and watch."), tx("늦어지는 것을 알리지 않으면 고객사는 출시 날 준비되지 않은 운영을 만납니다.", "If the delay isn't shared, the client meets an unready operation on release day.")),
         ],
         answer: "a",
         explanation: tx("부서의 일정을 나란히 놓고 함께 답을 찾고, 계획과 달라지는 것은 고객사와 회사에 바로 알립니다.", "Lay the departments' dates side by side and find an answer together, and tell the client and the company right away what differs from the plan."),
@@ -506,16 +506,16 @@ export const QUIZZES = {
       },
       {
         id: "om-q6",
-        prompt: tx("수진 부매니저가 다른 프로젝트의 매니저 자리를 제안받았습니다. 승계표의 부매니저 칸은 비어 있습니다. 민석은 어떻게 할까요?", "Sujin has been offered a manager seat on another project. The assistant manager box in the succession chart is empty. What does Minseok do?"),
+        prompt: tx("수진 부매니저가 다른 프로젝트의 매니저 자리를 제안받았습니다. 승계표의 부매니저 칸은 비어 있습니다. 민석은 어떻게 할까요?", "Sujin has been offered a manager seat on another project. The AM box in the succession chart is empty. What does Minseok do?"),
         options: [
           option("a", tx("프로젝트가 흔들리지 않게 이동을 조금 미뤄 달라고 한다.", "Ask her to put the move off so the project stays steady."), tx("성장을 막으면 결국 회사를 떠납니다. 빈칸은 민석이 미리 채웠어야 할 숙제입니다.", "Blocking growth ends in a resignation. The empty box was Minseok's homework to do earlier.")),
-          option("b", tx("연차가 가장 높은 팀장을 바로 부매니저로 올린다.", "Promote the longest-serving TL to assistant manager straight away."), tx("연차만으로 올리면 준비되지 않은 사람이 자리에 앉습니다. 맡겨 보고 판단합니다.", "Promoting on tenure alone seats someone who isn't ready. Hand over work first, then judge.")),
+          option("b", tx("연차가 가장 높은 팀장을 바로 부매니저로 올린다.", "Promote the longest-serving TL to AM straight away."), tx("연차만으로 올리면 준비되지 않은 사람이 자리에 앉습니다. 맡겨 보고 판단합니다.", "Promoting on tenure alone seats someone who isn't ready. Hand over work first, then judge.")),
           option("c", tx("이동을 돕고, 후보를 기를 계획을 회사와 나눈다.", "Support the move, and share a plan to develop a successor.")),
         ],
         answer: "c",
         explanation: tx("사람의 성장을 돕는 것이 매니저의 일입니다. 빈칸에는 누구를 어떻게 기를지 계획을 적고, 후보에게 일을 맡겨 봅니다.", "Helping people grow is the manager's job. For an empty box, write whom to develop and how, and hand the candidate real work."),
         lessons: [
-          { title: tx("매니저 첫걸음 레슨 8 · 부매니저·팀장 육성과 승계", "OM First Steps lesson 8 · Developing Your AM and Team Leaders"), href: "../om/#succession-0" },
+          { title: tx("매니저 첫걸음 레슨 8 · 부매니저·팀장 육성과 승계", "OM First Steps lesson 8 · AM and Team Leader Development and Succession"), href: "../om/#succession-0" },
           { title: tx("매니저 SOP · 리더 1:1과 승계 점검", "OM SOP · Leader 1:1s and Succession Check"), href: "../om-sop/#succession-0" },
         ],
       },

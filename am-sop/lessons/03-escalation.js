@@ -27,7 +27,7 @@ export default {
   },
   steps: [
     step(tx("이 절차의 목적은 팀장이 고객사에 보내는 에스컬레이션 보고가 바르게 분류되고, 빠짐없이 쓰였는지 점검하는 것입니다.", "This procedure exists to check that the escalation reports TLs send to the client are correctly categorized and complete."), flow, procedure, null),
-    step(tx("직무전문가가 상담사의 에스컬레이션과 고객 클레임을 모아 팀장에게 보고하고, 팀장은 메일이나 고객사와 정한 주기로 고객사에 보고합니다. 팀장이 고객사에 보내기 전에, 민석은 그 보고를 매일 저녁(예시) 함께 받아 봅니다.", "SMEs gather agents' escalations and customer complaints and report them to the TL, who reports to the client by email or at the interval agreed with the client. Minseok sees those reports every evening (Example) before they go to the client."), flow, [], null),
+    step(tx("직무전문가가 상담사의 에스컬레이션과 고객 클레임을 모아 팀장에게 보고하고, 팀장은 메일이나 고객사와 정한 주기로 고객사에 보고합니다. 팀장이 고객사에 보내기 전에, 민석은 그 보고를 매일 저녁(예시) 함께 받아 봅니다.", "SMEs gather agents' escalations and customer complaints and report them to the TL, who reports to the client by email or at the interval agreed with the client. Minseok sees those reports every evening (example) before they go to the client."), flow, [], null),
     step(tx("첫 단계는 분류 확인입니다. 센터 안에서 해결할 건과 고객사에 보고할 건이 고객사와 정한 기준대로 나뉘었는지 봅니다. 정책 예외, 시스템 오류, 개인정보 관련 건은 대개 고객사 보고 건입니다.", "The first step is checking the category. See whether cases solved in-house and cases reported to the client were split by the criteria agreed with the client. Policy exceptions, system errors and personal data cases usually go to the client."), flow, ["category"], null),
     step(tx("둘째 단계는 내용 점검입니다. 고객 정보, 일어난 일, 지금까지의 조치, 고객사에 요청하는 것이 모두 들어갔는지 봅니다. 빠진 것이 있으면 민석이 고치지 않고 팀장에게 돌려보냅니다.", "The second step is checking the content. See whether the customer details, what happened, what's been done so far and what's being asked of the client are all there. If anything is missing, Minseok doesn't fix it but sends it back to the TL."), flow, ["content"], null),
     step(tx("셋째 단계는 묶음 판단입니다. 같은 문제가 두 마켓 이상에서 나오면 따로 보고하지 않고 한 건으로 묶어 규모와 함께 보고하게 합니다. 시스템 오류처럼 큰 건은 정은 매니저에게도 바로 알립니다.", "The third step is deciding on combining. When the same problem comes up in two or more markets, have it reported as one case with its scale rather than separately. Big cases such as system errors also go straight to Jeongeun."), flow, ["combine"], null),
@@ -38,7 +38,7 @@ export default {
   checkpoint: [
     {
       id: "escalation-q1",
-      prompt: tx("수진 팀장의 보고에 \"고객사에 요청하는 것\"이 빠져 있습니다. 보고 마감까지 한 시간(예시) 남았습니다. 어떻게 할까요?", "Sujin's report is missing \"what's being asked of the client\". The report is due in an hour (Example). What do you do?"),
+      prompt: tx("수진 팀장의 보고에 \"고객사에 요청하는 것\"이 빠져 있습니다. 보고 마감까지 한 시간(예시) 남았습니다. 어떻게 할까요?", "Sujin's report is missing \"what's being asked of the client\". The report is due in an hour (example). What does Minseok do?"),
       options: [
         option("a", tx("시간이 없으므로 민석이 요청 사항을 직접 써 넣어 보낸다.", "Time is short, so Minseok writes in the request himself and sends it on before the deadline."), tx("대신 고치면 팀장은 무엇이 빠졌는지 모른 채 다음에도 같은 보고를 씁니다.", "Fix it for her, and the TL writes the same report next time without knowing what was missing.")),
         option("b", tx("빠진 항목을 짚어 수진 팀장에게 돌려보내고, 마감 안에 다시 받는다.", "Point out the missing part, send it back to Sujin and get it again before it's due.")),
