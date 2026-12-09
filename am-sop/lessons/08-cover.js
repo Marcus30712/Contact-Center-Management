@@ -38,7 +38,7 @@ export default {
   checkpoint: [
     {
       id: "cover-q1",
-      prompt: tx("대행 중 고객사가 다음 분기 계약 단가를 조정할 수 있느냐고 묻습니다. 어떻게 할까요?", "During the cover, the client asks whether next quarter's contract rate can be adjusted. What do you do?"),
+      prompt: tx("대행 중 고객사가 다음 분기 계약 단가를 조정할 수 있느냐고 묻습니다. 어떻게 할까요?", "During the cover, the client asks whether next quarter's contract rate can be adjusted. What does Minseok do?"),
       options: [
         option("a", tx("고객사와의 관계를 생각해 조정할 수 있다고 먼저 답해 둔다.", "With the client relationship in mind, answer first that it can be adjusted."), tx("계약과 단가는 손익이 걸린 매니저의 결정입니다. 대행이 약속하면 되돌리기 어렵습니다.", "Contracts and rates are the manager's decision, with P&L at stake. Promise it while covering, and it's hard to take back.")),
         option("b", tx("대행 범위 밖이라 매니저와 확인해, 정한 날까지 답하겠다고 한다.", "It's outside the scope of cover, so check with the manager and answer by a set date.")),

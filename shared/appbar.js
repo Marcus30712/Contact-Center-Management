@@ -16,7 +16,7 @@ export const APPBAR_UI = {
 
 const LEARN_PAGES = ['agent-lifecycle/', 'sop-library/', 'sme/', 'sme-lifecycle/', 'sme-sop/', 'tl/', 'tl-support/', 'agent/', 'agent-career/', 'agent-sop/', 'am/', 'am-lifecycle/', 'am-sop/', 'om/', 'om-lifecycle/', 'om-sop/', 'review/', 'practice/', 'excel/'];
 const GUIDE_PAGES = ['guide/', 'sme-guide/', 'agent-guide/', 'am-guide/', 'om-guide/'];
-// Each role's guide; roles without one of their own use the team lead's (2026-11-25).
+// Each role's guide; roles without one of their own use the Team Leader's (2026-11-25).
 const GUIDE_FOR = { sme: './sme-guide/', agent: './agent-guide/', am: './am-guide/', om: './om-guide/' };
 
 // Simple line icons, drawn here so nothing else needs to load.

@@ -75,7 +75,7 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 1. This procedure exists so that when abuse and swearing go on, the agent doesn't endure it alone but ends the call in the order the center sets and leaves a record.
 2. A customer on Jimin's call starts swearing. Being angry and swearing are different. Listen to an angry customer to the end, but follow the set procedure for swearing.
 3. The first step is warning. Using the center's set wording, calmly say you can't continue helping if the swearing goes on.
-4. Past the set number of times (Example: 3), move to the next step. The count and the wording differ by center, so know your center's rules ahead of time.
+4. Past the set number of times (example: 3), move to the next step. The count and the wording differ by center, so know your center's rules ahead of time.
 5. The second step is getting approval. If your center requires a supervisor's approval, get it from Harin or Sujin by voice or message before ending the call.
 6. The third step is announcing the end. Say you are ending the call because you can't continue due to the swearing, then hang up. Don't hang up without a word.
 7. The fourth step is recording. In the contact record, note how many warnings you gave, who approved it, and that the call ended due to abuse. If it was hard on you afterward, it's fine to tell Harin or Sujin you need a short break.
@@ -91,7 +91,7 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 | 보기 b (정답) | Since it's the first time, warn using the center's set wording. |
 | 보기 c (오답) | Listen in silence until the customer calms down. |
 | c 피드백 | Just listening lets the swearing go on. Warning with the set wording is the first step. |
-| 해설 | Swearing starts with a warning. The count and the wording follow your center's rules. |
+| 해설 | For swearing, start with a warning. The count and the wording follow your center's rules. |
 | 2번 질문 | With approval, Jimin ended the call. What goes in the contact record? |
 | 보기 a (정답) | The number of warnings, who approved it, and that it ended due to abuse |
 | 보기 b (오답) | Every word of the customer's swearing, exactly as said |
@@ -117,10 +117,10 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 
 1. This procedure exists so that when you can't come in because you're sick or something can't be avoided, you report it early and by the set method, so the team can fill the gap.
 2. Jimin wakes up with a fever and feels she can't go in. When you're sick, rest. But if you report late or the wrong way, a day off can be recorded as a no-show.
-3. The first step is telling them early. Report it 1 to 2 hours before your shift (Example). The team can use that time to fill the seat.
+3. The first step is telling them early. Report it 1 to 2 hours before your shift (example). The team can use that time to fill the seat.
 4. The second step is the set method. Report it the way your team or center has set: a call, a message or the attendance system. Don't ask a colleague to pass it on.
 5. The third step is the right person. Tell Sujin directly, or Harin if Sujin is on leave or sick herself.
-6. Keep the reason short and clear. If you're sick, say "I'm unwell and can't come in today," and add that you'll see a doctor and send a medical certificate. For an unexpected family or personal matter, give a rough reason and ask for Emergency Leave.
+6. Keep the reason short and clear. If you're sick, say "I'm unwell and can't come in today," and add that you'll see a doctor and send a medical certificate. For an unexpected family or personal matter, give a rough reason and ask for emergency leave.
 7. The fourth step is sending documents. After reporting sick and visiting a doctor, send a document such as a medical certificate to Sujin or Harin through the set channel on the same day. Deadlines can differ by center, so learn your center's rules ahead of time, including that sick days stay on your attendance record.
 8. A word from Miso: On a sick day I once asked a colleague to "tell the TL," and it was recorded as a no-show. The sicker you are, the more reporting it yourself by the set method protects you.
 
@@ -133,7 +133,7 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 | a 피드백 | If it's passed on late or not at all, it can be recorded as a no-show. Report it yourself by the set method. |
 | 보기 b (오답) | At the start of her shift, just mark herself absent in the attendance system. |
 | b 피드백 | At shift start the team has no time to fill the seat. Report early, the way your team has set. |
-| 보기 c (정답) | Tell Sujin directly, the way the team has set, 1 to 2 hours before her shift (Example). |
+| 보기 c (정답) | Tell Sujin directly, the way the team has set, 1 to 2 hours before her shift (example). |
 | 해설 | Reporting early, by the set method, to the right person lets the team fill the gap and keeps your record right. |
 | 2번 질문 | Sujin is on leave. Whom does Jimin tell? |
 | 보기 a (정답) | Since the TL is out, tell Harin, the SME. |
@@ -159,12 +159,12 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 스텝:
 
 1. This procedure exists so that when a client's policy or promotion changes, you guide customers the new way from the very first one after the huddle.
-2. In a short huddle before the shift (Example: 5 minutes), Harin says the refund period changes from tomorrow. The first step is listening and noting. Write down what changes, from when, and for whom.
+2. In a short huddle before the shift (example: 5 minutes), Harin says the refund period changes from tomorrow. The first step is listening and noting. Write down what changes, from when, and for whom.
 3. The second step is asking if unsure. Ask about anything confusing right there in the huddle. If Harin can't answer on the spot, she'll check and let you know.
 4. If you guess on your own and it's wrong, the same mistake reaches many customers.
 5. The third step is applying it right away. From the start time, guide customers with the wording Harin gave. Even if the old way is a habit, stick a note about the change next to your screen.
 6. The fourth step is reading it again. If you were late for the huddle or off that day, read what was posted in the team chat before starting work.
-7. During your shift, keep your notes beside your screen and check them on every inquiry the change applies to. For the first few days (Example), after each one, check yourself that you explained it the new way. Ask Harin about anything that confused you that day, and sort it out before your next shift.
+7. During your shift, keep your notes beside your screen and check them on every inquiry the change applies to. For the first few days (example), after each one, check yourself that you explained it the new way. Ask Harin about anything that confused you that day, and sort it out before your next shift.
 8. A word from Miso: In huddles I just nodded and didn't write anything down. Only after scrubbing showed I'd quoted the old period that afternoon did I start taking notes.
 
 체크포인트:
@@ -290,7 +290,7 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 1. This procedure exists so that when a quality score item doesn't seem right, you gather evidence and ask for a re-review through the set route.
 2. Jimin lost points on the guidance item in her score sheet, though she believes she guided the customer as the huddle said. The first step is reading the score sheet. Check which item lost points and by which standard.
 3. The second step is gathering evidence. Collect the ticket number, the moment in the recording or record, and the notice or huddle content behind your guidance.
-4. The third step is asking the TL. Don't argue with QA directly; within 24 to 48 hours (Example) of getting the score, ask for a re-review with your evidence through Sujin. The deadline can differ by center.
+4. The third step is asking the TL. Don't argue with QA directly; within 24 to 48 hours (example) of getting the score, ask for a re-review with your evidence through Sujin. The deadline can differ by center.
 5. Sujin listens to the recording with you, and if there's a basis, asks QA for a re-review through the set procedure. The TL's QA support is what comes next.
 6. The fourth step is accepting the result. Whether the score changes or not, hear the reason, and if the standard was different, guide by that standard from then on.
 7. Cases like this are also used in calibration to align the standard. A dispute with evidence corrects the standard for the whole team, not just for you.
@@ -331,7 +331,7 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 스텝:
 
 1. This procedure exists so that when the contact system or a client's system goes down, you don't hold on to it alone but report it right away, so the whole team responds the same way.
-2. Order lookup keeps throwing an error on Jimin's screen. The first step is noticing it. Try the set first fixes (Example: refresh, log in again), and if it still fails, treat it as an outage.
+2. Order lookup keeps throwing an error on Jimin's screen. The first step is noticing it. Try the set first fixes (example: refresh, log in again), and if it still fails, treat it as an outage.
 3. The second step is reporting it right away. Report to Harin or Sujin which screen, since when and what error. They gather the errors and raise a ticket with the IT help desk to report it and get support.
 4. If you hold on to it trying to fix it yourself, more agents keep getting stuck on the same error meanwhile.
 5. The third step is telling the customer. With the wording Harin or Sujin gives, honestly say you can't check right now and explain how you'll get back to them. Don't promise a recovery time you're not sure of.
@@ -351,7 +351,7 @@ Same sections and order as the Korean file. US English. Terms follow the SME and
 | c 피드백 | If everyone thinks that, no one reports it. Whoever sees it first reports it. |
 | 해설 | The sooner and more precisely the first person to see it reports it, the faster the errors reach the IT help desk and the whole team responds the same way. |
 | 2번 질문 | The outage goes on, and a customer asks when it will work. What is the best answer? |
-| 보기 a (오답) | To reassure the customer, promise it will work within 30 minutes at the latest (Example). |
+| 보기 a (오답) | To reassure the customer, promise it will work within 30 minutes at the latest (example). |
 | a 피드백 | Promising a time you're not sure of makes the complaint bigger if you can't keep it. |
 | 보기 b (오답) | Say the system is down and you can't do anything right now, then end the call. |
 | b 피드백 | Ending like this leaves the customer not knowing what to do next. Explain how you'll get back to them. |

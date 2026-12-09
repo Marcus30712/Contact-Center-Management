@@ -10,7 +10,7 @@ const tx = (ko, en) => ({ ko, en });
 const same = {
   split: tx(
     '요청을 세 가지로 나눕니다. 누구에게나 안내할 수 있는 일반 문의는 바로 안내합니다. 계정을 보거나 바꾸는 요청은 본인 동의 확인으로 갑니다. 개인정보 열람, 정정, 삭제, 처리정지 요청은 법이 정한 위임 증빙이 필요하므로 담당 부서의 절차로 넘깁니다.',
-    'Sort the request into one of three kinds. Answer a general question anyone may be told straight away. Take a request to see or change an account to the customer check. Pass a personal data request (access, correction, deletion, restriction) to the responsible team\'s process, because the law asks for proof of authorization.',
+    'Sort the request into one of three kinds. Answer a general question anyone may be told straight away. Take a request to see or change an account to the customer check. Pass a personal data request (access, correction, deletion, suspension) to the responsible team\'s process, because the law asks for proof of authorization.',
   ),
   close: tx(
     'AI 비서라는 이유로 거절하지 않습니다. "고객님의 정보를 지키기 위해 본인 확인 후 도와드리겠습니다"라고 안내하고, 본인이 직접 확인하거나 위임 증빙을 내는 방법을 알려 준 뒤 이력을 남깁니다.',

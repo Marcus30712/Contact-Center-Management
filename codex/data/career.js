@@ -141,7 +141,7 @@ export const CAREER = {
           },
           "skills": {
             "work": {
-              "ko": "프로젝트 관리, 클라이언트 소통",
+              "ko": "프로젝트 관리, 고객사 소통",
               "en": "Project management, client communication"
             },
             "soft": {
@@ -158,7 +158,7 @@ export const CAREER = {
           "id": "om",
           "name": {
             "ko": "매니저 (OM)",
-            "en": "Operation Manager"
+            "en": "Operations Manager"
           },
           "role": {
             "ko": "프로젝트의 비즈니스 오너, 지속적 성장 책임",
@@ -222,7 +222,7 @@ export const CAREER = {
             }
           },
           "next": {
-            "ko": "T&D 팀원 멘토링/리딩 경험, 클라이언트 대상 전략 발표 경험",
+            "ko": "T&D 팀원 멘토링/리딩 경험, 고객사 대상 전략 발표 경험",
             "en": "Experience mentoring or leading T&D team members, experience presenting strategy to clients"
           }
         },
@@ -306,7 +306,7 @@ export const CAREER = {
           },
           "skills": {
             "work": {
-              "ko": "리더십, 재무 분석, 전략 기획, 클라이언트 협상",
+              "ko": "리더십, 재무 분석, 전략 기획, 고객사 협상",
               "en": "Leadership, financial analysis, strategic planning, client negotiation"
             }
           }

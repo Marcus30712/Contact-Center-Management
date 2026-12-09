@@ -26,7 +26,7 @@ export default {
   },
   steps: [
     step(tx("이 절차의 목적은 상담 시스템이나 고객사 시스템에 장애가 생겼을 때, 혼자 붙잡고 있지 않고 바로 알려 팀 전체가 같은 방식으로 대응하는 것입니다.", "This procedure exists so that when the contact system or a client's system goes down, you don't hold on to it alone but report it right away, so the whole team responds the same way."), flow, procedure, null),
-    step(tx("지민의 화면에서 주문 조회가 계속 오류를 냅니다. 첫 단계는 알아차리기입니다. 새로고침이나 다시 로그인처럼 정해진 첫 조치(예시)를 해 보고, 그래도 안 되면 장애로 봅니다.", "Order lookup keeps throwing an error on Jimin's screen. The first step is noticing it. Try the set first fixes (Example: refresh, log in again), and if it still fails, treat it as an outage."), flow, ["notice"], null),
+    step(tx("지민의 화면에서 주문 조회가 계속 오류를 냅니다. 첫 단계는 알아차리기입니다. 새로고침이나 다시 로그인처럼 정해진 첫 조치(예시)를 해 보고, 그래도 안 되면 장애로 봅니다.", "Order lookup keeps throwing an error on Jimin's screen. The first step is noticing it. Try the set first fixes (example: refresh, log in again), and if it still fails, treat it as an outage."), flow, ["notice"], null),
     step(tx("둘째 단계는 바로 알리기입니다. 어떤 화면에서, 언제부터, 어떤 오류가 나는지 하린이나 수진 팀장에게 바로 보고합니다. 두 사람이 오류를 모아 IT 헬프데스크에 티켓을 올려 오류를 알리고 지원을 받습니다.", "The second step is reporting it right away. Report to Harin or Sujin which screen, since when and what error. They gather the errors and raise a ticket with the IT help desk to report it and get support."), flow, ["alert"], null),
     step(tx("혼자 고쳐 보려고 오래 붙잡고 있으면, 그동안 같은 오류로 막힌 상담사가 계속 늘어납니다.", "If you hold on to it trying to fix it yourself, more agents keep getting stuck on the same error meanwhile."), flow, ["alert"], null),
     step(tx("셋째 단계는 고객 안내입니다. 하린이나 수진 팀장이 정해 준 안내 문장으로, 지금 확인이 어렵다고 정직하게 알리고 다시 연락할 방법을 안내합니다. 확실하지 않은 복구 시간은 약속하지 않습니다.", "The third step is telling the customer. With the wording Harin or Sujin gives, honestly say you can't check right now and explain how you'll get back to them. Don't promise a recovery time you're not sure of."), flow, ["tell"], null),
@@ -50,7 +50,7 @@ export default {
       id: "outage-q2",
       prompt: tx("장애가 계속되는 동안 고객이 언제 되냐고 묻습니다. 가장 알맞은 안내는 무엇일까요?", "The outage goes on, and a customer asks when it will work. What is the best answer?"),
       options: [
-        option("a", tx("고객을 안심시키려고, 늦어도 30분(예시) 안에는 된다고 약속한다.", "To reassure the customer, promise it will work within 30 minutes at the latest (Example)."), tx("확실하지 않은 시간을 약속하면 지키지 못했을 때 불만이 더 커집니다.", "Promising a time you're not sure of makes the complaint bigger if you can't keep it.")),
+        option("a", tx("고객을 안심시키려고, 늦어도 30분(예시) 안에는 된다고 약속한다.", "To reassure the customer, promise it will work within 30 minutes at the latest (example)."), tx("확실하지 않은 시간을 약속하면 지키지 못했을 때 불만이 더 커집니다.", "Promising a time you're not sure of makes the complaint bigger if you can't keep it.")),
         option("b", tx("지금은 시스템이 안 된다며 아무것도 해 드릴 수 없다고만 말하고 끊는다.", "Say the system is down and you can't do anything right now, then end the call."), tx("이렇게 끝내면 고객은 다시 어떻게 해야 할지 모릅니다. 다시 연락할 방법을 안내합니다.", "Ending like this leaves the customer not knowing what to do next. Explain how you'll get back to them.")),
         option("c", tx("정해 준 문장으로 확인이 어렵다고 알리고, 다시 연락할 방법을 안내한다.", "With the given wording, say you can't check right now and explain how you'll get back to them.")),
       ],

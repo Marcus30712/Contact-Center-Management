@@ -34,7 +34,7 @@ export default {
       qa, ['qa'], 'calls'),
     step(tx('평가자끼리 기준도 맞춰야 합니다. 캘리브레이션은 QA, 직무전문가, 팀장이 같은 콜을 각자 채점한 뒤 모여서 점수 차이를 이야기하고 기준을 맞추는 자리입니다. 얼마나 자주 할지는 센터마다 다릅니다.', 'Evaluators also need to agree on the standard. In a calibration session, QA, SMEs and TLs each score the same call separately, then meet to discuss the gaps and align on the standard. How often to hold one varies by center.'),
       cal, ['calibration', 'calibration-qa'], 'calls'),
-    step(tx('둘째는 KPI입니다. 평균 처리 시간(AHT), 최초 통화 해결률(FCR), 고객 만족도(CSAT)를 추적합니다.', 'The second is KPIs. You track average handle time (AHT), first contact resolution (FCR), and customer satisfaction (CSAT).'),
+    step(tx('둘째는 KPI입니다. 평균 처리 시간(AHT), 첫 문의 해결률(FCR), 고객 만족도(CSAT)를 추적합니다.', 'The second is KPIs. You track average handle time (AHT), first contact resolution (FCR), and customer satisfaction (CSAT).'),
       kpi, ['kpi', 'calls-kpi'], 'calls'),
     step(tx('슈링키지(Shrinkage)는 팀 단위로 봅니다. 상담사가 콜을 받을 수 없는 모든 시간의 비율로, 휴식·교육·회의처럼 사전에 계획된 시간(Planned Shrinkage)과 결근·지각·병가처럼 계획되지 않은 시간(Unplanned Shrinkage)으로 나눕니다. 한 사람을 볼 때는 슈링키지가 아니라 스케줄 준수율을 봅니다.', 'Shrinkage is watched at team level. It is the share of all time agents cannot take calls, split into planned shrinkage, such as breaks, training, and meetings, and unplanned shrinkage, such as absence, lateness, and sick leave. For an individual, you look at schedule adherence, not shrinkage.'),
       kpi, ['kpi'], 'calls'),

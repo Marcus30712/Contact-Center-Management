@@ -68,7 +68,7 @@
 | 단계 | 지금 | 바뀐 뒤 (한국어) | 바뀐 뒤 (English) |
 |---|---|---|---|
 | 배우기 | 배우기에는 라이프사이클, SOP, 오늘의 연습, 엑셀 레슨이 있어요. | 배우기에는 내 직급 강의와 오늘의 연습, 엑셀 레슨이 있어요. | Learn has your role's courses, Today's Practice and the Excel lessons. |
-| 찾아보기 | 찾아보기에는 Codex 원페이저, 인력 산정 실험실, 용어집, 참고 자료가 있어요. | 지금 그대로 (아이콘을 누르면 찾아보기 페이지가 열립니다) | as now |
+| 찾아보기 | 찾아보기에는 실험실 5개와 Codex 원페이저, 용어집, 참고 자료가 있어요. | 지금 그대로 (아이콘을 누르면 찾아보기 페이지가 열립니다) | as now |
 
 ## 7. 없어지는 문구
 
@@ -84,7 +84,7 @@
 | SME | 직무전문가 / SME | Subject Matter Expert / SME |
 | TL | 팀장 / TL | Team Leader / TL |
 | AM | 부매니저 / AM | Assistant Manager / AM |
-| OM | 매니저 / OM | Operation Manager / OM |
+| OM | 매니저 / OM | Operations Manager / OM |
 
 (2026-11-26 바뀜: 한국어 직급 이름 통일, `2026-11-26-korean-role-names-design.md`)
 
@@ -94,6 +94,6 @@
 |---|---|---|
 | Team Leader | 팀장 (TL) | Team Leader (TL) |
 | Assistant Manager | 부매니저 (AM) | Assistant Manager (AM) |
-| Operation Manager | 매니저 (OM) | Operation Manager (OM) |
+| Operations Manager | 매니저 (OM) | Operations Manager (OM) |
 
 (2026-11-26 바뀜: 용어집 직급 카드의 영어는 사이트 표기 team leader로 맞춤, 콘텐츠 검수 결정 4)

@@ -30,7 +30,7 @@ Same sections and order as the Korean file. US English.
 1. This stage is about recommending to the manager, with evidence, who should fill an open TL seat. The course follows Taeo from candidate to his next role.
 2. The US market's TL is moving to another project next month. There are two candidates, both SMEs in the US market, and one of them is Taeo.
 3. The first stage is defining the seat. He first writes down what kind of TL this team needs now. What to look for differs between a team full of new hires and a team whose metrics are shaky.
-4. The second stage is reading the candidates. He puts attendance and attitude, escalations and disciplinary records over the last six months (Example), grasp of people-management procedures and readiness to coach in one table. Handling skill and quality scores alone don't decide it.
+4. The second stage is reading the candidates. He puts attendance and attitude, escalations and disciplinary records over the last six months (example), grasp of people-management procedures and readiness to coach in one table. Handling skill and quality scores alone don't decide it.
 5. The third stage is trying them out. When the current TL is on leave, a candidate covers as TL backup, and he looks at the team's metrics and the team's reaction over that time. Minseok watches for himself whether Taeo avoids hard conversations.
 6. The fourth stage is recommending. For each candidate he sets out the evidence, the concerns and the plan to support them if promoted, and recommends to Jeongeun. He tells the one not chosen, separately, what more to show.
 7. It is tempting to promote the longest-serving person or the one you are closest to. Writing the criteria down first lets you tell that pull from the evidence.
@@ -67,12 +67,12 @@ Same sections and order as the Korean file. US English.
 
 스텝:
 
-1. This stage is about helping someone who was an SME until yesterday settle in as a TL over the first three months (Example).
+1. This stage is about helping someone who was an SME until yesterday settle in as a TL over the first three months (example).
 2. Taeo is the US market's TL from this week. He used to give the answers, and now he helps agents find their own and evaluates them too.
 3. The first stage is setting expectations. In the first week Minseok and Taeo write down what to learn in three months and what Minseok will look at with him until then. One-on-one coaching, the weekly report, attendance and escalation reports are on the list.
 4. The second stage is sharing the firsts. Before the first one-on-one, the first weekly report and the first hard conversation, they look at the plan together, and afterwards at what went well. Minseok doesn't do them for him.
 5. The third stage is meeting weekly. In weekly mentoring they pick one thing he got stuck on that week. Minseok asks first about what numbers don't show, like relations with agents who used to be his peers.
-6. He pairs Taeo with a senior TL who has walked the same road, like Sujin. That gives him someone to ask what is hard to ask an assistant manager.
+6. He pairs Taeo with a senior TL who has walked the same road, like Sujin. That gives him someone to ask what is hard to ask an AM.
 7. The fourth stage is looking back. They open the first list again and split it into what he can now do alone and what they still look at together. That result sets how much to hand over in the next stage.
 8. A word from Miso: Afraid a new TL would slip, I did the first coaching session for them. Three months later that TL was still afraid of coaching. The first time has to be theirs, however clumsy.
 
@@ -107,13 +107,13 @@ Same sections and order as the Korean file. US English.
 
 스텝:
 
-1. This stage is about widening what the TL runs alone, while the assistant manager reads the results.
+1. This stage is about widening what the TL runs alone, while the AM reads the results.
 2. Taeo now coaches and reports on his own. But Minseok still edits his reports line by line, and Taeo still asks him first about small things.
-3. The first stage is setting the scope. They write down what Taeo decides alone, what he decides and then reports, and what he asks first. Schedule changes are his alone, and a disciplinary request is asked first (Example).
+3. The first stage is setting the scope. They write down what Taeo decides alone, what he decides and then reports, and what he asks first. Schedule changes are his alone, and a disciplinary request is asked first (example).
 4. The second stage is reading results. The process is left to Taeo, and Minseok looks at the weekly metrics and the results of actions. Instead of rewriting a report's sentences, he only asks whether anything is missing.
-5. The third stage is agreeing the signals. If metrics fall for a set period in a row (Example: 3 weeks), or resignations and client complaints pile up, Minseok steps in again. Agreed in advance with Taeo, stepping in is a kept promise rather than interference.
+5. The third stage is agreeing the signals. If metrics fall for a set period in a row (example: 3 weeks), or resignations and client complaints pile up, Minseok steps in again. Agreed in advance with Taeo, stepping in is a kept promise rather than interference.
 6. When Taeo asks him something, Minseok asks what he was going to do before answering. If Taeo's answer is right, he lets him go ahead.
-7. The fourth stage is widening the scope. Every month (Example) something moves from "ask first" to "decide alone." How fast the scope widens is how fast Taeo has grown.
+7. The fourth stage is widening the scope. Every month (example) something moves from "ask first" to "decide alone." How fast the scope widens is how fast Taeo has grown.
 8. A word from Miso: I thought checking everything closely was helping. It turned out that TL had stopped judging for themselves while waiting for my edits. Once you hand it over, read the results.
 
 체크포인트:
@@ -148,7 +148,7 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This stage is about coaching a TL whose team metrics or people management are slipping, and moving to an improvement plan and a report to the manager when needed.
-2. The US market's quality score has fallen three weeks in a row (Example), and two agents have said they want to leave. An agreed signal has shown up.
+2. The US market's quality score has fallen three weeks in a row (example), and two agents have said they want to leave. An agreed signal has shown up.
 3. The first stage is gathering facts. He gathers the metrics, Taeo's coaching records, the exit conversations and the SME's view. He first tells Taeo that he is stepping in again, and why.
 4. The second stage is sorting the causes. He separates causes the TL couldn't help, like new hires arriving all at once, from causes in the TL's own actions, like coaching that was put off. Minseok solves the first kind and coaches the second.
 5. The third stage is coaching. They listen to one of Taeo's coaching sessions together, or read the record, and settle one thing done well and one thing to change. Minseok coaches the TL in the same order a TL coaches an agent.
@@ -160,20 +160,20 @@ Same sections and order as the Korean file. US English.
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | The quality score has fallen three weeks in a row (Example). What does Minseok do first? |
+| 1번 질문 | The quality score has fallen three weeks in a row (example). What does Minseok do first? |
 | 보기 a (오답) | Ask for the cause at the weekly meeting, in front of the other TLs. |
 | a 피드백 | In front of others people get defensive. Meet separately and look at the facts together first. |
 | 보기 b (정답) | Say why he is stepping in, and gather records and metrics together. |
 | 보기 c (오답) | Set up an improvement plan right away and report to the manager. |
 | c 피드백 | A plan made without knowing the cause won't fit. Facts and coaching come first. |
 | 해설 | Say the agreed signal has shown up, gather the facts, and sort the causes first. |
-| 2번 질문 | The causes turn out to be five new hires (Example) arriving at once, and Taeo putting coaching off because he was busy. How are they split? |
+| 2번 질문 | The causes turn out to be five new hires (example) arriving at once, and Taeo putting coaching off because he was busy. How are they split? |
 | 보기 a (오답) | Put both in the plan as things for Taeo to solve. |
-| a 피드백 | The rush of new hires wasn't the TL's decision. The assistant manager has to solve that. |
+| a 피드백 | The rush of new hires wasn't the TL's decision. The AM has to solve that. |
 | 보기 b (오답) | Blame the rush of new hires and say nothing more to Taeo. |
 | b 피드백 | Putting coaching off was Taeo's action. If it isn't said, the same thing happens again. |
-| 보기 c (정답) | Minseok solves the placement of new hires, and coaches Taeo on the coaching. |
-| 해설 | The assistant manager solves what the TL couldn't help, and coaches what came from the TL's actions. |
+| 보기 c (정답) | Minseok fixes the placement of new hires and coaches Taeo on the coaching he put off. |
+| 해설 | The AM solves what the TL couldn't help, and coaches what came from the TL's actions. |
 | 다음 레슨 연결 | Taeo's team has found its feet again. Next is growth, developing him into a senior TL. |
 
 ## 레슨 5. Growth
@@ -188,8 +188,8 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This stage is about developing a settled TL into a senior TL by handing over work outside his own team.
-2. Taeo has been a TL for over a year (Example). The team is steady, and in a one-on-one he says, "Every week feels the same these days."
-3. The first stage is hearing the wish. Minseok asks what Taeo would like to try next. The work to hand over differs depending on whether he wants to be an assistant manager, move toward training or quality, or is happy where he is.
+2. Taeo has been a TL for over a year (example). The team is steady, and in a one-on-one he says, "Every week feels the same these days."
+3. The first stage is hearing the wish. Minseok asks what Taeo would like to try next. The work to hand over differs depending on whether he wants to be an AM, move toward training or quality, or is happy where he is.
 4. The second stage is work beyond the team. He hands over, one at a time, work that looks outside the team: leave cover for another market's TL, pairing with a new TL, or one part of the business review material. One at a time keeps his own team steady.
 5. The third stage is looking back. When a piece of work ends they look at what he learned and what was hard. Minseok also sets up time to hear from a senior who did it first, like Sujin.
 6. The fourth stage is keeping a record. He writes down the work handed over and the results. That record is the evidence when recommending the next role, and for Taeo it is his own history.
@@ -228,13 +228,13 @@ Same sections and order as the Korean file. US English.
 스텝:
 
 1. This stage is about recommending, readying a successor and finishing the handover when a TL becomes an AM candidate or moves to another seat.
-2. An assistant manager seat has opened on another project, and Jeongeun has Taeo in mind. Taeo's team has two SMEs.
-3. The first stage is sorting the paths. A TL's next seat is one of three: promotion to assistant manager, a move to another project or department, or leaving. On any path Minseok's job is the same: send the person on well and keep the team going.
+2. An AM seat has opened on another project, and Jeongeun has Taeo in mind. Taeo's team has two SMEs.
+3. The first stage is sorting the paths. A TL's next seat is one of three: promotion to AM, a move to another project or department, or leaving. On any path Minseok's job is the same: send the person on well and keep the team going.
 4. The second stage is recommending. From the record kept in the growth stage, he sets out for Jeongeun what Taeo did, the results, and what he still has to learn. A recommendation with only good points doesn't help the receiving side.
 5. The third stage is readying a successor. With Taeo he looks at who among the team's SMEs could be the next TL. Here the first stage of this course, selection, starts again.
-6. The fourth stage is the handover. He has Taeo hand over in writing each agent's coaching record, work in progress and open matters with the client, and sets an overlap with the successor (Example: 2 weeks).
+6. The fourth stage is the handover. He has Taeo hand over in writing each agent's coaching record, work in progress and open matters with the client, and sets an overlap with the successor (example: 2 weeks).
 7. The same order applies when someone is leaving the company. He hears the reason and records it, to use when helping the next TL.
-8. A word from Miso: I once held on to a good TL because I couldn't bear to lose them to another project. Six months later they left the company. People gather under an assistant manager who sends them on well.
+8. A word from Miso: I once held on to a good TL because I couldn't bear to lose them to another project. Six months later they left the company. People gather under an AM who sends them on well.
 
 체크포인트:
 

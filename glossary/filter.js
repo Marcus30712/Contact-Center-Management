@@ -12,6 +12,7 @@ export function filterTerms(terms, { query = '', category = 'all', lang = 'ko' }
       term.name?.ko,
       term.name?.en,
       term.definition?.[lang] || term.definition?.ko,
+      ...(term.aliases ?? []), // older spellings: found by search, never shown
     ].filter(Boolean).join('\n').toLowerCase();
     return haystack.includes(needle);
   });

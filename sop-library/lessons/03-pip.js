@@ -46,7 +46,7 @@ export default {
       flow, ['goal'], 'goal'),
     step(tx('목표와 함께 집중할 항목도 정합니다. 우진과 당신은 \'고객의 문제 정확히 파악하기\' 항목에 집중하기로 합니다.', 'Along with the goal, you choose what to focus on. Woojin and you agree to focus on the item \'Identifying the customer\'s problem accurately\'.'),
       flow, ['goal'], 'goal'),
-    step(tx('셋째 단계는 지원 약속 및 주간 점검입니다. 매주 정해진 시간에 진행 상황을 함께 점검하고(예시: 매주 월요일 15분), 어려운 점이 있으면 바로 돕겠다고 약속합니다.', 'The third step is promising support and weekly check-ins. You promise to review progress together at a set time every week (Example: 15 min every Monday) and to step in right away when something is hard.'),
+    step(tx('셋째 단계는 지원 약속 및 주간 점검입니다. 매주 정해진 시간에 진행 상황을 함께 점검하고(예시: 매주 월요일 15분), 어려운 점이 있으면 바로 돕겠다고 약속합니다.', 'The third step is promising support and weekly check-ins. You promise to review progress together at a set time every week (example: 15 min every Monday) and to step in right away when something is hard.'),
       flow, ['checkin'], 'checkin'),
     step(tx('PIP는 지켜보는 기간이 아니라 함께 가는 기간입니다. 주간 점검이 빠지면 목표만 남고 지원은 사라집니다.', 'A PIP is a period of working alongside someone, not of watching them. Without the weekly check-ins, only the goal is left and the support is gone.'),
       flow, ['checkin'], 'checkin'),

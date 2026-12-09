@@ -84,7 +84,7 @@ export const LINKS = {
       "href": "../agent-lifecycle/#career-0",
       "title": {
         "ko": "라이프사이클 레슨 6 · 경력 개발 및 전환·퇴사",
-        "en": "Lifecycle lesson 6 · Career development, moves and exits"
+        "en": "Lifecycle lesson 6 · Career Development and Offboarding"
       },
       "why": {
         "ko": "상담사의 성장 경로를 한지민의 이야기로 따라갑니다.",

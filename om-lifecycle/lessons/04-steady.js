@@ -26,8 +26,8 @@ export default {
   },
   steps: [
     step(tx("이 단계의 목적은 초기 집중 관리를 언제 끝낼지 기준으로 정하고, 프로젝트를 주간·월간의 리듬으로 옮기는 것입니다.", "This stage is about deciding by criteria when hypercare ends, and moving the project to a weekly and monthly rhythm."), flow, procedure, null),
-    step(tx("론칭 여섯 주(예시)가 지났습니다. 지표는 목표 가까이 왔지만, 민석과 수진 부매니저는 여전히 매일 현장에 붙어 있습니다.", "Six weeks (Example) have passed since launch. Metrics are near target, but Minseok and Sujin are still on the floor every day."), flow, [], null),
-    step(tx("첫 단계는 끝내는 기준입니다. 주요 지표가 정한 기간(예시: 2주) 연속 목표 안에 있고, 새 문제가 줄고, 팀장들이 혼자 하루를 운영하면 초기 집중 관리를 끝냅니다. 이 기준은 고객사와 함께 확인합니다.", "The first stage is the exit criteria. Hypercare ends when key metrics stay within target for a set period (Example: 2 weeks), new problems are falling, and the TLs run the day on their own. The criteria are confirmed with the client."), flow, ["exit"], null),
+    step(tx("론칭 여섯 주(예시)가 지났습니다. 지표는 목표 가까이 왔지만, 민석과 수진 부매니저는 여전히 매일 현장에 붙어 있습니다.", "Six weeks (example) have passed since launch. Metrics are near target, but Minseok and Sujin are still on the floor every day."), flow, [], null),
+    step(tx("첫 단계는 끝내는 기준입니다. 주요 지표가 정한 기간(예시: 2주) 연속 목표 안에 있고, 새 문제가 줄고, 팀장들이 혼자 하루를 운영하면 초기 집중 관리를 끝냅니다. 이 기준은 고객사와 함께 확인합니다.", "The first stage is the exit criteria. Hypercare ends when key metrics stay within target for a set period (example: 2 weeks), new problems are falling, and the TLs run the day on their own. The criteria are confirmed with the client."), flow, ["exit"], null),
     step(tx("둘째 단계는 리듬 바꾸기입니다. 매일 보고를 주간 리뷰로, 매일 현장 지원을 주간 성과 미팅으로 옮깁니다. 민석이 하던 일을 수진 부매니저와 팀장들에게 넘기는 날짜를 적어 둡니다.", "The second stage is changing the rhythm. Daily reports become the weekly review, and daily floor support becomes the weekly performance meeting. He writes down the dates when his work passes to Sujin and the TLs."), flow, ["rhythm"], null),
     step(tx("셋째 단계는 손익 맞추기입니다. 론칭 기간의 추가 인원과 초과 근무를 걷어 내고, 프로젝트의 손익이 계획 안으로 들어오는지 봅니다. 예측과 실제의 차이로 인원 계획도 다시 맞춥니다.", "The third stage is fitting the P&L. He removes the extra people and overtime of the launch period, and checks that the project's P&L comes inside the plan. The staffing plan is reset from the gap between forecast and actual."), flow, ["pnl"], null),
     step(tx("넷째 단계는 절차 굳히기입니다. 론칭 동안 만든 임시 안내와 그때그때의 결정을 정식 절차와 지식 베이스로 옮깁니다. 팀과 돌아보는 자리에서 다음 론칭에 쓸 것을 남깁니다.", "The fourth stage is locking in procedures. Temporary scripts and on-the-spot decisions from launch move into formal procedures and the knowledge base. A look-back with the team leaves notes for the next launch."), flow, ["procedures"], null),
@@ -37,7 +37,7 @@ export default {
   checkpoint: [
     {
       id: "steady-q1",
-      prompt: tx("론칭 여섯 주(예시) 뒤, 초기 집중 관리를 끝낼지 정해야 합니다. 무엇으로 정할까요?", "Six weeks after launch (Example), it is time to decide whether hypercare ends. What decides it?"),
+      prompt: tx("론칭 여섯 주(예시) 뒤, 초기 집중 관리를 끝낼지 정해야 합니다. 무엇으로 정할까요?", "Six weeks after launch (example), it is time to decide whether hypercare ends. What decides it?"),
       options: [
         option("a", tx("이제는 괜찮아 보인다는 민석의 판단 하나.", "Minseok's sense that things look fine by now."), tx("느낌은 사람마다 다릅니다. 미리 정한 기준으로 고객사와 함께 확인합니다.", "A feeling differs from person to person. Confirm against set criteria, with the client.")),
         option("b", tx("계획에 적어 둔 날짜가 되었는지.", "Whether the date written in the plan has come."), tx("날짜만 보면 준비되지 않은 팀을 혼자 두게 될 수 있습니다.", "Going by the date alone can leave an unready team on its own.")),

@@ -25,7 +25,7 @@ export default {
   },
   steps: [
     step(tx("이 레슨의 목적은 상담사에서 직무전문가가 된 첫날, 내 자리가 무엇이고 하루를 어떻게 쓰며 어디까지 내가 정하는지 아는 것입니다. 네 단계로 살펴봅니다.", "This lesson is about your first day after moving from agent to SME: what your role is, how you spend the day, and how far you decide. We look at it in four stages."), flow, procedure, null),
-    step(tx("어제까지 당신은 수진 팀의 선임 상담사였습니다. 오늘부터는 같은 팀 12명(예시)을 받쳐 주는 직무전문가입니다. 이제는 내 문의를 잘 처리하는 것보다 팀이 막히지 않게 하는 것이 일입니다.", "Until yesterday you were a senior agent on Sujin's team. From today you are the SME who backs up the same team of 12 people (Example). Your job is no longer handling your own contacts well, but keeping the team from getting stuck."), flow, [], null),
+    step(tx("어제까지 당신은 수진 팀의 선임 상담사였습니다. 오늘부터는 같은 팀 12명(예시)을 받쳐 주는 직무전문가입니다. 이제는 내 문의를 잘 처리하는 것보다 팀이 막히지 않게 하는 것이 일입니다.", "Until yesterday you were a senior agent on Sujin's team. From today you are the SME who backs up the same team of 12 people (example). Your job is no longer handling your own contacts well, but keeping the team from getting stuck."), flow, [], null),
     step(tx("첫 단계는 역할 알기입니다. 직무전문가는 팀의 지식 허브입니다. 막힌 문의에 답을 주고, 에스컬레이션을 승인하거나 처리하고, 동료의 성장을 돕습니다.", "The first stage is knowing the role. The SME is the team's knowledge hub. You give answers on stuck contacts, approve or handle escalations, and help colleagues grow."), flow, ["role"], null),
     step(tx("직무전문가는 상담사를 평가하거나 징계하는 자리가 아닙니다. 평가는 QA와 팀장이 맡습니다. 당신은 승인하고 돕는 사람입니다.", "The SME does not evaluate or discipline agents. QA and the TL do the evaluating. You are the one who approves and helps."), flow, ["role"], null),
     step(tx("둘째 단계는 하루 일과 알기입니다. 하루의 대부분은 에스컬레이션 지원과 어려운 케이스 처리, 상담사 멘토링에 씁니다. 여기에 매일 하는 스크러빙과 고객의 소리(VOC) 정리, QA와의 캘리브레이션이 더해집니다.", "The second stage is knowing the day. Most of the day goes to escalation support, hard cases and mentoring agents. Daily scrubbing, VOC write-ups and calibration with QA come on top."), flow, ["day"], null),
@@ -38,7 +38,7 @@ export default {
   checkpoint: [
     {
       id: "firstday-q1",
-      prompt: tx("첫날, 상담사가 고객에게 정책에 없는 큰 보상을 해 주자며 승인을 요청합니다. 어떻게 할까요?", "On your first day, an agent asks you to approve a large compensation that policy does not cover. What do you do?"),
+      prompt: tx("첫날, 상담사가 고객에게 정책에 없는 큰 보상을 해 주자며 승인을 요청합니다. 어떻게 할까요?", "On your first day, an agent asks you to approve a large amount of compensation that policy does not cover. What do you do?"),
       options: [
         option("a", tx("고객이 많이 화가 나 있고 대기가 길어지니, 이번만 승인하고 팀장에게는 나중에 보고한다.", "The customer is very upset and the wait is growing, so approve it just this once and report to the TL later."), tx("승인 권한 밖의 결정은 되돌리기 어렵고, 다른 고객에게도 같은 기준을 요구받게 됩니다.", "A decision beyond your limits is hard to undo, and other customers will ask for the same.")),
         option("b", tx("권한 밖이니, 고객에게 기다림을 안내하게 하고 팀장에게 바로 넘긴다.", "It's outside your limits, so have the agent ask the customer to wait and pass it to the TL right away.")),

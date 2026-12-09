@@ -25,8 +25,8 @@ export default {
   },
   steps: [
     step(tx("이 레슨의 목적은 팀원마다 최근 기록을 모아, 숫자가 어떻게 움직여 왔는지 보는 것입니다. 한 달의 점수보다 몇 달의 흐름이 더 많은 것을 알려 줍니다.", "This lesson is about gathering each team member's recent records and seeing how their numbers have moved. A few months of trend tell you more than one month's score."), flow, procedure, null),
-    step(tx("첫 단계는 기록 모으기입니다. 최근 6개월(예시)의 티켓 처리 건수, 평균 처리 시간(AHT), 고객 만족도(CSAT), 품질 점수를 팀원별로 모읍니다.", "The first stage is gathering records. Collect each person's ticket volume, average handle time (AHT), customer satisfaction (CSAT) and quality scores for the last 6 months (Example)."), flow, ["gather"], null),
-    step(tx("둘째 단계는 추세 보기입니다. 숫자가 꾸준한지, 오르는지, 떨어지는지 봅니다. 지민의 CSAT가 석 달째(예시) 내려가고 있다면, 그 시작 시점에 무슨 일이 있었는지가 단서입니다.", "The second stage is reading the trend. See whether the numbers are steady, rising or falling. If Jimin's CSAT has been dropping for three months (Example), what happened when it started is a clue."), flow, ["trend"], null),
+    step(tx("첫 단계는 기록 모으기입니다. 최근 6개월(예시)의 티켓 처리 건수, 평균 처리 시간(AHT), 고객 만족도(CSAT), 품질 점수를 팀원별로 모읍니다.", "The first stage is gathering records. Collect each person's ticket volume, average handle time (AHT), customer satisfaction (CSAT) and quality scores for the last 6 months (example)."), flow, ["gather"], null),
+    step(tx("둘째 단계는 추세 보기입니다. 숫자가 꾸준한지, 오르는지, 떨어지는지 봅니다. 지민의 CSAT가 석 달째(예시) 내려가고 있다면, 그 시작 시점에 무슨 일이 있었는지가 단서입니다.", "The second stage is reading the trend. See whether the numbers are steady, rising or falling. If Jimin's CSAT has been dropping for three months (example), what happened when it started is a clue."), flow, ["trend"], null),
     step(tx("숫자 하나만 보지 않습니다. 처리 건수가 많은데 품질 점수가 낮다면 서두르고 있을 수 있고, 처리 시간이 긴데 CSAT가 높다면 꼼꼼하게 응대하고 있을 수 있습니다.", "Don't look at one number alone. High volume with low quality may mean rushing, and long handling time with high CSAT may mean careful service."), flow, ["trend"], null),
     step(tx("셋째 단계는 함께 읽기입니다. QA 도현에게 품질 점수가 왜 그렇게 나왔는지, 자주 감점된 항목이 무엇인지 듣습니다. 점수의 이유는 점수를 매긴 사람이 가장 잘 압니다.", "The third stage is reading it together. Ask Dohyun from QA why the quality scores came out as they did and which items lose points most often. The person who gave the scores knows best why they are what they are."), flow, ["together"], null),
     step(tx("직무전문가 하린에게는 스크러빙에서 본 상담사별 트렌드를 받습니다. 같은 실수가 반복되는 사람과 다른 사람을 잘 돕는 사람이 보입니다.", "From Harin the SME, get the per-agent trends she has seen in scrubbing. You can see who repeats the same mistakes and who is good at helping others."), flow, ["together"], null),
@@ -50,7 +50,7 @@ export default {
       prompt: tx("팀원 성과를 볼 기간으로 알맞은 것은 무엇일까요?", "What period fits for reviewing team members' results?"),
       options: [
         option("a", tx("지난주 한 주", "Last week only"), tx("한 주는 우연히 좋거나 나쁠 수 있어 흐름이 보이지 않습니다.", "A single week can be good or bad by chance, so no trend shows.")),
-        option("b", tx("최근 몇 달 (예시: 6개월)", "The last few months (Example: 6 months)")),
+        option("b", tx("최근 몇 달 (예시: 6개월)", "The last few months (example: 6 months)")),
         option("c", tx("입사 뒤 전체 기간 (길게 볼수록 정확하므로)", "Their whole time since joining (the longer, the more accurate)"), tx("오래된 기록이 섞이면 지금의 모습이 흐려집니다.", "Mixing in old records blurs how they are doing now.")),
       ],
       answer: "b",

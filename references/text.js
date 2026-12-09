@@ -24,7 +24,7 @@ export const REFERENCES_TEXT = {
   lawHeading: { ko: '참고한 법령', en: 'Laws we checked' },
   lawIntro: {
     ko: 'AI 대리인 응대 실험실의 절차는 대리인이 개인정보 권리(열람, 정정, 삭제, 처리정지)를 대신 요청할 때의 아래 기준을 참고했습니다.',
-    en: 'The AI Proxy Lab\'s procedure draws on these rules for when someone else makes a personal data request (access, correction, deletion, restriction) for a person.',
+    en: 'The AI Proxy Lab\'s procedure draws on these rules for when someone else makes a personal data request (access, correction, deletion, suspension) for a person.',
   },
   lawLink: { ko: '원문 보기', en: 'Read the source' },
   lawNote: {

@@ -37,9 +37,9 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 위치 | English |
 |---|---|
-| 팀장 배지 이름 | TL course complete |
+| 팀장 배지 이름 | TL review quiz passed |
 | 팀장 배지 조건 | Pass the TL review quiz (5 or more of 6) |
-| 직무전문가 배지 이름 | SME course complete |
+| 직무전문가 배지 이름 | SME review quiz passed |
 | 직무전문가 배지 조건 | Pass the SME review quiz (5 or more of 6) |
 
 ---
@@ -50,7 +50,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 항목 | English |
 |---|---|
-| 질문 | Jimin, now on the regular team, has an average handle time (AHT) longer than the team average. Her FCR and QA accuracy are high. Your assistant manager tells you to bring the AHT down. What do you do first? |
+| 질문 | Jimin, now on the regular team, has an average handle time (AHT) longer than the team average. Her FCR and QA accuracy are high. Your AM tells you to bring the AHT down. What do you do first? |
 | 보기 a (오답) | Start a performance improvement plan (PIP) right away, with the team-average AHT as the goal. |
 | a 피드백 | A PIP is the formal procedure for when coaching is not enough. Starting it over one number also shakes what Jimin does well: solving things in one go. |
 | 보기 b (정답) | Review recordings with the metrics, and in a one-on-one find what she does well and which parts can be shorter. |
@@ -77,19 +77,19 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 | 항목 | English |
 |---|---|
 | 질문 | A promotion error sets off a flood of identical complaint calls, and an agent who just ended an abusive call sits frozen at the desk. What fits best as the first thing to do? |
-| 보기 a (정답) | Let the agent take a short break, and report the surge to your assistant manager or operation manager right away. |
+| 보기 a (정답) | Let the agent take a short break, and report the surge to your AM or operations manager right away. |
 | 보기 b (오답) | Worried about the waiting customers, reassure the agent, send them straight back to calls and talk after the shift. |
 | b 피드백 | The shock carries straight into the next customer, and the agent feels unprotected. |
 | 보기 c (오답) | Agree on a response script within the team and handle it there until the complaints calm down. |
 | c 피드백 | The first step in a large-scale issue is spotting and sharing it. Holding it alone delays cause analysis and staffing plans. |
-| 해설 | Protect the person first, and report the surge to your assistant manager or operation manager right away so several teams can move together. |
+| 해설 | Protect the person first, and report the surge to your AM or operations manager right away so several teams can move together. |
 | 관련 레슨 | Lifecycle lesson 5 · Engagement and Retention (../agent-lifecycle/#retention-0) · TL SOP · Large-Scale Issue Response (../sop-library/#incident-0) |
 
 ### 문제 4
 
 | 항목 | English |
 |---|---|
-| 질문 | For the second time, an exit interview brings up "I didn't know shifts would change this often." Next week you sit in on hiring interviews. What do you do? |
+| 질문 | For the second time, an exit interview brings up "I didn't know the shifts would rotate this often." Next week you join a hiring interview panel. What do you do? |
 | 보기 a (오답) | Explain shift work briefly, and only to applicants who ask, so applicant numbers don't drop. |
 | a 피드백 | People who heard only the good parts start thinking of leaving the day they get their first schedule. |
 | 보기 b (정답) | Share it with the recruiter, and explain shift work honestly in the interviews. |
@@ -102,7 +102,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 항목 | English |
 |---|---|
-| 질문 | Two weeks (Example) into being TL, Haeun, your closest colleague, complains that QA scores differ by evaluator. What fits best? |
+| 질문 | Two weeks (example) into being TL, Haeun, your closest colleague, complains that QA scores differ by evaluator. What fits best? |
 | 보기 a (오답) | Believe Haeun and quietly ask QA to look at only her scores again. |
 | a 피드백 | Looking after one person makes the team feel the standard depends on friendship. |
 | 보기 b (오답) | Stay out of it and leave evaluation to QA. |
@@ -143,7 +143,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 항목 | English |
 |---|---|
-| 질문 | Scrubbing turns up three (Example) compensations Junho gave without approval this week alone. What do you do? |
+| 질문 | Scrubbing turns up three (example) compensations Junho gave without approval this week alone. What do you do? |
 | 보기 a (오답) | So it doesn't happen again, say in the team chat these were Junho's and explain the procedure again. |
 | a 피드백 | Naming him embarrasses Junho, and the team starts hiding mistakes. |
 | 보기 b (오답) | Think of your peer Junho's pride and look the other way again. |
@@ -195,7 +195,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 
 | 항목 | English |
 |---|---|
-| 질문 | In your first week as SME, your peer Junho asks you to approve a large compensation that policy does not cover. The customer is waiting on the call. What do you do? |
+| 질문 | In your first week as SME, your peer Junho asks you to approve a large amount of compensation that policy does not cover. The customer is waiting on the call. What do you do? |
 | 보기 a (오답) | Junho has more experience, so trust his call and approve it this once. |
 | a 피드백 | A decision beyond your limits is hard to undo, and experience does not replace the standard. |
 | 보기 b (오답) | Policy does not cover it, so turn it down and let Junho carry on with the call. |

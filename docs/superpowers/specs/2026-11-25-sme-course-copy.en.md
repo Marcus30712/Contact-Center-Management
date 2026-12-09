@@ -20,7 +20,7 @@ Same sections and order as the Korean file. US English.
 |---|---|
 | Sheet title | Which role are you preparing for? |
 | Sheet note | We'll show the course for that role first. You can change it in Settings any time. |
-| Choices | Agent · SME · Team Lead · Assistant Manager · Operation Manager |
+| Choices | Agent · SME · Team Lead · Assistant Manager · Operations Manager |
 | Later button | I'll choose later |
 | Settings heading | My role |
 | Settings note | Your role's course shows first on the home screen. Changing it keeps your learning records. |
@@ -54,7 +54,7 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 스텝:
 
 1. This lesson is about your first day after moving from agent to SME: what your role is, how you spend the day, and how far you decide. We look at it in four stages.
-2. Until yesterday you were a senior agent on Sujin's team. From today you are the SME who backs up the same team of 12 people (Example). Your job is no longer handling your own contacts well, but keeping the team from getting stuck.
+2. Until yesterday you were a senior agent on Sujin's team. From today you are the SME who backs up the same team of 12 people (example). Your job is no longer handling your own contacts well, but keeping the team from getting stuck.
 3. The first stage is knowing the role. The SME is the team's knowledge hub. You give answers on stuck contacts, approve or handle escalations, and help colleagues grow.
 4. The SME does not evaluate or discipline agents. QA and the TL do the evaluating. You are the one who approves and helps.
 5. The second stage is knowing the day. Most of the day goes to escalation support, hard cases and mentoring agents. Daily scrubbing, VOC write-ups and calibration with QA come on top.
@@ -68,7 +68,7 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | On your first day, an agent asks you to approve a large compensation that policy does not cover. What do you do? |
+| 1번 질문 | On your first day, an agent asks you to approve a large amount of compensation that policy does not cover. What do you do? |
 | 보기 a (오답) | The customer is very upset and the wait is growing, so approve it just this once and report to the TL later. |
 | a 피드백 | A decision beyond your limits is hard to undo, and other customers will ask for the same. |
 | 보기 b (정답) | It's outside your limits, so have the agent ask the customer to wait and pass it to the TL right away. |
@@ -96,11 +96,11 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 스텝:
 
 1. This lesson is about helping agents in training or just out of training settle into real contacts. This is when agents are most likely to leave.
-2. Seojun finished classroom training and OJT last week, and from this week he takes real contacts in the Nesting group. He has the knowledge, but he has never handled customers without the trainer beside him.
+2. Seojun finished basic training and OJT last week, and from this week he takes real contacts in the Nesting group. He has the knowledge, but he has never handled customers without the trainer beside him.
 3. The first stage is learning ahead. Ask the trainer what Seojun found hard in training, and think about which of today's contact types may be hard for him.
-4. The second stage is staying close. For the first few days (Example), stay near Seojun's desk and go through his first few contacts with him. Listen in on calls, and read chats and emails with him before they go out.
+4. The second stage is staying close. For the first few days (example), stay near Seojun's desk and go through his first few contacts with him. Listen in on calls, and read chats and emails with him before they go out.
 5. Rather than giving the answer, show where to find it. When you point to the right knowledge base article, he can find it alone next time.
-6. The third stage is checking in first. New hires hesitate to ask at all. Don't wait for a raised hand; go to him at set intervals (Example: once an hour) and ask.
+6. The third stage is checking in first. New hires hesitate to ask at all. Don't wait for a raised hand; go to him at set intervals (example: once an hour) and ask.
 7. Fix mistakes briefly on the spot, and say what he did well right away too. At this stage, one word of praise helps people hold on.
 8. You stay at a different distance in OJT and in Nesting. During OJT you watch alongside the trainer; from Nesting on, the SME stays closer.
 9. The fourth stage is sharing with the TL. At the end of the day, tell the TL and the trainer briefly what Seojun did well and where he got stuck. The point is not to evaluate, but to decide where to help tomorrow.
@@ -146,7 +146,7 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 7. When you take it over, first tell the customer you know what happened so far. Customers hate nothing more than being asked everything again by the next person.
 8. The third stage is reporting back. When it is done, tell Jimin the outcome and the reason. Next time a similar contact comes, she can handle it herself.
 9. The fourth stage is sharing with the team. When several agents ask the same question, sum it up once in the huddle or the team chat.
-10. Experienced agents want answers fast. If deciding takes time, say first when you will answer, as in "I'll get back to you within 5 minutes" (Example).
+10. Experienced agents want answers fast. If deciding takes time, say first when you will answer, as in "I'll get back to you within 5 minutes" (example).
 
 체크포인트:
 
@@ -194,7 +194,7 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | Junho says, "Come on, between us?" and tries to give a compensation without approval. What do you do? |
+| 1번 질문 | Junho says, "Come on, between us?" and tries to give compensation without approval. What do you do? |
 | 보기 a (오답) | He's a long-time peer and the amount is small, so let it go this once and ask him to follow it next time. |
 | a 피드백 | When it is looser for one person, other agents feel the approval standard depends on friendship. |
 | 보기 b (정답) | Say calmly that the standard is the same for everyone, and have it go through approval. |
@@ -222,11 +222,11 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 스텝:
 
 1. This lesson is about taking on part of the TL's work so the TL can spend time on coaching and running the team. There are three typical tasks.
-2. Sujin leads a team of 12 people (Example), and today she is in client meetings all afternoon.
+2. Sujin leads a team of 12 people (example), and today she is in client meetings all afternoon.
 3. The first is attendance. When the team is large or the TL is away, the SME checks attendance instead. You note who is not at their desk at start time, and any late or absence messages.
 4. Covering means recording and reporting, nothing more. The TL judges the reasons and decides on attendance action. If absences leave the team short, tell the TL and the RTA right away.
-5. The second is the scrubbing trend summary. From the tickets you scrub each day, collect what keeps showing up for each agent, and sum it up briefly on the agreed day (Example: every Friday) so the TL can use it right away for coaching.
-6. Write the summary with facts and examples. For example, "Jimin: skipped the same check step in 3 refund contacts (Example) this week," with the ticket numbers, is something the TL can coach from right away.
+5. The second is the scrubbing trend summary. From the tickets you scrub each day, collect what keeps showing up for each agent, and sum it up briefly on the agreed day (example: every Friday) so the TL can use it right away for coaching.
+6. Write the summary with facts and examples. For example, "Jimin: skipped the same check step in 3 refund contacts (example) this week," with the ticket numbers, is something the TL can coach from right away.
 7. Write down behavior, not judgments about people. Not "careless," but "skipped the check step."
 8. The third is running the huddle. When the client sends a policy or promotion update, the SME passes it to the team in the huddle.
 9. Before the huddle, understand the update yourself and prepare how agents should explain it to customers. Questions raised in the huddle get answers posted back in the team chat.
@@ -264,11 +264,11 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 스텝:
 
 1. This lesson is about handling the most urgent requests first when they pile up on the floor and online, without anyone feeling dropped.
-2. It is 11 in the morning (Example). Seojun has his hand up, Jimin's messenger is blinking, Junho has asked for approval, and two questions sit in the team chat.
+2. It is 11 in the morning (example). Seojun has his hand up, Jimin's messenger is blinking, Junho has asked for approval, and two questions sit in the team chat.
 3. The first stage is urgent first. The test is whether a customer is waiting right now. A customer on hold during a call, or in a live chat, comes first.
 4. Contacts where the customer is not waiting live, such as emails and tickets, and general questions come next.
 5. If two are equally urgent, take the upset customer's case or the new hire's first. New hires tend to keep customers waiting longer.
-6. The second stage is saying when. Tell anyone you can't reach right away when you will come, as in "I'll be there in 2 minutes" (Example). Knowing how long to wait is far better than no answer.
+6. The second stage is saying when. Tell anyone you can't reach right away when you will come, as in "I'll be there in 2 minutes" (example). Knowing how long to wait is far better than no answer.
 7. The third stage is handing off. Ask a senior agent like Junho to take general questions, or send just the knowledge base article first.
 8. The fourth stage is calling the TL. If requests keep piling up and customer waits get long, don't hold on alone; tell the TL. The TL can help support or adjust staffing with the RTA.
 9. Decide how you will keep up with both the floor and online. If center rules allow, carry a device for the messenger while walking the floor.
@@ -306,7 +306,7 @@ Lesson sections use the Korean file's row names so the same check reads both fil
 스텝:
 
 1. This lesson is about using daily scrubbing, VOC and calibration to see the team's trends, and giving what you learn back to the whole team.
-2. Scrubbing is one of the SME's main jobs. You reread handled tickets and tickets that have piled up and find the real causes. You do a few every day (Example: 3 to 4 a day).
+2. Scrubbing is one of the SME's main jobs. You reread handled tickets and tickets that have piled up and find the real causes. You do a few every day (example: 3 to 4 a day).
 3. The first stage is scrubbing every day. Pick tickets in the order DSAT, CSAT, then unresolved, sum up each cause in a sentence or two, and sort it into the set categories. The procedure is in the Scrubbing lesson of the SME SOP Library.
 4. A little each day works because trends show only as they build up. Looking at many at once makes it easy to miss shared causes, and slows giving them back.
 5. The second stage is the VOC write-up. Collect what customers keep saying: complaints, requests and views on the product. Causes agents cannot change become something to pass to the client.

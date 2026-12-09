@@ -1,5 +1,5 @@
 // The Recovery Lab's agent screen (a demo, not connected to any phone system).
-// "힘든 콜이었어요" starts a recovery timer; the third hard call of the day
+// "어려운 콜이었어요" starts a recovery timer; the third hard call of the day
 // shows a demo team-leader alert. The clock is passed in so tests can drive it.
 import { h, s } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';

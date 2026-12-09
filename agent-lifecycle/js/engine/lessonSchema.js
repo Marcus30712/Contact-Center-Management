@@ -105,7 +105,8 @@ export function validateLesson(lesson, { requireEnglish = false, requireTracks =
       const caption = s.caption?.[lang];
       if (!filled(caption)) return;
       if (sentenceCount(caption) > MAX_SENTENCES) err(`step ${i + 1} ${lang} caption has more than ${MAX_SENTENCES} sentences`);
-      if (figure.test(caption) && !caption.includes(rule.example)) {
+      // The English label is "(Example)" or, inside a sentence, "(example)".
+      if (figure.test(caption) && !(lang === 'en' ? /Example|\(example/.test(caption) : caption.includes(rule.example))) {
         err(`step ${i + 1} ${lang} caption has a figure but no "${rule.example}" label`);
       }
     });

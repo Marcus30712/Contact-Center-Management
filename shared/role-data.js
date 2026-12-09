@@ -6,7 +6,7 @@ export const ROLE_NAMES = {
   sme: { ko: '직무전문가 / SME', en: 'Subject Matter Expert / SME' },
   tl: { ko: '팀장 / TL', en: 'Team Leader / TL' },
   am: { ko: '부매니저 / AM', en: 'Assistant Manager / AM' },
-  om: { ko: '매니저 / OM', en: 'Operation Manager / OM' },
+  om: { ko: '매니저 / OM', en: 'Operations Manager / OM' },
 };
 
 // Short names for labels and titles (2026-11-25, role-home-copy).

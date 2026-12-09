@@ -29,10 +29,10 @@ export default {
     step(tx("첫 단계는 목표와 결과입니다. 프로젝트가 이 팀에 기대한 목표(스케줄 준수율, 품질, 처리량)와 지난 몇 달의 실제 결과를 나란히 놓습니다.", "The first stage is goals and results. Put the goals the project set for this team (schedule adherence, quality, volume) next to the actual results of the last few months."), flow, ["goals"], null),
     step(tx("둘째 단계는 다른 팀과 비교입니다. 같은 프로젝트의 다른 팀과 비교하면, 우리 팀만의 문제인지 프로젝트 전체의 문제인지 구분됩니다.", "The second stage is comparing with other teams. Comparing with other teams on the same project shows whether a problem is just yours or the whole project's."), flow, ["compare"], null),
     step(tx("비교는 순위를 매기기 위한 것이 아닙니다. 다른 팀이 잘하는 방식에서 배울 점을 찾기 위해서입니다.", "Comparing isn't for ranking. It's for finding what you can learn from how other teams do well."), flow, ["compare"], null),
-    step(tx("셋째 단계는 강점과 약점입니다. 예를 들어 \"채팅 품질은 프로젝트 1위(예시), 스케줄 준수율은 목표 미달\"처럼 구체적으로 적습니다.", "The third stage is strengths and gaps. Write them specifically, for example \"chat quality first in the project (Example), schedule adherence below target.\""), flow, ["strengths"], null),
+    step(tx("셋째 단계는 강점과 약점입니다. 예를 들어 \"채팅 품질은 프로젝트 1위(예시), 스케줄 준수율은 목표 미달\"처럼 구체적으로 적습니다.", "The third stage is strengths and gaps. Write them specifically, for example \"chat quality first in the project (example), schedule adherence below target.\""), flow, ["strengths"], null),
     step(tx("원인을 함께 봅니다. 직무전문가 하린의 스크러빙과 고객의 소리(VOC) 기록에서 고객 불만의 주제를, QA 도현의 기록에서 팀 공통 감점 항목을 확인합니다.", "Look at the causes too. Check customer complaint topics in Harin's scrubbing and VOC records, and team-wide point losses in Dohyun's QA records."), flow, ["strengths"], null),
     step(tx("팀이 바꿀 수 있는 것과 바꿀 수 없는 것을 나눕니다. 정책이나 시스템 때문이라면 팀의 약점이 아니라 위로 올려야 할 문제입니다.", "Separate what the team can change from what it can't. If the cause is a policy or a system, it isn't the team's weakness but an issue to raise."), flow, ["strengths"], null),
-    step(tx("넷째 단계는 한 장 요약입니다. 팀의 목표, 결과, 강점, 약점, 원인을 한 장에 정리합니다. 이 요약을 들고 레슨 7에서 부매니저를 만납니다.", "The fourth stage is the one-page summary. Put the team's goals, results, strengths, gaps and causes on one page. You take this summary to your assistant manager in lesson 7."), flow, ["summary"], null),
+    step(tx("넷째 단계는 한 장 요약입니다. 팀의 목표, 결과, 강점, 약점, 원인을 한 장에 정리합니다. 이 요약을 들고 레슨 7에서 부매니저를 만납니다.", "The fourth stage is the one-page summary. Put the team's goals, results, strengths, gaps and causes on one page. You take this summary to your AM in lesson 7."), flow, ["summary"], null),
   ],
   checkpoint: [
     {
@@ -52,7 +52,7 @@ export default {
       options: [
         option("a", tx("팀원별 순위표", "A ranking of team members"), tx("순위는 누가 낮은지만 보여 줄 뿐, 팀이 무엇을 해 왔는지는 알려 주지 않습니다.", "A ranking shows only who is lowest, not what the team has done.")),
         option("b", tx("목표와 결과, 강점과 약점, 그리고 원인", "Goals and results, strengths and gaps, and their causes")),
-        option("c", tx("빠짐없이 모은 지난 6개월(예시)의 모든 지표 원본", "Raw data for every metric over the last 6 months (Example), with nothing left out"), tx("원본만 있으면 읽는 사람이 무엇이 중요한지 다시 찾아야 합니다.", "With only raw data, readers have to work out again what matters.")),
+        option("c", tx("빠짐없이 모은 지난 6개월(예시)의 모든 지표 원본", "Raw data for every metric over the last 6 months (example), with nothing left out"), tx("원본만 있으면 읽는 사람이 무엇이 중요한지 다시 찾아야 합니다.", "With only raw data, readers have to work out again what matters.")),
       ],
       answer: "b",
       explanation: tx("요약은 목표 대비 결과와 그 이유를 한눈에 보여 줘야 합니다.", "A summary should show results against goals, and why, at a glance."),

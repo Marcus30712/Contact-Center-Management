@@ -37,16 +37,16 @@
 
 | 위치 | 한국어 |
 |---|---|
-| 팀장 배지 이름 | 팀장 과정 완주 |
+| 팀장 배지 이름 | 팀장 복습 퀴즈 통과 |
 | 팀장 배지 조건 | 팀장 복습 퀴즈 통과 (6문제 중 5개 이상) |
-| 직무전문가 배지 이름 | 직무전문가 과정 완주 |
+| 직무전문가 배지 이름 | 직무전문가 복습 퀴즈 통과 |
 | 직무전문가 배지 조건 | 직무전문가 복습 퀴즈 통과 (6문제 중 5개 이상) |
 
 ## 3. 개인정보처리방침 변경
 
 | 키 | 한국어 | English |
 |---|---|---|
-| s2.item3 | 오늘의 연습 기록(연습한 날짜, 푼 문제와 카드)과 배지, 복습 퀴즈 결과 | Today's Practice records (days practised, questions and cards), badges and review quiz results |
+| s2.item3 | 오늘의 연습 기록(연습한 날짜, 푼 문제와 카드)과 배지, 복습 퀴즈 결과 | Today's Practice records (days practiced, questions and cards), badges and review quiz results |
 
 ---
 

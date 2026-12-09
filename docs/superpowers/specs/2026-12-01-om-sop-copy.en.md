@@ -2,14 +2,14 @@
 
 Written: 2026-12-01 · Status: built on the user's instruction (2026-12-01, review after completion) · Korean: `2026-12-01-om-sop-copy-ko.md`
 
-Same sections and order as the Korean file. US English. "OM" is the operation manager; the Korean 매니저.
+Same sections and order as the Korean file. US English. "OM" is the operations manager; the Korean 매니저.
 
 ## 1. Course screen
 
 | Place | English |
 |---|---|
 | Course title | OM SOP Library |
-| Course intro | Learn the eight standard procedures an operation manager repeats every week, month and quarter, in order. See the path from receiving the numbers to deciding and putting it on record with the client and the company. |
+| Course intro | Learn the eight standard procedures an operations manager repeats every week, month and quarter, in order. See the path from receiving the numbers to deciding and putting it on record with the client and the company. |
 | Home card | From the monthly P&L check to the succession check: the eight standard procedures an OM follows. |
 | Figures note | Times, deadlines and counts with numbers are examples; each center and contract sets its own values. |
 | Lesson screen | All SOPs · OM checkpoint · Up next · Next SOP · Back to the list · Done |
@@ -30,11 +30,11 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 스텝:
 
 1. This procedure exists to compare the project's P&L with the plan every month, and report the cause of each gap and the action to the company.
-2. The first stage is getting the report. By a set day each month (Example: business day 5), Minseok gets last month's P&L report from Finance. Revenue, people cost, overtime, hiring and training cost and penalties sit next to the plan.
-3. The second stage is reading the gaps. He marks every line where plan and actual differ by more than a set threshold (Example: 5%). Next to each he puts operating numbers such as attrition, overtime hours and unbilled hours, and writes the cause.
-4. The third stage is setting actions. Each cause gets a task, an owner and a date. Causes from operations are settled with Sujin, and causes from hiring or training with that department head.
+2. The first step is getting the report. By a set day each month (example: business day 5), Minseok gets last month's P&L report from Finance. Revenue, people cost, overtime, hiring and training cost and penalties sit next to the plan.
+3. The second step is reading the gaps. He marks every line where plan and actual differ by more than a set threshold (example: 5%). Next to each he puts operating numbers such as attrition, overtime hours and unbilled hours, and writes the cause.
+4. The third step is setting actions. Each cause gets a task, an owner and a date. Causes from operations are settled with Sujin, and causes from hiring or training with that department head.
 5. If overtime cost ran over plan last month, he doesn't write "reduce overtime" but first finds which market and which hours. Minseok agrees with WFM to fix the Japanese market's evening staffing in next month's schedule.
-6. The fourth stage is reporting upward. He puts the gaps, causes, actions and next month's projection on one page for his boss at the company. Anything tied to client billing has the evidence attached.
+6. The fourth step is reporting upward. He puts the gaps, causes, actions and next month's projection on one page for his boss at the company. Anything tied to client billing has the evidence attached.
 7. Next month's check starts with the results of last month's actions. A gap that lasts three months or more may mean the plan is wrong, so he asks for the plan to be revised.
 8. A word from Miso: One month I took the P&L report and just passed it on. By quarter end the gap had tripled. Write down the cause while the gap is small.
 
@@ -71,19 +71,19 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 스텝:
 
 1. This procedure exists to set next quarter's headcount and budget, get the company's approval and the client's agreement, and turn them into hiring and training dates.
-2. The first stage is getting the forecast. Eight weeks before the quarter starts (Example), Minseok gets next quarter's volume forecast from WFM. He gets the client's release and campaign dates in writing and passes them to WFM.
-3. The second stage is sizing the team. Forecast volume, average handle time, the service level target, Shrinkage and expected attrition give the people each market needs. The low-case and high-case headcounts are written down too.
-4. The third stage is getting approval. He turns the staffing plan into people cost and hiring and training cost, and asks the company to approve it. If it goes above the contracted headcount, he sends it to the client contact with the basis and agrees it in writing.
+2. The first step is getting the forecast. Eight weeks before the quarter starts (example), Minseok gets next quarter's volume forecast from WFM. He gets the client's release and campaign dates in writing and passes them to WFM.
+3. The second step is sizing the team. Forecast volume, average handle time, the service level target, Shrinkage and expected attrition give the people each market needs. The low-case and high-case headcounts are written down too.
+4. The third step is getting approval. He turns the staffing plan into people cost and hiring and training cost, and asks the company to approve it. If it goes above the contracted headcount, he sends it to the client contact with the basis and agrees it in writing.
 5. If the company wants to cut headcount for budget reasons, Minseok shows the service level and penalty expected with the smaller team. The decision is made after seeing the numbers.
-6. The fourth stage is fixing the dates. He passes the approved headcount to Talent Acquisition and Training and sets the hiring start, the training intakes and the Go Live date. The dates are shared with Sujin and the market TLs.
-7. During the quarter he compares actual volume and headcount with the plan every month. If they are off by more than a set threshold (Example: 10%), he revises the plan and tells the company and the client.
+6. The fourth step is fixing the dates. He passes the approved headcount to Talent Acquisition and Training & Development and sets the hiring start, the training intakes and the Go Live date. The dates are shared with Sujin and the market TLs.
+7. During the quarter he compares actual volume and headcount with the plan every month. If they are off by more than a set threshold (example: 10%), he revises the plan and tells the company and the client.
 8. A word from Miso: I once had headcount cut in a budget meeting and paid penalties all quarter. Don't bring only a headcount number; bring the service level that headcount will produce.
 
 체크포인트:
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | The company wants to cut next quarter's headcount by five (Example) for budget reasons. What does Minseok do? |
+| 1번 질문 | The company wants to cut next quarter's headcount by five (example) for budget reasons. What does Minseok do? |
 | 보기 a (오답) | Accept it as the company's decision and make it work on the floor. |
 | a 피드백 | Unless you show the impact, the company decides without knowing the penalty risk. |
 | 보기 b (오답) | Answer that it can't be cut because it was promised to the client. |
@@ -112,11 +112,11 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 스텝:
 
 1. This procedure exists to check the SLA metrics in the contract every week, find the risk of a miss early and tell the client first.
-2. The first stage is getting projections. Every Monday (Example) Minseok gets from Sujin each metric's month-to-date figure and month-end projection. The numbers must be worked out the same way the contract measures them.
-3. The second stage is flagging the risks. A metric is flagged when its month-end projection is below target or the margin is under a set threshold (Example: 2 points). For each risk he gets the cause and the current action from the market TL.
-4. The third stage is telling the client. A flagged metric is reported to the client contact within the week, with the cause, the action and the month-end projection. It goes in the weekly review if there is one, and by email if not.
+2. The first step is getting projections. Every Monday (example) Minseok gets from Sujin each metric's month-to-date figure and month-end projection. The numbers must be worked out the same way the contract measures them.
+3. The second step is flagging the risks. A metric is flagged when its month-end projection is below target or the margin is under a set threshold (example: 2 points). For each risk he gets the cause and the current action from the market TL.
+4. The third step is telling the client. A flagged metric is reported to the client contact within the week, with the cause, the action and the month-end projection. It goes in the weekly review if there is one, and by email if not.
 5. If Yuki says, "It'll recover next week," Minseok asks what will change to make it recover, and what the plan is if it doesn't. He sends the client the expected recovery together with that condition.
-6. The fourth stage is keeping the record. He writes the date, what was reported and the client's reply in the SLA log. For anything under an exclusion, such as a client system outage or volume above forecast, the date and numbers are recorded that day.
+6. The fourth step is keeping the record. He writes the date, what was reported and the client's reply in the SLA log. For anything under an exclusion, such as a client system outage or volume above forecast, the date and numbers are recorded that day.
 7. At month end the result is calculated as the contract says and matched with the client. A missed metric has its cause and recovery plan attached, and penalty and exclusion talks rest on this log.
 8. A word from Miso: An outage fell under an exclusion, but I hadn't recorded the numbers that day and couldn't prove it at month end. Record it the day it happens.
 
@@ -131,7 +131,7 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 | 보기 c (오답) | Run the Japanese market himself to make sure it recovers. |
 | c 피드백 | If the manager runs a market, other decisions stop. Ask for the condition and the plan, and let the TL do it. |
 | 해설 | Check what will change to bring recovery, and tell the client the expected recovery with its condition. |
-| 2번 질문 | A client system outage stopped contact handling for two hours (Example). When is it recorded? |
+| 2번 질문 | A client system outage stopped contact handling for two hours (example). When is it recorded? |
 | 보기 a (오답) | All together when the month-end result is calculated. |
 | a 피드백 | At month end exact times and numbers are hard to recover, and the exclusion may not be provable. |
 | 보기 b (오답) | When the client asks about it, by looking it up then. |
@@ -153,11 +153,11 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 스텝:
 
 1. This procedure exists to prepare, present and close out the weekly, monthly and quarterly business reviews in the same order. Preparing the material continues from the AM SOP.
-2. The first stage is checking the material. Two days before the review (Example), Minseok gets the material from Sujin. He checks that the numbers match the client's, that the results of past actions are on the first slide, and that bad numbers carry a cause and an action.
-3. The second stage is sharing ahead. One day before the review (Example), he sends the material and the agenda to the client contact. Surprising news is told in advance so the review is not where they first hear it.
-4. The third stage is presenting and noting. Minseok presents, and market TLs answer detailed market questions. Sujin writes down decisions, actions and questions nobody could answer in the room.
+2. The first step is checking the material. Two days before the review (example), Minseok gets the material from Sujin. He checks that the numbers match the client's, that the results of past actions are on the first slide, and that bad numbers carry a cause and an action.
+3. The second step is sharing ahead. One day before the review (example), he sends the material and the agenda to the client contact. Surprising news is told in advance so the review is not where they first hear it.
+4. The third step is presenting and noting. Minseok presents, and market TLs answer detailed market questions. Sujin writes down decisions, actions and questions nobody could answer in the room.
 5. If the client asks about chat satisfaction in the Japanese market and Yuki doesn't know the number either, Minseok doesn't guess and gives a date for the answer. Sujin notes the question with an owner and a date.
-6. The fourth stage is following up. The day the review ends, he sends the client the decisions, actions, owners and dates. Open questions are answered by email or chat by the promised date.
+6. The fourth step is following up. The day the review ends, he sends the client the decisions, actions, owners and dates. Open questions are answered by email or chat by the promised date.
 7. The action list is kept in one place and becomes the first slide of the next review. The quarterly review also includes last quarter's completion rate and any change that affects the contract.
 8. A word from Miso: I once raised bad news for the first time in the review, and we spent the whole hour on it. Had I told them the day before, we would have spent that hour on the fix.
 
@@ -194,11 +194,11 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 스텝:
 
 1. This procedure exists to agree in writing, before starting, whenever the scope of service, operating hours, headcount or metric targets change.
-2. The first stage is writing it down. When the client contact asks by voice or chat, Minseok writes what is to change, from when and for how long, and has the client confirm it. Changes we need ourselves use the same form.
-3. The second stage is working out the impact. With WFM he works out the people and lead time needed, and with Finance the cost and the billing amount. He also checks whether SLA metrics and targets change.
-4. The third stage is internal review. When money and contract wording are involved, he passes it to the company's sales and legal contacts for review. Minseok states clearly the start date and conditions operations can meet.
+2. The first step is writing it down. When the client contact asks by voice or chat, Minseok writes what is to change, from when and for how long, and has the client confirm it. Changes we need ourselves use the same form.
+3. The second step is working out the impact. With WFM he works out the people and lead time needed, and with Finance the cost and the billing amount. He also checks whether SLA metrics and targets change.
+4. The third step is internal review. When money and contract wording are involved, he passes it to the company's sales and legal contacts for review. Minseok states clearly the start date and conditions operations can meet.
 5. If the client says, "It's urgent, so let's start first and do the paperwork later," Minseok says what can be prepared now to meet the start date and sets a deadline for the written agreement. He doesn't move people without a document.
-6. The fourth stage is agreeing and starting. A change request signed by both sides, or confirmed by email, goes on record and then takes effect. The change goes out to every market as an instruction through Sujin.
+6. The fourth step is agreeing and starting. A change request signed by both sides, or confirmed by email, goes on record and then takes effect. The change goes out to every market as an instruction through Sujin.
 7. For the first month afterwards, the metrics and cost of the changed scope are watched separately. If they differ from the estimate, he matches them again with the client at the next review.
 8. A word from Miso: With good intentions I once extended operating hours without a document, and couldn't bill three months of people cost. The more urgent it is, the more you need a one-page agreement first.
 
@@ -235,11 +235,11 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 스텝:
 
 1. This procedure exists so that in a crisis the manager tells the client and the company within a set time, leads the response and finishes with a final report. The response on the floor continues from large-scale issue response in the TL SOP.
-2. The first stage is declaring it. On a report from Sujin or a market TL, Minseok checks it against the set threshold (Example: wait time three times the usual) and declares a crisis. He opens a response chat room and writes down who owns what.
-3. The second stage is the first report. Within 30 minutes of declaring (Example), he sends the client contact and the company the situation, the impact, the action and the time of the next report. If the cause is unknown, he writes that it is unknown.
-4. The third stage is regular reports. Every hour (Example), or whenever things change, he sends an update in the same format. Decisions involving cost or what customers are told, such as overtime, moving people and a temporary script, are made and recorded by Minseok.
-5. If Taeo is using a different temporary script in the US market alone, Minseok has him switch to the one wording agreed with Training and Quality. Where a market really must differ, he writes down the reason and approves it.
-6. The fourth stage is the final report. Within five days of the end (Example), he submits a report on the cause, the response, the result and the steps to prevent it, with the evidence for SLA exclusion talks attached.
+2. The first step is declaring it. On a report from Sujin or a market TL, Minseok checks it against the set threshold (example: wait time three times the usual) and declares a crisis. He opens a response chat room and writes down who owns what.
+3. The second step is the first report. Within 30 minutes of declaring (example), he sends the client contact and the company the situation, the impact, the action and the time of the next report. If the cause is unknown, he writes that it is unknown.
+4. The third step is regular reports. Every hour (example), or whenever things change, he sends an update in the same format. Decisions involving cost or what customers are told, such as overtime, moving people and a temporary script, are made and recorded by Minseok.
+5. If Taeo is using a different temporary script in the US market alone, Minseok has him switch to the one wording agreed with Training & Development. Where a market really must differ, he writes down the reason and approves it.
+6. The fourth step is the final report. Within five days of the end (example), he submits a report on the cause, the response, the result and the steps to prevent it, with the evidence for SLA exclusion talks attached.
 7. After the report he holds a look-back with every team, and sets an owner and a date for writing the fixes into the SOP.
 8. A word from Miso: One line promising the time of the next report reassured the client more than anything. Even with nothing new, send it at the promised time.
 
@@ -270,17 +270,17 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 | 제목 | Regular Department Meeting |
 | 짧은 이름 | Dept. meeting |
 | 부제 | Look at one table, and follow the actions on one sheet to the end. |
-| 누가 | Manager ↔ Heads of TA, Training, WFM, Quality and HR |
+| 누가 | Manager ↔ Heads of TA, T&D, WFM and HR |
 | 노드 | Send the agenda · Read one table · Set actions · Follow actions |
 
 스텝:
 
-1. This procedure exists to meet the heads of Talent Acquisition, Training, WFM, Quality and HR regularly, look at the same numbers and follow actions to the end.
-2. The first stage is sending the agenda. Two days before the meeting (Example), Minseok sends the agenda and the numbers. Anything other departments must prepare for, like next quarter's staffing plan or a new client request, is shared the day he learns of it.
-3. The second stage is reading one table. Hiring progress, training pass rates, forecast accuracy, quality trends and attrition are put in one table. Each department explains its numbers, and together they find where they clash.
-4. The third stage is setting actions. Each problem gets a task, an owning department and a date on the action sheet. An action that spans two departments has one lead owner.
-5. If training pass rates fall and Talent Acquisition blames Training while Training blames hiring, Minseok suggests putting the hiring scores and training scores of those who failed side by side. He starts from the numbers, not from blame.
-6. The fourth stage is following actions. The next meeting starts with last time's actions on the sheet. An action put off more than twice has the blocker written down, and if departments can't settle it, it goes to the company with the evidence.
+1. This procedure exists to meet the heads of Talent Acquisition, Training & Development (training and quality), WFM and HR regularly, look at the same numbers and follow actions to the end.
+2. The first step is sending the agenda. Two days before the meeting (example), Minseok sends the agenda and the numbers. Anything other departments must prepare for, like next quarter's staffing plan or a new client request, is shared the day he learns of it.
+3. The second step is reading one table. Hiring progress, training pass rates, forecast accuracy, quality trends and attrition are put in one table. Each department explains its numbers, and together they find where they clash.
+4. The third step is setting actions. Each problem gets a task, an owning department and a date on the action sheet. An action that spans two departments has one lead owner.
+5. If training pass rates fall and Talent Acquisition blames Training & Development while Training & Development blames hiring, Minseok suggests putting the hiring scores and training scores of those who failed side by side. He starts from the numbers, not from blame.
+6. The fourth step is following actions. The next meeting starts with last time's actions on the sheet. An action put off more than twice has the blocker written down, and if departments can't settle it, it goes to the company with the evidence.
 7. The meeting notes go to everyone who attended that day, and decisions that affect operations also go to Sujin and the market TLs.
 8. A word from Miso: When I held department meetings only when there was a problem, every one became a fight. Looking at the same table together when nothing was wrong turned out to be the best teamwork.
 
@@ -288,8 +288,8 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | Talent Acquisition and Training blame each other for a drop in training pass rates. What does Minseok do? |
-| 보기 a (오답) | Pass rate is a training metric, so ask Training to improve it. |
+| 1번 질문 | Talent Acquisition and Training & Development blame each other for a drop in training pass rates. What does Minseok do? |
+| 보기 a (오답) | Pass rate is a training metric, so ask Training & Development to improve it. |
 | a 피드백 | Putting it on one side misses the real cause and makes the next joint effort harder. |
 | 보기 b (오답) | Have each department find the cause separately and bring it next time. |
 | b 피드백 | Working apart, each brings the answer that suits it. They need to look at the same data together. |
@@ -316,12 +316,12 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 
 스텝:
 
-1. This procedure exists to hold 1:1s with the assistant manager and TLs on a set rhythm, and update the succession chart for each seat every quarter.
-2. The first stage is preparing. Minseok books 1:1s ahead, weekly with Sujin and monthly with the market TLs (Example). He reads the actions in the last notes and the topics the person sent in advance before going in.
-3. The second stage is holding the 1:1. He lets the other person speak first and asks where they are stuck, what they want to learn and what they would like to take on next. Numbers are checked in the weekly meeting, not here.
-4. The third stage is notes and actions. What was agreed and each side's actions are written that day and kept where both can see them. Work that is handed over is written with the decisions the person may make in his place.
+1. This procedure exists to hold 1:1s with the AM and TLs on a set rhythm, and update the succession chart for each seat every quarter.
+2. The first step is preparing. Minseok books 1:1s ahead, weekly with Sujin and monthly with the market TLs (example). He reads the actions in the last notes and the topics the person sent in advance before going in.
+3. The second step is holding the 1:1. He lets the other person speak first and asks where they are stuck, what they want to learn and what they would like to take on next. Numbers are checked in the weekly meeting, not here.
+4. The third step is notes and actions. What was agreed and each side's actions are written that day and kept where both can see them. Work that is handed over is written with the decisions the person may make in his place.
 5. If Taeo says he would like to try work in another market, Minseok has him prepare next month's review material with Sujin. He promises no promotion, and says in advance what he will be looking for in this work.
-6. The fourth stage is updating the chart. Every quarter he writes again, for the manager, assistant manager and TL seats, who could take each now and who could within a year or two. For an empty box he writes a plan for whom to develop and how, and shares it with his boss at the company.
+6. The fourth step is updating the chart. Every quarter he writes again, for the manager, AM and TL seats, who could take each now and who could within a year or two. For an empty box he writes a plan for whom to develop and how, and shares it with his boss at the company.
 7. The succession chart is not shown to people as it stands. But what each person still needs to show is said clearly in the 1:1.
 8. A word from Miso: In busy weeks the 1:1 was the first thing I moved. Then I first learned my most trusted TL was leaving from the resignation letter. The 1:1 is the first appointment to keep.
 
@@ -336,7 +336,7 @@ Same sections and order as the Korean file. US English. "OM" is the operation ma
 | 보기 c (오답) | Use the slot to go through the review material instead. |
 | c 피드백 | Numbers and material are checked elsewhere. The 1:1 is time to hear that person. |
 | 해설 | The 1:1 is the first appointment to keep. If busy, shorten it, but don't skip it. |
-| 2번 질문 | Updating the succession chart shows nobody who could take the assistant manager seat within a year or two. What does he do? |
+| 2번 질문 | Updating the succession chart shows nobody who could take the AM seat within a year or two. What does he do? |
 | 보기 a (오답) | Leave it empty and plan to hire from outside when the seat opens. |
 | a 피드백 | Hiring from outside takes time, and learning the project takes months more. Developing people comes first. |
 | 보기 b (정답) | Write a plan for whom to develop and how, and share it upward. |

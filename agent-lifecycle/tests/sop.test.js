@@ -391,11 +391,12 @@ test('the English of the new SOP and the coaching additions is the approved Engl
   assert.equal(byId('coaching').checkpoint[2].prompt.en, "Jimin's AHT is longer than the team average. What is the right way to prepare for coaching?");
 });
 
-test('the new English calls 부매니저 an assistant manager, as the glossary and the Codex do', () => {
+// Sentences say "AM" since the 2026-12-09 copy audit; the full name stays in titles and the glossary.
+test('the new English calls 부매니저 an AM, never a senior manager', () => {
   const text = lessonText(byId('transition'), 'en') + byId('coaching').steps.at(-1).caption.en;
   assert.ok(!/senior manager/i.test(text), 'no "senior manager"');
-  assert.ok(/assistant manager/i.test(text));
-  assert.ok(/assistant manager/i.test(byId('transition').roles.en));
+  assert.ok(/\bAM\b/.test(text));
+  assert.ok(/\bAM\b/.test(byId('transition').roles.en));
 });
 
 test('Haeun\'s badge appears where the lesson talks about her, and nowhere else', () => {

@@ -28,7 +28,7 @@ export default {
   steps: [
     step(tx('마지막 단계에는 두 갈래가 있습니다. 상담사로서의 경력을 넓히는 길과, 잘 마무리하고 떠나는 길입니다.', 'The last stage has two branches. One is growing a career that started as an agent, and the other is leaving on good terms.'),
       ['agent'], ['agent'], 'agent'),
-    step(tx('먼저 경력 경로입니다. 상담 업무에서 QA(품질 평가 담당), 트레이너, WFM(인력 관리)으로 직무를 바꾸거나, 직무전문가를 거쳐 팀장으로 승진할 기회를 줍니다.', 'Start with career paths. Agents get the chance to move into roles such as QA (quality analyst), trainer, or WFM (workforce management), or to be promoted through SME to TL.'),
+    step(tx('먼저 경력 경로입니다. 상담 업무에서 QA(품질전문가), 트레이너, WFM(인력 관리)으로 직무를 바꾸거나, 직무전문가를 거쳐 팀장으로 승진할 기회를 줍니다.', 'Start with career paths. Agents get the chance to move into roles such as QA (quality analyst), trainer, or WFM (workforce management), or to be promoted through SME to TL.'),
       paths, ['qa', 'trainer', 'lead', 'wfm'], 'agent'),
     step(tx('이런 길이 있다는 것을 상담사가 스스로 알기는 어렵습니다. 경로를 보여 주고 연결해 주는 것이 팀장의 몫입니다.', 'Agents rarely find out on their own that these paths exist. Showing the paths and making the connection is the TL’s part.'),
       paths, ['agent'], 'agent'),

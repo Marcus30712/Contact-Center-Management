@@ -36,7 +36,7 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 5. The third step is approving or handling. Approve it if it's in scope; if the agent is stuck, take the case over and handle the customer yourself. When you take over, first tell the customer you already know what happened so far.
 6. The fourth step is handing it to the TL. Requests outside your scope or outside policy go to the TL. Meanwhile, ask Jimin to tell the customer about the wait.
 7. The fifth step is keeping a record. Whether you approved it or passed it on, write the decision and the reason in the ticket and in the approval log. When the same request comes again, anyone can judge it by the same rule.
-8. If an answer will take time, say first when you will answer (Example: within 5 minutes). While the agent waits, the customer is waiting too.
+8. If an answer will take time, say first when you will answer (example: within 5 minutes). While the agent waits, the customer is waiting too.
 
 체크포인트:
 
@@ -71,7 +71,7 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 스텝:
 
 1. This procedure exists to reread closed and backlogged tickets, find the real cause, and send it where it can be fixed. It is the part of the TL's scrubbing SOP that the SME does every day.
-2. The first step is picking tickets. Pick them in the order DSAT, CSAT, then unresolved. Review 3 to 4 a day (Example), steadily.
+2. The first step is picking tickets. Pick them in the order DSAT, CSAT, then unresolved. Review 3 to 4 a day (example), steadily.
 3. The second step is root cause analysis. Find what the customer first wanted, what the agent did, and where the result went wrong, and sum it up in a sentence or two.
 4. Follow the cause to the end by asking "why" a few times. Don't stop at "the explanation was wrong"; check why it was wrong, whether there was no document, or whether the document was out of date.
 5. The third step is L1/L2 classification. L1 sorts by where the cause lies (Product, Process, Support, Customer, Others), and L2 by whether the BPO can control it. These are the same rules as the TL's scrubbing SOP.
@@ -111,10 +111,10 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 스텝:
 
 1. This procedure exists to sum up each agent's repeated behaviors seen in scrubbing, so the TL can decide right away whom to coach on what.
-2. Sujin, the TL, gets this summary every Friday (Example) and plans the next week's coaching.
+2. Sujin, the TL, gets this summary every Friday (example) and plans the next week's coaching.
 3. The first step is gathering. From the causes you logged in the scrubbing sheet this week, gather those that came from agents' behavior, by agent.
-4. The second step is finding repeats. Only a behavior seen twice or more (Example) counts as a trend. Once is a mistake; a repeat is a behavior to coach.
-5. The third step is writing one line each. Note the person, the behavior, how often, and the ticket numbers. For example, write "Jimin: missed the step after identity verification in 3 refund contacts (Example)."
+4. The second step is finding repeats. Only a behavior seen twice or more (example) counts as a trend. Once is a mistake; a repeat is a behavior to coach.
+5. The third step is writing one line each. Note the person, the behavior, how often, and the ticket numbers. For example, write "Jimin: missed the step after identity verification in 3 refund contacts (example)."
 6. Write behaviors, not personality or attitude. Don't score or rank; include only what coaching can change.
 7. The fourth step is reporting. Send it to Sujin on the agreed day. If several people show the same behavior, group it separately and suggest it as a huddle topic.
 8. If Junho keeps helping other agents well, write that down too. The summary tells the TL not only what to fix but also whom to praise and grow.
@@ -195,7 +195,7 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 2. In the afternoon, the client sent a notice changing the refund period. It takes effect tomorrow.
 3. The first step is understanding it. Check what changes, from when, and for whom. Before the huddle, ask Sujin, or the client contact through the agreed channel, about anything unclear.
 4. The second step is preparing the wording. Sum up the change in three lines or fewer, and write what agents should say to customers and answers to likely questions.
-5. The third step is running the huddle. In a short huddle before the shift (Example: 5 minutes), share the change, the wording and when it takes effect. Leave the same content in writing for agents on other shifts.
+5. The third step is running the huddle. In a short huddle before the shift (example: 5 minutes), share the change, the wording and when it takes effect. Leave the same content in writing for agents on other shifts.
 6. Note any question you can't answer on the spot, and answer it once you've checked. If you guess, the whole team will explain it wrong.
 7. The fourth step is following up. Post the questions and answers from the huddle in the team chat, and ask for the knowledge base to be updated.
 8. On the first day it applies, check tickets about the changed policy first in scrubbing. If something was explained wrong, tell the team again right away.
@@ -266,7 +266,7 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 |---|---|
 | 제목 | VOC Reporting |
 | 짧은 이름 | VOC |
-| 부제 | Organize the customer voice agents can't act on, so the client can use it. |
+| 부제 | Organize the customer feedback that agents can't act on, so the client can use it. |
 | 누가 | SME → TL → Client |
 | 노드 | Gather · Group and count · Write the report · Send and track |
 
@@ -276,7 +276,7 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 2. The first step is gathering. Put causes classified as uncontrollable in scrubbing, escalations, and customer comments passed on by agents in one place.
 3. The second step is grouping and counting. Group by topic, and count how many came in over the period. Attach one or two of the customers' actual words as they were.
 4. The third step is writing the report. For each topic, write the count, how it affects customers, a typical case, and a suggestion.
-5. For example, write "No text alert for delivery delays: 40 a week (Example), leads to repeat contacts, suggest a text when dispatch is delayed." What a customer told Jimin can be the typical case.
+5. For example, write "No text alert for delivery delays: 40 a week (example), leads to repeat contacts, suggest a text when dispatch is delayed." What a customer told Jimin can be the typical case.
 6. Leave customers' personal data and agents' names out of the report. The client should see the problem, not the people.
 7. The fourth step is sending and tracking. The report goes to the client through Sujin. Keep a list of topics sent, and check in the next report whether they changed.
 8. When the client fixes something, tell the team too. Agents gather the customer's voice better when they know what they heard changed something.
@@ -288,7 +288,7 @@ Same sections and order as the Korean file. US English. Terms follow the team le
 | 1번 질문 | This week many customers said "the password reset email never arrives." Which fits as a report item? |
 | 보기 a (오답) | "Very many complaints about password resets; customers are very angry; please act quickly" |
 | a 피드백 | Without counts, cases and a suggestion, the client can't tell how big the problem is or what to fix. |
-| 보기 b (정답) | "Reset email not received: 25 a week (Example), 2 cases, suggest checking for send delays" |
+| 보기 b (정답) | "Reset email not received: 25 a week (example), 2 cases, suggest checking for send delays" |
 | 보기 c (오답) | "The full list of related contacts Jimin took this week (with customer names and contact details)" |
 | c 피드백 | Agent names and a raw list are hard for the client to use, and it hands over personal data such as customer names and contact details. |
 | 해설 | Write VOC as topic, count, typical case and suggestion. |

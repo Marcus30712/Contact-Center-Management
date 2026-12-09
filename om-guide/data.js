@@ -43,7 +43,7 @@ export const OM_GROUPS = [
         "then": {
           "title": {
             "ko": "Codex 원페이저 ④ 매니저의 하루",
-            "en": "Codex one-pager ④ An operation manager's day"
+            "en": "Codex one-pager ④ An operations manager's day"
           },
           "href": "../codex/#daily-om"
         }
@@ -85,7 +85,7 @@ export const OM_GROUPS = [
         "then": {
           "title": {
             "ko": "매니저 첫걸음 레슨 8 · 부매니저·팀장 육성과 승계",
-            "en": "OM First Steps lesson 8 · Developing Your AM and Team Leaders"
+            "en": "OM First Steps lesson 8 · AM and Team Leader Development and Succession"
           },
           "href": "../om/#succession-0"
         }
@@ -403,7 +403,7 @@ export const OM_GROUPS = [
         "first": {
           "title": {
             "ko": "매니저 첫걸음 레슨 8 · 부매니저·팀장 육성과 승계",
-            "en": "OM First Steps lesson 8 · Developing Your AM and Team Leaders"
+            "en": "OM First Steps lesson 8 · AM and Team Leader Development and Succession"
           },
           "href": "../om/#succession-0"
         },

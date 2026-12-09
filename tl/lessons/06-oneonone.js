@@ -25,7 +25,7 @@ export default {
   },
   steps: [
     step(tx("이 레슨의 목적은 팀원 한 사람씩 짧은 첫 면담을 하고, 지금까지 파악한 것과 합쳐 각자를 어떻게 도울지 정하는 것입니다.", "This lesson is about holding a short first one-on-one with each team member and combining it with what you've learned to decide how to help each person."), flow, procedure, null),
-    step(tx("첫 단계는 첫 면담입니다. 팀원마다 15분(예시) 정도 1:1 시간을 잡습니다. 평가가 아니라 서로 알아 가는 자리라고 먼저 말합니다.", "The first stage is the first one-on-one. Set aside about 15 minutes (Example) with each person. Say first that this is a chance to get to know each other, not an evaluation."), flow, ["first"], null),
+    step(tx("첫 단계는 첫 면담입니다. 팀원마다 15분(예시) 정도 1:1 시간을 잡습니다. 평가가 아니라 서로 알아 가는 자리라고 먼저 말합니다.", "The first stage is the first one-on-one. Set aside about 15 minutes (example) with each person. Say first that this is a chance to get to know each other, not an evaluation."), flow, ["first"], null),
     step(tx("둘째 단계는 듣기입니다. 본인이 생각하는 강점, 어려운 점, 앞으로 해 보고 싶은 일을 묻습니다. 기록으로는 알 수 없는 것이 여기서 나옵니다.", "The second stage is listening. Ask about their strengths as they see them, what is hard, and what they would like to try. This is where you hear what the records can't tell you."), flow, ["hear"], null),
     step(tx("지민은 최근 집안 사정으로 야간 근무가 힘들다고 말합니다. CSAT가 떨어지기 시작한 시점과 겹칩니다. 숫자의 이유가 사람에게서 나옵니다.", "Jimin says that family matters have made night shifts hard lately. It lines up with when her CSAT started to drop. The reason behind the number comes from the person."), flow, ["hear"], null),
     step(tx("개인 사정은 필요한 만큼만 듣고, 지민의 허락 없이 다른 사람에게 말하지 않습니다. 근무 조정이 필요하면 정해진 절차로 진행합니다.", "Hear personal matters only as far as needed, and don't share them without Jimin's permission. If her shifts need changing, follow the agreed process."), flow, ["hear"], null),
@@ -57,5 +57,5 @@ export default {
       explanation: tx("개인 사정은 지키고, 필요한 조치는 절차대로 합니다.", "Protect personal matters, and take any needed action through the process."),
     },
   ],
-  connection: { to: "direction", text: tx("한 사람씩 도울 방법을 정했습니다. 마지막은 이 모든 것을 들고 부매니저를 만나 팀 전체의 방향을 정하는 일입니다.", "You've decided how to help each person. Last, take all of this to your assistant manager and set the direction for the whole team.") },
+  connection: { to: "direction", text: tx("한 사람씩 도울 방법을 정했습니다. 마지막은 이 모든 것을 들고 부매니저를 만나 팀 전체의 방향을 정하는 일입니다.", "You've decided how to help each person. Last, take all of this to your AM and set the direction for the whole team.") },
 };

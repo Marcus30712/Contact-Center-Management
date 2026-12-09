@@ -12,7 +12,7 @@
   | sme | 직무전문가 / SME | Subject Matter Expert / SME |
   | tl | 팀장 / TL | Team Leader / TL |
   | am | 부매니저 / AM | Assistant Manager / AM |
-  | om | 매니저 / OM | Operation Manager / OM |
+  | om | 매니저 / OM | Operations Manager / OM |
 
 - **B안:** 한국어 문구의 직급 약칭은 본문과 제목 모두 한글로 바꿉니다.
   - SME → 직무전문가

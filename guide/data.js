@@ -186,7 +186,7 @@ export const GROUPS = [
         "then": {
           "title": {
             "ko": "라이프사이클 레슨 2 · 온보딩 및 기본 교육",
-            "en": "Lifecycle lesson 2 · Onboarding and Initial Training"
+            "en": "Lifecycle lesson 2 · Onboarding and Basic Training"
           },
           "href": "../agent-lifecycle/#onboarding-0"
         }
@@ -216,7 +216,7 @@ export const GROUPS = [
         "id": "s8",
         "text": {
           "ko": "채용 면접관으로 들어가게 됐다",
-          "en": "You have been asked to sit in on hiring interviews"
+          "en": "You have been asked to join a hiring interview panel"
         },
         "first": {
           "title": {

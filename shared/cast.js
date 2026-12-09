@@ -207,7 +207,7 @@ export const KEEP_NAMES = [
   '지민은 이제 정식 상담사입니다', 'Jimin is now a regular agent',
   '지민은 2년째 일하는 상담사입니다', 'Jimin has been an agent for two years',
   '그중 한 명이 태오입니다', 'one of them is Taeo', '태오는 이번 주부터 미국 마켓 팀장입니다', "Taeo is the US market's TL from this week", '태오가 팀장이 되었습니다', 'Taeo is now a TL', '태오가 팀장이 된 지', 'Taeo has been a TL for over a year',
-  '수진 팀장이 부매니저로 승진해', 'has been promoted to assistant manager in his place', '매니저가 된 지 석 달', "Three months into Minseok's time as manager",
+  '수진 팀장이 부매니저로 승진해', 'has been promoted to AM in his place', '매니저가 된 지 석 달', "Three months into Minseok's time as manager",
 ];
 
 // "QA" naming the people who score quality (no name given) is a pill too:
