@@ -170,29 +170,23 @@ function mount() {
 }
 
 // A returning visitor first sees the page saved on their device, while the new
-// version downloads behind it. When the new version takes over, reload once so
-// they do not keep looking at the old page. Not on a first visit (nothing old is
-// showing), not after they have started using the page (a reload would lose
-// what they typed), and at most once per tab.
-const UPDATE_FLAG = 'cx-replay:update-reload';
-export function watchForUpdate({ container, doc, session, reload }) {
+// version downloads behind it. When the new version takes over, reload so they
+// do not keep looking at the old page. Not on a first visit (nothing old is
+// showing) and not after they have started using the page (a reload would lose
+// what they typed). After the reload the new version is already in charge, so
+// this cannot loop, and nothing needs to be remembered on the device.
+export function watchForUpdate({ container, doc, reload }) {
   if (!container?.controller) return;
   let used = false;
   for (const type of ['pointerdown', 'keydown', 'input']) {
     doc.addEventListener(type, () => { used = true; }, { capture: true, passive: true });
   }
-  container.addEventListener('controllerchange', () => {
-    let done = true;
-    try { done = Boolean(session.getItem(UPDATE_FLAG)); } catch { /* no storage: do not risk a reload loop */ }
-    if (used || done) return;
-    try { session.setItem(UPDATE_FLAG, '1'); } catch { return; }
-    reload();
-  });
+  container.addEventListener('controllerchange', () => { if (!used) reload(); });
 }
 
 function registerOffline() {
   if (!('serviceWorker' in navigator)) return;
-  watchForUpdate({ container: navigator.serviceWorker, doc: document, session: (() => { try { return window.sessionStorage; } catch { return null; } })(), reload: () => window.location.reload() });
+  watchForUpdate({ container: navigator.serviceWorker, doc: document, reload: () => window.location.reload() });
   const rootUrl = new URL('../', import.meta.url);
   navigator.serviceWorker.register(new URL('sw.js', rootUrl), { scope: rootUrl.pathname }).catch(() => {
     // Offline use just won't be available (private mode, blocked storage).

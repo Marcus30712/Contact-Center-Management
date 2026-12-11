@@ -117,25 +117,23 @@ test('the menu\'s Guide follows the role', () => {
 });
 
 // A new version arrives while an old saved page is on screen (LOG 130).
-function updateRig({ controller = {}, flag = null } = {}) {
+function updateRig({ controller = {} } = {}) {
   const container = new EventTarget(); container.controller = controller;
   const doc = new EventTarget();
-  const store = new Map(flag ? [['cx-replay:update-reload', flag]] : []);
-  const session = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   let reloads = 0;
-  return { container, doc, session, reload: () => { reloads += 1; }, count: () => reloads };
+  return { container, doc, reload: () => { reloads += 1; }, count: () => reloads };
 }
 
-test('new version: a returning visitor who has not touched the page gets one reload', async () => {
+test('new version: a returning visitor who has not touched the page gets a reload', async () => {
   const { watchForUpdate } = await import('../../shared/appbar.js');
   const rig = updateRig();
   watchForUpdate(rig);
-  rig.container.dispatchEvent(new Event('controllerchange'));
+  assert.equal(rig.count(), 0);
   rig.container.dispatchEvent(new Event('controllerchange'));
   assert.equal(rig.count(), 1);
 });
 
-test('new version: no reload on a first visit, after the visitor has started using the page, or twice in one tab', async () => {
+test('new version: no reload on a first visit or after the visitor has started using the page', async () => {
   const { watchForUpdate } = await import('../../shared/appbar.js');
   const first = updateRig({ controller: null });
   watchForUpdate(first);
@@ -148,8 +146,10 @@ test('new version: no reload on a first visit, after the visitor has started usi
     used.container.dispatchEvent(new Event('controllerchange'));
     assert.equal(used.count(), 0, type);
   }
-  const again = updateRig({ flag: '1' });
-  watchForUpdate(again);
-  again.container.dispatchEvent(new Event('controllerchange'));
-  assert.equal(again.count(), 0);
+});
+
+test('new version: the reload keeps nothing on the device', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../../shared/appbar.js', import.meta.url), 'utf8');
+  assert.ok(!/sessionStorage|UPDATE_FLAG/.test(src));
 });
