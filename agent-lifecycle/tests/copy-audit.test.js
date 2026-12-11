@@ -167,3 +167,28 @@ test('searching the glossary for the old spelling 얼랑 still finds Erlang C, w
   assert.equal(e.name.ko, '얼랭 C');
   assert.ok(!e.definition.ko.includes('얼랑'));
 });
+
+test('Hard Call Lab: the person the customer asks for is 상급자 / a supervisor throughout (2026-12-12)', () => {
+  const text = read('hard-call-lab/text.js');
+  assert.ok(!text.includes('책임자'), 'no 책임자');
+  assert.ok(!/someone in charge|\ba manager\b/.test(text), 'no "someone in charge" or "a manager"');
+  assert.equal((text.match(/상급자/g) ?? []).length, 7);
+  assert.equal((text.match(/supervisor/gi) ?? []).length, 7);
+});
+
+// English carries everything the Korean says in the three "AI 시대 응대" labs (2026-12-12).
+for (const [rel, text] of [
+  ['hard-call-lab/text.js', 'The item is tested the day after it is collected, and a faulty refund is made within 3 working days.'],
+  ['hard-call-lab/text.js', 'The earliest visit is tomorrow between 9 a.m. and 12 noon,'],
+  ['hard-call-lab/text.js', "It\\'s booked for tomorrow, 9 a.m. to 12 noon."],
+  ['hard-call-lab/index.html', 'the four hard calls left once AI takes the easy questions'],
+  ['ai-proxy-lab/text.js', 'then see the operating numbers of the procedure on the Team Leader screen.'],
+  ['ai-proxy-lab/index.html', 'and seeing its operating numbers.'],
+  ['ai-handoff-lab/index.html', 'what repeated explanations do to the operating numbers.'],
+  ['ai-handoff-lab/text.js', 'May I just have the new address?'],
+]) {
+  test(`${rel} says: ${text.slice(0, 48)}`, () => {
+    const body = read(rel);
+    assert.ok(body.includes(text) || body.includes(text.replace(/\\'/g, "'")), `${rel} is missing: ${text}`);
+  });
+}

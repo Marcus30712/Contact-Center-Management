@@ -114,7 +114,7 @@ export const HANDOFF_TEXT = {
           ), note.restartPhone),
           option('b', tx(
             `김하늘 고객님, 배송지 변경 건으로 연결되셨네요. 새 주소만 말씀해 주시겠어요?`,
-            `Hello Haneul Kim, I see this is about changing your delivery address. May I have the new address?`,
+            `Hello Haneul Kim, I see this is about changing your delivery address. May I just have the new address?`,
           ), tx(`이름과 건을 말해 이어받고, 남은 일만 물었습니다.`, `You took over by name and request, and asked only for what is left.`), true),
           option('c', tx(
             `김하늘 고객님, 배송지 변경은 처리해 드렸습니다. 더 도와드릴 일이 있으실까요?`,
