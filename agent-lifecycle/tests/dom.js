@@ -13,6 +13,13 @@ export function click(el) {
   el.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 }
 
+// Choose a language in the drop-down that renderLangToggle draws inside `root`.
+export function pickLang(root, code) {
+  const select = root.querySelector('select.lang-select');
+  select.value = code;
+  select.dispatchEvent(new window.Event('change', { bubbles: true }));
+}
+
 export function key(name) {
   document.dispatchEvent(new window.KeyboardEvent('keydown', { key: name, bubbles: true }));
 }

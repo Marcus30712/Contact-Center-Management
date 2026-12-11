@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setupDom, click } from './dom.js';
+import { setupDom, click, pickLang } from './dom.js';
 import { mountRecoveryLab } from '../../recovery-lab/lab.js';
 import { BROWSE } from '../../home/data.js';
 
@@ -54,7 +54,7 @@ test('hard-call count survives tab and language changes; leaving the tab stops t
   assert.equal(m.clock.running(), 0);
   m.go('#agent');
   assert.match(m.q('[data-hard-today]').textContent, /2건/);
-  click(m.lang.querySelector('[data-lang="en"]'));
+  pickLang(m.lang, 'en');
   assert.match(m.q('[data-hard-today]').textContent, /2/);
 });
 
