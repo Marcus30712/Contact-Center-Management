@@ -115,3 +115,41 @@ test('the menu\'s Guide follows the role', () => {
   const src = readFileSync(new URL('../../shared/appbar.js', import.meta.url), 'utf8');
   assert.match(src, /loadRole\(/, 'the page menu reads the saved role');
 });
+
+// A new version arrives while an old saved page is on screen (LOG 130).
+function updateRig({ controller = {}, flag = null } = {}) {
+  const container = new EventTarget(); container.controller = controller;
+  const doc = new EventTarget();
+  const store = new Map(flag ? [['cx-replay:update-reload', flag]] : []);
+  const session = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  let reloads = 0;
+  return { container, doc, session, reload: () => { reloads += 1; }, count: () => reloads };
+}
+
+test('new version: a returning visitor who has not touched the page gets one reload', async () => {
+  const { watchForUpdate } = await import('../../shared/appbar.js');
+  const rig = updateRig();
+  watchForUpdate(rig);
+  rig.container.dispatchEvent(new Event('controllerchange'));
+  rig.container.dispatchEvent(new Event('controllerchange'));
+  assert.equal(rig.count(), 1);
+});
+
+test('new version: no reload on a first visit, after the visitor has started using the page, or twice in one tab', async () => {
+  const { watchForUpdate } = await import('../../shared/appbar.js');
+  const first = updateRig({ controller: null });
+  watchForUpdate(first);
+  first.container.dispatchEvent(new Event('controllerchange'));
+  assert.equal(first.count(), 0);
+  for (const type of ['pointerdown', 'keydown', 'input']) {
+    const used = updateRig();
+    watchForUpdate(used);
+    used.doc.dispatchEvent(new Event(type));
+    used.container.dispatchEvent(new Event('controllerchange'));
+    assert.equal(used.count(), 0, type);
+  }
+  const again = updateRig({ flag: '1' });
+  watchForUpdate(again);
+  again.container.dispatchEvent(new Event('controllerchange'));
+  assert.equal(again.count(), 0);
+});
