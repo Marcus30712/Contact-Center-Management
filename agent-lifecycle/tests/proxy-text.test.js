@@ -23,6 +23,21 @@ test('Korean lines do not chain items with a middle dot', () => {
   for (const [path, x] of leaves(T)) assert.ok(!x.ko.includes('·'), path);
 });
 
+test('every practice situation says who is asking: the AI assistant, never just "the caller"', () => {
+  for (const k of CH) for (const p of T.practice[k]) {
+    assert.match(p.situation.ko, /AI 비서/, p.situation.ko);
+    assert.match(p.situation.en, /AI assistant/, p.situation.en);
+    assert.ok(!/상대/.test(p.situation.ko), p.situation.ko);
+  }
+});
+
+test('a new number or address for the check is a change to registered details: pass it on with the documents the law asks for', () => {
+  const phone = T.practice.phone[5]; const email = T.practice.email[5];
+  assert.match(phone.situation.ko, /새 번호/); assert.equal(phone.answer, 'refer');
+  assert.match(email.situation.ko, /새 주소/); assert.equal(email.answer, 'refer');
+  for (const p of [phone, email]) assert.match(p.why.ko, /서류/);
+});
+
 test('four steps, each written for the three channels', () => {
   assert.equal(T.steps.length, 4);
   for (const s of T.steps) for (const k of ['title', ...CH]) assert.ok(s[k].ko, k);
@@ -32,9 +47,9 @@ test('four steps, each written for the three channels', () => {
 });
 
 test('six practice situations a channel: two sets of three, each set in a different answer order', () => {
-  assert.deepEqual(T.practice.phone.map((p) => p.answer), ['inform', 'verify', 'close', 'refer', 'verify', 'close']);
+  assert.deepEqual(T.practice.phone.map((p) => p.answer), ['inform', 'verify', 'close', 'refer', 'verify', 'refer']);
   assert.deepEqual(T.practice.chat.map((p) => p.answer), ['verify', 'close', 'inform', 'verify', 'refer', 'inform']);
-  assert.deepEqual(T.practice.email.map((p) => p.answer), ['verify', 'inform', 'close', 'verify', 'refer', 'close']);
+  assert.deepEqual(T.practice.email.map((p) => p.answer), ['verify', 'inform', 'close', 'verify', 'refer', 'refer']);
   assert.equal(T.answer.refer.ko, '담당 부서로 넘기기');
   for (const k of CH) assert.match(T.practice[k].find((p) => p.answer === 'refer').situation.ko, /삭제|열람|정정|처리정지/);
   for (const k of CH) {

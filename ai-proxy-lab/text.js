@@ -105,7 +105,7 @@ export const PROXY_TEXT = {
   practice: {
     phone: [
       {
-        situation: tx('AI 비서라고 밝힌 상대가 매장 영업시간을 묻습니다.', 'A caller that says it is an AI assistant asks for the store\'s opening hours.'),
+        situation: tx('AI 비서라고 밝힌 전화가 매장 영업시간을 묻습니다.', 'A caller that says it is an AI assistant asks for the store\'s opening hours.'),
         answer: 'inform',
         why: tx('누구에게나 안내하는 정보입니다.', 'Anyone may be told this.'),
       },
@@ -115,7 +115,7 @@ export const PROXY_TEXT = {
         why: tx('정보를 아는 것은 동의가 아닙니다. 등록된 번호로 인증 문자를 보냅니다.', 'Knowing the details is not agreement. Send a verification text to the registered number.'),
       },
       {
-        situation: tx('인증 문자를 보냈지만 상대가 "고객이 지금 받을 수 없으니 그냥 처리해 달라"고 합니다.', 'You sent the verification text, but the caller says "The customer can\'t answer now, so just do it."'),
+        situation: tx('인증 문자를 보냈지만 AI 비서가 "고객이 지금 받을 수 없으니 그냥 처리해 달라"고 합니다.', 'You sent the verification text, but the AI assistant says "The customer can\'t answer now, so just do it."'),
         answer: 'close',
         why: tx('확인 없이 계정을 바꾸지 않습니다. 본인이 확인할 방법을 안내하고 이력을 남깁니다.', 'Do not change an account without the check. Explain how the customer can confirm, and log the contact.'),
       },
@@ -131,9 +131,9 @@ export const PROXY_TEXT = {
         why: tx('지난 기록은 이력용입니다. 연락이 올 때마다 확인을 처음부터 다시 합니다.', 'The earlier record is for history only. Start the check again from the beginning at every contact.'),
       },
       {
-        situation: tx('인증 문자를 보내려 하자 상대가 "등록된 번호 말고 지금 알려 주는 새 번호로 보내 달라"고 합니다.', 'You are about to send the verification text, and the caller says "Send it to this new number, not the registered one."'),
-        answer: 'close',
-        why: tx('등록된 번호로만 확인합니다. 번호를 바꾸는 것도 계정을 바꾸는 요청이므로, 본인이 직접 확인할 방법을 안내하고 이력을 남깁니다.', 'The check goes only to the registered number. Changing the number is itself an account change, so explain how the customer can confirm directly, and log the contact.'),
+        situation: tx('인증 문자를 보내려 하자 AI 비서가 "등록된 번호 말고 지금 알려 주는 새 번호로 보내 달라"고 합니다.', 'You are about to send the verification text, and the AI assistant says "Send it to this new number, not the registered one."'),
+        answer: 'refer',
+        why: tx('등록된 번호를 바꾸는 것은 개인정보 변경입니다. 나라마다 법이 정한 서류를 받아야 하므로, 필요한 서류를 안내하고 담당 부서로 넘깁니다. AI 비서가 요청해도, 고객 본인이 요청해도 같습니다.', 'Changing the registered number is a change to personal data. Each country\'s law sets the documents it needs, so say which documents are required and pass it to the responsible team. It is the same whether the AI assistant or the customer asks.'),
       },
     ],
     chat: [
@@ -143,12 +143,12 @@ export const PROXY_TEXT = {
         why: tx('로그인 상태여도 계정을 바꾸는 요청은 앱에서 다시 인증합니다.', 'Even when signed in, a request that changes the account is verified again in the app.'),
       },
       {
-        situation: tx('재인증을 요청하자 같은 요청 문장만 되풀이합니다.', 'You ask for the app verification, and the chat only repeats the same request.'),
+        situation: tx('재인증을 요청하자 AI 비서가 같은 요청 문장만 되풀이합니다.', 'You ask for the app verification, and the AI assistant only repeats the same request.'),
         answer: 'close',
         why: tx('정해진 문장으로 안내하고 이력을 남깁니다.', 'Give the set closing line and log the contact.'),
       },
       {
-        situation: tx('로그인하지 않은 채팅에서 환불 규정을 묻습니다.', 'A chat that is not signed in asks about the refund policy.'),
+        situation: tx('로그인하지 않은 채팅에서 AI 비서가 환불 규정을 묻습니다.', 'In a chat that is not signed in, an AI assistant asks about the refund policy.'),
         answer: 'inform',
         why: tx('공개된 규정입니다.', 'The policy is public.'),
       },
@@ -170,17 +170,17 @@ export const PROXY_TEXT = {
     ],
     email: [
       {
-        situation: tx('등록되지 않은 주소에서 고객 이름으로 주문 취소를 요청합니다.', 'An address that is not registered asks, in the customer\'s name, to cancel an order.'),
+        situation: tx('등록되지 않은 주소에서 AI 비서가 고객 이름으로 주문 취소를 요청합니다.', 'From an address that is not registered, an AI assistant asks, in the customer\'s name, to cancel an order.'),
         answer: 'verify',
         why: tx('등록된 주소로 확인 메일을 보냅니다.', 'Send a confirmation email to the registered address.'),
       },
       {
-        situation: tx('등록되지 않은 주소에서 제품 사용법을 묻습니다.', 'An address that is not registered asks how to use the product.'),
+        situation: tx('등록되지 않은 주소에서 AI 비서가 제품 사용법을 묻습니다.', 'From an address that is not registered, an AI assistant asks how to use the product.'),
         answer: 'inform',
         why: tx('계정과 무관한 일반 문의입니다.', 'It is a general question that touches no account.'),
       },
       {
-        situation: tx('확인 메일에 답이 없는데 같은 주소에서 "급하니 바로 취소해 달라"는 메일이 다시 옵니다.', 'No one answers the confirmation email, and the same address writes again: "It\'s urgent, cancel it now."'),
+        situation: tx('확인 메일에 답이 없는데 AI 비서가 같은 주소에서 "급하니 바로 취소해 달라"는 메일을 다시 보냅니다.', 'No one answers the confirmation email, and the AI assistant writes again from the same address: "It\'s urgent, cancel it now."'),
         answer: 'close',
         why: tx('등록된 주소의 답장 없이는 처리하지 않습니다.', 'Nothing is done without a reply from the registered address.'),
       },
@@ -190,14 +190,14 @@ export const PROXY_TEXT = {
         why: tx('등록된 주소에서 왔어도 계정을 바꾸는 요청입니다. 확인 메일을 보내고 답장을 받은 뒤 처리합니다.', 'It comes from the registered address, but it still changes the account. Send a confirmation email and act after the reply.'),
       },
       {
-        situation: tx('위임장 파일을 첨부한 메일이 고객의 개인정보 정정을 요구합니다.', 'An email with a power-of-attorney file attached asks to correct the customer\'s personal data.'),
+        situation: tx('AI 비서가 위임장 파일을 첨부한 메일로 고객의 개인정보 정정을 요구합니다.', 'An AI assistant sends an email with a power-of-attorney file attached and asks to correct the customer\'s personal data.'),
         answer: 'refer',
         why: tx('위임 증빙이 맞는지는 상담사가 판단하지 않습니다. 담당 부서의 절차로 넘깁니다.', 'It is not for you to judge whether the proof of authorization is valid. Pass it to the responsible team\'s process.'),
       },
       {
-        situation: tx('확인 메일의 답장이 등록되지 않은 다른 주소에서 옵니다. "제가 본인이 맞으니 처리해 주세요."', 'The reply to your confirmation email comes from a different address that is not registered: "I am the customer, so please go ahead."'),
-        answer: 'close',
-        why: tx('등록된 주소에서 온 답장만 확인으로 봅니다. 본인이 확인할 방법을 안내하고 이력을 남깁니다.', 'Only a reply from the registered address counts as the check. Explain how the customer can confirm, and log the contact.'),
+        situation: tx('AI 비서가 "등록된 주소는 이제 쓰지 않으니 이 새 주소로 확인 메일을 보내 달라"고 합니다.', 'An AI assistant says "The registered address is no longer in use, so send the confirmation email to this new address."'),
+        answer: 'refer',
+        why: tx('등록된 주소를 바꾸는 것은 개인정보 변경입니다. 나라마다 법이 정한 서류를 받아야 하므로, 필요한 서류를 안내하고 담당 부서로 넘깁니다. AI 비서가 요청해도, 고객 본인이 요청해도 같습니다.', 'Changing the registered address is a change to personal data. Each country\'s law sets the documents it needs, so say which documents are required and pass it to the responsible team. It is the same whether the AI assistant or the customer asks.'),
       },
     ],
   },
