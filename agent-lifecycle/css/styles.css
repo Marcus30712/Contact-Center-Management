@@ -111,9 +111,18 @@ a { color: inherit; }
   border: 0; background: transparent; color: var(--muted); cursor: pointer;
 }
 .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+/* The language drop-down. 16px keeps iOS from zooming the page when it opens. */
+.lang-select {
+  font: inherit; font-size: 16px; min-height: 34px; padding: 4px 30px 4px 12px;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--ink); cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2355686d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 11px;
+}
+.lang-select:focus-visible { border-radius: 999px; }
 /* Phones: tighter buttons and a slightly smaller title so the title is never cut. */
 @media (max-width: 400px) {
   .lang-btn { padding-inline: 8px; }
+  .lang-select { padding: 4px 22px 4px 8px; background-position: right 8px center; }
   .brand { font-size: 0.86rem; }
   .brand-wrap { gap: 6px; }
 }

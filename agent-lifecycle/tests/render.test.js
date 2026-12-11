@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setupDom, click, key } from './dom.js';
+import { setupDom, click, key, pickLang } from './dom.js';
 import { makeLesson, makeBilingualLesson } from './fixtures.js';
 import { renderDiagram } from '../js/render/diagram.js';
 import { renderHome } from '../js/render/home.js';
@@ -190,13 +190,34 @@ test('home in English falls back with a note', () => {
   assert.equal(root.querySelector('[data-translation-note]').textContent, 'Translation coming soon');
 });
 
-test('lang toggle reports the chosen language', () => {
+test('the language picker is a drop-down that shows each language with its flag', () => {
+  const { root } = setupDom();
+  renderLangToggle(root, 'ko', () => {});
+  const select = root.querySelector('select.lang-select');
+  assert.equal(select.value, 'ko');
+  assert.equal(select.getAttribute('data-lang'), 'ko', 'pages find it again by the current language to restore focus');
+  assert.equal(select.getAttribute('aria-label'), 'Language / 언어');
+  const options = [...select.options];
+  assert.deepEqual(options.map((o) => o.textContent), ['🇰🇷 한국어', '🇺🇸 English']);
+  assert.deepEqual(options.map((o) => [o.value, o.getAttribute('lang')]), [['ko', 'ko'], ['en', 'en']]);
+  assert.equal(root.querySelector('.lang-btn'), null, 'the two buttons are gone');
+});
+
+test('the language drop-down opens on the language in use', () => {
+  const { root } = setupDom();
+  renderLangToggle(root, 'en', () => {});
+  const select = root.querySelector('select.lang-select');
+  assert.equal(select.value, 'en');
+  assert.equal(select.selectedOptions[0].textContent, '🇺🇸 English');
+});
+
+test('the language drop-down reports a new language, and nothing when it is unchanged', () => {
   const { root } = setupDom();
   const picked = [];
   renderLangToggle(root, 'ko', (lang) => picked.push(lang));
-  assert.equal(root.querySelector('[data-lang="ko"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(root.querySelector('[data-lang="en"]').getAttribute('aria-pressed'), 'false');
-  click(root.querySelector('[data-lang="en"]'));
+  pickLang(root, 'ko');
+  assert.deepEqual(picked, []);
+  pickLang(root, 'en');
   assert.deepEqual(picked, ['en']);
 });
 

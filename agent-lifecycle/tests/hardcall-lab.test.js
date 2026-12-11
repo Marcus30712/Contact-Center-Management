@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setupDom, click } from './dom.js';
+import { setupDom, click, pickLang } from './dom.js';
 import { mountHardCallLab } from '../../hard-call-lab/lab.js';
 import { HARDCALL_TEXT as T } from '../../hard-call-lab/text.js';
 
@@ -24,7 +24,7 @@ function mount(hash = '') {
   };
   return { root, lang, go, q, play, document, window, loc };
 }
-const english = (m) => click(m.lang.querySelector('[data-lang="en"]'));
+const english = (m) => pickLang(m.lang, 'en');
 
 test('agent screen by default, team leader screen on #manager', () => {
   const m = mount();

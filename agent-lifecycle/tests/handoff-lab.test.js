@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setupDom, click } from './dom.js';
+import { setupDom, click, pickLang } from './dom.js';
 import { mountHandoffLab } from '../../ai-handoff-lab/lab.js';
 
 function mount(hash = '') {
@@ -19,7 +19,7 @@ function mount(hash = '') {
   };
   return { root, lang, go, slide, q: (s) => root.querySelector(s), window, document, store };
 }
-const english = (m) => click(m.lang.querySelector('[data-lang="en"]'));
+const english = (m) => pickLang(m.lang, 'en');
 
 test('agent screen by default, team leader screen on #manager', () => {
   const m = mount();

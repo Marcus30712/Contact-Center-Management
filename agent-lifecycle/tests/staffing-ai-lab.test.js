@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setupDom, click } from './dom.js';
+import { setupDom, click, pickLang } from './dom.js';
 import { mountLab } from '../../staffing-calculator/lab.js';
 import { fakeStorage } from './helpers.js';
 
@@ -66,7 +66,7 @@ test('state survives: AI sliders and an opened evidence box across tab and langu
   m.go('#ai');
   assert.equal(m.$('[data-ai-value="aiShare"]').textContent, '50%');
   assert.ok(m.$('details[data-evidence]').open);
-  click(m.langRoot.querySelector('[data-lang="en"]'));
+  pickLang(m.langRoot, 'en');
   assert.equal(m.$('a[data-tab="ai"]').textContent, 'With AI');
   assert.equal(m.document.title, 'With AI · Staffing Lab');
   assert.equal(m.$('[data-ai-value="aiShare"]').textContent, '50%');

@@ -126,7 +126,7 @@ test('the start screen stores nothing', () => {
 });
 
 // ---- Task 2: the start screen on the home page ----
-import { setupDom, click } from './dom.js';
+import { setupDom, click, pickLang } from './dom.js';
 import { BRAND } from '../../shared/brand.js';
 import { renderStart } from '../../home/start-render.js';
 
@@ -187,13 +187,13 @@ for (const keyName of ['Enter', 'Escape']) {
   });
 }
 
-test('Enter on a language button switches language instead of closing', () => {
+test('Enter on the language drop-down does not close the start screen, and choosing switches language', () => {
   const { $, calls, document } = open();
-  const en = $('[data-start-screen] [data-lang="en"]');
-  en.focus();
-  en.dispatchEvent(new document.defaultView.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  const select = $('[data-start-screen] select.lang-select');
+  select.focus();
+  select.dispatchEvent(new document.defaultView.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.ok($('[data-start-screen]'), 'still open');
-  click(en);
+  pickLang($('[data-start-screen]'), 'en');
   assert.deepEqual(calls, ['lang:en']);
 });
 
@@ -213,7 +213,7 @@ test('switching to English changes every word and keeps the same greeting', () =
   assert.ok(!/[가-힣]/.test($('[data-start-screen]').textContent.replace('한국어', '')), $('[data-start-screen]').textContent);
   assert.equal($('[data-start-greeting]').textContent, greeting.line.en);
   assert.equal($('[data-start-screen]').getAttribute('aria-label'), START_UI.dialog.en);
-  assert.equal($('[data-start-screen] [data-lang="en"]').getAttribute('aria-pressed'), 'true');
+  assert.equal($('[data-start-screen] select.lang-select').value, 'en');
 });
 
 test('anything added behind the start screen while it is open is out of reach too', async () => {

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setupDom, click } from './dom.js';
+import { setupDom, click, pickLang } from './dom.js';
 import { mountProxyLab } from '../../ai-proxy-lab/lab.js';
 import { BROWSE } from '../../home/data.js';
 
@@ -53,7 +53,7 @@ test('slider values survive tab and language changes', () => {
   assert.equal(m.q('[data-verdict]').getAttribute('data-verdict-kind'), 'none');
   m.go('#agent'); m.go('#manager');
   assert.equal(m.q('[data-input="aiShare"]').value, '0');
-  click(m.lang.querySelector('[data-lang="en"]'));
+  pickLang(m.lang, 'en');
   assert.equal(m.q('h1').textContent, 'AI Proxy Lab');
   assert.equal(m.q('[data-input="aiShare"]').value, '0');
   assert.equal(m.q('[data-verdict]').textContent, 'With these assumptions, nothing changes.');
@@ -62,7 +62,7 @@ test('slider values survive tab and language changes', () => {
 test('the language change keeps the channel', () => {
   const m = mount();
   click(m.q('[data-channel="email"]'));
-  click(m.lang.querySelector('[data-lang="en"]'));
+  pickLang(m.lang, 'en');
   assert.equal(m.q('[data-channel="email"]').getAttribute('aria-pressed'), 'true');
   assert.equal(m.q('[data-channel="email"]').textContent, 'Email');
 });
@@ -91,7 +91,7 @@ test('the market evidence is folded under the intro on both screens and links to
     assert.equal(box.querySelector('a[data-evidence-link]').getAttribute('href'), '../references/#reports');
     assert.ok(box.compareDocumentPosition(m.q('nav[data-tabs]')) & 4, 'above the tabs');
   }
-  click(m.lang.querySelector('[data-lang="en"]'));
+  pickLang(m.lang, 'en');
   const en = m.q('details[data-evidence]');
   assert.equal(en.querySelector('summary').textContent, 'Market evidence');
   assert.ok(!/[가-힣]/.test(en.textContent), en.textContent);
