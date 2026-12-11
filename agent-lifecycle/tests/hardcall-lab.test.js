@@ -113,6 +113,6 @@ test('the lab is on the browse page, in References and in both READMEs', async (
   assert.ok(js.indexOf('REFERENCE_HARDCALL_REPORTS.map') > js.indexOf('REFERENCE_AI_MIX_REPORTS.map'));
   assert.ok(js.indexOf('REFERENCE_HARDCALL_REPORTS.map') < js.indexOf('T.reportNote'));
   assert.match(js, /'data-hard-call-lab-link': true, href: '\.\.\/hard-call-lab\/'/);
-  for (const f of ['README.md', 'README.en.md']) assert.ok(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8').includes('[`hard-call-lab/`](hard-call-lab/)'), f);
+  for (const f of ['README.md', 'README.ko.md']) assert.ok(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8').includes('[`hard-call-lab/`](hard-call-lab/)'), f);
   assert.ok(readFileSync(new URL('../../LICENSE-CONTENT', import.meta.url), 'utf8').includes('hard-call-lab/text.js'));
 });

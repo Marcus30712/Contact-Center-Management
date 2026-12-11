@@ -24,7 +24,7 @@ test('home names CX 2회차 and no page says Knowledge Base or Contact Center KB
 
 test('the old service name is gone from every page, script and the licence', () => {
   for (const p of PAGES) assert.ok(!/Miso Academy|미소 아카데미/.test(file(`${p}index.html`)), p || 'home');
-  for (const p of ['home/data.js', 'references/text.js', 'references/references.js', 'glossary/render.js', 'staffing-calculator/text.js', 'guide/render.js', 'manifest.webmanifest', 'README.md', 'LICENSE-CONTENT']) {
+  for (const p of ['home/data.js', 'references/text.js', 'references/references.js', 'glossary/render.js', 'staffing-calculator/text.js', 'guide/render.js', 'manifest.webmanifest', 'README.md', 'README.ko.md', 'LICENSE-CONTENT']) {
     assert.ok(!/Miso Academy|미소 아카데미/.test(file(p)), p);
   }
   assert.ok(file('LICENSE-CONTENT').includes('"Marcus Shim, CX 2회차 (CX Replay)"'));
@@ -67,7 +67,7 @@ test('licences: code MIT, content CC BY-NC-ND 4.0', () => {
   assert.equal(R.licenseNote.ko, '코드는 MIT 라이선스로, 강의 내용과 문안, 김미소 그림은 CC BY-NC-ND 4.0으로 공개합니다.');
   assert.equal(R.misoCredit.ko, '캐릭터 김미소 이미지: Marcus Shim이 Google Gemini로 생성. CC BY-NC-ND 4.0을 따릅니다.');
   for (const v of [R.licenseNote.en, R.misoCredit.en]) assert.ok(v.includes('CC BY-NC-ND 4.0') && !/[가-힣]/.test(v));
-  const readme = file('README.md');
+  const readme = file('README.ko.md');
   assert.ok(readme.startsWith('# CX 2회차 (CX Replay)'));
   assert.ok(readme.includes('LICENSE-CONTENT') && readme.includes('2026년 11월 20일 이전에 MIT로 공개된 판은 그대로 MIT'));
   assert.ok(!readme.includes('저장소의 MIT 라이선스를 따릅니다'));
@@ -94,7 +94,7 @@ test('no page, script or app file shows the old name; stored names stay', async 
       if (skip.has(n) || n === 'LOG.md') continue;
       const rel = dir + n;
       if (statSync(new URL(rel, root)).isDirectory()) walk(`${rel}/`, out);
-      else if (/\.(js|html|webmanifest)$/.test(n) || /^(README(\.en)?\.md|LICENSE-CONTENT)$/.test(n)) out.push(rel);
+      else if (/\.(js|html|webmanifest)$/.test(n) || /^(README(\.ko)?\.md|LICENSE-CONTENT)$/.test(n)) out.push(rel);
     }
     return out;
   };
