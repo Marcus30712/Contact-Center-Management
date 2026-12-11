@@ -48,7 +48,7 @@ export default {
       all, ['target', 'target-nest'], 'nest'),
     step(tx('지민의 통화는 선배들보다 깁니다. 이때 "왜 이렇게 오래 걸려요?"라는 말을 들으면, 지민은 정확히 안내하는 법보다 빨리 끊는 법을 먼저 배웁니다.', 'Jimin’s calls run longer than her seniors’ calls. If she hears “Why is this taking so long?” now, she learns to end calls quickly before she learns to get them right.'),
       all, ['target'], 'nest'),
-    step(tx('실무 체험이 끝나면 트레이너와 팀장이 함께 수료를 정합니다. 수료한 지민은 정식 팀에 실전 배치되어, 이제 다른 팀원들과 같은 기준으로 일합니다.', 'When Nesting ends, the trainer and the TL decide together on graduation. Having graduated, Jimin goes live on a regular team and from now on works to the same standard as everyone else.'),
+    step(tx('실무 체험이 끝나면 트레이너와 팀장이 교육 결과와 의견을 전하고, 매니저가 수료를 정합니다. 고객사에 인원과 교육 탈락, 퇴사를 보고하는 사람이 매니저이기 때문입니다. 수료한 지민은 정식 팀에 실전 배치되어, 이제 다른 팀원들과 같은 기준으로 일합니다.', 'When Nesting ends, the trainer and the TL pass on the training results and their feedback, and the manager decides on graduation. That is because the manager is the one who reports headcount, training dropouts and resignations to the client. Having graduated, Jimin goes live on a regular team and from now on works to the same standard as everyone else.'),
       [...all, 'nest-grad', 'grad', 'grad-team', 'team'], ['grad', 'nest-grad', 'team', 'grad-team'], 'team'),
   ],
   checkpoint: [{

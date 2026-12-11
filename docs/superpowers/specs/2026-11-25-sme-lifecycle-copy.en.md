@@ -32,7 +32,7 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson is about knowing what an SME checks, records and hands off when supporting an agent in training. This course follows Seojun as he grows, looks at the SME's procedure at each stage, and meets Junho at the senior stage.
 2. Seojun is a trainee in his third week (example). He has finished basic training, and this week he takes real contacts for the first time in OJT. He graduates only after both OJT and Nesting.
-3. The first stage is dividing the roles. The trainer owns the curriculum, and the trainer and the TL decide who graduates. The SME uses the real systems and tools to show how the training is used on the floor.
+3. The first stage is dividing the roles. The trainer owns the curriculum, and the manager decides who graduates after hearing from the trainer and the TL. The SME uses the real systems and tools to show how the training is used on the floor.
 4. Before OJT starts, align briefly with the trainer. Agree on the channels and contact types Seojun will take this week, and when the SME will sit in.
 5. The second stage is demos and shadowing. Demonstrate handling several ticket types in the real systems and tools. Connect a second headset with a splitter so Seojun can listen in on real calls the SME takes.
 6. When Seojun starts taking calls himself, the SME listens in on the second headset instead. If he gets stuck, mute the call for a moment and tell him the next step.
@@ -40,7 +40,7 @@ Same sections and order as the Korean file. US English.
 8. The third stage is the observation record. After each session, note briefly the types Seojun handled alone, the types he needed help with, and where he often paused.
 9. The record is a handover note, not an evaluation. Write only which behavior came up in which contact, not scores or personality.
 10. The fourth stage is preparing the handover. A week before OJT ends (example), go through the record with the trainer and choose the contact types to watch more closely in Nesting.
-11. The trainer and the TL decide on graduation when Nesting ends. The SME's record is the basis for the opinion you give then.
+11. The manager decides on graduation when Nesting ends. The SME's record is the basis for the opinion you give then.
 
 체크포인트:
 
@@ -81,7 +81,7 @@ Same sections and order as the Korean file. US English.
 6. The third stage is easing off. Once he finishes a type alone several days in a row (example), stop checking that type first and look at it only when he asks.
 7. Step back type by type, not all at once. Instead of helping directly, send links to the policy articles he needs in chat, so he finds and handles it himself. Left alone suddenly, new hires hesitate even more to ask.
 8. Tell Seojun ahead of time what is changing. Say "You can handle shipping contacts on your own now. Call me any time you get stuck," and stepping back sounds like recognition, not being left alone.
-9. The fourth stage is the graduation review. Before Nesting ends, go through the record with the trainer and Sujin and give your view. The trainer and the TL decide whether he graduates to a regular team or stays longer in Nesting.
+9. The fourth stage is the graduation review. Before Nesting ends, go through the record with the trainer and Sujin and give your view. The manager decides whether he graduates to a regular team or stays longer in Nesting.
 10. When he moves to a regular team, pass on the types where he still often gets stuck. If he goes to another team, tell its SME and TL; if he stays, mark them in your own record.
 
 체크포인트:
@@ -101,7 +101,7 @@ Same sections and order as the Korean file. US English.
 | 보기 b (정답) | Review the record with the trainer and Sujin, and discuss extending Nesting or more training. |
 | 보기 c (오답) | So Seojun doesn't burn out, say the SME will handle refund contacts for him from now on. |
 | c 피드백 | If you handle them for him, Seojun never learns that type, and your own day gets blocked. |
-| 해설 | The trainer and the TL decide whether he graduates or Nesting is extended. The SME shows the stuck types through the record. |
+| 해설 | The manager decides whether he graduates or Nesting is extended, because the manager is the one who reports headcount, training dropouts and resignations to the client. The SME shows the stuck types through the record. |
 | 다음 레슨 연결 | Seojun has graduated and joined a regular team. Now, instead of the SME going to him first, he comes to the SME when he needs to. |
 
 ## 레슨 3. Supporting Regular Agents

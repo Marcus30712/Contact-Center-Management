@@ -249,7 +249,7 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson is about knowing what a trainer does, and what to prepare now to get there.
 2. Yuna was the person Jimin met in her first week of training. Back then she was busy taking notes; now she's curious about the work of the person at the front.
-3. The first stage is the work. The trainer runs new-hire training, teaches the products, services, systems and policies, and checks learning with tests. They decide with the TL who graduates.
+3. The first stage is the work. The trainer runs new-hire training, teaches the products, services, systems and policies, and checks learning with tests. They pass the results and their feedback to the manager, who decides who graduates.
 4. When a new product or policy comes out, they teach agents who are already working too. They also put the mistakes QA often finds into the training material.
 5. The second stage is the skills needed. You need to explain hard things in plain words and to speak in front of a group. Basic data analysis, to read from test results where trainees get stuck, matters too.
 6. The third stage is preparing now. Steadily high training and test scores are the first step. You can't teach what you don't know.

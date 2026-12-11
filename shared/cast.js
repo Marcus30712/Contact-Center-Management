@@ -201,7 +201,7 @@ export const KEEP_NAMES = [
   '준호 같은 선임 상담사', 'a senior agent like Junho', '지민 같은 상담사에게', 'an agent like Jimin',
   '이미 선임이 된 준호', 'already has a senior, Junho', 'Seojun, a regular agent',
   '시간이 흘러 지민은', 'is an agent the team relies on', "In Minseok's first week as AM", "Dohyun's QA records", 'Follow one applicant',
-  '첫 주에는 사람을 익히는', 'Spend the first week learning who is who',
+  '사람은 단계마다 익힙니다', 'You get to know people stage by stage',
   '서준은 입사 3주 차', 'Seojun is a trainee',
   '준호는 팀의 선임 상담사입니다', "Junho is the team's senior agent",
   '지민은 이제 정식 상담사입니다', 'Jimin is now a regular agent',

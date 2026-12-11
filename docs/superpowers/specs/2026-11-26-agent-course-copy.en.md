@@ -30,11 +30,11 @@ Same sections and order as the Korean file. US English.
 
 1. This lesson is about knowing, on your first day at work, the road ahead and the people you'll work with. The course follows Jimin through the first half year.
 2. Today is Jimin's first day at a contact center. The interview is behind her, but she doesn't yet know what she'll learn or when she'll meet real customers.
-3. The first stage is onboarding. You're introduced to the company and the project, and you learn the faces and names of your TL, colleagues and SME.
+3. The first stage is onboarding. You're introduced to the company and the project. From here through OJT and Nesting, the people you meet are HR, the trainer, QA and the SME.
 4. The second stage is training. You learn the project's products and services, its systems and its CRM tools. If you're new to this, it's the longest and hardest stretch.
-5. The third stage is OJT and Nesting. You handle real contacts while the trainer and SME watch, then work in a group of new hires with closer support. At the end of Nesting, the trainer and TL decide together whether you graduate.
-6. The fourth stage is Go Live. Once you graduate, you join the regular team and start handling contacts on your own. Lesson 4 covers this.
-7. Spend the first week learning who is who. Sujin is the TL, Junho is a senior agent on the floor, Harin is the SME, Yuna the trainer teaches you, and Dohyun from QA scores contact quality.
+5. The third stage is OJT and Nesting. You handle real contacts while the trainer and SME watch, then work in a group of new hires with closer support. At the end of Nesting, the trainer and TL give their feedback, and the manager decides whether you graduate.
+6. The fourth stage is Go Live. Once you graduate, you join the regular team, meet your TL and teammates, and start handling contacts on your own. Lesson 4 covers this.
+7. You get to know people stage by stage. During training you first meet Yuna the trainer, who teaches you, Harin the SME, who takes your questions, and Dohyun from QA, who scores contact quality. After Go Live you meet Sujin, your TL, and Junho, a senior agent on the floor.
 8. If names don't stick, use the seating plan or chat profiles to note down names and roles. Knowing whom to ask about what comes before names.
 9. A word from Miso: At first this road looked endless to me too. It took me about half a year to feel at home, so you don't need to know everything in your first week.
 
@@ -42,7 +42,7 @@ Same sections and order as the Korean file. US English.
 
 | 항목 | English |
 |---|---|
-| 1번 질문 | In her first week, Jimin can't remember her colleagues' names. What should she do? |
+| 1번 질문 | In her first week, Jimin can't remember the names of the people she meets. What should she do? |
 | 보기 a (오답) | Ask no one anything until she knows every name. |
 | a 피드백 | Not asking slows down learning. Knowing whom to ask about what comes before names. |
 | 보기 b (정답) | Note seats and roles, and learn first whom to ask about what. |
