@@ -2,7 +2,22 @@ export const LANG_KEY = 'agent-lifecycle-course:lang';
 const LANGS = ['ko', 'en'];
 
 // First visit opens in Korean; after that the saved choice wins.
-export function loadLang(storage) {
+// A link with ?lang=en (or ko) wins over both and is saved, so a page shared
+// on LinkedIn opens in English. The parameter is then dropped from the address
+// so a later choice in the app is not overridden on reload.
+export function loadLang(storage, search = globalThis.location?.search) {
+  const param = new URLSearchParams(search ?? '').get('lang');
+  if (LANGS.includes(param)) {
+    saveLang(storage, param);
+    try {
+      if (globalThis.location && globalThis.history?.replaceState) {
+        const url = new URL(globalThis.location.href);
+        url.searchParams.delete('lang');
+        globalThis.history.replaceState(globalThis.history.state, '', url);
+      }
+    } catch { /* address just keeps the parameter */ }
+    return param;
+  }
   try {
     const saved = storage.getItem(LANG_KEY);
     if (LANGS.includes(saved)) return saved;
