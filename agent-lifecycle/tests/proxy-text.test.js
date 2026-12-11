@@ -31,14 +31,16 @@ test('four steps, each written for the three channels', () => {
   assert.match(T.steps[2].email.ko, /확인 메일/);
 });
 
-test('three practice situations a channel, in a different answer order each', () => {
-  assert.deepEqual(T.practice.phone.map((p) => p.answer), ['inform', 'verify', 'close']);
-  assert.deepEqual(T.practice.chat.map((p) => p.answer), ['verify', 'close', 'inform']);
-  assert.deepEqual(T.practice.email.map((p) => p.answer), ['verify', 'inform', 'close']);
+test('six practice situations a channel: two sets of three, each set in a different answer order', () => {
+  assert.deepEqual(T.practice.phone.map((p) => p.answer), ['inform', 'verify', 'close', 'refer', 'verify', 'close']);
+  assert.deepEqual(T.practice.chat.map((p) => p.answer), ['verify', 'close', 'inform', 'verify', 'refer', 'inform']);
+  assert.deepEqual(T.practice.email.map((p) => p.answer), ['verify', 'inform', 'close', 'verify', 'refer', 'close']);
+  assert.equal(T.answer.refer.ko, '담당 부서로 넘기기');
+  for (const k of CH) assert.match(T.practice[k].find((p) => p.answer === 'refer').situation.ko, /삭제|열람|정정|처리정지/);
   for (const k of CH) {
     for (const p of T.practice[k]) { assert.ok(p.situation.ko); assert.ok(p.why.ko); }
   }
-  for (const a of ['inform', 'verify', 'close']) assert.ok(T.answer[a].ko);
+  for (const a of ['inform', 'verify', 'refer', 'close']) assert.ok(T.answer[a].ko);
 });
 
 test('the verdicts follow the approved wording', () => {

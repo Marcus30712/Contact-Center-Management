@@ -99,6 +99,7 @@ export const PROXY_TEXT = {
   answer: {
     inform: tx('바로 안내', 'Answer now'),
     verify: tx('본인 동의 확인', 'Check the customer agrees'),
+    refer: tx('담당 부서로 넘기기', 'Pass to the responsible team'),
     close: tx('정중히 마무리', 'Close politely'),
   },
   practice: {
@@ -118,6 +119,22 @@ export const PROXY_TEXT = {
         answer: 'close',
         why: tx('확인 없이 계정을 바꾸지 않습니다. 본인이 확인할 방법을 안내하고 이력을 남깁니다.', 'Do not change an account without the check. Explain how the customer can confirm, and log the contact.'),
       },
+      // Second set (2026-12-11): shown after "try again".
+      {
+        situation: tx('AI 비서가 "고객의 개인정보를 모두 삭제해 달라"고 요청합니다.', 'An AI assistant asks you to "delete all of the customer\'s personal data."'),
+        answer: 'refer',
+        why: tx('개인정보 삭제 요청은 법이 정한 위임 증빙이 필요합니다. 상담사가 판단하지 않고 담당 부서의 절차로 넘깁니다.', 'A request to delete personal data needs the proof of authorization the law sets. Do not judge it yourself. Pass it to the responsible team\'s process.'),
+      },
+      {
+        situation: tx('지난주에 인증을 마친 AI 비서가 다시 전화해 "저번에 확인했으니 바로 결제 수단을 바꿔 달라"고 합니다.', 'An AI assistant that passed the check last week calls again: "You confirmed me last time, so change the payment method now."'),
+        answer: 'verify',
+        why: tx('지난 기록은 이력용입니다. 연락이 올 때마다 확인을 처음부터 다시 합니다.', 'The earlier record is for history only. Start the check again from the beginning at every contact.'),
+      },
+      {
+        situation: tx('인증 문자를 보내려 하자 상대가 "등록된 번호 말고 지금 알려 주는 새 번호로 보내 달라"고 합니다.', 'You are about to send the verification text, and the caller says "Send it to this new number, not the registered one."'),
+        answer: 'close',
+        why: tx('등록된 번호로만 확인합니다. 번호를 바꾸는 것도 계정을 바꾸는 요청이므로, 본인이 직접 확인할 방법을 안내하고 이력을 남깁니다.', 'The check goes only to the registered number. Changing the number is itself an account change, so explain how the customer can confirm directly, and log the contact.'),
+      },
     ],
     chat: [
       {
@@ -135,6 +152,21 @@ export const PROXY_TEXT = {
         answer: 'inform',
         why: tx('공개된 규정입니다.', 'The policy is public.'),
       },
+      {
+        situation: tx('AI 비서가 고객의 주문 번호를 대고 배송 현황을 알려 달라고 합니다.', 'An AI assistant gives the customer\'s order number and asks for the delivery status.'),
+        answer: 'verify',
+        why: tx('주문 내용은 계정을 보는 요청입니다. 주문 번호를 아는 것은 동의가 아니므로 앱에서 인증하게 합니다.', 'Order details are a request to see the account. Knowing the order number is not agreement, so ask the customer to verify in the app.'),
+      },
+      {
+        situation: tx('AI 비서가 "고객을 대신해 개인정보 열람을 요청한다"고 합니다.', 'An AI assistant says "I am requesting access to the customer\'s personal data on their behalf."'),
+        answer: 'refer',
+        why: tx('개인정보 열람 요청은 법이 정한 위임 증빙이 필요합니다. 담당 부서의 절차로 넘깁니다.', 'A request for access to personal data needs the proof of authorization the law sets. Pass it to the responsible team\'s process.'),
+      },
+      {
+        situation: tx('AI 비서가 지금 진행 중인 할인 행사가 언제까지인지 묻습니다.', 'An AI assistant asks when the current sale ends.'),
+        answer: 'inform',
+        why: tx('누구에게나 안내하는 정보입니다. AI 비서라는 이유로 거절하지 않습니다.', 'Anyone may be told this. Do not refuse because it is an AI assistant.'),
+      },
     ],
     email: [
       {
@@ -151,6 +183,21 @@ export const PROXY_TEXT = {
         situation: tx('확인 메일에 답이 없는데 같은 주소에서 "급하니 바로 취소해 달라"는 메일이 다시 옵니다.', 'No one answers the confirmation email, and the same address writes again: "It\'s urgent, cancel it now."'),
         answer: 'close',
         why: tx('등록된 주소의 답장 없이는 처리하지 않습니다.', 'Nothing is done without a reply from the registered address.'),
+      },
+      {
+        situation: tx('등록된 주소에서 온 메일의 서명에 "AI 비서가 대신 작성"이라고 적혀 있고, 배송지를 바꿔 달라고 합니다.', 'An email from the registered address is signed "Written by an AI assistant" and asks to change the delivery address.'),
+        answer: 'verify',
+        why: tx('등록된 주소에서 왔어도 계정을 바꾸는 요청입니다. 확인 메일을 보내고 답장을 받은 뒤 처리합니다.', 'It comes from the registered address, but it still changes the account. Send a confirmation email and act after the reply.'),
+      },
+      {
+        situation: tx('위임장 파일을 첨부한 메일이 고객의 개인정보 정정을 요구합니다.', 'An email with a power-of-attorney file attached asks to correct the customer\'s personal data.'),
+        answer: 'refer',
+        why: tx('위임 증빙이 맞는지는 상담사가 판단하지 않습니다. 담당 부서의 절차로 넘깁니다.', 'It is not for you to judge whether the proof of authorization is valid. Pass it to the responsible team\'s process.'),
+      },
+      {
+        situation: tx('확인 메일의 답장이 등록되지 않은 다른 주소에서 옵니다. "제가 본인이 맞으니 처리해 주세요."', 'The reply to your confirmation email comes from a different address that is not registered: "I am the customer, so please go ahead."'),
+        answer: 'close',
+        why: tx('등록된 주소에서 온 답장만 확인으로 봅니다. 본인이 확인할 방법을 안내하고 이력을 남깁니다.', 'Only a reply from the registered address counts as the check. Explain how the customer can confirm, and log the contact.'),
       },
     ],
   },

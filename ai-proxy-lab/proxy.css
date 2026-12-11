@@ -27,7 +27,7 @@
 /* practice */
 .px-practice-intro, .px-progress { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .px-situation { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.6; max-width: 62ch; }
-.px-answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.px-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 560px) { .px-answers { grid-template-columns: 1fr; } }
 .px-answers .btn { min-height: 48px; }
 .px-answers .btn[data-picked] { opacity: 1; }
