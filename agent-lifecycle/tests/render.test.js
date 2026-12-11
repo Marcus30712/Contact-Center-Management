@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setupDom, click, key, pickLang } from './dom.js';
@@ -219,6 +220,22 @@ test('the language drop-down reports a new language, and nothing when it is unch
   assert.deepEqual(picked, []);
   pickLang(root, 'en');
   assert.deepEqual(picked, ['en']);
+});
+
+test('the focus ring on the language drop-down is for the keyboard: a tap or click marks the page as pointer-driven', () => {
+  const { root, document, window } = setupDom();
+  renderLangToggle(root, 'ko', () => {});
+  root.querySelector('select.lang-select').dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
+  assert.equal(document.documentElement.dataset.input, 'pointer');
+  document.body.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  assert.equal(document.documentElement.dataset.input, 'keys');
+  // The mark outlives a redraw: the drop-down is rebuilt on every language change.
+  renderLangToggle(root, 'en', () => {});
+  root.querySelector('select.lang-select').dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
+  renderLangToggle(root, 'ko', () => {});
+  assert.equal(document.documentElement.dataset.input, 'pointer');
+  const css = readFileSync(new URL('../css/styles.css', import.meta.url), 'utf8');
+  assert.match(css, /html\[data-input="pointer"\] \.lang-select:focus-visible \{ outline: none; \}/);
 });
 
 // --- final review fixes ---
