@@ -23,7 +23,7 @@ export const PROXY_TEXT = {
   back: BRAND,
   intro: tx(
     '고객 대신 AI 비서가 연락해 오면 어떻게 응대할까요? 정보를 아는지가 아니라 고객 본인이 지금 동의했는지를 확인합니다. 상담사 화면에서 채널별 절차를 연습하고, 팀장 화면에서 그 절차의 운영 숫자를 확인해 보세요.',
-    'What do you do when an AI assistant contacts you for a customer? Check that the customer agrees right now, not that the caller knows their details. Practice the steps for each channel on the agent screen, then see what the procedure costs on the Team Leader screen.',
+    'What do you do when an AI assistant contacts you for a customer? Check that the customer agrees right now, not that the caller knows their details. Practice the steps for each channel on the agent screen, then see the operating numbers of the procedure on the Team Leader screen.',
   ),
   tabsLabel: tx('AI 대리인 응대 실험실 화면', 'AI Proxy Lab screens'),
   tabAgent: tx('상담사 화면', 'Agent screen'),
