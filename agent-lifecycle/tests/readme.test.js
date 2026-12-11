@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { TERMS } from '../../glossary/terms.js';
 import { EXCEL_ADVANCED } from '../../excel/advanced.js';
 
-const README = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
+// English is the default (README.md is what GitHub shows first); Korean is README.ko.md (2026-12-11).
+const README = readFileSync(new URL('../../README.ko.md', import.meta.url), 'utf8');
 
 test('the README counts the glossary terms there are', () => {
   assert.ok(README.includes(`운영 용어 ${TERMS.length}개`), `expected 운영 용어 ${TERMS.length}개`);
@@ -22,11 +23,19 @@ test('the README counts the guide situations there are', async () => {
 });
 
 // ---------- 2026-11-23: an English README alongside the Korean one ----------
-const readEn = () => readFileSync(new URL('../../README.en.md', import.meta.url), 'utf8');
+const readEn = () => readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
 
 test('the two READMEs link to each other', () => {
-  assert.ok(README.includes('[English](README.en.md)'), 'Korean README links to English');
-  assert.ok(readEn().includes('[한국어](README.md)'), 'English README links to Korean');
+  assert.ok(README.includes('[English](README.md)'), 'Korean README links to English');
+  assert.ok(readEn().includes('[한국어](README.ko.md)'), 'English README links to Korean');
+  assert.ok(readEn().split('\n')[2].startsWith('**English** · '), 'the language in use comes first');
+  assert.ok(README.split('\n')[2].endsWith(' · **한국어**'));
+});
+
+test('the README GitHub shows first is the English one, and there is no README.en.md', async () => {
+  const { existsSync } = await import('node:fs');
+  assert.ok(!/[가-힣]{2,}[^)\]]*[.]$/m.test(readEn().split('\n').slice(4).join('\n')), 'no Korean sentences');
+  assert.ok(!existsSync(new URL('../../README.en.md', import.meta.url)));
 });
 
 test('the English README carries the same counts as the app', async () => {

@@ -59,7 +59,7 @@ test('the Miso image credit is the approved wording and is drawn under the note'
 test('the Learning-SQL note is gone (the owner made that repository)', async () => {
   const { readFileSync } = await import('node:fs');
   assert.equal(REFERENCES_TEXT.learningSqlNote, undefined);
-  for (const p of ['references/references.js', 'README.md']) {
+  for (const p of ['references/references.js', 'README.md', 'README.ko.md']) {
     assert.ok(!readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8').includes('Learning-SQL'), p);
   }
 });
