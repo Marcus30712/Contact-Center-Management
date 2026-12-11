@@ -153,7 +153,7 @@ Same sections and order as the Korean file. US English.
 3. The second stage is getting back. Get new hires' training records, the types to watch in Nesting and graduation assessments from Yuna, and share them with the SME.
 4. The third stage is helping. Tell her when training material and the floor's way differ, and find real cases and recordings for training. Cases from the floor keep training alive.
 5. What happens after training matters more. Check with the SME whether what was learned is used on the floor, and tell Yuna the results.
-6. The fourth stage is stepping in. If a new hire isn't ready, decide with Yuna to hold back graduation, and whether to extend Nesting or add extra training. Don't force someone onto the floor because you're short of people.
+6. The fourth stage is stepping in. If a new hire isn't ready, tell the manager with Yuna that graduation should wait, and propose longer Nesting or extra training; the manager decides. Don't push to put someone on the floor because you're short of people.
 7. The trainer is responsible for the classroom, the TL for the floor. New hires stay longer when both see them through the same eyes.
 
 체크포인트:
@@ -170,7 +170,7 @@ Same sections and order as the Korean file. US English.
 | 2번 질문 | You're short of people, and a new hire about to graduate from Nesting isn't ready yet. What do you do? |
 | 보기 a (오답) | Let them graduate on schedule and put them on the regular team right away. |
 | a 피드백 | Putting someone on the floor before they're ready is hard on both customers and the new hire, who may well leave. |
-| 보기 b (정답) | Decide with the trainer to hold back graduation, and choose between longer Nesting and extra training. |
+| 보기 b (정답) | With the trainer, tell the manager that graduation should wait, and propose longer Nesting or extra training. |
 | 보기 c (오답) | Give the new hire materials and tell them to study more on their own before graduation. |
 | c 피드백 | Left alone, they keep getting stuck in the same places, and time passes without knowing what is missing. |
 | 해설 | Get a new hire who isn't ready prepared with the trainer before putting them on the floor. |

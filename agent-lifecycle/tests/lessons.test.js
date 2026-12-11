@@ -232,7 +232,7 @@ test('lesson 3 runs verification -> OJT -> Nesting -> graduation -> go live', ()
   const edges = byId('nesting').diagram.edges.map((e) => `${e.from}-${e.to}`);
   for (const e of ['verified-ojt', 'ojt-nest', 'nest-grad', 'grad-team']) assert.ok(edges.includes(e), e);
   const last = ko.at(-1);
-  assert.ok(last.includes('트레이너와 팀장이 함께 수료') && last.includes('실전 배치'), last);
+  assert.ok(last.includes('매니저가 수료를 정합니다') && last.includes('실전 배치'), last);
 });
 
 test('lesson 2 hands over to OJT and Nesting; lesson 3 subtitle speaks of inquiries', () => {

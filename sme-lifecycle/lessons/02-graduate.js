@@ -33,7 +33,7 @@ export default {
     step(tx("셋째 단계는 지원 줄여 가기입니다. 한 유형을 며칠 연속(예시) 혼자 끝내면, 그 유형은 먼저 확인하지 않고 요청이 올 때만 봅니다.", "The third stage is easing off. Once he finishes a type alone several days in a row (example), stop checking that type first and look at it only when he asks."), flow, ["taper"], null),
     step(tx("지원은 한꺼번에 끊지 않고 유형별로 줄입니다. 옆에서 직접 돕는 대신 채팅으로 필요한 정책 문서 링크를 보내, 서준이 스스로 찾아 처리하게 합니다. 갑자기 혼자 남으면 신입은 묻기를 더 망설입니다.", "Step back type by type, not all at once. Instead of helping directly, send links to the policy articles he needs in chat, so he finds and handles it himself. Left alone suddenly, new hires hesitate even more to ask."), flow, ["taper"], null),
     step(tx("무엇이 바뀌는지 서준에게 미리 말합니다. \"이제 배송 문의는 혼자 해도 돼요. 막히면 언제든 불러요.\"라고 하면 떨어지는 것이 버려지는 것이 아니라 인정받는 것으로 들립니다.", "Tell Seojun ahead of time what is changing. Say \"You can handle shipping contacts on your own now. Call me any time you get stuck,\" and stepping back sounds like recognition, not being left alone."), flow, ["taper"], null),
-    step(tx("넷째 단계는 수료 점검입니다. 실무 체험이 끝나기 전에 기록을 트레이너, 수진 팀장과 함께 보고 의견을 전합니다. 수료해 정식 팀으로 보낼지 실무 체험을 늘릴지는 트레이너와 팀장이 정합니다.", "The fourth stage is the graduation review. Before Nesting ends, go through the record with the trainer and Sujin and give your view. The trainer and the TL decide whether he graduates to a regular team or stays longer in Nesting."), flow, ["review"], null),
+    step(tx("넷째 단계는 수료 점검입니다. 실무 체험이 끝나기 전에 기록을 트레이너, 수진 팀장과 함께 보고 의견을 전합니다. 수료해 정식 팀으로 보낼지 실무 체험을 늘릴지는 매니저가 정합니다.", "The fourth stage is the graduation review. Before Nesting ends, go through the record with the trainer and Sujin and give your view. The manager decides whether he graduates to a regular team or stays longer in Nesting."), flow, ["review"], null),
     step(tx("정식 팀으로 넘어갈 때는 아직 자주 막히는 유형을 함께 넘깁니다. 다른 팀으로 가면 그 팀의 직무전문가와 팀장에게, 같은 팀에 남으면 내 기록에 표시해 둡니다.", "When he moves to a regular team, pass on the types where he still often gets stuck. If he goes to another team, tell its SME and TL; if he stays, mark them in your own record."), flow, ["review"], null),
   ],
   checkpoint: [
@@ -57,7 +57,7 @@ export default {
         option("c", tx("서준이 지치지 않게, 앞으로 환불 문의는 직무전문가가 대신 처리하겠다고 한다.", "So Seojun doesn't burn out, say the SME will handle refund contacts for him from now on."), tx("대신 처리해 주면 서준은 그 유형을 끝내 배우지 못하고, 직무전문가의 하루도 막힙니다.", "If you handle them for him, Seojun never learns that type, and your own day gets blocked.")),
       ],
       answer: "b",
-      explanation: tx("수료할지 실무 체험을 늘릴지는 트레이너와 팀장이 정합니다. 직무전문가는 막히는 유형을 기록으로 보여 줍니다.", "The trainer and the TL decide whether he graduates or Nesting is extended. The SME shows the stuck types through the record."),
+      explanation: tx("수료할지 실무 체험을 늘릴지는 매니저가 정합니다. 고객사에 인원과 교육 탈락, 퇴사를 보고하는 사람이 매니저이기 때문입니다. 직무전문가는 막히는 유형을 기록으로 보여 줍니다.", "The manager decides whether he graduates or Nesting is extended, because the manager is the one who reports headcount, training dropouts and resignations to the client. The SME shows the stuck types through the record."),
     },
   ],
   connection: { to: "regular", text: tx("서준이 수료하고 정식 팀에 합류했습니다. 이제 직무전문가가 먼저 다가가는 대신, 서준이 필요할 때 찾아오는 관계로 바뀝니다.", "Seojun has graduated and joined a regular team. Now, instead of the SME going to him first, he comes to the SME when he needs to.") },
