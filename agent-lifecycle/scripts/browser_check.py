@@ -182,6 +182,18 @@ def main():
         page.select_option("select.lang-select", "en")
         page.wait_for_selector("select.lang-select[data-lang='en']")
         check("(o) focus stays on the language drop-down", page.evaluate("document.activeElement?.getAttribute('data-lang')") == "en")
+        # (o2) the focus ring is for the keyboard: after a tap it stays hidden, even when the page puts focus back
+        ring = "getComputedStyle(document.querySelector('select.lang-select')).outlineStyle"
+        page.dispatch_event("select.lang-select", "pointerdown")
+        page.select_option("select.lang-select", "ko")
+        page.wait_for_selector("select.lang-select[data-lang='ko']")
+        check("(o2) focus is back on the drop-down after a tap", page.evaluate("document.activeElement?.matches('select.lang-select')"))
+        check("(o2) no focus ring after choosing a language by tap", page.evaluate(ring) == "none", page.evaluate(ring))
+        page.keyboard.press("Shift+Tab")
+        page.keyboard.press("Tab")
+        check("(o2) the ring shows when the keyboard reaches the drop-down", page.evaluate("document.activeElement?.matches('select.lang-select')") and page.evaluate(ring) != "none", page.evaluate(ring))
+        page.select_option("select.lang-select", "en")
+        page.wait_for_selector("select.lang-select[data-lang='en']")
         page.select_option("select.lang-select", "ko")
         page.click("[data-track='general']")
         page.wait_for_selector("[data-track='general'][aria-pressed='true']")
