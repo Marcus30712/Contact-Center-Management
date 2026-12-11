@@ -1,16 +1,20 @@
 // The AI Proxy Lab's agent screen: a channel switch, the four steps for that
-// channel, and a three-situation practice. Choosing a channel only reports the
+// channel, and a practice of three situations at a time (each channel has two
+// sets of three; "try again" brings the other set). Choosing a channel only reports the
 // choice; the lab redraws this screen for the new channel.
 import { h } from '../agent-lifecycle/js/render/dom.js';
 import { t } from '../agent-lifecycle/js/engine/i18n.js';
 import { PROXY_TEXT as T, fill } from './text.js';
 
 const CHANNELS = ['phone', 'chat', 'email'];
-const ANSWERS = ['inform', 'verify', 'close'];
+const ANSWERS = ['inform', 'verify', 'refer', 'close'];
+const ROUND = 3;
 
 export function renderAgent(root, { channel }, lang, { onChannel = () => {} } = {}) {
   const tr = (text) => t(text, lang).text;
-  const items = T.practice[channel];
+  const pool = T.practice[channel];
+  let round = 0;
+  let items = pool.slice(0, ROUND);
 
   const switcher = h('div', { class: 'px-channels', role: 'group', 'aria-label': tr(T.channelLabel) },
     CHANNELS.map((k) => h('button', {
@@ -88,6 +92,8 @@ export function renderAgent(root, { channel }, lang, { onChannel = () => {} } = 
   }
 
   function restart() {
+    round = (round + 1) % Math.ceil(pool.length / ROUND);
+    items = pool.slice(round * ROUND, round * ROUND + ROUND);
     index = 0;
     score = 0;
     show();
