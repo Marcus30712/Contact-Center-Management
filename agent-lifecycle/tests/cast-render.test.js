@@ -31,7 +31,7 @@ test('the caption shows role pills with the particle kept beside them', () => {
   const root = open(AMS_LESSONS, AMS_UI, 'backup', 2);
   const cap = root.querySelector('[data-caption]');
   const pills = [...cap.querySelectorAll('[data-role-pill]')].map((p) => [p.textContent, p.getAttribute('data-role')]);
-  assert.deepEqual(pills, [['수진 팀장', 'tl'], ['직무전문가', 'sme'], ['부매니저', 'am']]);
+  assert.deepEqual(pills, [['수진 팀장', 'tl'], ['직무전문가', 'sme'], ['상담사', 'agent'], ['부매니저', 'am']]);
   assert.equal(cap.querySelector('[data-role-pill]').parentElement.getAttribute('data-pill-wrap') !== null, true);
   assert.equal(cap.querySelector('[data-role-pill][data-role="am"]').parentElement.textContent, '부매니저가');
 });
@@ -57,7 +57,9 @@ test('a lesson with no people shows no cast row', () => {
 test('a Korean particle after a pill gets the spaced wrapper; English and commas do not', () => {
   const ko = open(AMS_LESSONS, AMS_UI, 'backup', 2).querySelector('[data-caption]');
   const wraps = [...ko.querySelectorAll('[data-pill-wrap]')];
-  assert.ok(wraps.length > 0 && wraps.every((w) => w.classList.contains('has-particle') === /[가-힣]$/.test(w.textContent)));
+  // The wrapper is spaced only when a particle follows the pill inside it.
+  const particle = (w) => w.lastChild.nodeType === 3 && /^[가-힣]/.test(w.lastChild.textContent);
+  assert.ok(wraps.length > 0 && wraps.some(particle) && wraps.every((w) => w.classList.contains('has-particle') === particle(w)));
   const en = open(AMS_LESSONS, AMS_UI, 'backup', 2, 'en').querySelector('[data-caption]');
   assert.ok([...en.querySelectorAll('[data-pill-wrap]')].every((w) => !w.classList.contains('has-particle')));
 });

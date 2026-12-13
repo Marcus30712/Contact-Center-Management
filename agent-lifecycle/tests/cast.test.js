@@ -42,7 +42,7 @@ test('Korean particles follow the role, not the name', () => {
     ['하린을 부릅니다.', '[직무전문가]를 부릅니다.'],
     ['하린과 함께', '[직무전문가]와 함께'],
     ['하린으로 바꿉니다.', '[직무전문가]로 바꿉니다.'],
-    ['하린이나 팀장에게', '[직무전문가]나 팀장에게'],
+    ['하린이나 팀장에게', '[직무전문가]나 [팀장]에게'],
     ['하린에게 묻습니다.', '[직무전문가]에게 묻습니다.'],
     ['하린의 답', '[직무전문가]의 답'],
     ['민석이 대행합니다.', '[부매니저]가 대행합니다.'],
@@ -125,7 +125,7 @@ test('an apposition naming the role folds into the pill', () => {
   assert.equal(show('tell Sujin, your TL, now', 'en', cast), 'tell the [TL] now');
   assert.equal(show('Minseok, your assistant manager, asks.', 'en', cast), 'The [AM] asks.');
   assert.equal(show('With Sujin, the TL, Minseok writes.', 'en', cast), 'With the [TL], the [AM] writes.');
-  assert.equal(show('Ask Sujin and Minseok, the experienced TLs, now.', 'en', cast), 'Ask the [TL] and the [AM], the experienced TLs, now.');
+  assert.equal(show('Ask Sujin and Minseok, the experienced TLs, now.', 'en', cast), 'Ask the [TL] and the [AM], the experienced [TLs], now.');
   assert.equal(show('플로어의 선임 준호처럼', 'ko', castOf(lesson('준호'))), '플로어의 [선임 상담사]처럼');
 });
 
@@ -154,8 +154,8 @@ test('QA meaning people becomes a pill; QA scores, definitions and quotes stay t
   const ko = [
     ['QA에게 바로 따지지 않고', '[품질전문가]에게 바로 따지지 않고'],
     ['정해진 절차로 QA에 다시 검토를 요청합니다.', '정해진 절차로 [품질전문가]에 다시 검토를 요청합니다.'],
-    ['직무전문가·QA·트레이너에게', '직무전문가·[품질전문가]·트레이너에게'],
-    ['QA와 팀장이 봅니다.', '[품질전문가]와 팀장이 봅니다.'],
+    ['직무전문가·QA·트레이너에게', '[직무전문가]·[품질전문가]·[트레이너]에게'],
+    ['QA와 팀장이 봅니다.', '[품질전문가]와 [팀장]이 봅니다.'],
     ['FCR과 QA 정확도는 높습니다.', 'FCR과 QA 정확도는 높습니다.'],
     ['서준이 QA 점수가 부족합니다.', '[상담사]가 QA 점수가 부족합니다.'],
     ['첫째는 QA(품질 보증)입니다.', '첫째는 QA(품질 보증)입니다.'],
@@ -167,13 +167,51 @@ test('QA meaning people becomes a pill; QA scores, definitions and quotes stay t
     ["Don't argue with QA directly.", "Don't argue with [QA] directly."],
     ['It asks QA for a re-review.', 'It asks [QA] for a re-review.'],
     ["Quality is QA's job.", "Quality is [QA]'s job."],
-    ['The SME, QA and the trainer meet.', 'The SME, [QA] and the trainer meet.'],
+    ['The SME, QA and the trainer meet.', 'The [SME], [QA] and the [Trainer] meet.'],
     ['FCR and QA accuracy are high.', 'FCR and QA accuracy are high.'],
-    ["The TL's QA support is what comes next.", "The TL's QA support is what comes next."],
+    ["The TL's QA support is what comes next.", "The [TL]'s QA support is what comes next."],
     ['The first is QA (quality assurance).', 'The first is QA (quality assurance).'],
     ['"I\'m not QA, so" he says.', '"I\'m not QA, so" he says.'],
   ];
   for (const [from, to] of en) assert.equal(show(from, 'en', cast), to, from);
   const [pill] = segments('QA에게', 'ko', cast).filter((s) => typeof s !== 'string');
   assert.equal(pill.roleKey, 'qa');
+});
+
+// --- a role named without a person is a pill too (owner, 2026-12-13) ---
+const labels = (text, lang) => segments(text, lang, []).filter((p) => typeof p !== 'string').map((p) => [p.label, p.roleKey]);
+const plain = (text, lang) => segments(text, lang, []).map((p) => (typeof p === 'string' ? p : `[${p.label}]`)).join('');
+
+test('Korean: every role word without a name becomes a pill, QA shown as 품질전문가', () => {
+  assert.equal(plain('직접 볼 수 없는 센터라면 팀장이나 QA에게 함께 듣자고 요청합니다.', 'ko'), '직접 볼 수 없는 센터라면 [팀장]이나 [품질전문가]에게 함께 듣자고 요청합니다.');
+  assert.deepEqual(labels('직무전문가가 상담사의 에스컬레이션을 모아 팀장에게 보고하고, 부매니저와 매니저, 트레이너, 선임 상담사도 봅니다.', 'ko'),
+    [['직무전문가', 'sme'], ['상담사', 'agent'], ['팀장', 'tl'], ['부매니저', 'am'], ['매니저', 'mgr'], ['트레이너', 'qa'], ['선임 상담사', 'agent']]);
+});
+
+test('Korean: a role word inside another word, in quotes, or naming a course or a screen stays text', () => {
+  assert.deepEqual(labels('부매니저가 봅니다.', 'ko'), [['부매니저', 'am']]);
+  assert.deepEqual(labels('고객이 "팀장 바꿔 주세요"라고 합니다.', 'ko'), []);
+  assert.deepEqual(labels('팀장 첫걸음과 상담사 라이프사이클, 팀장 화면, 매니저 직무를 봅니다.', 'ko'), []);
+  assert.deepEqual(labels('QA 점수를 봅니다.', 'ko'), []);
+});
+
+test('English: role words without a name become pills, plurals keep their s', () => {
+  assert.equal(plain('Ask your TL or QA to listen with you.', 'en'), 'Ask your [TL] or [QA] to listen with you.');
+  assert.deepEqual(labels('The SME reports to the team leader; AMs, managers, trainers and senior agents read it, and so does an agent.', 'en'),
+    [['SME', 'sme'], ['TL', 'tl'], ['AMs', 'am'], ['Managers', 'mgr'], ['Trainers', 'qa'], ['Senior agents', 'agent'], ['Agent', 'agent']]);
+  assert.equal(plain("Read the agent's notes.", 'en'), "Read the [Agent]'s notes.");
+});
+
+test('English: "am" the verb, quoted speech, course names and QA as a score stay text', () => {
+  assert.deepEqual(labels('I am sure the meeting is at 9.', 'en'), []);
+  assert.deepEqual(labels('The customer says "Get me a manager".', 'en'), []);
+  assert.deepEqual(labels('Open the TL course, Agent First Steps and the agent screen.', 'en'), []);
+  assert.deepEqual(labels('Check the QA score.', 'en'), []);
+});
+
+test('the position, not a person, stays text: 팀장이 되면, as TL, promoted to SME', () => {
+  for (const t of ['팀장이 되면 하루가 달라집니다.', '직무전문가로 가는 길입니다.', '상담사에서 팀장으로 올라갑니다.', '팀장 후보를 봅니다.']) assert.deepEqual(labels(t, 'ko'), [], t);
+  assert.deepEqual(labels('팀장이 직접 답합니다.', 'ko'), [['팀장', 'tl']]);
+  for (const t of ['In her first month as TL she listens.', 'He was promoted to SME last year.', 'Before you become an AM, shadow one week.', 'Name an AM candidate.']) assert.deepEqual(labels(t, 'en'), [], t);
+  assert.deepEqual(labels('Send it to QA and the TL.', 'en'), [['QA', 'qa'], ['TL', 'tl']]);
 });
