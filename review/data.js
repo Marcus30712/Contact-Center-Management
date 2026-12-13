@@ -258,7 +258,7 @@ export const QUIZZES = {
           option("c", tx("경고 없이 바로 통화를 끊는다.", "End the call right away without a warning."), tx("경고 없이 끊으면 고객은 이유를 모르고, 센터의 절차도 지키지 못합니다.", "Hanging up without a warning leaves the customer without a reason and skips the center's procedure.")),
         ],
         answer: "b",
-        explanation: tx("화난 고객은 듣고 인정합니다. 욕설이 시작되면 경고, 필요하면 승인, 종료 안내 순서를 따릅니다.", "Listen to and acknowledge an angry customer. Once swearing starts, follow the order: warn, get approval if needed, then announce the end of the call."),
+        explanation: tx("화난 고객의 말은 끝까지 듣고 공감합니다. 욕설이 시작되면 경고, 필요하면 승인, 종료 안내 순서를 따릅니다.", "Listen to an angry customer and show you understand. Once swearing starts, follow the order: warn, get approval if needed, then announce the end of the call."),
         lessons: [
           { title: tx("상담사 첫걸음 레슨 5 · 어려운 고객", "Agent First Steps lesson 5 · Difficult Customers"), href: "../agent/#customers-0" },
           { title: tx("상담사 SOP · 욕설·폭언 고객 응대와 통화 종료", "Agent SOP · Handling Abusive Callers and Ending the Call"), href: "../agent-sop/#abuse-0" },

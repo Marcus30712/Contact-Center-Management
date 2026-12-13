@@ -192,3 +192,15 @@ for (const [rel, text] of [
     assert.ok(body.includes(text) || body.includes(text.replace(/\\'/g, "'")), `${rel} is missing: ${text}`);
   });
 }
+
+// "인정하기" can read as admitting fault; the stage is 공감하기 / Empathize (owner, 2026-12-13).
+test('Agent First Steps 5: the second stage is 공감하기, in the diagram, the step and the review quiz', () => {
+  const lesson = read('agent/lessons/05-customers.js');
+  assert.ok(!lesson.includes('인정'), 'no 인정 left in the lesson');
+  assert.ok(lesson.includes('node("acknowledge", "공감하기", 180, 92, "Empathize")'));
+  assert.ok(lesson.includes('둘째 단계는 공감하기입니다. \\"많이 불편하셨겠습니다\\"처럼 고객의 불편한 마음을 먼저 알아줍니다.'));
+  assert.ok(lesson.includes('The second stage is empathizing. Show first that you understand how they feel, with something like'));
+  const quiz = read('review/data.js');
+  assert.ok(quiz.includes('화난 고객의 말은 끝까지 듣고 공감합니다.'));
+  assert.ok(quiz.includes('Listen to an angry customer and show you understand.'));
+});
