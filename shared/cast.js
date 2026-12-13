@@ -210,44 +210,23 @@ export const KEEP_NAMES = [
   '수진 팀장이 부매니저로 승진해', 'has been promoted to AM in his place', '매니저가 된 지 석 달', "Three months into Minseok's time as manager",
 ];
 
-// A role named without a person is a pill too (2026-12-13): "팀장이나 QA에게"
-// drew only QA as a pill, and the owner chose pills for every role. QA shows
-// as 품질전문가 in Korean. A role word stays text inside quotes, as a score or a
-// definition (QA 점수), and where it names a course, a screen or the job itself.
-const BARE = {
-  ko: { '선임 상담사': ['선임 상담사', 'agent'], 상담사: ['상담사', 'agent'], 직무전문가: ['직무전문가', 'sme'], 품질전문가: ['품질전문가', 'qa'], QA: ['품질전문가', 'qa'], 트레이너: ['트레이너', 'qa'], 부매니저: ['부매니저', 'am'], 팀장: ['팀장', 'tl'], 매니저: ['매니저', 'mgr'] },
-  en: { 'senior agent': ['Senior agent', 'agent'], agent: ['Agent', 'agent'], 'team leader': ['TL', 'tl'], tl: ['TL', 'tl'], sme: ['SME', 'sme'], qa: ['QA', 'qa'], trainer: ['Trainer', 'qa'], 'assistant manager': ['AM', 'am'], am: ['AM', 'am'], 'operations manager': ['Manager', 'mgr'], 'project manager': ['Manager', 'mgr'], manager: ['Manager', 'mgr'] },
-};
-const BARE_RE = {
-  ko: /(?<![가-힣A-Za-z])(선임 상담사|상담사|직무전문가|품질전문가|트레이너|부매니저|팀장|매니저|QA)(?![A-Za-z])/g,
-  // Acronyms only in capitals ("I am" is not the AM); the words in either case.
-  en: /\b(?:(TL|SME|AM)(s?)|(QA)()|((?:[Ss]enior |[Aa]ssistant |[Oo]perations |[Pp]roject )?(?:[Aa]gent|[Mm]anager)|[Tt]eam [Ll]eader|[Tt]rainer)(s?))\b/g,
-};
+// "QA" naming the people who score quality (no name given) is a pill too:
+// 품질전문가 in Korean, QA in English. QA as a score, a definition, a role name
+// or a course name stays text.
+const QA_PERSON = { name: { ko: '', en: '' }, role: { ko: '품질전문가', en: 'QA' }, roleKey: 'qa' };
 const QA_NOT = {
   ko: /^(?: (?:점수|정확도|결과|평가|품질|일|직무|담당|자리|지원|전환|도현)|\()/,
   en: /^(?: (?:score|scores|accuracy|results?|records?|quality|support|role|analyst|analysis|staff|work|review|evaluation)\b| ?\()/,
 };
-const TITLE_NOT = {
-  // ...and the position rather than a person: 팀장이 되면, 팀장으로 가는, 상담사에서 직무전문가로.
-  ko: /^(?: (?:화면|첫걸음|라이프사이클|서포트|SOP|길잡이|복습|과정|강의|직무|직급|자리|역할|커리어|후보)|\(|(?:이|가) (?:되|된|될)|(?:으로|로) (?:가|갈|간|승진|전환|올라)|에서 )/,
-  en: /^(?: (?:courses?|First Steps|Support|SOPs?|Lifecycle|Guide|roles?|screen|review quiz|Career|candidates?)\b| ?\()/,
-};
-// "as TL", "become an AM", "promoted to SME": the position again.
-const POSITION_BEFORE = /\b(?:as|become|becomes|became|becoming|promoted to|move to|moves to|moved to|moving to|step up to|path to|way to)(?: an?| the)? $/;
-function rolePills(text, lang) {
+function qaPills(text, lang) {
   const inQuote = quoted(text);
   const out = [];
   let at = 0;
-  for (const m of text.matchAll(BARE_RE[lang])) {
-    const word = lang === 'ko' ? m[1] : (m[1] ?? m[3] ?? m[5]);
-    const plural = lang === 'ko' ? '' : (m[2] ?? m[4] ?? m[6] ?? '');
-    const rest = text.slice(m.index + m[0].length);
-    if (inQuote(m.index) || TITLE_NOT[lang].test(rest)) continue;
-    if (lang === 'en' && POSITION_BEFORE.test(text.slice(0, m.index))) continue;
-    if (word === 'QA' && QA_NOT[lang].test(rest)) continue;
-    const [label, roleKey] = BARE[lang][lang === 'ko' ? word : word.toLowerCase()];
-    out.push(text.slice(at, m.index), { label: label + plural, roleKey, person: { name: { ko: '', en: '' }, role: { ko: label, en: label }, roleKey } });
-    at = m.index + m[0].length;
+  const re = lang === 'ko' ? /(?<![A-Za-z])QA(?![A-Za-z])/g : /\bQA\b/g;
+  for (const m of text.matchAll(re)) {
+    if (inQuote(m.index) || QA_NOT[lang].test(text.slice(m.index + 2))) continue;
+    out.push(text.slice(at, m.index), { label: QA_PERSON.role[lang], roleKey: 'qa', person: QA_PERSON });
+    at = m.index + 2;
   }
   out.push(text.slice(at));
   return out;
@@ -257,7 +236,7 @@ function rolePills(text, lang) {
 export function segments(text, lang, cast) {
   if (KEEP_NAMES.some((k) => text.includes(k))) return [text];
   const parts = (lang === 'ko' ? koSegments(text, cast) : enSegments(text, cast))
-    .flatMap((part) => (typeof part === 'string' ? rolePills(part, lang) : [part]));
+    .flatMap((part) => (typeof part === 'string' ? qaPills(part, lang) : [part]));
   const merged = [];
   for (const part of parts) {
     if (part === '') continue;
@@ -265,4 +244,17 @@ export function segments(text, lang, cast) {
     else merged.push(part);
   }
   return merged;
+}
+
+// The body of a lesson names roles in plain words; chips are for the cast row
+// only (owner, 2026-12-14). In running English, agent, manager and trainer are
+// common nouns: "the agent", but "the TL", and "Manager Jeongeun" beside a name.
+const COMMON_NOUN = /^(?:Agent|Senior agent|Manager|Trainer)$/;
+export function roleText(text, lang, cast) {
+  return segments(text, lang, cast)
+    .map((part) => {
+      if (typeof part === 'string') return part;
+      return lang === 'en' && COMMON_NOUN.test(part.label) ? part.label.toLowerCase() : part.label;
+    })
+    .join('');
 }

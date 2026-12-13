@@ -8,7 +8,7 @@ import { orderedOptions } from '../../../shared/option-order.js';
 import { renderDiagram } from './diagram.js';
 import { UI } from '../i18n/ui.js';
 import { GUIDE_UI } from '../../../guide/data.js';
-import { castOf, segments, CAST_UI } from '../../../shared/cast.js';
+import { castOf, roleText, CAST_UI } from '../../../shared/cast.js';
 
 // Found from this file's place, so any page that shows a lesson finds the image.
 const MISO_PROUD = new URL('../../../assets/miso/proud.webp', import.meta.url).href;
@@ -21,26 +21,14 @@ export function renderLesson(root, lesson, stepIndex, lang, {
   onNavigate, onComplete, restore, track = 'general', lessonCount = 6, text = {}, guide = null,
 }) {
   const tr = (entry) => t(entry, lang).text;
-  // People in this lesson: a "name (role)" row on top, role pills in body text.
+  // People in this lesson: a "name (role)" row of chips on top.
   const cast = castOf(lesson);
+  // The text itself names roles in plain words: no chips below the cast row.
   const rich = (entry) => {
     const text = tr(entry);
-    const parts = segments(text, /[가-힣]/.test(text) ? 'ko' : 'en', cast);
-    const out = [];
-    for (let i = 0; i < parts.length; i += 1) {
-      const part = parts[i];
-      if (typeof part === 'string') { out.push(part); continue; }
-      const pill = h('span', { class: 'role-pill', 'data-role-pill': true, 'data-role': part.roleKey, text: part.label });
-      // The particle right after the pill (가, 에게, 's) never wraps away from it.
-      const rest = typeof parts[i + 1] === 'string' ? parts[i + 1] : '';
-      const glue = rest.match(/^[^\s,.;:!?)]*/)[0];
-      // A Korean particle after the pill sits one space's width away from its border.
-      const particle = /^[가-힣]/.test(glue);
-      out.push(h('span', { class: particle ? 'pill-wrap has-particle' : 'pill-wrap', 'data-pill-wrap': true }, [pill, glue]));
-      if (glue) { parts[i + 1] = rest.slice(glue.length); }
-    }
-    return out.filter((n) => n !== '');
+    return [roleText(text, /[가-힣]/.test(text) ? 'ko' : 'en', cast)];
   };
+
   const castRow = cast.length ? h('p', { class: 'cast-row', 'data-cast': true }, [
     h('span', { class: 'cast-label', 'data-cast-label': true, text: tr(CAST_UI.label) }),
     ...cast.map((person) => h('span', { class: 'role-pill cast-chip', 'data-cast-person': true, 'data-role': person.roleKey }, [
