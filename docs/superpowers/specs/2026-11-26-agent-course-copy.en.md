@@ -188,14 +188,14 @@ Same sections and order as the Korean file. US English.
 | 제목 | Difficult Customers |
 | 짧은 이름 | Difficult customers |
 | 부제 | Learn the order for handling angry customers and customers who struggle to understand you. |
-| 노드 | Listen · Acknowledge · Say it simply · Hand over |
+| 노드 | Listen · Empathize · Say it simply · Hand over |
 
 스텝:
 
 1. This lesson is about learning the order for handling angry customers and customers who struggle to understand you.
 2. Today Jimin had an angry customer whose delivery was late (example), then one who kept asking her to repeat herself. Her heart is still racing after the calls.
 3. The first stage is listening. A customer's anger is usually aimed at the situation, not at the agent. Listen to the end without cutting in, and note the key points.
-4. The second stage is acknowledging. Acknowledge their feelings first, with something like "That must have been really frustrating." Don't promise what you can't do.
+4. The second stage is empathizing. Show first that you understand how they feel, with something like "That must have been really frustrating." Don't promise what you can't do.
 5. The third stage is saying it simply. Use short sentences, one point at a time, and explain in-house terms in plain words. Check along the way that they've understood.
 6. The fourth stage is handing over. Hand requests beyond your authority to Harin the SME or your TL, as your center's process says. When you do, pass on the customer's situation and what you've told them.
 7. There's a set process for ongoing abuse too. First warn the customer with your center's set wording; if it goes past the number of times your center allows, tell them you can't continue because of the abusive language, then end the call.

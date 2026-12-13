@@ -17,7 +17,7 @@ export default {
   diagram: {
     nodes: [
       wide(node("listen", "듣기", 180, 36, "Listen")),
-      wide(node("acknowledge", "인정하기", 180, 92, "Acknowledge")),
+      wide(node("acknowledge", "공감하기", 180, 92, "Empathize")),
       wide(node("simple", "쉽게 말하기", 180, 148, "Say it simply")),
       wide(node("handover", "넘기기", 180, 204, "Hand over")),
     ],
@@ -27,7 +27,7 @@ export default {
     step(tx("이 레슨의 목적은 화난 고객과, 내 말을 알아듣기 어려워하는 고객을 응대하는 순서를 익히는 것입니다.", "This lesson is about learning the order for handling angry customers and customers who struggle to understand you."), flow, procedure, null),
     step(tx("지민은 오늘 배송이 늦어 화가 난 고객(예시)과, 안내를 여러 번 되묻는 고객을 연달아 만났습니다. 통화가 끝나고도 가슴이 두근거립니다.", "Today Jimin had an angry customer whose delivery was late (example), then one who kept asking her to repeat herself. Her heart is still racing after the calls."), flow, [], null),
     step(tx("첫 단계는 듣기입니다. 고객의 화는 대부분 상담사가 아니라 상황을 향합니다. 말을 끊지 않고 끝까지 듣고, 핵심을 메모합니다.", "The first stage is listening. A customer's anger is usually aimed at the situation, not at the agent. Listen to the end without cutting in, and note the key points."), flow, ["listen"], null),
-    step(tx("둘째 단계는 인정하기입니다. \"많이 불편하셨겠습니다\"처럼 마음을 먼저 인정합니다. 할 수 없는 약속은 하지 않습니다.", "The second stage is acknowledging. Acknowledge their feelings first, with something like \"That must have been really frustrating.\" Don't promise what you can't do."), flow, ["acknowledge"], null),
+    step(tx("둘째 단계는 공감하기입니다. \"많이 불편하셨겠습니다\"처럼 고객의 불편한 마음을 먼저 알아줍니다. 할 수 없는 약속은 하지 않습니다.", "The second stage is empathizing. Show first that you understand how they feel, with something like \"That must have been really frustrating.\" Don't promise what you can't do."), flow, ["acknowledge"], null),
     step(tx("셋째 단계는 쉽게 말하기입니다. 문장을 짧게, 한 번에 하나씩 말하고, 회사 안에서만 쓰는 말은 풀어서 씁니다. 중간중간 이해했는지 확인합니다.", "The third stage is saying it simply. Use short sentences, one point at a time, and explain in-house terms in plain words. Check along the way that they've understood."), flow, ["simple"], null),
     step(tx("넷째 단계는 넘기기입니다. 내 권한을 넘는 요청은 센터의 절차대로 직무전문가 하린이나 팀장에게 넘깁니다. 넘길 때는 고객 상황과 내가 안내한 것을 함께 전합니다.", "The fourth stage is handing over. Hand requests beyond your authority to Harin the SME or your TL, as your center's process says. When you do, pass on the customer's situation and what you've told them."), flow, ["handover"], null),
     step(tx("욕설이 계속될 때도 정해진 절차가 있습니다. 먼저 센터가 정한 문구로 경고하고, 정한 횟수를 넘으면 욕설 때문에 더 안내할 수 없다고 알린 뒤 통화를 종료합니다.", "There's a set process for ongoing abuse too. First warn the customer with your center's set wording; if it goes past the number of times your center allows, tell them you can't continue because of the abusive language, then end the call."), flow, ["handover"], null),

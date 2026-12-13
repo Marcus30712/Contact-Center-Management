@@ -45,7 +45,7 @@ Same sections, order and row names as the Korean file, so one check reads both. 
 | 보기 b (정답) | The swearing has started, so warn the customer with the center's set wording. |
 | 보기 c (오답) | End the call right away without a warning. |
 | c 피드백 | Hanging up without a warning leaves the customer without a reason and skips the center's procedure. |
-| 해설 | Listen to and acknowledge an angry customer. Once swearing starts, follow the order: warn, get approval if needed, then announce the end of the call. |
+| 해설 | Listen to an angry customer and show you understand. Once swearing starts, follow the order: warn, get approval if needed, then announce the end of the call. |
 | 관련 레슨 | Agent First Steps lesson 5 · Difficult Customers (../agent/#customers-0) · Agent SOP · Handling Abusive Callers and Ending the Call (../agent-sop/#abuse-0) |
 
 ### 문제 3
