@@ -27,20 +27,30 @@ test('the cast row sits under the subtitle with "name (role)" chips', () => {
   assert.deepEqual(chips(en).map(([t]) => t), ['Harin (SME)', 'Sujin (TL)', 'Yuki (TL)', 'Taeo (TL)', 'Minseok (AM)']);
 });
 
-test('the caption shows role pills with the particle kept beside them', () => {
+// Chips are for the cast row only; the text below names roles in plain words (owner, 2026-12-14).
+test('the caption names roles in plain text: no chips below the cast row', () => {
   const root = open(AMS_LESSONS, AMS_UI, 'backup', 2);
   const cap = root.querySelector('[data-caption]');
-  const pills = [...cap.querySelectorAll('[data-role-pill]')].map((p) => [p.textContent, p.getAttribute('data-role')]);
-  assert.deepEqual(pills, [['수진 팀장', 'tl'], ['직무전문가', 'sme'], ['상담사', 'agent'], ['부매니저', 'am']]);
-  assert.equal(cap.querySelector('[data-role-pill]').parentElement.getAttribute('data-pill-wrap') !== null, true);
-  assert.equal(cap.querySelector('[data-role-pill][data-role="am"]').parentElement.textContent, '부매니저가');
+  assert.equal(cap.querySelector('[data-role-pill], .role-pill, [data-pill-wrap]'), null);
+  assert.equal(cap.children.length, 0, 'plain text, no wrappers');
+  assert.ok(cap.textContent.includes('수진 팀장의 휴가 동안 직무전문가가 허들, 실시간 응대 관리, 상담사 질문 같은 현장 실무를 대행합니다.'));
+  assert.ok(cap.textContent.includes('고객사 보고는 부매니저가 대행합니다.'));
+  assert.ok(root.querySelectorAll('[data-cast] .role-pill').length > 0, 'the cast row keeps its chips');
 });
 
-test('checkpoint prompts, options and explanations use pills too; quotes keep names', () => {
+test('English body text writes agent, manager and trainer in lower case, acronyms as they are', () => {
+  const cap = open(AMS_LESSONS, AMS_UI, 'backup', 2, 'en').querySelector('[data-caption]');
+  assert.equal(cap.querySelector('.role-pill'), null);
+  assert.ok(/\bthe SME\b/.test(cap.textContent) && /\bthe AM\b|\bThe AM\b/.test(cap.textContent), cap.textContent);
+  assert.ok(!/\b(?:Agent|Manager|Trainer)\b(?! First| Lifecycle| Career)/.test(cap.textContent.replace(/^[A-Z]/, '')), cap.textContent);
+});
+
+test('checkpoint prompts, options and explanations name roles in plain text too; quotes keep names', () => {
   const root = open(AS_LESSONS, AS_UI, 'request');
   click(root.querySelector('[data-next]'));
   const q = root.querySelector('[data-question]');
-  assert.ok(q.querySelector('[data-prompt] [data-role-pill]'), 'prompt has a pill');
+  assert.equal(q.querySelector('.role-pill'), null, 'no chips in the question');
+  assert.ok(/상담사|팀장|직무전문가/.test(q.querySelector('[data-prompt]').textContent), 'the prompt names a role');
   const quoted = [...root.querySelectorAll('[data-option]')].find((b) => b.textContent.includes('"'));
   if (quoted) assert.ok(!/직무전문가/.test(quoted.textContent.match(/"[^"]*"/)[0]) || quoted.textContent.includes('하린'));
   click(q.querySelector('[data-option]'));
@@ -52,14 +62,4 @@ test('a lesson with no people shows no cast row', () => {
   const { root } = setupDom();
   renderLesson(root, lesson, 0, 'ko', { onNavigate() {}, onComplete() {}, track: 'general', lessonCount: 8, text: AS_UI });
   assert.equal(root.querySelector('[data-cast]'), null);
-});
-
-test('a Korean particle after a pill gets the spaced wrapper; English and commas do not', () => {
-  const ko = open(AMS_LESSONS, AMS_UI, 'backup', 2).querySelector('[data-caption]');
-  const wraps = [...ko.querySelectorAll('[data-pill-wrap]')];
-  // The wrapper is spaced only when a particle follows the pill inside it.
-  const particle = (w) => w.lastChild.nodeType === 3 && /^[가-힣]/.test(w.lastChild.textContent);
-  assert.ok(wraps.length > 0 && wraps.some(particle) && wraps.every((w) => w.classList.contains('has-particle') === particle(w)));
-  const en = open(AMS_LESSONS, AMS_UI, 'backup', 2, 'en').querySelector('[data-caption]');
-  assert.ok([...en.querySelectorAll('[data-pill-wrap]')].every((w) => !w.classList.contains('has-particle')));
 });

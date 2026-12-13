@@ -1728,9 +1728,9 @@ def main():
                 page.wait_for_selector("[data-cast] [data-cast-person]")
                 page.select_option("select.lang-select", lang)
                 page.wait_for_timeout(150)
-                fits = page.evaluate("() => [...document.querySelectorAll('[data-cast-person], [data-role-pill]')].every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 0.5; })")
-                pills = page.locator("[data-caption] [data-role-pill]").count()
-                check(f"(cast) {lang} {path}: the cast row and pills fit at 320px", fits and pills >= 1, str(pills))
+                fits = page.evaluate("() => [...document.querySelectorAll('[data-cast-person]')].every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 0.5; })")
+                pills = page.locator("main .role-pill:not(.cast-chip)").count()
+                check(f"(cast) {lang} {path}: the cast row fits at 320px, and chips are in the cast row only", fits and pills == 0, str(pills))
         page.select_option("select.lang-select", "ko")
         page.context.close()
 
