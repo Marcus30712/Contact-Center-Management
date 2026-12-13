@@ -33,6 +33,14 @@ export function renderLangToggle(root, lang, onChange) {
     value: code, lang: code, selected: code === lang, text: `${flag} ${name}`,
   })));
   select.value = lang;
+  // Every page puts focus back on this control after a language change, so a
+  // keyboard user stays where they were. After a tap that must not happen:
+  // iOS opens a select's picker when a script focuses it during the tap, so
+  // the menu the person just closed came straight back (2026-12-13).
+  const focus = select.focus.bind(select);
+  select.focus = (options) => {
+    if (document.documentElement.dataset.input !== 'pointer') focus(options);
+  };
   watchKeys(document);
   root.replaceChildren(select);
 }
