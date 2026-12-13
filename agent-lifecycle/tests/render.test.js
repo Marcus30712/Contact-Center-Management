@@ -238,6 +238,20 @@ test('the focus ring on the language drop-down is for the keyboard: a tap or cli
   assert.match(css, /html\[data-input="pointer"\] \.lang-select:focus-visible \{ outline: none; \}/);
 });
 
+test('after a tap the page cannot pull focus back to the language drop-down (on iOS that reopens the picker); after a key it can', () => {
+  const { root, document, window } = setupDom();
+  renderLangToggle(root, 'ko', () => {});
+  root.querySelector('select.lang-select').dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
+  // What every page does after a language change: redraw, then focus the new control.
+  renderLangToggle(root, 'en', () => {});
+  root.querySelector('[data-lang="en"]').focus();
+  assert.notEqual(document.activeElement, root.querySelector('select.lang-select'));
+  document.body.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  renderLangToggle(root, 'ko', () => {});
+  root.querySelector('[data-lang="ko"]').focus();
+  assert.equal(document.activeElement, root.querySelector('select.lang-select'));
+});
+
 // --- final review fixes ---
 import { readdirSync } from 'node:fs';
 
