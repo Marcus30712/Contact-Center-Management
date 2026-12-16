@@ -1,0 +1,57 @@
+/* 10-second shorts (2026-12-17). The stage is a fixed 1080×1920 picture in its
+   own colours (the same in light and dark), scaled down to fit the screen.
+   Sizes inside the stage are in stage pixels. */
+.shorts-title { font-size: 1.25rem; margin: 16px 0 12px; }
+.shorts-none { color: var(--muted); }
+.shorts-frame { position: relative; overflow: hidden; border-radius: 16px; max-width: 100%; }
+.shorts-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.shorts-stage {
+  position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+  transform-origin: 0 0; background: #0b6f6b; color: #13282c; text-align: left;
+  font-family: var(--font-body); word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35;
+}
+.shorts-stage * { box-sizing: border-box; margin: 0; }
+.shorts-bg { position: absolute; inset: 0; background: radial-gradient(1200px 900px at 20% 0%, #128a84 0%, #0b6f6b 45%, #084f4c 100%); }
+.shorts-bar { position: absolute; left: 0; top: 0; height: 12px; width: 0; background: #e9a31a; }
+
+.shorts-top { position: absolute; left: 72px; right: 72px; top: 130px; display: flex; align-items: center; gap: 24px; color: #fff; }
+.shorts-top img { width: 84px; height: 84px; border-radius: 20px; }
+.shorts-top b { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
+.shorts-pill { margin-left: auto; font-size: 34px; font-weight: 700; background: #e9a31a; color: #2b1d00; padding: 12px 26px; border-radius: 999px; white-space: nowrap; }
+
+.shorts-flow { position: absolute; left: 72px; right: 72px; top: 260px; display: flex; flex-direction: column; gap: 30px; }
+.shorts-q { background: #fff; border-radius: 44px; padding: 56px 52px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
+.shorts-q small { display: block; font-size: 34px; font-weight: 700; color: #0b6f6b; margin-bottom: 20px; }
+.shorts-q p { font-size: 60px; font-weight: 800; line-height: 1.32; letter-spacing: -0.02em; }
+
+.shorts-opts { display: flex; flex-direction: column; gap: 22px; margin-top: 10px; }
+.shorts-slot { position: relative; margin-top: 10px; min-height: 250px; }
+.shorts-opt { background: #fff; border: 6px solid #fff; border-radius: 36px; padding: 32px 40px; font-size: 44px; font-weight: 600; display: flex; gap: 26px; align-items: flex-start; }
+.shorts-opt i { font-style: normal; flex: none; width: 68px; height: 68px; border-radius: 50%; background: #dcefed; color: #0b6f6b; font-weight: 800; font-size: 38px; display: grid; place-items: center; }
+.shorts-opt-text { min-width: 0; padding-top: 4px; }
+.shorts-opt[data-state="right"] { background: #e0f3e7; border-color: #1c7c46; }
+.shorts-opt[data-state="right"] i { background: #1c7c46; color: #fff; }
+
+.shorts-count { position: absolute; left: 0; right: 0; top: 0; text-align: center; color: #fff; }
+.shorts-num { width: 170px; height: 170px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 104px; font-weight: 800; line-height: 1; background: rgba(255, 255, 255, 0.14); border: 6px solid #e9a31a; }
+.shorts-count em { display: block; font-style: normal; font-size: 36px; font-weight: 600; margin-top: 18px; }
+
+.shorts-why { background: #e0f3e7; border-radius: 36px; padding: 40px 44px; color: #14532f; }
+.shorts-why small { display: block; font-size: 32px; font-weight: 700; color: #1c7c46; margin-bottom: 10px; }
+.shorts-why p { font-size: 44px; font-weight: 700; line-height: 1.4; }
+
+.shorts-end { position: absolute; inset: 0; background: #0b6f6b; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
+.shorts-end img { width: 200px; height: 200px; border-radius: 48px; }
+.shorts-end b { font-size: 96px; font-weight: 800; letter-spacing: -0.02em; }
+.shorts-end span { font-size: 42px; font-weight: 600; }
+
+/* Filming (?film=1): only the stage, at full size, at the top-left corner. */
+html[data-film], html[data-film] body { margin: 0; padding: 0; background: #0b6f6b; overflow: hidden; }
+html[data-film] .page { max-width: none; margin: 0; padding: 0; }
+html[data-film] .topbar, html[data-film] .shorts-title, html[data-film] .shorts-controls, html[data-film] .appbar, html[data-film] .noscript { display: none !important; }
+html[data-film] .shorts-frame { width: 1080px; height: 1920px; border-radius: 0; max-width: none; }
+
+/* English runs longer: a 73-letter question took four lines at 60px and pushed
+   the answer card past the safe bottom (1700px), so English questions are 54px. */
+.shorts-stage[lang="en"] .shorts-q p { font-size: 54px; }

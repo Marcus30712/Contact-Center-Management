@@ -71,7 +71,8 @@ def new_page(browser, errors, width=390, height=780, locale="ko-KR", init=None, 
     ctx = browser.new_context(viewport={"width": width, "height": height}, locale=locale, color_scheme=scheme)
     ctx.add_init_script(("" if tour else TOUR_DONE + "\n") + ("" if start else IN_APP + "\n") + ("" if role else ROLE_ASKED + "\n") + (init or ""))
     page = ctx.new_page()
-    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    # The address comes with the message: "Failed to load resource" alone does not say which.
+    page.on("console", lambda m: errors.append(f"{m.text} [{m.location.get('url', '')} on {page.url}]") if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     return page
 
@@ -2356,6 +2357,66 @@ def main():
             else:
                 check("(ac) en: Browse is in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('#app').innerText)"))
             page.context.close()
+
+        # (shorts) 10초 쇼츠 (2026-12-17): every card that the model lets through really fits the
+        # 1080×1920 stage in both languages, and the page works on a narrow phone.
+        shorts = HUB + "shorts/"
+        ready = "window.shortsReady === true"
+        for lang in ("ko", "en"):
+            page = new_page(browser, errors, width=1080, height=1920)
+            page.goto(f"{shorts}?film=1&lang={lang}")
+            page.wait_for_function(ready)
+            ids = page.evaluate("async (lang) => { const m = await import('./model.js'); const c = await import('../shared/courses.js'); return m.allCards(c.COURSE_INFO, lang).map((x) => x.id); }", lang)
+            check(f"(shorts) {lang}: there are cards to show", len(ids) >= 1, str(len(ids)))
+            for card in ids:
+                page.goto(f"{shorts}?film=1&lang={lang}&id={card}")
+                page.wait_for_function(ready)
+                check(f"(shorts) {lang} {card}: the address picks that card", page.evaluate("window.shortsCard") == card)
+                page.evaluate("shortsRender(8.5)")
+                problems = page.evaluate("shortsProblems()")
+                check(f"(shorts) {lang} {card}: nothing overlaps or overflows at the answer", not problems, "; ".join(problems))
+                page.evaluate("shortsRender(4.9)")
+                clear = page.evaluate("document.querySelector('.shorts-count').getBoundingClientRect().top >= document.querySelectorAll('.shorts-opt')[2].getBoundingClientRect().bottom")
+                check(f"(shorts) {lang} {card}: the countdown sits below the options", clear)
+            filmed = page.evaluate("() => { const b = document.querySelector('.shorts-stage').getBoundingClientRect(); const shown = (s) => { const e = document.querySelector(s); return e && getComputedStyle(e).display !== 'none'; }; return { x: b.left, y: b.top, w: b.width, h: b.height, extras: ['.topbar', '.shorts-controls', '.appbar', '.shorts-title'].filter(shown) }; }")
+            check(f"(shorts) {lang}: filming shows only the stage, at full size", filmed == {"x": 0, "y": 0, "w": 1080, "h": 1920, "extras": []}, str(filmed))
+            if lang == "en":
+                check("(shorts) en: the stage is in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('.shorts-stage').innerText)"))
+            page.goto(f"{shorts}?film=1&lang={lang}&id=agent:no-such-question")
+            page.wait_for_function(ready)
+            check(f"(shorts) {lang}: an unknown id shows the 'no question' line, not another card", page.evaluate("window.shortsCard === null && !!document.querySelector('.shorts-none')"))
+            page.context.close()
+
+        page = new_page(browser, errors, width=320, height=640)
+        page.goto(shorts)
+        page.wait_for_function(ready)
+        page.wait_for_function("!!document.querySelector('.appbar')")
+        check("(shorts) 320px: no sideways scroll", page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+        check("(shorts) 320px: both buttons are on screen", page.evaluate("[...document.querySelectorAll('.shorts-controls button')].length === 2 && [...document.querySelectorAll('.shorts-controls button')].every((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.right <= window.innerWidth; })"))
+        check("(shorts) 320px: the stage fits the screen width", page.evaluate("document.querySelector('.shorts-stage').getBoundingClientRect().right <= window.innerWidth"))
+        first = page.evaluate("window.shortsCard")
+        page.click("[data-shorts='another']")
+        check("(shorts) 'Another one' changes the card", page.evaluate("window.shortsCard") not in (None, first))
+        page.wait_for_timeout(1500)
+        check("(shorts) the clock runs by itself on the page", page.evaluate("document.querySelector('.shorts-q').style.opacity === '1' && document.querySelector('.shorts-bar').style.width !== '0%'"))
+        page.select_option("select.lang-select", "en")
+        page.wait_for_function("document.querySelector('.shorts-stage').lang === 'en'")
+        check("(shorts) changing the language redraws the stage in English", not page.evaluate("/[\\uac00-\\ud7a3]/.test(document.querySelector('.shorts-stage').innerText)"))
+        page.context.close()
+
+        for start in ("index.html", "browse/index.html"):
+            page = new_page(browser, errors)
+            open_at(page, HUB + start)
+            page.wait_for_function("!!document.querySelector('.appbar')")
+            check(f"(shorts) hidden: no link to it from {start}", page.evaluate("document.querySelectorAll('a[href*=\"shorts\"]').length") == 0)
+            page.context.close()
+
+        page = new_page(browser, errors, width=390, height=780)
+        page.emulate_media(reduced_motion="reduce")
+        page.goto(shorts)
+        page.wait_for_function(ready)
+        check("(shorts) reduced motion: the answer is shown, still", page.evaluate("document.querySelector('.shorts-why').style.opacity === '1' && document.querySelector('.shorts-end').style.opacity === '0'"))
+        page.context.close()
 
         browser.close()
     server.shutdown()
