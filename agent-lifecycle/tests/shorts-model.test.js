@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { LIMITS, DURATION, FPS, TIMES, cardOf, fits, allCards, pick, stateAt } from '../../shorts/model.js';
 import { COURSE_INFO } from '../../shared/courses.js';
 import { orderedOptions } from '../../shared/option-order.js';
+import { castOf, roleText } from '../../shared/cast.js';
 
 const tx = (ko, en) => ({ ko, en });
 const of = (n, ch = '가') => ch.repeat(n);
@@ -82,7 +83,7 @@ test('answer number follows the shown order, on every real question', () => {
         const card = cardOf(courseId, l, q, 'ko');
         const shown = orderedOptions(q);
         assert.equal(shown[card.answer - 1].id, q.answer, card.id);
-        assert.equal(card.options.length, 3);
+        assert.deepEqual(card.options, shown.map((o) => roleText(o.text.ko, 'ko', castOf(l))), card.id);
         seen += 1;
       }
     }

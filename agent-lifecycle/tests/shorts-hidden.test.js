@@ -20,7 +20,8 @@ test('no page outside shorts/ links to the shorts page', () => {
   const linking = files(ROOT)
     .map((path) => relative(ROOT, path))
     .filter((rel) => rel !== 'sw.js')
-    .filter((rel) => /shorts\//.test(readFileSync(join(ROOT, rel), 'utf8')));
+    // With or without the closing slash: "../shorts/", '../shorts', "/shorts?id=…".
+    .filter((rel) => /["'`/]shorts["'`/?#]/.test(readFileSync(join(ROOT, rel), 'utf8')));
   assert.deepEqual(linking, []);
 });
 
