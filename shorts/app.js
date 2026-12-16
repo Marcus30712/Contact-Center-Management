@@ -103,5 +103,28 @@ function show({ another = false, focusLang = false } = {}) {
   window.shortsReady = true;
 }
 
+// What is wrong with the picture now on the stage, in stage pixels (empty when
+// nothing is). The browser check and the filming tool both ask this at second
+// 8.5, so a question whose text does not fit is never filmed.
+const SAFE_BOTTOM = 1700;
+window.shortsProblems = () => {
+  if (!stage) return ['no card'];
+  const k = stage.el.getBoundingClientRect().width / 1080;
+  const box = (el) => el.getBoundingClientRect();
+  const column = [stage.el.querySelector('.shorts-q'), ...stage.el.querySelectorAll('.shorts-opt'), stage.el.querySelector('.shorts-why')];
+  const out = [];
+  column.forEach((el, i) => {
+    if (i > 0 && box(el).top < box(column[i - 1]).bottom) out.push(`overlap at ${el.className}`);
+  });
+  const bottom = Math.round((box(column[column.length - 1]).bottom - box(stage.el).top) / k);
+  if (bottom > SAFE_BOTTOM) out.push(`answer card ends at ${bottom}px, past ${SAFE_BOTTOM}px`);
+  for (const el of stage.el.querySelectorAll('.shorts-q p, .shorts-q small, .shorts-opt-text, .shorts-why p, .shorts-top b, .shorts-pill')) {
+    if (el.scrollWidth > el.clientWidth + 1) out.push(`too wide: ${el.textContent.slice(0, 20)}`);
+  }
+  const top = box(stage.el.querySelector('.shorts-top'));
+  if (top.right > box(stage.el).right || box(stage.el.querySelector('.shorts-pill')).left < box(stage.el.querySelector('.shorts-top b')).right) out.push('header does not fit');
+  return out;
+};
+
 window.addEventListener('resize', fit);
 show();
