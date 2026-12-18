@@ -7,6 +7,7 @@
 
 - 전체: `cd agent-lifecycle && npm install && npm test` (루트 package.json에는 test 스크립트가 없음)
 - 브라우저 점검: `python3 agent-lifecycle/scripts/browser_check.py` (루트에서, Playwright 필요)
+- CI: `.github/workflows/test.yml`이 PR과 `main`에서 전체 시험을 돌립니다(알림만, 합치기는 막지 않음). Claude가 파일을 바꾸면 끝내기 전에 `scripts/check.sh`(Stop 훅)가 시험을 돌립니다.
 
 ## 꼭 지킬 것
 

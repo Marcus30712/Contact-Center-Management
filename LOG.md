@@ -1162,6 +1162,16 @@
 - 담은 것: 테스트 명령(`agent-lifecycle`에서 `npm test`, 브라우저 점검), `sw.js` 다시 만들기, LOG 기록, 승인 단어, 문안·용어·라이선스 규칙, 쇼츠 숨김, 짝 레포 CX-Trend-Office.
 - 화면과 코드는 바꾸지 않았습니다.
 
+### 140. 자동 검사(CI)와 Claude 안전 설정 — 상태: 합침 (브랜치 `claude/project-thread-dphpre`)
+
+- 사용자 요청(2026-12-18): 두 레포에 자동 검사와 Claude 안전 설정을 갖추기로 하셨습니다. 검사가 실패해도 합치기는 막지 않고 알려만 주기로 고르셨습니다.
+- 설계는 `docs/superpowers/specs/2026-12-18-ci-safety-design.md`, 계획은 `docs/superpowers/plans/2026-12-18-ci-safety.md`에 있습니다.
+- `.github/workflows/test.yml`: PR이 열리거나 `main`이 바뀔 때마다 `agent-lifecycle`에서 전체 시험을 돌립니다. 실패하면 빨간 X와 GitHub 메일로 알 수 있습니다.
+- `.claude/settings.json`: Claude가 `.env`를 읽거나, 강제 푸시하거나, `git reset --hard`를 쓰지 못하게 막습니다. 보통 쓰는 모양의 명령만 막으므로 실수 방지용입니다.
+- `scripts/check.sh`: Claude가 일을 끝내기 전에 부르는 훅입니다. 바뀐 파일이 없으면 바로 끝나고, 바뀌었으면 전체 시험을 돌려 실패하면 끝내지 못하게 합니다. 같은 차례에 두 번은 막지 않습니다.
+- 하지 않은 것: 브라우저 점검을 CI에 넣기, 실패한 PR 합치기 막기.
+- 확인: 바뀐 것이 없을 때 바로 끝남, `sw.js`에 없는 새 화면 파일을 두면 시험 2개 실패로 막힘, `stop_hook_active`면 막지 않음.
+
 ## 알려진 한계
 
 - 같은 주소라도 받는 사람이 고른 직군에 따라 한 스텝 정도 다른 화면이 열릴 수 있습니다.
